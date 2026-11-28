@@ -74,12 +74,12 @@ window.LESSONS.G02 = {
       function ang(P, Q, S) { var u = unit(P, Q), w = unit(P, S); return Math.acos(Math.max(-1, Math.min(1, u[0] * w[0] + u[1] * w[1]))) / D2R; }
       function paint() {
         apprx = 0.3;
-        var a = Math.round(ang(A, B, C)), b = Math.round(ang(B, C, A)), c = 180 - a - b, cc = ang(C, A, B), isR = abs(cc - 90) < apprx || abs(ang(A, B, C) - 90) < apprx || abs(ang(B, C, A) - 90) < apprx, s = sv(300, 200), ctr = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3];
+        var a = Math.round(ang(A, B, C)), b = Math.round(ang(B, C, A)), c = 180 - a - b, cc = ang(C, A, B), isR = abs(cc - 90) < apprx || abs(ang(A, B, C) - 90) < apprx || abs(ang(B, C, A) - 90) < apprx, s = sv(300, 200).replace('0 0 300 200', '-14 -19 328 219'), ctr = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3];
         s += '<polygon points="' + [A, B, C].map(function (p) { return p.join(','); }).join(' ') + '" fill="' + (isR ? '#d2f0e9' : '#eef4ff') + '" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
         [[A, B, C, a, 'A'], [B, C, A, b, 'B'], [C, A, B, c, 'C']].forEach(function (z) {
           var P = z[0], Q = z[1], S = z[2], u = unit(P, ctr), isr = abs(ang(P, Q, S) - 90) < apprx;
           s += isr ? rmark(P, Q, S, 13, INK) : arcP(P, Q, S, 18, PINK);
-          s += stx(fa(z[3]) + '°', P[0] + u[0] * 40, P[1] + u[1] * 40, { fs: 12, b: 1, c: PINK }) + stx(z[4], P[0] - u[0] * 27, P[1] - u[1] * 27, { fs: 14, b: 1 });
+          s += stx(fa(z[3]) + '°', P[0] + u[0] * 40, P[1] + u[1] * 40, { fs: 14, b: 1, c: PINK }) + stx(z[4], P[0] - u[0] * 29, P[1] - u[1] * 29, { fs: 16, b: 1 });
         });
         s += '<circle id="ltc" cx="' + C[0] + '" cy="' + C[1] + '" r="13" fill="rgba(255,194,51,.55)" stroke="' + INK + '" stroke-width="2" tabindex="0" role="slider" aria-label="رأس C" style="cursor:grab;touch-action:none"/>';
         box.innerHTML = s + '</svg>';
@@ -113,7 +113,7 @@ window.LESSONS.G02 = {
       var sel = false;
       document.addEventListener('pointerdown', function (e) { if (e.target.id !== 'ltc') { sel = false; } });
       host.addEventListener('pointerdown', function (e) { if (e.target.id === 'ltc') { sel = true; drag = true; e.target.setPointerCapture && e.target.setPointerCapture(e.pointerId); e.preventDefault(); } });
-      host.addEventListener('pointermove', function (e) { if (!drag) { return; } var r = box.querySelector('svg').getBoundingClientRect(), k = 300 / r.width; setC((e.clientX - r.left) * k, (e.clientY - r.top) * k); });
+      host.addEventListener('pointermove', function (e) { if (!drag) { return; } var r = box.querySelector('svg').getBoundingClientRect(), k = 328 / r.width; setC((e.clientX - r.left) * k - 14, (e.clientY - r.top) * k - 19); });
       host.addEventListener('pointerup', function () { drag = false; }); host.addEventListener('pointercancel', function () { drag = false; });
       host.addEventListener('keydown', function (e) { var d = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[e.key]; if (d && e.target.id === 'ltc') { e.preventDefault(); setC(C[0] + d[0], C[1] + d[1]); box.querySelector('#ltc').focus(); } });
       host.addEventListener('click', function (e) {

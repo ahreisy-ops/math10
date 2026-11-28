@@ -14,12 +14,12 @@ window.LESSONS.G04 = {
     var INK = '#14213d', TEAL = '#0e8f7e', PINK = '#d6457a', BLUE = '#4c5fd5', AMB = '#e08a00', YEL = '#ffc233', MINT = '#7fd0c3', RED = '#c62f2f', GREY = '#5a6a85';
     var D2R = Math.PI / 180;
     var nf = function (v) { var s = String(+(+v).toFixed(2)); return s === '-0' ? '0' : s; };
-    var TRI = { W: 220, H: 170, pad: 34, max: 240 };
-    function tri(o) { o.W = TRI.W; o.H = TRI.H; o.pad = TRI.pad; return triSVG(o); }
+    var TRI = { W: 180, H: 140, pad: 36, max: 210 };
+    function tri(o) { o.W = o.W || TRI.W; o.H = o.H || TRI.H; o.pad = o.pad || TRI.pad; return triSVG(o); }
     function figsP(a, ca, b, cb, ka, kb) { return '<div class="figs pfig"><figure class="' + (ka || '') + '"><b>' + ca + '</b>' + a + '</figure><figure class="' + (kb || '') + '"><b>' + cb + '</b>' + b + '</figure></div>'; }
 
     /* ---------- ابزارهای SVG ---------- */
-    var T3 = K0.tri({ defaults: { hov: 1, hitOff: 1, arcAuto: 1 } }), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP, triSVG = T3.triSVG, rotPts = T3.rotPts, triFromAng = T3.triFromAng, triFromSides = T3.triFromSides;  /* ابزارهای مشترک رسم مثلث: js/shared/trikit.js */
+    var T3 = K0.tri({ fmin: 14, defaults: { hov: 1, hitOff: 1, arcAuto: 1 } }), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP, triSVG = T3.triSVG, rotPts = T3.rotPts, triFromAng = T3.triFromAng, triFromSides = T3.triFromSides;  /* ابزارهای مشترک رسم مثلث: js/shared/trikit.js */
     /* زاویه: o={deg, rot, l1, l2, lab, W, H, mark(قائمه), fill} — شکل با مختصات ریاضی ساخته و در کادر وسط‌چین می‌شود */
     /* نقاله: o={deg, base:'R'|'L', hi(true: مقیاس درست پررنگ)} — مقیاس بیرونی صفرش سمت راست، مقیاس درونی صفرش سمت چپ */
     /* مثلث قائم‌الزاویه با ضلع‌های قائم a و b؛ رأس قائمه روی اندیس r و چرخش دلخواه (هر سه رأس به ترتیب ساعت‌گرد یا پادساعت‌گرد) */
@@ -82,16 +82,16 @@ window.LESSONS.G04 = {
       return '<path d="M' + P(0, g) + ' Q' + P(0, g + m) + ' ' + P(r, g + m) + ' L' + P(L / 2 - r, g + m) + ' Q' + P(L / 2, g + m) + ' ' + P(L / 2, g + t) + ' Q' + P(L / 2, g + m) + ' ' + P(L / 2 + r, g + m) + ' L' + P(L - r, g + m) + ' Q' + P(L, g + m) + ' ' + P(L, g) + '" fill="none" stroke="' + c + '" stroke-width="1.8" stroke-linecap="round"/>';
     }
     K.zoomLab = function (host) {
-      host.innerHTML = rr('<p class="ask">مثلث آبی را بزرگ و کوچک کن؛ ضلع‌ها و زاویه‌ها را زیر نظر بگیر:</p><div id="zmf"></div><div class="gval" id="zmv"></div><p class="legend" id="zml"></p>' + gslider('zmr', 50, 200, 100, 10, [50, 100, 150, 200].map(function (v) { return { v: v, t: M(String(v / 100)) }; }), 'ضریب بزرگ‌نمایی'));
+      host.innerHTML = rr('<p class="ask">مثلث آبی را بزرگ و کوچک کن؛ ضلع‌ها و زاویه‌ها را زیر نظر بگیر:</p><div id="zmf"></div><div class="gval" id="zmv"></div><p class="legend" id="zml"></p>' + gslider('zmr', 50, 160, 100, 10, [50, 100, 160].map(function (v) { return { v: v, t: M(String(v / 100)) }; }), 'ضریب بزرگ‌نمایی'));
       var inp = host.querySelector('#zmr');
       function paint() {
-        var k = +inp.value / 100, u = 28, ox = 56, oy = 244, s = sv(300, 284), O = [ox, oy], pa = [ox + 3 * u, oy], pb = [ox, oy - 4 * u], qa = [ox + 3 * u * k, oy], qb = [ox, oy - 4 * u * k];
+        var k = +inp.value / 100, u = 35, ox = 56, oy = 244, s = sv(300, 284), O = [ox, oy], pa = [ox + 3 * u, oy], pb = [ox, oy - 4 * u], qa = [ox + 3 * u * k, oy], qb = [ox, oy - 4 * u * k];
         s += '<polygon points="' + [O, qa, qb].map(function (p) { return f2(p[0]) + ',' + f2(p[1]); }).join(' ') + '" fill="rgba(214,69,122,.14)" stroke="' + PINK + '" stroke-width="3" stroke-linejoin="round"/>';
         s += '<polygon points="' + [O, pa, pb].map(function (p) { return p.join(','); }).join(' ') + '" fill="rgba(76,95,213,.14)" stroke="' + BLUE + '" stroke-width="3" stroke-linejoin="round"/>';
         s += rmark(O, qa, qb, 12, INK) + arcP(qa, qb, O, 20, PINK) + arcP(qb, O, qa, 20, PINK);
         s += brace(O, qa, [0, 1], PINK) + brace(O, qb, [-1, 0], PINK);
-        s += stx(fan(3 * k), (O[0] + qa[0]) / 2, oy + 26, { fs: 12, b: 1, c: PINK }) + stx(fan(4 * k), ox - 19, (O[1] + qb[1]) / 2, { fs: 12, b: 1, c: PINK, a: 'end' });
-        s += stx(fa(53) + '°', qa[0] + 5, oy + 16, { fs: 11, b: 1, c: PINK, a: 'start' }) + stx(fa(37) + '°', qb[0] - 7, qb[1] - 9, { fs: 11, b: 1, c: PINK, a: 'end' });
+        s += stx(fan(3 * k), (O[0] + qa[0]) / 2, oy + 28, { fs: 17, b: 1, c: PINK }) + stx(fan(4 * k), ox - 19, (O[1] + qb[1]) / 2, { fs: 17, b: 1, c: PINK, a: 'end' });
+        s += stx(fa(53) + '°', qa[0] + 5, oy + 17, { fs: 16, b: 1, c: PINK, a: 'start' }) + stx(fa(37) + '°', qb[0] - 7, qb[1] - 10, { fs: 16, b: 1, c: PINK, a: 'end' });
         host.querySelector('#zmf').innerHTML = s + '</svg>';
         host.querySelector('#zmv').innerHTML = '<i class="b">' + fa(3) + ' ← ' + fan(3 * k) + '</i><i class="b">' + fa(4) + ' ← ' + fan(4 * k) + '</i><i class="b">' + fa(5) + ' ← ' + fan(5 * k) + '</i>';
         host.querySelector('#zml').innerHTML = rr('هر ضلع در ' + M(nf(k)) + ' ضرب شد؛ پس نسبت هر ضلعِ جدید به ضلعِ قدیمی همان ' + M(nf(k)) + ' است. زاویه‌ها ' + M('37^\\circ') + ' و ' + M('53^\\circ') + ' و ' + M('90^\\circ') + ' ماندند.');
@@ -114,7 +114,7 @@ window.LESSONS.G04 = {
         var h = '<p class="ask">دو مثلثی را که متشابه‌اند، انتخاب کن:</p><div class="mc m2" id="plg">';
         T.forEach(function (t, i) {
           var cls = done ? (ans.indexOf(i) > -1 ? ' right' : (sel.indexOf(i) > -1 ? ' wrong' : '')) : (sel.indexOf(i) > -1 ? ' on' : '');
-          h += '<button type="button" class="btn opt' + cls + '" data-i="' + i + '"' + (done ? ' disabled' : '') + '><span class="pcard"><b>مثلث ' + NAMS[i] + '</b>' + tri({ pts: rotPts(triFromAng(t.a[0], t.a[1], 100), 12 * (i + 1)), names: ['', '', ''], al: t.a.map(function (v) { return fa(v) + '°'; }), arcs: true, alo: true }) + '</span></button>';
+          h += '<button type="button" class="btn opt' + cls + '" data-i="' + i + '"' + (done ? ' disabled' : '') + '><span class="pcard"><b>مثلث ' + NAMS[i] + '</b>' + tri({ pts: rotPts(triFromAng(t.a[0], t.a[1], 100), 12 * (i + 1)), names: ['', '', ''], al: t.a.map(function (v) { return fa(v) + '°'; }), arcs: true, alo: true, afs: 15 }) + '</span></button>';
         });
         h += '</div>';
         if (done) { var ok = sel.slice().sort().join() === ans.slice().sort().join(); h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ درست است!' : 'این دو متشابه نیستند.') + '</div><div class="ex"><p>مثلث ' + NAMS[ans[0]] + ' و ' + NAMS[ans[1]] + ' زاویه‌های یکسان دارند (فقط ترتیبشان فرق می‌کند)، پس متشابه‌اند. برابر بودنِ یک زاویه کافی نیست؛ همهٔ زاویه‌ها باید پشت‌سرهم یکی شوند (دو زاویهٔ برابر کافی است، چون سومی خودکار برابر می‌شود).</p></div>'; }
@@ -147,16 +147,16 @@ window.LESSONS.G04 = {
     };
     /* ---------- آزمایشگاه ۴: سایه‌سنج ---------- */
     K.shadowLab = function (host) {
-      host.innerHTML = rr('<p class="ask">ارتفاع خورشید را عوض کن؛ میله‌ای به ارتفاع ' + M('2') + ' متر و درختی به ارتفاع ' + M('8') + ' متر را ببین:</p><div id="shf"></div><div class="gval" id="shv"></div><p class="legend" id="shl"></p>' + gslider('shr', 35, 70, 50, 5, [35, 45, 55, 70].map(function (v) { return { v: v, t: M(v + '^\\circ') }; }), 'زاویهٔ تابش خورشید'));
+      host.innerHTML = rr('<p class="ask">ارتفاع خورشید را عوض کن؛ میله‌ای به ارتفاع ' + M('2') + ' متر و درختی به ارتفاع ' + M('8') + ' متر را ببین:</p><div id="shf"></div>' + gslider('shr', 35, 70, 50, 5, [35, 45, 55, 70].map(function (v) { return { v: v, t: M(v + '^\\circ') }; }), 'زاویهٔ تابش خورشید') + '<div class="gval" id="shv" style="margin-top:16px"></div><p class="legend" id="shl" style="margin-top:15px"></p>');
       var inp = host.querySelector('#shr');
-      function mt(v, x, y, c) { return '<text x="' + f2(x) + '" y="' + f2(y + 4) + '" text-anchor="middle" font-size="12" font-weight="bold" fill="' + c + '" font-family="Tahoma,sans-serif">\u202B' + v + ' متر\u202C</text>'; }
-      function mt(v, x, y, c) { return '<text x="' + f2(x) + '" y="' + f2(y + 4) + '" text-anchor="middle" font-size="12" font-weight="bold" fill="' + c + '" font-family="Tahoma,sans-serif">\u202B' + v + ' متر\u202C</text>'; }
+      function mt(v, x, y, c) { return '<text x="' + f2(x) + '" y="' + f2(y + 4) + '" text-anchor="middle" font-size="14" font-weight="bold" fill="' + c + '" font-family="Tahoma,sans-serif">\u202B' + v + ' متر\u202C</text>'; }
       function scene(h, th, tree) {
         var px = 22, W = 330, H = h * px + 54, g = H - 40, x = 64, t = Math.tan(th * D2R), BRN = '#8a5a2b';
         var sh = h / t, top = [x, g - h * px], end = [x + sh * px, g], O = [x, g], r = Math.min(9, 0.4 * h * px, 0.4 * sh * px);
         var s = sv(W, H) + sln([6, g], [W - 6, g], INK, 2.5) + sln(O, end, BLUE, 3.5) + sln(top, end, AMB, 2, 1);
         if (tree) { s += sln(O, top, BRN, 3.5); }
         else { s += sln(O, top, INK, 3); }
+        if (tree) { s += arcP(end, O, top, 32, PINK) + stx(fa(th) + '°', end[0] - 52 * Math.cos(th * D2R / 2), g - 52 * Math.sin(th * D2R / 2), { fs: 14, b: 1, c: PINK }); }
         s += rmark(O, top, end, r, INK) + '<circle cx="' + top[0] + '" cy="' + top[1] + '" r="3" fill="' + INK + '"/>';
         s += brace(O, top, [-1, 0], INK) + brace(O, end, [0, 1], BLUE);
         s += mt(fa(h), x - 36, g - h * px / 2, INK) + mt(fan(sh), x + sh * px / 2, g + 27, BLUE);

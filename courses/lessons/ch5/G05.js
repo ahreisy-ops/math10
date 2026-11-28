@@ -70,11 +70,11 @@ window.LESSONS.G05 = {
     /* ---------- آزمایشگاه ۱: رأس را روی خط موازی بلغزان ---------- */
     K.apexLab = function (host) {
       host.innerHTML = rr('<p class="ask">قاعده ' + M('6') + ' و ارتفاع ' + M('4') + ' است:</p><div id="apf"></div>' +
-        gslider('apr', -3, 9, 2, 1, [-3, 0, 3, 6, 9].map(function (v) { return { v: v, t: M(String(v)) }; }), 'جای رأس نسبت به نقطهٔ B') +
+        gslider('apr', -2, 8, 2, 1, [-2, 0, 3, 6, 8].map(function (v) { return { v: v, t: M(String(v)) }; }), 'جای رأس نسبت به نقطهٔ B') +
         '<p class="legend" id="apl" style="margin-top:15px"></p><div class="gval" id="apv" style="gap:6px;align-items:flex-start;direction:ltr"></div>');
       var inp = host.querySelector('#apr');
       function paint() {
-        var x = +inp.value, u = 26, B = [98, 188], C = [98 + 6 * u, 188], A = [98 + x * u, 188 - 4 * u], F = [A[0], 188], out = x < 0 || x > 6, edge = x === 0 || x === 6, s = s = sv(360, 220), BL = '#c0c7f0', PK = '#f6d6e2';
+        var x = +inp.value, u = 32, B = [84, 188], C = [84 + 6 * u, 188], A = [84 + x * u, 188 - 4 * u], F = [A[0], 188], out = x < 0 || x > 6, edge = x === 0 || x === 6, s = sv(360, 220).replace('0 0 360 220', '0 34 360 186'), BL = '#c0c7f0', PK = '#f6d6e2';
         var P = function (a, b, c, col) { return '<polygon points="' + [a, b, c].map(function (p) { return p.join(','); }).join(' ') + '" fill="' + col + '" stroke="none"/>'; };
         var LT = 'direction:ltr;unicode-bidi:isolate;', tx = function (b) { return fa(1) + '/' + fa(2) + ' × ' + fa(b) + ' × ' + fa(4); };
         var cell = function (inner, col, val) { return '<span style="display:inline-flex;flex-direction:column;align-items:center;gap:9px"><i style="' + LT + 'background:' + col + ';padding:3px 8px;font-size:.92rem">' + inner + '</i><b style="' + LT + 'position:relative;padding:6px 10px 2px;border:1.5px solid var(--ink);border-radius:12px;background:' + col + ';font-size:.88rem"><u style="position:absolute;top:-5px;left:50%;margin-left:-4px;width:8px;height:8px;background:' + col + ';border-left:1.5px solid var(--ink);border-top:1.5px solid var(--ink);transform:rotate(45deg)"></u>= ' + fa(val) + '</b></span>'; };
@@ -85,8 +85,8 @@ window.LESSONS.G05 = {
         if (out) { s += sln(x < 0 ? B : C, F, INK, 1.8, 1); }
         s += sln(A, F, PINK, 2.4, 1) + rmark(F, A, x < 0 ? B : (x > 6 ? C : C), 10, INK);
         s += sln(A, B, INK, 3) + sln(B, C, TEAL, 5) + sln(A, C, INK, 3);
-        s += '<circle cx="' + A[0] + '" cy="' + A[1] + '" r="5" fill="' + INK + '"/>' + stx('B', B[0] - 14, B[1] + 20, { b: 1, fs: 14 }) + stx('C', C[0] + 14, C[1] + 20, { b: 1, fs: 14 }) + stx('A', A[0], A[1] - 14, { b: 1, fs: 14 });
-        s += stx(fa(6), (B[0] + C[0]) / 2, 208, { fs: 13, b: 1, c: TEAL }) + stx(fa(4), A[0] + lx, (A[1] + 188) / 2, { fs: 13, b: 1, c: PINK });
+        s += '<circle cx="' + A[0] + '" cy="' + A[1] + '" r="5" fill="' + INK + '"/>' + stx('B', B[0] - 14, B[1] + 20, { b: 1, fs: 16 }) + stx('C', C[0] + 14, C[1] + 20, { b: 1, fs: 16 }) + stx('A', A[0], A[1] - 14, { b: 1, fs: 16 });
+        s += stx(fa(6), (B[0] + C[0]) / 2, 208, { fs: 15, b: 1, c: TEAL }) + stx(fa(4), A[0] + lx, (A[1] + 188) / 2, { fs: 15, b: 1, c: PINK });
         host.querySelector('#apf').innerHTML = s + '</svg>';
         host.querySelector('#apv').innerHTML = edge ? cell(tx(6), BL, 12) : !out ? cell(tx(x), BL, 2 * x) + op('+') + cell(tx(6 - x), PK, 2 * (6 - x)) + op('=') + cell(fa(2 * x) + ' + ' + fa(2 * (6 - x)), 'var(--mark)', 12) : cell(tx(b1), 'linear-gradient(135deg,' + BL + ' 50%,' + PK + ' 50%)', 2 * b1) + op('\u2212') + cell(tx(b2), PK, 2 * b2) + op('=') + cell(fa(2 * b1) + ' \u2212 ' + fa(2 * b2), BL, 12);
         host.querySelector('#apl').innerHTML = edge ? 'رأس بالای یکی از دو سرِ قاعده است؛ مثلث قائم‌الزاویه شد و مساحتش باز هم ' + fa(12) + ' است.' : !out ? 'ارتفاع، مثلث را به دو مثلثِ قائم‌الزاویه تقسیم کرده. مساحتِ هر کدام نصفِ «قاعده × ارتفاعِ» خودش است (کادرهای پایین) و جمعشان ' + fa(12) + ' می‌شود.' : 'پای ارتفاع <b>بیرون از قاعده</b> افتاد؛ پس مثلثِ ما «باقی‌مانده» است. مثلثِ بزرگ (آبی + صورتی) را در نظر بگیر و تکهٔ صورتیِ اضافه را کم کن. آنچه می‌ماند همان مثلثِ آبیِ ماست، و مساحتش باز هم ' + fa(12) + ' است.';
@@ -102,13 +102,13 @@ window.LESSONS.G05 = {
         '<p class="legend" id="hfl" style="margin-top:15px"></p><div class="gval" id="hfv"></div>');
       var inp = host.querySelector('#hfr');
       function paint() {
-        var a = +inp.value, done = a === 180, s = sv(360, 220);
-        s += '<rect x="98" y="84" width="156" height="104" fill="none" stroke="' + INK + '" stroke-width="2.5"/>';
-        s += '<polygon points="98,188 254,188 150,84" fill="rgba(214,69,122,.30)" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
-        s += sln([150, 84], [150, 188], PINK, 2.2, 1);
-        s += '<polygon points="98,188 98,84 150,84" transform="rotate(' + a + ' 124 136)" fill="rgba(76,95,213,.35)" stroke="' + BLUE + '" stroke-width="2"/>';
-        s += '<polygon points="254,188 254,84 150,84" transform="rotate(' + a + ' 202 136)" fill="rgba(76,95,213,.35)" stroke="' + BLUE + '" stroke-width="2"/>';
-        s += stx(fa(6), 176, 208, { fs: 12, b: 1, c: TEAL }) + stx(fa(4), 142, 136, { fs: 12, b: 1, c: PINK, a: 'end' });
+        var a = +inp.value, done = a === 180, s = sv(360, 220).replace('0 0 360 220', '0 34 360 186');
+        s += '<rect x="84" y="60" width="192" height="128" fill="none" stroke="' + INK + '" stroke-width="2.5"/>';
+        s += '<polygon points="84,188 276,188 180,60" fill="rgba(214,69,122,.30)" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
+        s += sln([180, 60], [180, 188], PINK, 2.2, 1);
+        s += '<polygon points="84,188 84,60 180,60" transform="rotate(' + a + ' 132 124)" fill="rgba(76,95,213,.35)" stroke="' + BLUE + '" stroke-width="2"/>';
+        s += '<polygon points="276,188 276,60 180,60" transform="rotate(' + a + ' 228 124)" fill="rgba(76,95,213,.35)" stroke="' + BLUE + '" stroke-width="2"/>';
+        s += stx(fa(6), 180, 208, { fs: 15, b: 1, c: TEAL }) + stx(fa(4), 172, 124, { fs: 15, b: 1, c: PINK, a: 'end' });
         host.querySelector('#hff').innerHTML = s + '</svg>';
         host.querySelector('#hfv').innerHTML = done ? '<i class="y">' + fa(24) + ' ÷ ' + fa(2) + ' = ' + fa(12) + '</i>' : '';
         host.querySelector('#hfl').innerHTML = done ? 'هر قطعهٔ آبی دقیقاً روی نیمهٔ صورتیِ کنار خودش نشست؛ پس <b>مثلث نصفِ مستطیل است</b>.' : 'دو قطعهٔ آبی بیرونِ مثلث‌اند. بچرخانشان و ببین کجا می‌نشینند.';

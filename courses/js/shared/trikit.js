@@ -77,7 +77,7 @@
       for (i = 0; i < 3; i++) {
         var u = unit(C, P[i]);
         s += stx(names[i], P[i][0] + u[0] * no, P[i][1] + u[1] * no, { fs: 14, b: 1 });
-        if (o.al && o.al[i]) { var u2 = o.alo ? unit(C, P[i]) : unit(P[i], C); s += stx(o.al[i], P[i][0] + u2[0] * (o.alo ? 18 : 34), P[i][1] + u2[1] * (o.alo ? 12 : 34), { fs: 11.5, b: 1, c: PINK }); }
+        if (o.al && o.al[i]) { var u2 = o.alo ? unit(C, P[i]) : unit(P[i], C); var kf = (o.afs || 11.5) / 11.5; s += stx(o.al[i], P[i][0] + u2[0] * (o.alo ? 18 : 34) * kf, P[i][1] + u2[1] * (o.alo ? 12 : 34) * kf, { fs: o.afs || 11.5, b: 1, c: PINK }); }
         if (o.sl && o.sl[i]) {
           var a1 = P[i], b1 = P[(i + 1) % 3], mid = [(a1[0] + b1[0]) / 2, (a1[1] + b1[1]) / 2], dd = unit(a1, b1), nr = [-dd[1], dd[0]], sg = ((mid[0] - C[0]) * nr[0] + (mid[1] - C[1]) * nr[1]) >= 0 ? 1 : -1;
           var so = (o.so && o.so[i]) || [0, 0];
