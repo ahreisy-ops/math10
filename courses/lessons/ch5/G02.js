@@ -81,7 +81,7 @@ window.LESSONS.G02 = {
           s += isr ? rmark(P, Q, S, 13, INK) : arcP(P, Q, S, 18, PINK);
           s += stx(fa(z[3]) + '°', P[0] + u[0] * 40, P[1] + u[1] * 40, { fs: 14, b: 1, c: PINK }) + stx(z[4], P[0] - u[0] * 29, P[1] - u[1] * 29, { fs: 16, b: 1 });
         });
-        s += '<circle id="ltc" cx="' + C[0] + '" cy="' + C[1] + '" r="13" fill="rgba(255,194,51,.55)" stroke="' + INK + '" stroke-width="2" tabindex="0" role="slider" aria-label="رأس C" style="cursor:grab;touch-action:none"/>';
+        s += '<circle id="ltc" cx="' + C[0] + '" cy="' + C[1] + '" r="20" fill="rgba(255,194,51,.55)" stroke="' + INK + '" stroke-width="2" tabindex="0" role="slider" aria-label="رأس C" style="cursor:grab;touch-action:none"/>';
         box.innerHTML = s + '</svg>';
         if (sel) { box.querySelector('#ltc').focus({ preventScroll: true }); }
         host.querySelector('#ltv').innerHTML = '<i>A: ' + dg(a) + '</i><i>B: ' + dg(b) + '</i><i>C: ' + dg(c) + '</i><i class="' + (isR ? 'g' : 'y') + '">مجموع: ' + dg(a + b + c) + '</i>';

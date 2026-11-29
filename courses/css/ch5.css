@@ -75,6 +75,11 @@
     direction: ltr
 }
 
+.g5-scope .g-act #ltf,
+.g5-scope .g-act #ltf svg {
+    touch-action: none
+}
+
 .g5-scope .g-act #shf svg.gsv {
     /* max-height: clamp(120px, calc((100vh - 380px)*.55), 320px) */
     max-height: none;
