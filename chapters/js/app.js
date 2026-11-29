@@ -244,7 +244,7 @@
       case 'numeric': return String(r.v || '').trim() !== '';
       case 'multi': return !!r.v && r.v.length > 0;
       case 'gridpick': return !!r.v && r.v.length === 2;
-      case 'order': return !!r.v && r.v.length === q.items.length;
+      case 'order': return !!r.v && r.v.length === q.items.length && r.v.every(function (x) { return x >= 0; });
       case 'match': return !!r.v && r.v.length === q.left.length && r.v.every(function (x) { return x >= 0; });
     }
     return false;
@@ -321,7 +321,7 @@
         return '$' + ML.num.norm(r.v) + '$';
       }
       case 'numberline': return 'نقطهٔ «' + LET[r.v] + '»';
-      case 'order': return r.v.map(function (i) { return q.items[i]; }).join(' ، ');
+      case 'order': return r.v.map(function (i) { return i >= 0 ? q.items[i] : '—'; }).join(' ، ');
       case 'match': return q.left.map(function (l, i) { return l + ' = ' + M2(q.right[r.v[i]]); }).join(' ، ');
     }
     return '';
@@ -447,6 +447,12 @@
     window.scrollTo(0, 0);
   }
 
+  /* سؤال «ترتیب»: پاسخ = آرایه‌ای هم‌اندازهٔ items (شمارهٔ کارتِ هر خانه، یا -۱ برای خانهٔ خالی) */
+  var ordSel = {};
+  function ordSlots(q, r) {
+    var v = (!r.unsure && r.v) ? r.v : [];
+    return q.items.map(function (x, k) { return (v[k] !== undefined && v[k] >= 0) ? v[k] : null; });
+  }
   function setResp(q, v) { resp[q.id] = { v: v }; }
 
   function renderQuestion() {
@@ -480,20 +486,14 @@
       h += '<div class="numwrap">' + ML.num.group({ id: 'numIn', ph: 'جواب را اینجا بنویس', value: r.unsure ? '' : (r.v || '') }) +
         '<div class="hint">' + faHtml('عدد صحیح، اعشاری (مثل \u20660.5\u2069) یا کسر (مثل \u20663/4\u2069 و \u2066−2/5\u2069) بنویس. ماشین‌حساب لازم نیست.') + '</div></div>';
     } else if (q.type === 'order') {
-      var seq = r.unsure ? [] : (r.v || []);
-      h += '<div class="ordlabel">ترتیب تو (از کوچک به بزرگ):</div><div class="ordseq">';
-      for (i = 0; i < q.items.length; i++) {
-        if (i < seq.length) {
-          h += '<button type="button" class="chip placed" data-pos="' + i + '"><small>' + fa(i + 1) + '</small>' + renderRich(q.items[seq[i]]) + '</button>';
-        } else {
-          h += '<span class="slot">' + fa(i + 1) + '</span>';
-        }
-      }
-      h += '</div><div class="ordlabel">عددها:</div><div class="ordpool">';
-      for (i = 0; i < q.items.length; i++) {
-        if (seq.indexOf(i) < 0) { h += '<button type="button" class="chip" data-i="' + i + '">' + renderRich(q.items[i]) + '</button>'; }
-      }
-      h += '</div><button type="button" class="linkbtn" id="ordReset">پاک‌کردن ترتیب</button>';
+      var oslots = ordSlots(q, r), ofree = [];
+      q.items.forEach(function (x, k) { if (oslots.indexOf(k) < 0) { ofree.push({ k: k, h: renderRich(x) }); } });
+      h += '<div class="ordlabel">هر عدد را بکش و در خانهٔ مناسبش بگذار (یا عدد را انتخاب کن و روی خانه بزن):</div>' + window.SlotFill.html({
+        cards: ofree, sel: ordSel[q.id] === undefined ? null : ordSel[q.id],
+        slots: oslots.map(function (t, k) { return { t: t, h: t !== null ? renderRich(q.items[t]) : '', n: fa(k + 1) }; }),
+        caps: ['◂ کوچک‌ترین', '', 'بزرگ‌ترین ▸']
+      });
+      h += '<button type="button" class="linkbtn" id="ordReset">پاک‌کردن ترتیب</button>';
     } else if (q.type === 'match') {
       var cur = r.unsure ? [] : (r.v || q.left.map(function () { return -1; }));
       h += '<div class="matchbox">';
@@ -555,25 +555,14 @@
         updateNav();
       });
     } else if (q.type === 'order') {
-      els = root.querySelectorAll('.ordpool .chip');
-      for (i = 0; i < els.length; i++) {
-        els[i].addEventListener('click', function () {
-          var cur = (resp[q.id] && !resp[q.id].unsure && resp[q.id].v) ? resp[q.id].v.slice() : [];
-          cur.push(parseInt(this.getAttribute('data-i'), 10));
-          setResp(q, cur);
-          renderQuestion();
-        });
-      }
-      els = root.querySelectorAll('.ordseq .chip');
-      for (i = 0; i < els.length; i++) {
-        els[i].addEventListener('click', function () {
-          var pos = parseInt(this.getAttribute('data-pos'), 10);
-          var cur = resp[q.id].v.slice(0, pos);   // با برداشتن یک عدد، از همان جا به بعد پاک می‌شود
-          if (cur.length) { setResp(q, cur); } else { delete resp[q.id]; }
-          renderQuestion();
-        });
-      }
-      $('ordReset').addEventListener('click', function () { delete resp[q.id]; renderQuestion(); });
+      var ocur = function () { return ordSlots(q, resp[q.id] || {}); };
+      var osave = function (sl) { var v = sl.map(function (x) { return x === null ? -1 : x; }); if (v.every(function (x) { return x < 0; })) { delete resp[q.id]; } else { setResp(q, v); } ordSel[q.id] = null; };
+      window.SlotFill.wire(root, {
+        move: function (t, from, to) { var sl = ocur(); if (window.SlotFill.place(sl, t, from, to)) { osave(sl); renderQuestion(); } },
+        pick: function (t) { ordSel[q.id] = ordSel[q.id] === t ? null : t; renderQuestion(); },
+        slot: function (k) { var sl = ocur(); if (window.SlotFill.tap(sl, ordSel[q.id], k)) { osave(sl); } renderQuestion(); }
+      });
+      $('ordReset').addEventListener('click', function () { delete resp[q.id]; ordSel[q.id] = null; renderQuestion(); });
     } else if (q.type === 'match') {
       els = root.querySelectorAll('.msel');
       for (i = 0; i < els.length; i++) {

@@ -3,7 +3,7 @@
   'use strict';
   window.LESSONS = window.LESSONS || {};
   window.LESSONS.E02 = {
-    needs: ['exsteps', 'kit'], setup: function (K) {
+    needs: ['exsteps', 'kit', 'slotfill'], setup: function (K) {
       var ML = window.MathLite, H = window.CourseKit.lk(K);
       if (!document.getElementById('css-E2detect-frame')) {
         var st0 = document.createElement('style');
@@ -60,48 +60,17 @@
           });
         }
         if (id === 'e02-machine') {
-          var moving = null, gesture = null;
-          function placeToken(token, i, from) {
-            if (!token || i < 0 || i > 2) return;
-            if (from !== null && from === i) return;
-            var other = state.placed[i];
-            if (from === null) {
-              if (state.placed.indexOf(token) >= 0) return;
-            } else if (state.placed[from] !== token) return;
-            state.placed[i] = token;
-            if (from !== null) state.placed[from] = other;
-            state.checked = false; state.selected = null; state.trace = null; state.pick = null; repaint();
-          }
-          root.addEventListener('dragstart', function (e) {
-            var tile = e.target.closest('[data-token], [data-remove]'); if (!tile || tile.disabled) return;
-            moving = tile.hasAttribute('data-token') ? { token: tile.dataset.token, from: null } : { token: state.placed[+tile.dataset.remove], from: +tile.dataset.remove };
-            if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', moving.token); }
+          SlotFill.wire(root, {
+            move: function (token, from, to) {
+              if (SlotFill.place(state.placed, token, from, to)) { state.checked = false; state.selected = null; state.trace = null; state.pick = null; repaint(); }
+            }
+          }, {
+            self: true, noClick: true, dragging: 'e02-is-dragging', over: 'sf-over',
+            card: '[data-token]', slot: '[data-drop],[data-remove]', filled: '[data-remove]',
+            cardToken: function (c) { return c.dataset.token; },
+            slotIndex: function (x) { return +(x.hasAttribute('data-drop') ? x.dataset.drop : x.dataset.remove); },
+            slotToken: function (x) { return state.placed[+x.dataset.remove]; }
           });
-          root.addEventListener('dragover', function (e) { if (e.target.closest('[data-drop],[data-remove]')) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; } });
-          root.addEventListener('drop', function (e) {
-            var slot = e.target.closest('[data-drop],[data-remove]'); if (!slot || !moving) return;
-            e.preventDefault(); var idx = +(slot.hasAttribute('data-drop') ? slot.dataset.drop : slot.dataset.remove);
-            placeToken(moving.token, idx, moving.from); moving = null;
-          });
-          root.addEventListener('dragend', function () { moving = null; });
-          // Touch dragging is supported without relying on the browser's HTML5 drag implementation.
-          root.addEventListener('pointerdown', function (e) {
-            if (e.pointerType === 'mouse') return;
-            var tile = e.target.closest('[data-token],[data-remove]'); if (!tile || tile.disabled) return;
-            gesture = { x: e.clientX, y: e.clientY, started: false, token: tile.hasAttribute('data-token') ? tile.dataset.token : state.placed[+tile.dataset.remove], from: tile.hasAttribute('data-token') ? null : +tile.dataset.remove };
-          });
-          root.addEventListener('pointermove', function (e) {
-            if (!gesture) return;
-            if (Math.hypot(e.clientX - gesture.x, e.clientY - gesture.y) > 10) gesture.started = true;
-            if (gesture.started) { e.preventDefault(); root.classList.add('e02-is-dragging'); }
-          }, { passive: false });
-          root.addEventListener('pointerup', function (e) {
-            if (!gesture) return; var g = gesture; gesture = null; root.classList.remove('e02-is-dragging');
-            if (!g.started) return;
-            var tile = document.elementFromPoint(e.clientX, e.clientY), drop = tile && tile.closest('[data-drop],[data-remove]');
-            if (drop) { e.preventDefault(); placeToken(g.token, +(drop.hasAttribute('data-drop') ? drop.dataset.drop : drop.dataset.remove), g.from); }
-          });
-          root.addEventListener('pointercancel', function () { gesture = null; root.classList.remove('e02-is-dragging'); });
         }
         fresh(); return root;
       }

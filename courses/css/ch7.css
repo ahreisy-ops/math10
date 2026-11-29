@@ -134,15 +134,40 @@
   text-align: right;
 }
 
-#p-P01 .tw td {
+#p-P01 .tw td,
+#p-P03 .tw td {
   border-left: 1px dashed var(--ink);
 }
 
-#p-P01 .tw td:last-child {
+#p-P01 .tw td:last-child,
+#p-P03 .tw td:last-child {
   border-left: none;
+}
+
+#p-P03 .ftt td.hl {
+  background: var(--amber);
 }
 
 #p-P01 .box.err .figs figure {
   background: transparent;
   border-color: var(--amber-d);
+}
+
+.lesson svg[viewBox][style*="max-width:100%"] {
+  max-width: min(420px, 100%) !important;
+}
+
+#p-P03 .box.err .figs {
+  grid-template-columns: repeat(2, minmax(0, 40%));
+  justify-content: center;
+}
+
+@media (max-width: 560px) {
+  #p-P03 .box.err .figs {
+    grid-template-columns: minmax(0, 260px);
+  }
+}
+
+#p-P03 .box.err .figs svg {
+  max-width: 100% !important;
 }

@@ -2,7 +2,7 @@
    تمام تمرین‌ها اعداد تصادفی می‌سازند و پاسخ را با محاسبهٔ دقیق (کسری) می‌سنجند؛ هیچ پاسخی ثابت نیست. */
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.N03 = {
-  needs: ['utils', 'inputs', 'kit'],
+  needs: ['utils', 'inputs', 'kit', 'binsort'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr0 = ML.renderRich;
@@ -389,72 +389,21 @@ window.LESSONS.N03 = {
 
     /* ============ ۵) پایان‌پذیر یا متناوب؟ — بازی دسته‌بندی: کارت را بردار، در سینی بگذار ============ */
     K.periodLab = function (host) {
-      var POOL = { 0: [4, 5, 8, 20, 25], 1: [3, 9, 11], 2: [6, 12, 15] }, TITLES = ['پایان‌پذیر', 'متناوب ساده', 'متناوب مرکب'], cards, sel, mistakes, msg;
-      function build() {
+      var POOL = { 0: [4, 5, 8, 20, 25], 1: [3, 9, 11], 2: [6, 12, 15] }, TITLES = ['پایان‌پذیر', 'متناوب ساده', 'متناوب مرکب'];
+      var WHY = ['تقسیم تمام شد (باقی‌مانده صفر).', 'تکرار درست بعد از ممیز شروع می‌شود.', 'ابتدا چند رقم غیرتکراری می‌آید، بعد تکرار شروع می‌شود.'];
+      function cards() {
         var used = {};
-        cards = shuffle([0, 0, 1, 1, 2, 2]).map(function (c) {
+        return shuffle([0, 0, 1, 1, 2, 2]).map(function (c) {
           var d, n, t = 0; do { d = POOL[c][R(0, POOL[c].length - 1)]; n = R(1, d - 1); } while ((gcd(n, d) !== 1 || used[n + '/' + d]) && t++ < 200);
-          used[n + '/' + d] = 1; var e = expand(n, d);
-          return { n: n, d: d, c: e.term ? 0 : (e.pre.length ? 2 : 1), dec: decTex(n, d), done: false };
+          used[n + '/' + d] = 1; var e = expand(n, d), k = e.term ? 0 : (e.pre.length ? 2 : 1), dec = decTex(n, d), f = '\\frac{' + n + '}{' + d + '}';
+          return { t: '$' + f + '$', p: '$' + f + '=' + dec + '$', b: String(k), w: 'درست است! ' + WHY[k], x: 'بسط اعشاری این کسر ' + M(f + '=' + dec) + ' است. ببین تقسیم تمام می‌شود یا نه، و اگر تمام نمی‌شود تکرار از کجا شروع می‌شود؛ بعد دوباره امتحان کن.' };
         });
-        sel = -1; mistakes = 0; msg = ''; paint();
       }
-      function paint() {
-        var left = cards.filter(function (c) { return !c.done; }).length, h = '<p class="ask">کارت را بکش و در سینیِ مناسبِ نوع اعشارش رها کن؛ یا کارت را انتخاب کن و روی سینی بزن.</p><div class="n3-bins">';
-        TITLES.forEach(function (t, b) {
-          h += '<div class="n3-bin" data-b="' + b + '"><b>' + t + '</b>' + cards.filter(function (c) { return c.done && c.c === b; }).map(function (c) { return '<div class="n3-it">$\\frac{' + c.n + '}{' + c.d + '}=' + c.dec + '$</div>'; }).join('') + '</div>';
-        });
-        h += '</div>';
-        if (left) { h += '<div class="n3-cards">' + cards.map(function (c, k) { return c.done ? '' : '<button type="button" class="n3-card' + (k === sel ? ' sel' : '') + '" draggable="true" data-c="' + k + '">$\\frac{' + c.n + '}{' + c.d + '}$</button>'; }).join('') + '</div>'; }
-        var end = left ? '' : fb(mistakes === 0, 'همهٔ کارت‌ها جا افتادند. تعداد اشتباه‌ها: ' + fa(mistakes)) + '<div class="opts"><button type="button" class="btn primary" data-r="1" data-scroll>دست جدید</button></div>';
-        host.innerHTML = rr(h + '<div class="plf">' + msg + end + '</div>');
-      }
-      function place(b) {
-        var cd;
-        if (sel < 0) { msg = fb(false, 'اول یک کارت را انتخاب کن.'); paint(); return; }
-        cd = cards[sel];
-        if (b === cd.c) {
-          cd.done = true; sel = -1;
-          msg = fb(true, 'درست است! ' + (cd.c === 0 ? 'تقسیم تمام شد (باقی‌مانده صفر).' : cd.c === 1 ? 'تکرار درست بعد از ممیز شروع می‌شود.' : 'ابتدا چند رقم غیرتکراری می‌آید، بعد تکرار شروع می‌شود.'));
-        } else {
-          mistakes++; msg = fb(false, 'بسط اعشاری این کسر ' + M('\\frac{' + cd.n + '}{' + cd.d + '}=' + cd.dec) + ' است. ببین تقسیم تمام می‌شود یا نه، و اگر تمام نمی‌شود تکرار از کجا شروع می‌شود؛ بعد دوباره امتحان کن.');
-        }
-        paint();
-      }
-      /* کشیدن و رها کردن: همان قاعدهٔ «نردبان ترتیب» (ماوس: drag؛ لمس: pointer)؛ کلیک هم مثل قبل کار می‌کند */
-      var dragCard = null, touchDrag = null, skipClick = false;
-      function binAt(x, y) { var el = document.elementFromPoint(x, y); return el && el.closest('.n3-bin'); }
-      host.addEventListener('dragstart', function (e) {
-        var c = e.target.closest('.n3-card'); if (!c) { return; }
-        dragCard = +c.dataset.c; sel = dragCard;
-        if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(dragCard)); }
+      K.binSort(host, {
+        ask: 'کارت را بکش و در سینیِ مناسبِ نوع اعشارش رها کن؛ یا کارت را انتخاب کن و روی سینی بزن.', again: 'دست جدید',
+        bins: TITLES.map(function (t, k) { return { id: String(k), t: t }; }), items: cards,
+        wrong: function (it) { return it.x; }
       });
-      host.addEventListener('dragover', function (e) { var b = e.target.closest('.n3-bin'); if (b && dragCard !== null) { e.preventDefault(); if (e.dataTransfer) { e.dataTransfer.dropEffect = 'move'; } } });
-      host.addEventListener('drop', function (e) { var b = e.target.closest('.n3-bin'); if (b && dragCard !== null) { e.preventDefault(); sel = dragCard; dragCard = null; place(+b.dataset.b); } dragCard = null; });
-      host.addEventListener('dragend', function () { dragCard = null; });
-      host.addEventListener('pointerdown', function (e) {
-        if (e.pointerType === 'mouse') { return; }
-        var c = e.target.closest('.n3-card'); if (c) { touchDrag = { x: e.clientX, y: e.clientY, moved: false, k: +c.dataset.c }; }
-      });
-      host.addEventListener('pointermove', function (e) {
-        if (!touchDrag) { return; }
-        if (Math.hypot(e.clientX - touchDrag.x, e.clientY - touchDrag.y) > 9) { touchDrag.moved = true; e.preventDefault(); }
-        if (touchDrag.moved) { var b = binAt(e.clientX, e.clientY); host.querySelectorAll('.n3-bin.over').forEach(function (x) { x.classList.remove('over'); }); if (b) { b.classList.add('over'); } }
-      }, { passive: false });
-      host.addEventListener('pointerup', function (e) {
-        if (!touchDrag) { return; } var d = touchDrag; touchDrag = null;
-        host.querySelectorAll('.n3-bin.over').forEach(function (x) { x.classList.remove('over'); });
-        if (d.moved) { skipClick = true; var b = binAt(e.clientX, e.clientY); if (b) { e.preventDefault(); sel = d.k; place(+b.dataset.b); } }
-      });
-      host.addEventListener('pointercancel', function () { touchDrag = null; host.querySelectorAll('.n3-bin.over').forEach(function (x) { x.classList.remove('over'); }); });
-      host.addEventListener('click', function (e) {
-        var c = e.target.closest('.n3-card'), b = e.target.closest('.n3-bin'), r = e.target.closest('[data-r]');
-        if (skipClick) { skipClick = false; return; }
-        if (r) { build(); return; }
-        if (c) { sel = +c.dataset.c; msg = ''; paint(); return; }
-        if (b) { place(+b.dataset.b); }
-      });
-      build();
     };
 
     /* ============ آزمون پایانی (۵ سؤال تصادفی) ============ */

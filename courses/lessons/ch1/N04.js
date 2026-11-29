@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.N04 = {
-  needs: ['utils', 'kit'],
+  needs: ['utils', 'kit', 'slotfill'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
@@ -496,12 +496,20 @@ window.LESSONS.N04 = {
       function paint() {
         var h = '<div class="chips" style="direction:rtl"><button type="button" class="chip' + (!level ? ' on' : '') + '" data-lv="0">ساده</button><button type="button" class="chip' + (level ? ' on' : '') + '" data-lv="1">با عددهای منفی</button></div>', free = [], i;
         L.forEach(function (x, i) { if (slots.indexOf(i) < 0) { free.push(i); } });
-        h += '<p class="ask">عددها را از کوچک‌ترین به بزرگ‌ترین بچین</p><div class="chips">' + (free.length ? free.map(function (i) { return '<button type="button" class="chip' + (sel === i ? ' on' : '') + '" draggable="true" data-c="' + i + '">' + M(tex(L[i])) + '</button>'; }).join('') : '<span class="legend">همهٔ کارت‌ها چیده شدند.</span>') + '</div>';
-        h += '<div class="lad4">' + slots.map(function (s, k) { var c = res ? (res[k] ? ' ok' : ' bd') : ''; return '<div class="sl' + (s !== null ? ' fill' : '') + c + '" data-s="' + k + '" draggable="' + (s !== null) + '"><span class="no">' + fa(k + 1) + '</span>' + (s !== null ? M(tex(L[s])) : '') + '</div>'; }).join('') + '</div><div class="ladn"><span>◂ کوچک‌ترین</span><a href="#" data-resetlad="1">پاک‌کردن ترتیب</a><span>بزرگ‌ترین ▸</span></div>';
+        h += '<p class="ask">عددها را از کوچک‌ترین به بزرگ‌ترین بچین</p>' + SlotFill.html({
+          cards: free.map(function (i) { return { k: i, h: M(tex(L[i])) }; }), empty: '<span class="legend">همهٔ کارت‌ها چیده شدند.</span>', sel: sel,
+          slots: slots.map(function (s, k) { return { t: s, h: s !== null ? M(tex(L[s])) : '', n: fa(k + 1), cls: res ? (res[k] ? 'ok' : 'bd') : '' }; }),
+          caps: ['◂ کوچک‌ترین', '<a href="#" data-resetlad="1">پاک‌کردن ترتیب</a>', 'بزرگ‌ترین ▸']
+        });
         h += '<p class="legend">کارت‌ها را بکش و در خانه‌ها رها کن؛ یا یک کارت را انتخاب کن و روی خانهٔ دلخواه بزن. با زدن روی کارتِ چیده‌شده، آن را برگردان.</p>';
         if (res) { h += res.msg; }
         h += '<div class="opts"><button type="button" class="btn" data-go="1"' + (free.length || res ? ' disabled' : '') + '>بررسی</button><button type="button" class="btn primary" data-nw="1" data-scroll=".chips" data-scroll-offset="50">مجموعهٔ تازه</button></div>';
         host.innerHTML = rr(h);
+        SlotFill.wire(host, {
+          move: function (t, from, to) { if (SlotFill.place(slots, t, from, to)) { sel = null; res = null; paint(); } },
+          pick: function (t) { sel = sel === t ? null : t; res = null; paint(); },
+          slot: function (k) { if (SlotFill.tap(slots, sel, k)) { sel = null; res = null; } paint(); }
+        });
       }
       function check() {
         var order = L.map(function (x, i) { return i; }).sort(function (a, b) { return L[a].v - L[b].v; }), ok = [], all = true, asc;
@@ -511,44 +519,10 @@ window.LESSONS.N04 = {
           '<div class="fb bad">خانه‌های قرمز جابه‌جا هستند. همه را به اعشار ببر و مقایسه کن:</div><div class="ex">' + AL(asc.map(function (x) { return tex(x) + '&=' + dtx(x); })) + '<p>ترتیب درست:</p>' + chainV(asc) + '</div>';
         res = ok; paint();
       }
-      // Same placement rules for click and drag; dragging an occupied rung swaps it.
-      var dragging = null, touchDrag = null;
-      function relocate(token, from, to) {
-        if (token === null || token === undefined || isNaN(to) || to < 0 || to >= slots.length) return;
-        if (from === to) return;
-        var old = slots[to];
-        if (from === null) { var existing = slots.indexOf(token); if (existing >= 0) return; }
-        else if (slots[from] !== token) return;
-        slots[to] = token; if (from !== null) slots[from] = old;
-        sel = null; res = null; paint();
-      }
-      host.addEventListener('dragstart', function (e) {
-        var chip = e.target.closest('.chip[data-c]'), slot = e.target.closest('.lad4 .sl.fill');
-        if (!chip && !slot) return;
-        dragging = chip ? { token: +chip.dataset.c, from: null } : { token: slots[+slot.dataset.s], from: +slot.dataset.s };
-        if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(dragging.token)); }
-      });
-      host.addEventListener('dragover', function (e) { if (e.target.closest('.lad4 .sl')) { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'move'; } });
-      host.addEventListener('drop', function (e) { var target = e.target.closest('.lad4 .sl'); if (target && dragging) { e.preventDefault(); relocate(dragging.token, dragging.from, +target.dataset.s); } dragging = null; });
-      host.addEventListener('dragend', function () { dragging = null; });
-      host.addEventListener('pointerdown', function (e) {
-        if (e.pointerType === 'mouse') return;
-        var chip = e.target.closest('.chip[data-c]'), slot = e.target.closest('.lad4 .sl.fill');
-        if (chip || slot) touchDrag = { x: e.clientX, y: e.clientY, moved: false, token: chip ? +chip.dataset.c : slots[+slot.dataset.s], from: chip ? null : +slot.dataset.s };
-      });
-      host.addEventListener('pointermove', function (e) {
-        if (touchDrag && Math.hypot(e.clientX - touchDrag.x, e.clientY - touchDrag.y) > 9) { touchDrag.moved = true; e.preventDefault(); host.classList.add('lad4-dragging'); }
-      }, { passive: false });
-      host.addEventListener('pointerup', function (e) {
-        if (!touchDrag) return; var d = touchDrag; touchDrag = null; host.classList.remove('lad4-dragging');
-        if (d.moved) { var el = document.elementFromPoint(e.clientX, e.clientY), slot = el && el.closest('.lad4 .sl'); if (slot) { e.preventDefault(); relocate(d.token, d.from, +slot.dataset.s); } }
-      });
-      host.addEventListener('pointercancel', function () { touchDrag = null; host.classList.remove('lad4-dragging'); });
       host.addEventListener('click', function (e) {
-        var c = e.target.closest('.chip'), s = e.target.closest('.sl'), b = e.target.closest('button'), k, resetLink = e.target.closest('[data-resetlad]'); if (resetLink) { e.preventDefault(); slots = L.map(function () { return null; }); sel = null; res = null; paint(); return; }
+        var c = e.target.closest('.chip'), b = e.target.closest('button'), resetLink = e.target.closest('[data-resetlad]');
+        if (resetLink) { e.preventDefault(); slots = L.map(function () { return null; }); sel = null; res = null; paint(); return; }
         if (c && c.dataset.lv !== undefined) { level = +c.dataset.lv; start(); paint(); }
-        else if (c && c.dataset.c !== undefined) { sel = sel === +c.dataset.c ? null : +c.dataset.c; res = null; paint(); }
-        else if (s) { k = +s.dataset.s; if (slots[k] !== null && sel === null) { slots[k] = null; res = null; } else if (sel !== null) { slots[k] = sel; sel = null; res = null; } paint(); }
         else if (b && b.dataset.go) { check(); } else if (b && b.dataset.nw) { start(); paint(); }
       }); start(); paint();
     };

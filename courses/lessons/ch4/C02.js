@@ -2,7 +2,7 @@
    تمام تمرین‌ها تصادفی‌اند و پاسخ را با محاسبهٔ دقیق می‌سنجند. ابزار صفحهٔ مختصات: js/shared/coord.js */
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.C02 = {
-  needs: ['utils', 'inputs', 'kit', 'coord'],
+  needs: ['utils', 'inputs', 'kit', 'coord', 'binsort'],
   setup: function (K0) {
     var K = Object.create(K0), C = K0.cd(K), H = C.H;
     var fa = H.fa, R = H.R, shuffle = H.shuffle, fb = H.fb, T = H.T, M = H.M, rr = H.rr, fix = H.fix, pick = H.pick;
@@ -136,70 +136,25 @@ window.LESSONS.C02 = {
 
     /* ============ ۴) دسته‌بندی: کدام نقطه کجاست؟ ============ */
     K.bins = function (host) {
-      var tiles, sel, placed, wrong, msg, done, dragT = null, touchDrag = null, skipClick = false;
       var BINS = [['x', 'روی محور ' + M('x')], ['y', 'روی محور ' + M('y')], ['o', 'مبدأ مختصات'], ['r', 'داخل یک ناحیه']];
       function cl(p) { return p[0] === 0 && p[1] === 0 ? 'o' : p[1] === 0 ? 'x' : p[0] === 0 ? 'y' : 'r'; }
       function why(p) {
         var c = cl(p); return c === 'o' ? 'هر دو مؤلفه صفرند: مبدأ.' : c === 'x' ? 'مؤلفهٔ دوم صفر است: نقطه بالا و پایین نمی‌رود و روی محور ' + M('x') + ' می‌ماند.' : c === 'y' ? 'مؤلفهٔ اول صفر است: نقطه چپ و راست نمی‌رود و روی محور ' + M('y') + ' می‌ماند.' : 'هیچ مؤلفه‌ای صفر نیست: نقطه در ' + RE(C.quad(p[0], p[1])) + ' است.';
       }
-      function newGame() {
+      function pts() {
         var list = [], seen = {}, add = function (p) { var k = p.join(); if (!seen[k]) { seen[k] = 1; list.push(p); } };
         add([0, 0]); while (list.length < 3) { add(C.rp(4, { axis: true, not: [[0, 0]] })); }
         while (list.length < 5) { var a = C.rp(4, { axis: true, not: [[0, 0]] }); add(a); }
         while (list.length < 8) { add(C.rp(4)); }
         if (!list.some(function (p) { return cl(p) === 'x'; })) { list[1] = [R(1, 4) * pick([-1, 1]), 0]; }
         if (!list.some(function (p) { return cl(p) === 'y'; })) { list[2] = [0, R(1, 4) * pick([-1, 1])]; }
-        tiles = shuffle(list.map(function (p, k) { return { p: p, k: k }; })); sel = -1; placed = { x: [], y: [], o: [], r: [] }; wrong = 0; msg = ''; done = false; paint();
+        return list.map(function (p) { return { t: C.pt(p[0], p[1]), b: cl(p), w: why(p) }; });
       }
-      function paint() {
-        var left = tiles.filter(function (t) { return !t.done; }), h = '<p class="ask">زوج مرتب را بکش و در جای درستش رها کن؛ یا آن را انتخاب کن و روی جای درست بزن:</p><div class="cd-tray">';
-        tiles.forEach(function (t, k) { if (!t.done) { h += '<button type="button" class="cd-tile' + (k === sel ? ' sel' : '') + (t.shk ? ' shk' : '') + '" draggable="true" data-t="' + k + '">' + C.pt(t.p[0], t.p[1]) + '</button>'; t.shk = false; } });
-        h += '</div><div class="cd-grid cd-g2">';
-        BINS.forEach(function (b) { h += '<button type="button" class="cd-bin' + (sel >= 0 ? ' hot' : '') + '" data-b="' + b[0] + '"><b>' + b[1] + '</b>' + placed[b[0]].map(function (p) { return '<span>' + C.pt(p[0], p[1]) + '</span>'; }).join('') + '</button>'; });
-        h += '</div>' + msg;
-        if (!left.length) { h += fb(wrong <= 1, '<b>همه را درست دسته‌بندی کردی!</b> تعداد اشتباه‌ها: ' + fa(wrong)) + '<div class="end-actions cd-center"><button type="button" class="btn primary" data-r="1" data-scroll>بازی جدید</button></div>'; }
-        host.innerHTML = rr(h);
-      }
-      function place(b) {
-        if (sel < 0) { msg = fb(false, 'اول یک زوج مرتب را انتخاب کن.'); paint(); return; }
-        var t = tiles[sel];
-        if (cl(t.p) === b) { t.done = true; placed[b].push(t.p); msg = fb(true, why(t.p)); sel = -1; }
-        else { wrong++; t.shk = true; msg = fb(false, 'این‌جا نیست. ببین کدام مؤلفه صفر است (یا هیچ‌کدام).'); }
-        paint();
-      }
-      function binAt(x, y) { var el = document.elementFromPoint(x, y); return el && el.closest('.cd-bin'); }
-      function clearOver() { host.querySelectorAll('.cd-bin.over').forEach(function (x) { x.classList.remove('over'); }); }
-      host.addEventListener('dragstart', function (e) {
-        var c = e.target.closest('.cd-tile'); if (!c) { return; }
-        dragT = +c.dataset.t; sel = dragT;
-        if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(dragT)); }
+      K.binSort(host, {
+        ask: 'زوج مرتب را بکش و در جای درستش رها کن؛ یا آن را انتخاب کن و روی جای درست بزن:', cols: 2, ltr: true, again: 'بازی جدید',
+        bins: BINS.map(function (b) { return { id: b[0], t: b[1] }; }), items: pts,
+        wrong: function () { return 'این‌جا نیست. ببین کدام مؤلفه صفر است (یا هیچ‌کدام).'; }
       });
-      host.addEventListener('dragover', function (e) { var b = e.target.closest('.cd-bin'); if (b && dragT !== null) { e.preventDefault(); if (e.dataTransfer) { e.dataTransfer.dropEffect = 'move'; } clearOver(); b.classList.add('over'); } });
-      host.addEventListener('dragleave', function (e) { var b = e.target.closest('.cd-bin'); if (b && !b.contains(e.relatedTarget)) { b.classList.remove('over'); } });
-      host.addEventListener('drop', function (e) { var b = e.target.closest('.cd-bin'); clearOver(); if (b && dragT !== null) { e.preventDefault(); sel = dragT; dragT = null; place(b.dataset.b); } dragT = null; });
-      host.addEventListener('dragend', function () { dragT = null; clearOver(); });
-      host.addEventListener('pointerdown', function (e) {
-        if (e.pointerType === 'mouse') { return; }
-        var c = e.target.closest('.cd-tile'); if (c) { touchDrag = { x: e.clientX, y: e.clientY, moved: false, k: +c.dataset.t }; }
-      });
-      host.addEventListener('pointermove', function (e) {
-        if (!touchDrag) { return; }
-        if (Math.hypot(e.clientX - touchDrag.x, e.clientY - touchDrag.y) > 9) { touchDrag.moved = true; e.preventDefault(); }
-        if (touchDrag.moved) { var b = binAt(e.clientX, e.clientY); clearOver(); if (b) { b.classList.add('over'); } }
-      }, { passive: false });
-      host.addEventListener('pointerup', function (e) {
-        if (!touchDrag) { return; } var d = touchDrag; touchDrag = null; clearOver();
-        if (d.moved) { skipClick = true; var b = binAt(e.clientX, e.clientY); if (b) { e.preventDefault(); sel = d.k; place(b.dataset.b); } }
-      });
-      host.addEventListener('pointercancel', function () { touchDrag = null; clearOver(); });
-      host.addEventListener('click', function (e) {
-        var b = e.target.closest('button'); if (!b) { return; }
-        if (skipClick) { skipClick = false; return; }
-        if (b.dataset.r) { newGame(); return; }
-        if (b.dataset.t !== undefined) { sel = sel === +b.dataset.t ? -1 : +b.dataset.t; msg = ''; paint(); return; }
-        if (b.dataset.b) { place(b.dataset.b); }
-      });
-      newGame();
     };
 
     /* ============ ۵) فاصله از محورها ============ */

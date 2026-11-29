@@ -159,6 +159,8 @@
     a78lab: { src: 'js/shared/a07a08-labs.js', needs: ['gslider'] },
     a05lab: { src: 'js/shared/a05-lab.js' },
     gslider: { src: 'js/shared/gslider.js' },
+    binsort: { src: 'js/shared/binsort.js', needs: ['kit'] },
+    slotfill: { src: '../chapters/js/slotfill.js' },
     exsteps: { src: 'js/shared/example-steps.js', needs: ['utils'] }
   };
   function need(names) {
