@@ -97,8 +97,9 @@
     align-items: center;
     justify-content: center;
     min-height: 36px;
+    box-sizing: border-box;
     padding: 3px 12px;
-    outline: 2px dashed var(--ink);
+    border: 2px dashed var(--ink);
     border-radius: 10px;
     background: #fff;
 }
