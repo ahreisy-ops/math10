@@ -209,7 +209,7 @@ window.LESSONS.P01 = {
       var cs = shuffle(CN.slice()).slice(0, 3), cnt = cs.map(function () { return R(1, 6); }), tot = cnt.reduce(function (a, b) { return a + b; }), ti = R(0, 2), x = cnt[ti], list = cs.map(function (c, i) { return { c: c, n: cnt[i] }; });
       return {
         ask: 'در کیسه‌ای مهره‌های زیر هم‌اندازه و هم‌جنس‌اند. یک مهره را بدون نگاه‌کردن بیرون می‌آوریم. احتمال اینکه ' + cs[ti] + ' باشد چقدر است؟', fig: marbles(list), cq: '', cls: 'm2',
-        opts: mkOpts({ t: fr(x, tot) }, [{ t: fr(x, tot - x), m: 'مخرج باید تعداد کلِ مهره‌ها باشد، نه تعداد مهره‌های «غیر ' + cs[ti] + '».' }, { t: '\\dfrac{1}{3}', m: 'فقط به تعداد رنگ‌ها نگاه کرده‌ای؛ مهره‌ها هم‌تعداد نیستند.' }, { t: frU(1, tot), m: 'در صورت باید تعداد مهره‌های ' + cs[ti] + ' بیاید، نه ۱.' }, { t: fr(tot - x, tot), m: 'این احتمالِ «' + cs[ti] + ' نبودن» است.' }]),
+        opts: mkOpts({ t: fr(x, tot) }, [{ t: fr(x, tot - x), m: 'مخرج باید تعداد کلِ مهره‌ها باشد، نه تعداد مهره‌های «غیر ' + cs[ti] + '».' }, { t: '\\dfrac{1}{3}', m: 'فقط به تعداد رنگ‌ها نگاه کرده‌ای؛ مهره‌ها هم‌تعداد نیستند.' }, { t: frU(1, tot), m: 'در صورت باید تعداد مهره‌های ' + cs[ti] + ' بیاید، نه ۱.' }, { t: fr(tot - x, tot), m: 'این احتمالِ «' + cs[ti] + ' نبودن» است.' }, { t: frU(x, tot + 1), m: 'تعداد کلِ مهره‌ها را درست نشمرده‌ای.' }]),
         expl: function () { return '<p>تعداد مهره‌های ' + cs[ti] + ': ' + M(String(x)) + '. تعداد کل مهره‌ها: ' + M(cnt.join('+') + '=' + tot) + '.</p>' + K.dm('P=\\dfrac{' + x + '}{' + tot + '}' + (gcd(x, tot) > 1 ? '=' + fr(x, tot) : '')); }
       };
     }

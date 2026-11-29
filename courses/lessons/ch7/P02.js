@@ -98,7 +98,7 @@ window.LESSONS.P02 = {
     function genC1() {
       var d = pick(DESCR), c = d.c;
       return {
-        ask: 'فضای نمونهٔ آزمایش «' + d.n + '» چند حالت دارد؟', fig: '', cq: '', cls: 'm2', opts: mkSimple({ h: M(String(c)) }, [{ h: M(String(c - 1)), m: 'یک حالت را نشمرده‌ای.' }, { h: M(String(c + 2)), m: 'بیشتر از حالت‌های ممکن شمرده‌ای.' }, { h: M(String(Math.max(2, Math.round(c / 2)))), m: 'حالت‌ها را کم شمرده‌ای.' }, { h: M(String(c * 2)), m: 'حالت‌ها را بیش از اندازه شمرده‌ای.' }]), expl: function () {
+        ask: 'فضای نمونهٔ آزمایش «' + d.n + '» چند حالت دارد؟', fig: '', cq: '', cls: 'm2', opts: mkSimple({ h: M(String(c)) }, [{ h: M(String(c - 1)), m: 'یک حالت را نشمرده‌ای.' }, { h: M(String(c + 2)), m: 'بیشتر از حالت‌های ممکن شمرده‌ای.' }, { h: M(String(Math.max(2, Math.round(c / 2)))), m: 'حالت‌ها را کم شمرده‌ای.' }, { h: M(String(c * 2)), m: 'حالت‌ها را بیش از اندازه شمرده‌ای.' }, { h: M(String(c + 1)), m: 'یک حالت اضافه شمرده‌ای.' }]), expl: function () {
           var multi = d.e.indexOf('×') > -1, S1 = d.c === 2 ? SETS.coin.o : d.c === 6 ? SETS.die.o : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
           if (!multi) { return '<p>' + d.n + ': همهٔ حالت‌های ممکن را فهرست می‌کنیم و می‌شماریم.</p><div class="set">S = <span class="ltr">' + setTxt(S1) + '</span></div><p>پس ' + fa(d.c) + ' حالت داریم.</p>'; }
           return '<p>' + d.n + ': هر حالتِ یک مرحله با همهٔ حالت‌های مرحلهٔ بعد جفت می‌شود؛ پس حالت‌های هر مرحله را در هم ضرب می‌کنیم:</p>' + K.dm(d.e.replace(/[۰-۹]/g, function (x) { return String.fromCharCode(x.charCodeAt(0) - 1728); }).replace(/×/g, '\\times') + '=' + c);
