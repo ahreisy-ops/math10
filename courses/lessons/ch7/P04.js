@@ -65,7 +65,7 @@ window.LESSONS.P04 = {
       if (part !== Math.round(part)) { return genE1(); }
       return {
         ask: 'در یک کلاس ' + fa(tot) + ' نفره، ' + fa(part) + ' نفر عینکی‌اند. عینکی‌ها چند درصد کلاس‌اند؟', fig: '', cq: '', cls: 'm2',
-        opts: pctOpts(p, [{ v: part, t: M(String(part) + '\\%'), m: 'این تعداد است، نه درصد؛ باید «بخش ÷ کل» را در ۱۰۰ ضرب کنی.' }, { v: 100 - p, t: M(String(100 - p) + '\\%'), m: 'این درصد افرادِ غیرعینکی است.' }, { v: p / 2, t: M(String(p / 2) + '\\%'), m: 'حساب را دوباره بررسی کن.' }, { v: p + 10, t: M(String(p + 10) + '\\%'), m: 'حساب را دوباره بررسی کن.' }]).map(function (o) { return o; }),
+        opts: pctOpts(p, [{ v: part, t: M(String(part) + '\\%'), m: 'این تعداد است، نه درصد؛ باید «بخش ÷ کل» را در ۱۰۰ ضرب کنی.' }, { v: 100 - p, t: M(String(100 - p) + '\\%'), m: 'این درصد افرادِ غیرعینکی است.' }, { v: p / 2, t: M(String(p / 2) + '\\%'), m: 'حساب را دوباره بررسی کن.' }, { v: p + 10, t: M(String(p + 10) + '\\%'), m: 'حساب را دوباره بررسی کن.' }, { v: p - 5, t: M(String(p - 5) + '\\%'), m: 'حساب را دوباره بررسی کن.' }]).map(function (o) { return o; }),
         expl: function () { return '<p>درصد = (بخش ÷ کل) × ۱۰۰:</p>' + K.dm('\\dfrac{' + part + '}{' + tot + '}\\times100=' + p + '\\%'); }
       };
     }
