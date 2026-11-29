@@ -112,7 +112,7 @@ window.LESSONS.G02 = {
       var drag = false;
       var sel = false;
       document.addEventListener('pointerdown', function (e) { if (e.target.id !== 'ltc') { sel = false; } });
-      host.addEventListener('pointerdown', function (e) { if (e.target.id === 'ltc') { sel = true; drag = true; e.target.setPointerCapture && e.target.setPointerCapture(e.pointerId); e.preventDefault(); } });
+      host.addEventListener('pointerdown', function (e) { if (e.target.id === 'ltc') { sel = true; drag = true; box.setPointerCapture && box.setPointerCapture(e.pointerId); e.preventDefault(); } });
       host.addEventListener('pointermove', function (e) { if (!drag) { return; } var r = box.querySelector('svg').getBoundingClientRect(), k = 328 / r.width; setC((e.clientX - r.left) * k - 14, (e.clientY - r.top) * k - 19); });
       host.addEventListener('pointerup', function () { drag = false; }); host.addEventListener('pointercancel', function () { drag = false; });
       host.addEventListener('keydown', function (e) { var d = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, -5], ArrowDown: [0, 5] }[e.key]; if (d && e.target.id === 'ltc') { e.preventDefault(); setC(C[0] + d[0], C[1] + d[1]); box.querySelector('#ltc').focus(); } });
