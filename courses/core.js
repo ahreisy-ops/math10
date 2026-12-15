@@ -167,7 +167,7 @@
     coord: { src: '../shared/ui/coord.js', css: '../shared/ui/coord.css', needs: ['kit'] },
     tri: { src: '../shared/ui/trikit.js', needs: ['kit'] },
     frac: { src: '../shared/ui/frac.js', needs: ['utils'] },
-    algebra2: { src: '../shared/ui/algebra2.js' },
+    algebra2: { src: '../shared/ui/algebra2.js', css: '../shared/ui/algebra2.css' },
     linearvalues: { src: '../shared/ui/linear-values.js' },
     a01lab: { src: '../shared/ui/a01-lab.js', needs: ['linearvalues'] },
     a06lab: { src: '../shared/ui/a06-lab.js' },
