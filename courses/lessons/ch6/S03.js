@@ -1,7 +1,7 @@
 /* درس S03 — الگوهای عددی ساده و رابطهٔ شمارهٔ جمله با مقدار
    تمام تمرین‌ها اعداد تصادفی می‌سازند و پاسخ را با محاسبهٔ دقیق (کسری) می‌سنجند. */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.S03 = {
+window.LESSONS.S03 = { css: true,
   needs: ['utils', 'inputs', 'exsteps', 'kit'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {

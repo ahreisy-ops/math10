@@ -1,0 +1,246 @@
+/* ch6.css — استایل مشترکِ درس‌های فصل 6 (فقط وقتی همین فصل باز است لود می‌شود). */
+.lesson .opts:not(.end-actions) .btn {
+  min-width: 120px;
+  min-height: 36px;
+  height: auto;
+  padding: 5px 12px;
+  font-size: .9rem;
+  font-weight: 700
+}
+
+.lesson .lk-line>.btn.on {
+  background: var(--mark);
+  color: var(--ink);
+  border-color: var(--ink)
+}.lesson .mc .opt .katex {
+  font-size: 1.15em
+}
+
+.lesson .mc.s1-mc {
+  grid-template-columns: 1fr;
+  width: min(100%, 300px);
+  margin-inline: auto;
+}@media(max-width:400px) {
+  .lesson .opts:not(.end-actions) .btn,
+    .lesson .lk-line>.btn {
+    min-width: 0;
+      flex: 1 1 0;
+      padding: 5px 8px
+  }
+}
+
+.s1-guest {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0
+}
+
+.s1-guest span {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: var(--mark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9em;
+  font-weight: 700
+}
+
+.s1-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 10px 0;
+  direction: rtl
+}.s3-train {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  direction: ltr;
+  margin: 10px 0
+}
+
+.s3-wg {
+  min-width: 62px;
+  min-height: 46px;
+  padding: 4px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center
+}
+
+.s3-wg.q {
+  background: var(--mark)
+}
+
+.s3-wg .lk-in {
+  width: 4.4em;
+  padding: 2px 4px
+}
+
+.s3-cn {
+  font-size: .8rem;
+  color: crimson;
+  min-width: 26px;
+  text-align: center
+}
+
+.s3-mk {
+  font-weight: bold;
+  min-width: 1em
+}
+
+.s2-vg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 860px;
+  margin: auto
+}
+
+@media(max-width:600px) {
+  .s2-vg {
+    grid-template-columns: minmax(0, 1fr);
+      max-width: 480px
+  }
+}
+
+.s3-wg.q:has(.numgrp) {
+  padding: 3px 5px;
+  min-width: 0;
+}
+
+.s3-wg.q .numgrp>.ngpm {
+  width: 28px;
+  font-size: 1rem;
+}
+
+.s3-wg.q .numgrp.numgrp>.numin {
+  width: 2.5em;
+  padding: 0 2px;
+  min-height: 38px;
+  font-size: 1rem;
+}
+
+#s1a .stg {
+  gap: 8px;
+  margin: 22px 0 4px
+}
+
+#s1a .stg span {
+  width: 14px;
+  height: 14px;
+  min-width: 0;
+  padding: 0;
+  font-size: 0
+}
+
+#s1a .stg .cu {
+  transform: scale(1.3)
+}
+
+#s1a .opts:not(.end-actions) .btn:not(.primary) {
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform .1s ease, box-shadow .1s ease
+}
+
+#s1a .opts:not(.end-actions) .btn:not(.primary):active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink)
+}
+
+.s1-guest.ok span {
+  border-color: var(--accent);
+  background: var(--teal-bg)
+}
+
+.s1-guest.bad span {
+  border-color: var(--bad);
+  background: var(--bad-bg)
+}
+
+.s1-stamp {
+  min-height: 2.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  text-align: center;
+  font-size: .92rem;
+  font-weight: 700;
+  margin: 2px 0 6px
+}
+
+.s1-stamp.ok {
+  color: var(--accent-dark)
+}
+
+.s1-stamp.bad {
+  color: var(--bad)
+}
+
+#s1a .opts .btn.sel-ok {
+  background: var(--teal-bg);
+  border-color: var(--accent);
+  box-shadow: 2px 2px 0 var(--accent);
+  opacity: 1
+}
+
+#s1a .opts .btn.sel-bad {
+  background: var(--bad-bg);
+  border-color: var(--bad);
+  box-shadow: 2px 2px 0 var(--bad);
+  opacity: 1
+}
+
+#s1a .opts .btn:disabled {
+  opacity: 1;
+  cursor: default
+}
+
+#s1a .opts .btn.primary:disabled {
+  opacity: .55
+}
+
+.s1-stats .g {
+  background: var(--teal-bg)
+}
+
+.s1-stats .r {
+  background: var(--bad-bg)
+}
+
+.s1-stats .y {
+  background: var(--mark)
+}
+
+#s3b .lk-line>.btn[data-v] {
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform .10s ease, box-shadow .10s ease;
+}
+
+#s3b .lk-line>.btn[data-v]:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+#s3b .lk-line>.btn[data-v]:disabled {
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #s3b .lk-line>.btn[data-v] {
+    transition: none
+  }
+  #s3b .lk-line>.btn[data-v]:active:not(:disabled) {
+    transform: none
+  }
+}

@@ -1,0 +1,8 @@
+/* ماژول inputs: گروه ورودی (.ig) */
+.ig {
+  display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 8px 0;
+    direction: ltr
+}

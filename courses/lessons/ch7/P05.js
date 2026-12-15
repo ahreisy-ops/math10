@@ -1,7 +1,7 @@
 /* درس مهارت P05 — خواندن جدول و نمودار آماری (فصل ۷) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.P05 = {
+window.LESSONS.P05 = { css: true,
   needs: ['utils', 'exsteps', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -10,10 +10,9 @@ window.LESSONS.P05 = {
     var H = K0.lk(K);
     var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, fig1 = H.fig1;  /* ابزارهای مشترک: lessonkit.js */
     var T = String.raw;
-    function css(id, txt) { if (document.getElementById(id)) { return; } var s = document.createElement('style'); s.id = id; s.textContent = txt; document.head.appendChild(s); }
-    var AL = function (lines) { return K.dm('\\begin{aligned}' + lines.join('\\\\') + '\\end{aligned}'); };
+    var AL = H.AL;
     var tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
-    var nf = function (v) { var s = String(+(+v).toFixed(4)); return s === '-0' ? '0' : s; };
+    var nf = H.numFmt(4);
     /* جدول فراوانی/داده جمع‌وجور؛ rows: آرایهٔ ردیف‌ها (ردیف اول سرستون) — hl: اندیس ستون برجسته */
     function ftab(rows, o) {
       o = o || {}; var h = '<div class="tw"><table class="ftt">';
@@ -39,8 +38,6 @@ window.LESSONS.P05 = {
       return s + gs + '</svg>';
     }
 
-    /* ---- استایل اختصاصی؛ فقط از رنگ‌ها و قالب‌های موجود پروژه ---- */
-    css('css-P05', ['.sg.sg3{grid-template-columns:repeat(3,1fr)}.sg.sg3>div{text-align:center;padding:8px 4px}.sg.sg3 b .katex{font-size:1.3em}', '.sg.sg3>div>span{display:block;font-size:.84rem;color:var(--ink-soft);line-height:1.6;margin-top:2px}', '.nleq i{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:3px 11px;line-height:1.3;margin:2px;vertical-align:middle;box-shadow:2px 2px 0 var(--ink)}', '.nleq i.n{background:#fff}.nleq.vd{margin:8px 0 12px}.nleq.sm{font-size:1rem}.nleq.sm i{min-height:32px;padding:2px 8px}', '.nleq.wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 2px}', '.nleq .tg{display:inline-block;font:bold .85rem Tahoma,sans-serif;color:var(--ink-soft);margin:0 6px;direction:rtl;vertical-align:middle}', '.nleq .or{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--line);font:bold .8rem Tahoma,sans-serif;direction:rtl;color:var(--ink-soft);vertical-align:middle}', '.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 4px;direction:ltr}', '.chip{min-width:48px;min-height:42px;border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);padding:2px 10px;box-shadow:2px 2px 0 var(--ink)}', '.chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}.chip.on{background:var(--mark)}.chip.ok{background:#d2f0e9;border-color:var(--accent)}.chip.no{background:#fbd5d5;border-color:#b23a3a}.chip:disabled{opacity:.55;cursor:default}', '.mc.m1{grid-template-columns:1fr}.mc.m3{grid-template-columns:repeat(3,1fr)}.mc.m2{grid-template-columns:repeat(2,1fr)}', '.opt svg{display:inline-block;width:auto;max-width:none;height:auto}', '.cq{direction:ltr;text-align:center;margin:8px 0}.cq .katex{font-size:1.4em}', '.legend{text-align:center;font-size:.84rem;color:var(--ink-soft);margin:2px 0 8px}', '.sgnrow{display:flex;gap:12px;justify-content:center;margin:10px 0;direction:ltr}.sgnrow .btn{min-width:84px;min-height:54px;font-size:1.1rem;font-weight:bold}', '.sgnrow .btn.right{background:#d2f0e9;border-color:var(--accent)}.sgnrow .btn.wrong{background:#fbd5d5;border-color:#b23a3a}.sgnrow .btn:disabled{opacity:1}', '.snt{display:block;direction:rtl;font-size:1rem;line-height:1.9;text-align:center}.snt .katex{font-size:1.1em}', '.trow{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0;direction:ltr}.trow .tm{font:bold 1.1rem Tahoma;flex:none}.trow .tm.oky{color:var(--accent-dark)}.trow .tm.nox{color:#b23a3a}', '.ft th,.ft td{border:2px solid var(--ink);padding:4px 10px;text-align:center;background:#fff;min-width:42px}', '.ft th{background:#e6f6f3;font-weight:bold;color:var(--ink)}.ft td.hl{background:var(--amber)}.ft th.hl{background:var(--mark)}', '.ft tr:first-child th:first-child{border-top-right-radius:10px}.ft tr:first-child th:last-child{border-top-left-radius:10px}.ft tr:last-child td:first-child,.ft tr:last-child th:first-child{border-bottom-right-radius:10px}.ft tr:last-child td:last-child{border-bottom-left-radius:10px}', '.ico{display:inline-block;vertical-align:middle}', '@media(max-width:520px){.mc.m3{gap:6px}}', '.tbr th,.tbr td{border:2px solid var(--ink);padding:6px 12px;text-align:center;background:#fff;min-width:56px}', '.tbr th{background:#e6f6f3;color:var(--ink);font-weight:bold}', '.tbr td.pk{cursor:pointer}.tbr td.pk:hover{background:#fff6d6}.tbr td.row{background:#fff6d6}.tbr td.ok{background:#d2f0e9}.tbr td.bad{background:#fbd5d5}.tbr td.hint{background:#ffe8a3}', '.tbr th.hl{background:var(--mark)}', '.chw svg .bar{transition:opacity .15s}.chw svg .bar:hover{opacity:.8}.chw svg .bhv{opacity:0;pointer-events:none;transition:opacity .12s}.chw svg .bar:hover+.bhv{opacity:1}'].join('\n'));
     var EX = [
       { title: 'مثال اول: ادعای مجموع', q: 'جمله: «مجموع بازدیدکنندگان شنبه و دوشنبه ' + M('20') + ' نفر است.»', lines: ['@ادعا یک مجموع است؛ مقدارِ شنبه و دوشنبه را بخوان:', '15,\\ 10', '@جمع کن:', '15+10=25', '@با عددِ جمله مقایسه کن:', '25\\ \\ne\\ 20'], note: 'نادرست است؛ مجموع ' + M('25') + ' است، نه ' + M('20') + '.' },
       { title: 'مثال دوم: ادعای «چند برابر»', q: 'جمله: «بازدیدکنندگان سه‌شنبه دو برابر دوشنبه است.»', lines: ['@ادعا یک نسبت است؛ مقدارِ سه‌شنبه و دوشنبه را بخوان:', '20,\\ 10', '@دوشنبه را دو برابر کن:', '2\\times10=20', '@با سه‌شنبه مقایسه کن:', '20=20'], note: 'درست است؛ ' + M('20') + ' دقیقاً دو برابرِ ' + M('10') + ' است.' },
@@ -74,7 +71,7 @@ window.LESSONS.P05 = {
       function paint() {
         var h = '<p class="ask">ردیفِ «' + ROWS[tr] + '» را با ستونِ «' + COLS[tc] + '» ببین: فروش چقدر بوده؟ (روی خانهٔ درست بزن)</p><div class="tw"><table class="ftt"><tr><th></th>' + COLS.map(function (c, j) { return '<th class="' + (done && j === tc ? 'hl' : '') + '">' + c + '</th>'; }).join('') + '</tr>' + ROWS.map(function (r, i) { return '<tr><td class="rh ' + (done && i === tr ? 'hl' : '') + '">' + r + '</td>' + T[i].map(function (v, j) { var c = 'pk'; if (done) { if (i === tr && j === tc) { c = 'ok'; } else if (sel && sel[0] === i && sel[1] === j) { c = 'bad'; } else if ((i === tr && j < tc) || (j === tc && i < tr)) { c = 'row'; } else { c = ''; } } return '<td class="' + c + '" data-i="' + i + '" data-j="' + j + '">' + fa(v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
         if (done) { h += '<div class="fb ' + (sel[0] === tr && sel[1] === tc ? 'ok' : 'bad') + '">' + (sel[0] === tr && sel[1] === tc ? 'درست است! ✓' : 'این خانه ردیفِ «' + ROWS[sel[0]] + '» و ستونِ «' + COLS[sel[1]] + '» است.') + '</div><p class="legend" style="font-size:.92rem;color:var(--ink)">جواب در تقاطعِ ردیف و ستون است: ' + fa(T[tr][tc]) + '.</p>'; }
-        h += '<div class="opts p7-ops"><button type="button" class="btn primary" data-nw="1" data-scroll>جدول دیگر</button></div>';
+        h += '<div class="opts ops-row"><button type="button" class="btn primary" data-nw="1" data-scroll>جدول دیگر</button></div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {
@@ -90,7 +87,7 @@ window.LESSONS.P05 = {
         var h = '<div class="chw">' + dsChart(d, { hi: idx === null ? undefined : idx, showAt: idx === null ? undefined : idx, guide: idx === null ? undefined : idx, interactive: true }) + '</div>';
         if (idx === null) { h += '<p class="legend">روی یکی از ستون‌ها بزن تا مقدارش را ببینی.</p>'; }
         else { var v = d.vals[idx]; h += '<div class="fb ok">ستونِ «' + d.labels[idx] + '» تا خطِ ' + fa(v) + ' بالا آمده؛ پس مقدارش ' + fa(v) + ' است. (هر خطِ محور ' + fa(d.step) + ' واحد است.)</div>'; }
-        h += '<div class="opts p7-ops"><button type="button" class="btn primary" data-nw="1" data-scroll=".chw">نمودار دیگر</button></div>';
+        h += '<div class="opts ops-row"><button type="button" class="btn primary" data-nw="1" data-scroll=".chw">نمودار دیگر</button></div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) { var bar = e.target.closest('.bar'), b = e.target.closest('button'); if (bar) { idx = +bar.dataset.i; paint(); } else if (b && b.dataset.nw) { d = mkDS({ dupOk: true }); idx = null; paint(); } });
@@ -99,6 +96,7 @@ window.LESSONS.P05 = {
 
     /* ================= تولید سؤال ================= */
     function mkO(correct, wrongs, fmt) { var list = uniqBy([{ v: correct, ok: 1, m: '' }].concat(wrongs.filter(function (w) { return w.v >= 0 && w.v !== correct; })), function (x) { return x.v; }), w = shuffle(list.slice(1)).slice(0, 3); return shuffle([list[0]].concat(w).map(function (z) { return { h: fmt ? fmt(z.v) : M(String(z.v)), ok: !!z.ok, m: z.m || 'این گزینه درست نیست.' }; })); }
+    function cut4(o) { var keep, ok; if (o.length <= 4) { return o; } ok = o.filter(function (x) { return x.ok; })[0]; keep = [ok].concat(shuffle(o.filter(function (x) { return !x.ok; })).slice(0, 3)); return o.filter(function (x) { return keep.indexOf(x) > -1; }); }
     function genF1() {
       var d = mkDS(), i = R(0, d.n - 1), v = d.vals[i], s = d.step;
       return { ask: 'ارتفاع ستون زردرنگ («' + d.labels[i] + '») چقدر است؟', fig: dsChart(d, { hi: i }), cq: '', cls: 'm2', opts: mkO(v, [{ v: v + s, m: 'یک خط بالاتر خوانده‌ای؛ ستون به این خط نمی‌رسد.' }, { v: v - s, m: 'یک خط پایین‌تر خوانده‌ای؛ ستون از این خط بالاتر است.' }, { v: i + 1, m: 'شمارهٔ ستون را به‌جای مقدار خوانده‌ای.' }, { v: v / 2 === Math.round(v / 2) ? v / 2 : v + 2 * s, m: 'قدم محور را درست نگرفته‌ای؛ هر خط ' + fa(s) + ' واحد است.' }, { v: v + 2 * s, m: 'دو خط بالاتر خوانده‌ای.' }]), expl: function () { return '<p>ستون به خطِ ' + M(String(v)) + ' می‌رسد (هر خطِ محور ' + M(String(s)) + ' واحد است):</p>' + K.dm(v / s + '\\times' + s + '=' + v); } };
@@ -109,7 +107,7 @@ window.LESSONS.P05 = {
       else if (t === 1) { i = d.vals.indexOf(mn); ask = 'کدام ستون کمترین مقدار را دارد؟'; opts = d.labels.map(function (l, k) { return { h: l, ok: k === i, m: 'مقدار «' + l + '» برابر ' + fa(d.vals[k]) + ' است؛ ارتفاع ستون‌ها را مقایسه کن.' }; }); ex = '<p>کوتاه‌ترین ستون «' + d.labels[i] + '» است: ' + M(String(mn)) + '.</p>'; }
       else if (t === 2) { do { i = R(0, d.n - 1); j = R(0, d.n - 1); } while (i === j); var df = abs(d.vals[i] - d.vals[j]); ask = 'اختلاف مقدارِ «' + d.labels[i] + '» و «' + d.labels[j] + '» چقدر است؟'; opts = mkO(df, [{ v: d.vals[i] + d.vals[j], m: 'این جمع است؛ اختلاف یعنی تفریق.' }, { v: df + d.step, m: 'یک خط را بیشتر یا کمتر خوانده‌ای.' }, { v: Math.max(0, df - d.step), m: 'یک خط را بیشتر یا کمتر خوانده‌ای.' }, { v: d.vals[i], m: 'این خودِ مقدارِ یکی از ستون‌هاست.' }]); ex = '<p>مقدارها ' + M(d.vals[i] + ',\\ ' + d.vals[j]) + ' هستند:</p>' + K.dm('|' + d.vals[i] + '-' + d.vals[j] + '|=' + df); }
       else { var sm = d.vals.reduce(function (a, b) { return a + b; }); ask = 'مجموع مقدارِ همهٔ ستون‌ها چقدر است؟'; opts = mkO(sm, [{ v: sm - d.step, m: 'یکی از مقدارها را کم‌تر خوانده‌ای.' }, { v: sm + d.step, m: 'یکی از مقدارها را بیشتر خوانده‌ای.' }, { v: mx, m: 'این بزرگ‌ترین مقدار است، نه مجموع.' }, { v: sm - d.vals[0], m: 'یک ستون را جا انداخته‌ای.' }]); ex = '<p>همهٔ مقدارها را جمع می‌کنیم:</p>' + K.dm(d.vals.join('+') + '=' + sm); }
-      return { ask: ask, fig: dsChart(d, {}), cq: '', cls: t < 2 ? 'm2' : 'm2', opts: opts, expl: function () { return ex; } };
+      return { ask: ask, fig: dsChart(d, {}), cq: '', cls: t < 2 ? 'm2' : 'm2', opts: cut4(opts), expl: function () { return ex; } };
     }
     function stmts(d) {   // جمله‌های درست و نادرست دربارهٔ یک نمودار
       var mx = Math.max.apply(null, d.vals), mn = Math.min.apply(null, d.vals), mi = d.vals.indexOf(mx), ni = d.vals.indexOf(mn), tot = d.vals.reduce(function (a, b) { return a + b; }), i, j, T = [], F = [], other;

@@ -5,6 +5,7 @@ window.LESSONS.E06 = {
   setup: function (K0) {
     var ML = window.MathLite, F = ML.fa, rr = ML.renderRich, abs = Math.abs, _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
     var K = Object.create(K0), H = K0.lk(K), T = String.raw;
+    var REFRESH = H.REFRESH, intro = H.intro, head = H.head, mark = H.mark, activity = H.activity;   /* قالب مشترک: lessonkit.js */
     var ltr = function (h) { return '<bdi style="direction:ltr;unicode-bidi:isolate">' + h + '</bdi>'; };
     var choose = function (a) { return a[R(0, a.length - 1)]; };
     var nz = function (a, b) { var v = 0; while (v === 0) { v = R(a, b); } return v; };
@@ -12,47 +13,18 @@ window.LESSONS.E06 = {
     var ax = function (a) { return coef(a) + 'x'; };
     var lin = function (a, b) { var s = ax(a); if (b > 0) { s += '+' + b; } else if (b < 0) { s += '-' + (-b); } return s; };
     var uniqBy = _u.uniqBy, mc = _u.mc;
-    function mark(ok, text) { return '<div class="fb ' + (ok ? 'ok' : 'bad') + '" role="status">' + text + '</div>'; }
-    function activity(title, id, lead) { return '<h4 class="e02-activity-title">' + title + '</h4><p class="e02-activity-lead">' + lead + '</p><div class="e01-interaction e02-activity" id="' + id + '" data-activity><div data-stage></div></div>'; }
-    function intro(kicker, p, route) { return '<div class="e01-intro"><span class="e01-kicker">' + kicker + '</span><p>' + p + '</p><div class="e01-route" aria-label="مسیر این درس">' + route.map(function (r) { return '<span>' + r + '</span>'; }).join('<i aria-hidden="true">←</i>') + '</div></div>'; }
-    var REFRESH = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg>';
-    function head(tex) { return '<div class="e02-problem-head"><span class="e02-problem-chip">' + M(tex) + '</span><button type="button" class="btn primary e01-station-refresh" data-fresh title="مسئلهٔ جدید" aria-label="تغییر مسئله">' + REFRESH + '</button></div>'; }
+    
+    
+    
+    
+    
 
 
 
     function more(label) { return '<div class="opts g-ops"><button type="button" class="btn primary" data-fresh data-scroll=".e02-problem-head" data-scroll-offset="100">' + label + '</button></div>'; }
     /* ---------- کارگاه گام‌به‌گام (انتخاب خط درست در هر گام؛ گام‌ها پشت‌سرهم می‌آیند) ----------
        gen() → {tex, steps:[{ask, opts:[{h,ok,m}], line, why}], end}؛ o.log=true → «مسیر ساخته‌شده» نمایش داده می‌شود */
-    K.guide = function (root, gen, o) {
-      var st = root.querySelector('[data-stage]'), p, si, tries, okIdx, last, wrong, log, done, withLog = !!(o && o.log);
-      function nw() {
-        p = gen(); si = 0; wrong = 0; log = []; done = false;
-        tries = p.steps.map(function () { return []; }); okIdx = p.steps.map(function () { return undefined; }); last = p.steps.map(function () { return undefined; });
-      }
-      function paint() {
-        var h = head(p.tex), j, s;
-        for (j = 0; j <= si; j++) {
-          s = p.steps[j];
-          if (withLog && j) { h += '<div class="e3-sep"><div class="e5-cur"><span>معادلهٔ فعلی</span><div dir="ltr">' + M((function () { for (var q = j - 1; q >= 0; q--) { if (p.steps[q].line.indexOf('=') > -1) { return p.steps[q].line; } } return p.tex; })()) + '</div></div></div>'; }
-          h += '<p class="ask e3-ask' + (j && !withLog ? ' e3-sep' : '') + '">' + F(j + 1) + '. ' + s.ask + '</p><div class="e01-answer-grid">' + s.opts.map(function (op, i) { var cl = okIdx[j] !== undefined ? (op.ok ? ' e01-right' : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : '')) : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : ''); return '<button type="button" class="btn e01-answer' + cl + '" data-pick="' + i + '"' + (okIdx[j] !== undefined || tries[j].indexOf(i) > -1 ? ' disabled' : '') + '>' + op.h + '</button>'; }).join('') + '</div>';
-          if (last[j] !== undefined) { var lo = s.opts[last[j]]; h += mark(lo.ok, lo.ok ? '✓ درست است. ' + s.why + (done && j === si ? '<br><b>حل کامل شد' + (wrong ? '' : ' (بدون خطا)') + '.</b> ' + (p.end || '') : '') : lo.m); }
-        }
-        if (done) { h += '<div class="opts g-ops"><button type="button" class="btn" data-solution>راه‌حل کامل را ببین</button><button type="button" class="btn primary" data-fresh data-scroll=".e02-problem-head" data-scroll-offset="100">مسئلهٔ دیگر</button></div>'; }
-        st.innerHTML = rr(h);
-      }
-      root.addEventListener('click', function (e) {
-        var b = e.target.closest('button'), i; if (!b || b.disabled) { return; }
-        if (b.hasAttribute('data-fresh')) { nw(); paint(); return; }
-        if (b.hasAttribute('data-pick')) {
-          i = +b.dataset.pick; last[si] = i;
-          if (p.steps[si].opts[i].ok) { okIdx[si] = i; log.push(p.steps[si].line); if (si === p.steps.length - 1) { done = true; } else { si++; } }
-          else { tries[si].push(i); wrong++; }
-          paint();
-        }
-      });
-      root.getProblem = function () { return p; };
-      nw(); paint();
-    };
+    K.guide = H.guide;
 
     /* ---------- آزمون پایانی چندشکلی ----------
        makers: آرایه‌ای از تابع‌ها؛ هر تابع آیتمی مثل
@@ -120,7 +92,7 @@ window.LESSONS.E06 = {
       function nw() { p = pairRoots(false); tries = 0; done = false; fbh = ''; paint(); }
       function paint(v1, v2) {
         var ex = '<div class="ex"><p>هر عامل را جداگانه برابر صفر بگذار:</p>' + K.dm(p.f1 + '=0\\ \\Rightarrow\\ x=' + p.r1) + K.dm(p.f2 + '=0\\ \\Rightarrow\\ x=' + p.r2) + '</div>';
-        st.innerHTML = rr('<div class="e02-problem-head"><span class="e02-problem-chip">' + M(eqTex(p)) + '</span><button type="button" class="btn primary e01-station-refresh" data-fresh title="معادلهٔ جدید" aria-label="معادلهٔ جدید">' + REFRESH + '</button></div><p class="ask e3-ask">دو جواب معادله را بنویس (به هر ترتیب).</p><div class="e3-numrow"><span class="lbl">' + M('x_1=') + '</span><input class="numin" id="r-1" type="text" inputmode="numeric" autocomplete="off" aria-label="جواب اول"' + (done ? ' disabled' : '') + 'placeholder="؟"><span class="lbl">' + M('x_2=') + '</span><input class="numin" id="r-2" type="text" inputmode="numeric" autocomplete="off" aria-label="جواب دوم"' + (done ? ' disabled' : '') + 'placeholder="؟"></div>' + fbh + (done ? ex + '' + more('مسئلهٔ دیگر') : '<div class="opts g-pair"><button type="button" class="btn" data-go>بررسی</button></div>'));
+        st.innerHTML = rr('<div class="e02-problem-head"><span class="e02-problem-chip">' + M(eqTex(p)) + '</span><button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="معادلهٔ جدید" aria-label="معادلهٔ جدید">' + REFRESH + '</button></div><p class="ask e3-ask">دو جواب معادله را بنویس (به هر ترتیب).</p><div class="e3-numrow"><span class="lbl">' + M('x_1=') + '</span><input class="numin" id="r-1" type="text" inputmode="numeric" autocomplete="off" aria-label="جواب اول"' + (done ? ' disabled' : '') + 'placeholder="؟"><span class="lbl">' + M('x_2=') + '</span><input class="numin" id="r-2" type="text" inputmode="numeric" autocomplete="off" aria-label="جواب دوم"' + (done ? ' disabled' : '') + 'placeholder="؟"></div>' + fbh + (done ? ex + '' + more('مسئلهٔ دیگر') : '<div class="opts g-pair"><button type="button" class="btn" data-go>بررسی</button></div>'));
         if (v1 !== undefined) { st.querySelector('#r-1').value = v1; st.querySelector('#r-2').value = v2; }
       }
       function check() {

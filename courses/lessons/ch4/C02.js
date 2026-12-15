@@ -1,7 +1,7 @@
 /* درس C02 — خواندن، نوشتن و رسم نقطه با زوج مرتب (فصل ۴)
-   تمام تمرین‌ها تصادفی‌اند و پاسخ را با محاسبهٔ دقیق می‌سنجند. ابزار صفحهٔ مختصات: js/shared/coord.js */
+   تمام تمرین‌ها تصادفی‌اند و پاسخ را با محاسبهٔ دقیق می‌سنجند. ابزار صفحهٔ مختصات: shared/ui/coord.js */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.C02 = {
+window.LESSONS.C02 = { css: true,
   needs: ['utils', 'inputs', 'kit', 'coord', 'binsort'],
   setup: function (K0) {
     var K = Object.create(K0), C = K0.cd(K), H = C.H;
@@ -28,7 +28,7 @@ window.LESSONS.C02 = {
       var x = 3, y = 2, swap = false;
       host.innerHTML = rr('<div id="wpl"></div><div class="cd-grid cd-g2"><div class="lk-line" id="wx"></div><div class="lk-line" id="wy"></div></div><div class="cd-info" id="win"></div><div class="lk-line"><button type="button" class="btn cd-tgl" id="wsw" aria-pressed="false">ترتیب را عوض کن: نقطهٔ ' + M('(y,x)') + ' را هم نشان بده</button></div>');
       var pl = host.querySelector('#wpl'), info = host.querySelector('#win'), bsw = host.querySelector('#wsw');
-      function steppers(id, nm, v) { host.querySelector(id).style.direction = 'ltr'; host.querySelector(id).innerHTML = '<button type="button" class="btn cd-st" data-s="' + nm + '" data-d="-1" aria-label="کم کن">\u2212</button><span>' + rr(M(nm + '=' + v)) + '</span><button type="button" class="btn cd-st" data-s="' + nm + '" data-d="1" aria-label="زیاد کن">+</button>'; }
+      function steppers(id, nm, v) { host.querySelector(id).style.direction = 'ltr'; host.querySelector(id).innerHTML = '<button type="button" class="btn btn-ic round cd-st" data-s="' + nm + '" data-d="-1" aria-label="کم کن">\u2212</button><span>' + rr(M(nm + '=' + v)) + '</span><button type="button" class="btn btn-ic round cd-st" data-s="' + nm + '" data-d="1" aria-label="زیاد کن">+</button>'; }
       function draw() {
         var pts = [{ x: x, y: y, c: C.PINK, r: 7, l: 'P', pair: true, dy: -11 }], seg = [{ a: [0, 0], b: [x, 0], c: C.TEAL, w: 3.4 }, { a: [x, 0], b: [x, y], c: C.PINK, w: 3.4 }];
         if (swap && !(x === y)) {

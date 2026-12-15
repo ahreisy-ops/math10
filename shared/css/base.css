@@ -1,0 +1,1062 @@
+/* base.css — ریست و ظاهر پایهٔ مشترک بین منو، آزمون و درسنامه (دکمه، گزینه، کادر عدد، چیپ، …). */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: Tahoma, "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.9;
+  background-color: var(--paper);
+  /* کاغذ شطرنجی: هویت بصری مخصوص ریاضی */
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px 14px 48px;
+}
+
+.screen[hidden],
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- صفحهٔ شروع ---------- */
+
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.start-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.start-actions .btn {
+  min-width: 160px;
+}
+
+/* ---------- تصویر بالای صفحهٔ شروع هر فصل ---------- */
+
+.hl-axis {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.hl-ticks line {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.hl-dot {
+  fill: var(--mark);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.tile {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.t-sq {
+  fill: #9ad8cf;
+}
+
+.t-x {
+  fill: var(--mark);
+}
+
+.t-one {
+  fill: var(--white);
+}
+
+.tile-text {
+  font-size: 30px;
+  font-weight: bold;
+  fill: var(--ink);
+  font-family: "Times New Roman", serif;
+  font-style: italic;
+}
+
+.tile-text.small {
+  font-size: 20px;
+}
+
+.bal-base {
+  fill: var(--ink);
+}
+
+.bal-post {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.bal-beam {
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.bal-pan {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.bal-pan.l {
+  fill: #9ad8cf;
+}
+
+.bal-pan.r {
+  fill: var(--mark);
+}
+
+.bal-text {
+  font-size: 19px;
+  font-weight: bold;
+  fill: var(--ink);
+  font-family: "Times New Roman", serif;
+  font-style: italic;
+}
+
+.pl-grid line {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.pl-axis {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.pl-dash {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+.pl-dot {
+  fill: var(--mark);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.gm-tri {
+  fill: #9ad8cf;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.gm-edge {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.gm-right {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.gm-arc {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.gm-dot {
+  fill: var(--mark);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.vn-box {
+  fill: var(--white);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.vn-a {
+  fill: #9ad8cf;
+  fill-opacity: .6;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.vn-b {
+  fill: var(--mark);
+  fill-opacity: .5;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.vn-dot {
+  fill: var(--ink);
+}
+
+.dc-die {
+  fill: var(--white);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.dc-dot {
+  fill: var(--ink);
+}
+
+.dc-axis {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.dc-bar {
+  fill: #9ad8cf;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.dc-bar2 {
+  fill: var(--mark);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.hero-line.wide svg {
+  max-width: 420px;
+}
+
+.pk circle {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.pk:hover circle {
+  fill: rgba(20, 33, 61, .08);
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.picked {
+  margin-top: 6px;
+  text-align: center;
+  color: var(--ink-soft);
+  min-height: 1.9em;
+}
+
+.opt svg {
+  display: block;
+  max-width: 280px;
+  width: 100%;
+  height: auto;
+}
+
+.hero {
+  padding: 18px 4px 14px;
+}
+
+.hero h1 {
+  margin: 6px 0 6px;
+  font-size: 2rem;
+  line-height: 1.4;
+}
+
+.hero .lead {
+  margin: 0;
+  color: var(--ink-soft);
+  max-width: 36em;
+}
+
+.hero-line svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  display: block;
+}
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* ---------- دکمه‌ها ---------- */
+
+.btn {
+  font: inherit;
+  font-weight: bold;
+  min-height: 46px;
+  padding: 8px 22px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  background: #eef2f8;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.btn.big {
+  min-height: 52px;
+  font-size: 1.08rem;
+  padding: 10px 34px;
+}
+
+.btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* دکمهٔ آیکونی (مربع یا گرد) — نقش هسته؛ اندازهٔ خاص را درس خودش با width/height می‌دهد */
+.btn.btn-ic {
+  width: 43px;
+  min-width: 43px;
+  height: 43px;
+  min-height: 43px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0
+}
+
+.btn.btn-ic.round {
+  border-radius: 50%
+}
+
+.btn-ic svg {
+  display: block;
+  margin: auto
+}
+
+
+:focus-visible {
+  outline: 3px solid var(--mark);
+  outline-offset: 2px;
+}
+
+.fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width .25s ease;
+}
+
+/* ---------- کارت سؤال ---------- */
+
+.qcard {
+  padding: 16px 18px 18px;
+}
+
+.fig {
+  margin: 8px 0 4px;
+}
+
+/* گزینه‌های چهارگزینه‌ای */
+
+.opts {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.opt {
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  text-align: right;
+  background: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.opt:hover {
+  border-color: var(--ink);
+}
+
+.opt.sel {
+  border-color: var(--ink);
+  background: #fff3cc;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.opt.sel .bullet {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.opt.multi .bullet {
+  border-radius: 6px;
+}
+
+.numin {
+  font: inherit;
+  font-size: 1.25rem;
+  direction: ltr;
+  text-align: left;
+  width: 100%;
+  max-width: 320px;
+  min-height: 52px;
+  padding: 6px 14px;
+  color: var(--ink);
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+
+.numin::placeholder {
+  text-align: right;
+  color: #8b98ad;
+  font-size: 1rem;
+}
+
+/* Input Group کادر عدد: دکمهٔ ± چسبیده به چپِ کادر؛ بردر و فوکوس برای کل گروه */
+
+.numgrp {
+  display: inline-flex;
+  align-items: stretch;
+  direction: ltr;
+  width: 100%;
+  max-width: 320px;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.numgrp:focus-within {
+  outline: 3px solid var(--mark);
+  outline-offset: 2px;
+}
+
+.numgrp>.ngpm {
+  flex: none;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  border-right: 1.5px solid var(--line);
+  background: #eef1f7;
+  color: var(--ink);
+  font: 700 1.2rem Tahoma, sans-serif;
+  cursor: pointer;
+}
+
+.numgrp>.ngpm:active:not(:disabled) {
+  background: #dbe2f0;
+}
+
+.numgrp>.ngpm:disabled {
+  cursor: default;
+  color: #8b98ad;
+}
+
+.numgrp.numgrp>.numin {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* ± همیشه هم‌قدِ گروه و چسبیده به کادر، هر CSS قدیمیِ والد (gap/align-items) که باشد */
+
+.numgrp.numgrp {
+  align-items: stretch;
+  gap: 0;
+}
+
+.numgrp.numgrp:not(.tight)>.ngpm {
+  align-self: stretch;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* وضعیت درست/نادرست روی کل گروه (کلاس‌های ok/no/right/wrong روی خود کادر) */
+
+.numgrp:has(>.numin.ok, >.numin.right) {
+  border-color: green;
+  background: #e4f6ea;
+}
+
+.numgrp:has(>.numin.no, >.numin.wrong, >.numin.bad) {
+  border-color: crimson;
+  background: #fde8e8;
+}
+
+/* خانهٔ جدول (باریک): ± زیرِ کادر، چسبیده به آن، در همان گروه */
+
+.numgrp.numgrp.tight {
+  flex-direction: column;
+  width: 56px;
+  max-width: 100%;
+}
+
+.numgrp.numgrp.tight>.numin {
+  order: 1;
+  width: 100%;
+  height: 34px;
+  min-height: 0;
+  padding: 0 2px;
+}
+
+.numgrp.numgrp.tight>.ngpm {
+  order: 2;
+  width: 100%;
+  height: 24px;
+  border-right: 0;
+  border-top: 1.5px solid var(--line);
+  font-size: .95rem;
+}
+
+.numgrp>.numin:focus-visible {
+  outline: none;
+}
+
+/* گروهِ ارتقایافته: عرضِ کادر را همان کلاس‌های خودِ درس تعیین می‌کنند */
+
+.numgrp.ng-e {
+  width: auto;
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+
+.numgrp.ng-e>.ngpm {
+  width: 36px;
+}
+
+.numgrp:has(>.numin:disabled)>.ngpm {
+  color: #8b98ad;
+  cursor: default;
+}
+
+.numgrp.sm {
+  width: auto;
+  max-width: none;
+}
+
+.numgrp.sm>.ngpm {
+  width: 36px;
+}
+
+.numgrp.sm>.numin {
+  width: 3.4em;
+  min-height: 40px;
+  padding: 0 4px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.hint {
+  margin-top: 6px;
+  font-size: .86rem;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.ordseq,
+.ordpool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 56px;
+}
+
+.slot {
+  min-width: 70px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--line);
+  border-radius: 10px;
+  color: #8b98ad;
+}
+
+.chip {
+  font: inherit;
+  position: relative;
+  min-width: 66px;
+  min-height: 44px;
+  height: 56px;
+  padding: 2px 10px;
+  background: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: #fff3cc;
+}
+
+.chip.placed {
+  background: #fff3cc;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.chip small {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  line-height: 18px;
+  text-align: center;
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 999px;
+  font-size: .75rem;
+}
+
+.nline .axis {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.nline .arrow {
+  fill: var(--ink);
+}
+
+.nline .mark {
+  fill: var(--mark);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.nline .pt {
+  cursor: pointer;
+}
+
+.nline .pt .hit {
+  fill: transparent;
+}
+
+.nline .pt .dot {
+  fill: var(--white);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.nline .pt:hover .hit {
+  fill: rgba(20, 33, 61, .08);
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.nline .pt.sel .dot {
+  fill: var(--mark);
+}
+
+.nline .pt:focus-visible {
+  outline: none;
+}
+
+.nline .pt:focus-visible .dot {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+.unsure.on {
+  color: var(--white);
+  background: #6b5ca5;
+  border: 2px solid var(--ink);
+  font-weight: bold;
+}
+
+/* ---------- ناوبری ---------- */
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.nav .btn {
+  flex: 0 1 160px;
+}
+
+.btn.ghost {
+  border-color: var(--bad);
+  color: #8f2424;
+  background: var(--white);
+}
+
+.btn.ghost:hover:not(:disabled) {
+  background: var(--bad-bg);
+}
+
+/* پنجرهٔ تأیید */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(20, 33, 61, .55);
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 480px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.modal-box h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.modal-box p {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+}
+
+.modal-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.modal-act .btn {
+  flex: 1 1 150px;
+}
+
+.savebar .small {
+  font-size: .88rem;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+#reportHost .rp {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media (max-width: 520px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+}
+
+@media (max-width: 520px) {
+  .nav {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav .btn {
+    flex: 1 1 0;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav #btnCancel {
+    order: 3;
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .start-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 520px) {
+  .start-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}
+
+/* ---------- عنوان با آیکون معرفی ---------- */
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.titlebar h1 {
+  margin: 6px 0;
+}
+
+.infobtn {
+  font: italic bold 1.2rem "Times New Roman", serif;
+  width: 38px;
+  height: 38px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--mark);
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.infobtn:hover {
+  background: #ffd566;
+}
+
+.info-box {
+  max-width: 520px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.info-box h2,
+.info-box p {
+  flex: none;
+}
+
+.info-box .infolist {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 4px 0 10px;
+  padding: 2px 4px 2px 2px;
+}
+
+.info-box .modal-act {
+  flex: none;
+  justify-content: center;
+  padding-top: 4px;
+  border-top: 2px solid var(--line);
+}
+
+.info-box .modal-act .btn {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 4px 22px;
+  font-size: .95rem;
+}
+
+.infolist {
+  margin: 4px 0 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.topicitem {
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+
+.topicbtn {
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0;
+  text-align: right;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.plus {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  line-height: 1;
+  background: var(--white);
+}
+
+.tname {}
+
+.tdesc {
+  margin: 6px 0 4px;
+  padding-right: 36px;
+  color: var(--ink-soft);
+  line-height: 1.9;
+  font-size: .95rem;
+}
+
+.tdesc[hidden] {
+  display: none;
+}
+
+/* ---------- متن‌های پاراگرافی justify می‌شوند (نه عنوان‌ها، دکمه‌ها، گزینه‌ها و عبارت‌های ریاضی) ---------- */
+
+.lead,
+.rules li,
+.qtext,
+.tdesc,
+.modal-box p,
+.hint,
+.savebar .small {
+  text-align: justify;
+}
+
+/* ---------- فرمول‌های KaTeX ---------- */
+
+.katex {
+  font-size: 1.1em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.katex .mord.text {
+  font-family: Tahoma, "Segoe UI", system-ui, sans-serif;
+  font-style: normal;
+}
+
+.qtext .katex-display {
+  margin: .4em 0;
+}
+
+.katex .rlap,
+.katex .rlap * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------- انیمیشن تغییر رنگ ملایم برای آیکون i ---------- */
+
+.infobtn {
+  animation: icon-glow 2.5s infinite cubic-bezier(1, 0, 0, 1);
+}
+
+@keyframes icon-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+  }
+
+  50% {
+    /* ایجاد یک سایه نورانی ملایم دور آیکون بدون تغییر اندازه */
+    box-shadow: 0 0 10px 3px rgba(255, 193, 7, 0.7);
+    border-color: var(--accent);
+  }
+}
+
+@keyframes icon-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+  }
+
+  50% {
+    /* ایجاد یک سایه نورانی ملایم دور آیکون بدون تغییر اندازه */
+    box-shadow: 0 0 10px 3px rgba(255, 193, 7, 0.7);
+    border-color: var(--accent);
+  }
+}
+
+/* خانهٔ جدول در صفحهٔ عریض: گروه افقی و تک‌خط (± چپِ کادر)؛ فقط روی گوشی عمودی می‌ماند */
+
+@media (min-width: 521px) {
+  .numgrp.numgrp.tight {
+    flex-direction: row;
+    width: 92px;
+  }
+}
+
+@media (min-width: 521px) {
+  .numgrp.numgrp.tight>.numin {
+    order: 1;
+    flex: 1 1 auto;
+    width: auto;
+    height: 40px;
+  }
+}
+
+@media (min-width: 521px) {
+  .numgrp.numgrp.tight>.ngpm {
+    order: 0;
+    width: 30px;
+    height: auto;
+    border-top: 0;
+    border-right: 1.5px solid var(--line);
+  }
+}

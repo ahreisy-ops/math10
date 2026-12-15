@@ -1,7 +1,7 @@
 /* درس C01 — دستگاه مختصات، محورها و ناحیه‌ها (فصل ۴)
-   تمام تمرین‌ها تصادفی‌اند و پاسخ را با محاسبهٔ دقیق می‌سنجند. ابزار صفحهٔ مختصات: js/shared/coord.js */
+   تمام تمرین‌ها تصادفی‌اند و پاسخ را با محاسبهٔ دقیق می‌سنجند. ابزار صفحهٔ مختصات: shared/ui/coord.js */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.C01 = {
+window.LESSONS.C01 = { css: true,
   needs: ['utils', 'inputs', 'kit', 'coord'],
   setup: function (K0) {
     var K = Object.create(K0), C = K0.cd(K), H = C.H;
@@ -40,7 +40,7 @@ window.LESSONS.C01 = {
       step = 0; mh = m; paint();
     };
 
-    /* موتور مشترک بازی‌های سؤال‌به‌سؤال: C.hunt در js/shared/coord.js */
+    /* موتور مشترک بازی‌های سؤال‌به‌سؤال: C.hunt در shared/ui/coord.js */
     var hunt = C.hunt;
     var WH = function (x, y) { var q = C.quad(x, y); return q ? RE(q) : x === 0 && y === 0 ? 'مبدأ مختصات' : 'محور ' + M(y === 0 ? 'x' : 'y'); };
     var PL = function (x, y) { return C.quad(x, y) || (x === 0 && y === 0) ? WH(x, y) : 'روی ' + WH(x, y); };

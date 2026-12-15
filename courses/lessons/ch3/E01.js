@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   window.LESSONS = window.LESSONS || {};
-  window.LESSONS.E01 = {
+  window.LESSONS.E01 = { css: true,
     needs: ['linearvalues', 'gslider', 'kit'],
     setup: function (K0) {
       var K = Object.create(K0), H = K0.lk(K), ML = window.MathLite;
@@ -332,8 +332,8 @@
           root.innerHTML =
             '<div class="e01-values-question">آیا عدد ' + xMath + ' جواب معادلهٔ ' + equation + ' است؟</div>' +
             '<div class="e01-values-top">' +
-            '<div class="e01-values-controls"><span>مقدار آزمایشی</span><div class="e01-spinner" dir="ltr"><button type="button" class="btn" data-minus ' + (x <= 0 ? 'disabled' : '') + ' aria-label="یک واحد کمتر">' + maths('-1') + '</button><output aria-label="مقدار x">' + xMath + '</output><button type="button" class="btn" data-plus ' + (x >= 12 ? 'disabled' : '') + ' aria-label="یک واحد بیشتر">' + maths('+') + '</button></div></div>' +
-            '<div class="e01-values-equation"><span>معادله</span><div class="e01-values-equation-row"><strong>' + equation + '</strong><button type="button" class="btn primary e01-equation-change" data-equation aria-label="تغییر معادله" title="معادلهٔ جدید"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg></button></div></div>' +
+            '<div class="e01-values-controls"><span>مقدار آزمایشی</span><div class="e01-spinner" dir="ltr"><button type="button" class="btn btn-ic" data-minus ' + (x <= 0 ? 'disabled' : '') + ' aria-label="یک واحد کمتر">' + maths('-1') + '</button><output aria-label="مقدار x">' + xMath + '</output><button type="button" class="btn btn-ic" data-plus ' + (x >= 12 ? 'disabled' : '') + ' aria-label="یک واحد بیشتر">' + maths('+') + '</button></div></div>' +
+            '<div class="e01-values-equation"><span>معادله</span><div class="e01-values-equation-row"><strong>' + equation + '</strong><button type="button" class="btn btn-ic primary e01-equation-change" data-equation aria-label="تغییر معادله" title="معادلهٔ جدید"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg></button></div></div>' +
             '</div>' +
             '<div class="e01-values-sides">' +
             '<div class="e01-values-side e01-values-left"><h5>طرف چپ</h5><div class="e01-values-side-line"><span>قبل از جایگذاری:</span><strong>' + maths(form(q)) + '</strong></div><div class="e01-values-side-line"><span>بعد از جایگذاری:</span><strong>' + (revealed ? maths((q.a === 1 ? '' : q.a + '\\times') + x + '+' + q.b + '=' + left) : '<span class="e01-values-unknown">؟</span>') + '</strong></div></div>' +
@@ -434,7 +434,7 @@
             '<div><h5>چه زمانی برابری حفظ می‌شود؟</h5></div>' +
             '<div class="e01-station-equation">' +
             '<span class="e01-chip">' + maths(equationTex(q)) + ' <span class="e01-chip-answer">(' + maths('x=' + q.solution) + ')</span></span>' +
-            '<button type="button" class="btn primary e01-station-refresh" data-refresh aria-label="تغییر معادله" title="معادلهٔ جدید"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg></button>' +
+            '<button type="button" class="btn btn-ic primary e01-station-refresh" data-refresh aria-label="تغییر معادله" title="معادلهٔ جدید"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg></button>' +
             '</div>' +
             '</div>' +
             '<div class="e01-lab-caption">نقطهٔ شروع: وقتی ' + answer + ' باشد، هر دو طرف برابر ' + maths(String(q.c)) + ' هستند.</div>' +

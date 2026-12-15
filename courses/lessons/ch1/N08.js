@@ -1,142 +1,30 @@
 /* درس مهارت N08 — قدرمطلق و فاصله روی محور (فصل ۱) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.N08 = {
+window.LESSONS.N08 = { css: true,
   needs: ['utils', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
-    var K = Object.create(K0), H = K0.lk(K);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس؛ H = ابزار مشترک (kit)
+    var K = Object.create(K0), H = K0.lk(K);
+    var AX = H.axisKit({}), ax = AX.ax, axisHTML = AX.axisHTML, lab = H.axLab, CL = H.CL;   /* محور اعداد: lessonkit.js */   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس؛ H = ابزار مشترک (kit)
     var refs = H.refs;  /* ابزارهای مشترک: lessonkit.js */
 
-    /* ---- استایل اختصاصی این درس؛ فقط از رنگ‌ها و قالب‌های موجود پروژه ---- */
-    (function () {
-      if (document.getElementById('css-N08')) { return; }
-      var s = document.createElement('style'); s.id = 'css-N08';
-      s.textContent = [
-        '.sg.sg3{grid-template-columns:repeat(3,1fr)}',
-        '.sg.sg3>div{text-align:center;padding:8px 4px}',
-        '.sg.sg3 b .katex{font-size:1.5em}',
-        '.sg.sg3>div>span{display:block;font-size:.84rem;color:var(--ink-soft);line-height:1.6;margin-top:2px}',
-        '.nleq i{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:3px 12px;line-height:1.3;margin:0 2px;vertical-align:middle}',
-        '.nleq i.n{background:#fff}.nleq.vd{margin:8px 0 12px}',
-        /* محور افقی */
-        '.lv{position:relative;height:178px;direction:ltr;margin:6px 34px 0}',
-        '.lv.lo{height:132px;margin-top:6px}',
-        '.lv.lo .ax{top:94px}.lv.lo .tk{top:87px}.lv.lo .tk.mn{top:90px}.lv.lo .tk.z{top:83px}.lv.lo .tn{top:107px}.lv.lo .dot{top:85px}.lv.lo .hit{top:50px;height:80px}',
-        '.lv.lo .stem{bottom:41px}',
-        '.lv .ax{position:absolute;left:-16px;right:-16px;top:140px;border-top:2.5px solid var(--ink)}',
-        '.lv .ax:before,.lv .ax:after{content:"";position:absolute;top:-7px;border:6px solid transparent}',
-        '.lv .ax:after{right:-2px;border-left:9px solid var(--ink);border-right:0}',
-        '.lv .ax:before{left:-2px;border-right:9px solid var(--ink);border-left:0}',
-        '.lv .tk{position:absolute;top:133px;height:14px;border-left:2px solid var(--ink)}',
-        '.lv .tk.mn{top:136px;height:8px;border-color:#aab4c4}',
-        '.lv .tk.z{top:129px;height:22px;border-left-width:3px}',
-        '.lv .tn{position:absolute;top:153px;transform:translateX(-50%);font:bold .84rem Tahoma,sans-serif;white-space:nowrap}',
-        '.lv .hit{position:absolute;top:50px;height:110px;cursor:pointer;border-radius:8px}',
-        '.lv .hit:hover{background:transparent}',
-        '.lv .hit.ok,.lv .hit.no{background:transparent}',
-        '.lv .dot{position:absolute;top:131px;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);transform:translateX(-50%);background:var(--c,var(--accent));box-shadow:0 2px 0 rgba(20,33,61,.3);pointer-events:none}',
-        '.lv .dot.gh{background:#fff;border-style:dashed;box-shadow:none;width:12px;height:12px;margin-top:3px}',
-        '.lv .stem{position:absolute;bottom:47px;width:0;margin-left:-1px;border-left:2px solid var(--ink);pointer-events:none}',
-        '.lv .tip{position:absolute;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:3px 10px;line-height:1.25;white-space:nowrap;z-index:2;pointer-events:none;font-weight:bold}',
-        '.lv .tip:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}',
-        '.lv .arc{position:absolute;top:104px;height:24px;border:2px solid var(--pink);border-bottom:0;border-radius:16px 16px 0 0;pointer-events:none}',
-        '.lv.lo .arc{top:60px}',
-        '.lv .arc i{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font:bold .76rem Tahoma,sans-serif;font-style:normal;color:var(--pink);white-space:nowrap;background:#fff;padding:0 3px}',
-        '.lv .arc.g{border-color:var(--accent)}.lv .arc.g i{color:var(--accent-dark)}',
-        /* محور عمودی */
-        '.lvv{position:relative;height:250px;width:190px;margin:8px auto;direction:ltr}',
-        '.lvv .ax{position:absolute;left:92px;top:-4px;bottom:-4px;border-left:2.5px solid var(--ink)}',
-        '.lvv .ax:before{content:"";position:absolute;left:-7px;top:-4px;border:6px solid transparent;border-bottom:9px solid var(--ink);border-top:0}',
-        '.lvv .tk{position:absolute;left:84px;width:16px;border-top:2px solid var(--ink)}',
-        '.lvv .tk.mn{left:87px;width:10px;border-color:#aab4c4}',
-        '.lvv .tn{position:absolute;left:0;width:76px;text-align:right;transform:translateY(-50%);font:bold .84rem Tahoma,sans-serif}',
-        '.lvv .dot{position:absolute;left:92px;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);transform:translate(-50%,-50%);background:var(--c,var(--mark));box-shadow:0 2px 0 rgba(20,33,61,.3)}',
-        '.lvv .tip{position:absolute;left:112px;transform:translateY(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:2px 10px;font-weight:bold;white-space:nowrap}',
-        '.lvv .tip:before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right-color:var(--ink);border-left:0}',
-        '.lvv .hit{position:absolute;left:30px;width:150px;cursor:pointer;border-radius:8px}',
-        '.lvv .hit:hover{background:transparent}',
-        '.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 4px;direction:ltr}',
-        '.chip{min-width:56px;min-height:42px;border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);padding:2px 10px;box-shadow:2px 2px 0 var(--ink)}',
-        '.chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}',
-        '.chip.on{background:var(--mark)}.chip.bad{background:#fbd5d5;border-color:#b23a3a}.chip:disabled{opacity:.6;cursor:default}',
-        '.rng{display:flex;align-items:center;gap:10px;direction:ltr;margin:6px 8px;font-size:.85rem;color:var(--ink-soft)}',
-        '.rng input{flex:1;accent-color:var(--accent);height:30px}',
-        '.mc.m1{grid-template-columns:1fr}.mc.m3{grid-template-columns:repeat(3,1fr)}.mc.m2{grid-template-columns:repeat(2,1fr)}',
-        '.n8-foldbtns .btn{min-width:120px;min-height:44px;font-size:1rem;padding:5px 12px;box-shadow:2px 2px 0 var(--ink)}.n8-foldbtns .btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}',
-        '.cq{direction:ltr;text-align:center;margin:8px 0}.cq .katex{font-size:1.4em}',
-        '.legend{text-align:center;font-size:.84rem;color:var(--ink-soft);margin:2px 0 8px}',
-        '.dgs{display:flex;gap:6px;justify-content:center;align-items:flex-end;direction:ltr;margin:8px 0}',
-        '.dgs .t{width:44px;height:50px;border-radius:10px;border:2px solid var(--line);background:#f3f6fa;display:grid;place-items:center;font:bold 1.4rem Tahoma,sans-serif;color:#b9c2d0}',
-        '.dgs .t.on{background:var(--amber);border-color:var(--amber-d);color:var(--ink)}.dgs .t.dn{background:#e6f6f3;border-color:var(--accent);color:var(--accent-dark)}',
-        '.dgs .p{font:bold 1.6rem/1 Tahoma;padding-bottom:6px}',
-        '.dgs small{display:block;text-align:center;font:.7rem Tahoma;color:var(--ink-soft);margin-bottom:2px}',
-        /* تاکردن محور */
-        '.fold{position:relative;height:156px;direction:ltr;margin:8px 34px 0;perspective:900px}',
-        '.fold .layer{position:absolute;top:0;bottom:0;width:50%}',
-        '.fold .fr{left:50%}.fold .fl{left:0;transform-origin:100% 50%;background:linear-gradient(90deg,rgba(214,69,122,.04),rgba(214,69,122,.14));border-radius:8px 0 0 8px}',
-        '.fold .fb{left:50%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(270deg,rgba(214,69,122,.04),rgba(214,69,122,.14));border-radius:0 8px 8px 0}',
-        '.fold .ax{position:absolute;left:0;right:0;top:104px;border-top:2.5px solid var(--ink)}',
-        '.fold .fb .ax{border-color:var(--pink)}',
-        '.fold .tk{position:absolute;top:97px;height:14px;border-left:2px solid var(--ink)}.fold .fb .tk{border-color:var(--pink)}.fold .tk.z{top:93px;height:22px;border-left-width:3px}',
-        '.fold .tn{position:absolute;top:116px;transform:translateX(-50%);font:bold .8rem Tahoma,sans-serif;white-space:nowrap}.fold .fb .tn{color:var(--pink)}',
-        '.fold .dot{position:absolute;top:95px;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);transform:translateX(-50%);background:var(--c,var(--accent));box-shadow:0 2px 0 rgba(20,33,61,.3)}',
-        '.fold .tip{position:absolute;bottom:60px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:3px 10px;line-height:1.25;white-space:nowrap;font-weight:bold;z-index:2}',
-        '.fold .tip:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}',
-        '.fold .side{position:absolute;top:2px;font:bold .74rem Tahoma,sans-serif;color:var(--ink-soft)}',
-        '.pn{display:inline-block;direction:ltr}',
-        '.trow{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0;direction:ltr}.trow .tm{font:bold 1.1rem Tahoma;flex:none}.trow .tm.oky{color:var(--accent-dark)}.trow .tm.nox{color:#b23a3a}',
-        '.nleq .or{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--line);font:bold .8rem Tahoma,sans-serif;direction:rtl;color:var(--ink-soft);vertical-align:middle}',
-        '.fold .ghost{position:absolute;left:0;width:50%;top:0;bottom:0;border:2px dashed var(--line);border-radius:8px 0 0 8px}',
-        '.hist>span{border:2px solid var(--line);border-radius:10px;padding:2px 10px;font-size:.9rem;background:#fff}',
-        '.sgnrow{display:flex;gap:12px;justify-content:center;margin:10px 0;direction:ltr}.sgnrow .btn{min-width:84px;min-height:54px;font-size:1.1rem;font-weight:bold}',
-        '.sgnrow .btn.right{background:#d2f0e9;border-color:var(--accent)}.sgnrow .btn.wrong{background:#fbd5d5;border-color:#b23a3a}.sgnrow .btn:disabled{opacity:1}',
-        '.nleq.wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 2px}.nleq.sm{font-size:1rem}.nleq.sm i{min-height:32px;padding:2px 8px}',
-        '@media(max-width:520px){.lv{margin:6px 30px 0}.mc.m3{gap:6px}.dgs .t{width:38px;height:44px}}',
-        '.n8-steps-options{display:grid!important;grid-template-columns:minmax(180px,300px)!important;justify-content:center;gap:8px}.n8-steps-options .opt{min-height:44px;font-size:1rem}',
-        '.n8-radar-new .btn{min-height:36px;font-size:.88rem;padding:5px 12px}',
-        '.lv .hit:hover,.lvv .hit:hover{background:transparent!important}.lv .hover-dot{position:absolute;top:131px;width:22px;height:22px;border:2px dashed var(--ink);border-radius:50%;transform:translate(-50%,-2px);pointer-events:none;z-index:5;background:rgba(20,33,61,.08)}.lv .hover-tip{position:absolute;top:89px;transform:translateX(-50%);background:var(--ink);border-radius:9px;color:white;padding:3px 8px;white-space:nowrap;pointer-events:none;z-index:6;font-size:.82rem}.lv .hover-tip:after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}'
-      ].join('\n');
-      document.head.appendChild(s);
-    })();
-
     /* ================= ابزارهای مشترک ================= */
-    var gcd = function (a, b) { a = abs(a); b = abs(b); while (b) { var t = a % b; a = b; b = t; } return a; };
-    var nf = function (v) { var s = String(+(+v).toFixed(6)); return s === '-0' ? '0' : s; };
-    var lab = function (v) { var s = nf(abs(v)); return (v < -1e-9 ? '\u2212' : '') + fa(s); };
+    var gcd = H.gcd;
+    var nf = H.numFmt(6);
     var tx = function (v) { return nf(v); };
-    var AL = function (lines) { return K.dm('\\begin{aligned}' + lines.join('\\\\') + '\\end{aligned}'); };
-    var verdict = function (parts, cls) { return '<div class="nleq vd ' + (cls || '') + '">' + parts.map(function (p) { return '<i class="' + p[0] + '">$' + p[1] + '$</i>'; }).join('') + '</div>'; };
-    var CL = ['var(--accent)', 'var(--pink)', '#4c5fd5', '#e08a00', 'var(--mark)'];
+    var AL = H.AL;
+    var verdict = H.verdict;
     var pn = function (v) { return v < 0 ? '(' + tx(v) + ')' : tx(v); };            // عدد منفی داخل پرانتز
     var AB = function (s) { return '\\left|' + s + '\\right|'; };                   // قدرمطلق
     var fixK = function (root) { [].forEach.call(root.querySelectorAll('.opt .katex svg'), function (v) { v.style.height = 'inherit'; v.style.maxWidth = 'none'; v.style.width = '100%'; }); };
 
     /* ---- محور افقی HTML ---- */
     /* o: {min,max,ticks:[{v,t,mn,z}], hits:[{v,c}] , hw, arcs:[{a,b,t,g}], cls}؛ marks: [{v,c,h,lv,gh}] */
-    function axisHTML(o, marks) {
-      var sp = o.max - o.min, pc = function (v) { return (v - o.min) / sp * 100; }, h = '<div class="lv ' + (o.cls || '') + '"><i class="ax"></i>';
-      (o.arcs || []).forEach(function (a) { h += '<span class="arc' + (a.g ? ' g' : '') + '" style="left:' + pc(a.a) + '%;width:' + (pc(a.b) - pc(a.a)) + '%">' + (a.t ? '<i dir="rtl">' + a.t + '</i>' : '') + '</span>'; });
-      (o.ticks || []).forEach(function (t) { h += '<i class="tk' + (t.mn ? ' mn' : '') + (t.z ? ' z' : '') + '" style="left:' + pc(t.v) + '%"></i>' + (t.t ? '<span class="tn" dir="ltr" style="left:' + pc(t.v) + '%">' + t.t + '</span>' : ''); });
-      (o.hits || []).forEach(function (x, i) { h += '<b class="hit' + (x.k ? ' ' + x.k : '') + '" data-i="' + i + '" data-v="' + x.v + '" data-label="' + lab(x.v) + '" style="left:' + (pc(x.v) - 50 * o.hw / sp) + '%;width:' + (100 * o.hw / sp) + '%"></b>'; });
-      (marks || []).forEach(function (m) {
-        var hs = m.lv ? 66 : 10, low = (o.cls || '').indexOf('lo') >= 0;
-        if (m.lv && m.h) { h += '<i class="stem" style="left:' + pc(m.v) + '%;height:' + (hs + 4) + 'px"></i>'; }
-        h += '<i class="dot' + (m.gh ? ' gh' : '') + '" style="left:' + pc(m.v) + '%;--c:' + m.c + '"></i>';
-        if (m.h) { h += '<span class="tip" style="left:' + pc(m.v) + '%;bottom:' + (55 + hs - 10 - (low ? 6 : 0)) + 'px">' + m.h + '</span>'; }
-      });
-      return h + '</div>';
-    }
+    
     /* محور ساده با قدم مشخص: o={lo,step,n,lab:[اندیس‌های دارای برچسب]|'all',pts:[{i,c,h,lv}],arcs:[{a,b,t}] (به اندیس),cap,cls,f} */
-    function ax(o) {
-      var ticks = [], marks = [], arcs = [], i, v, all = o.lab === 'all', st = o.step;
-      for (i = 0; i <= o.n; i++) { v = o.lo + i * st; ticks.push({ v: v, mn: !(all || (o.lab || []).indexOf(i) > -1 || abs(v) < 1e-9), z: abs(v) < 1e-9, t: (all || (o.lab || []).indexOf(i) > -1 || abs(v) < 1e-9) ? (o.f ? o.f(v) : lab(v)) : '' }); }
-      var hasArc = (o.arcs || []).length > 0 && (o.pts || []).length > 0;
-      (o.pts || []).forEach(function (p) { marks.push({ v: o.lo + p.i * st, c: p.c || CL[4], h: p.h, lv: hasArc && p.lv === undefined ? 1 : p.lv, gh: p.gh }); });
-      (o.arcs || []).forEach(function (a) { arcs.push({ a: o.lo + a.a * st, b: o.lo + a.b * st, t: a.t, g: a.g }); });
-      return '<div class="nl">' + axisHTML({ min: o.lo - .5 * st, max: o.lo + (o.n + .5) * st, ticks: ticks, arcs: arcs, cls: o.cls !== undefined ? o.cls : (hasArc || (o.pts && o.pts.some(function (p) { return p.lv; })) ? '' : 'lo') }, marks) + (o.cap ? '<p class="legend">' + o.cap + '</p>' : '') + '</div>';
-    }
+    
     /* محور عمودی (بالا = مثبت): o={lo,step,n,lab,pt:{i,h}} */
     /* ---- تاکردن محور: نیمهٔ منفی روی نیمهٔ مثبت می‌افتد ---- */
     K.absFold = function (host) {
@@ -224,7 +112,7 @@ window.LESSONS.N08 = {
         h += axisHTML({ min: MIN - .5, max: MAX + .5, ticks: ticks, hits: done != true ? hx : [], hw: 1, arcs: arcs }, marks);
         if (done) {
           ok = chosen.length === s.length && chosen.every(function (x, k) { return x === s[k]; });
-          h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ درست است!' : 'درست نبود.') + '</div><div class="ex">' + (none ? '<p>فاصله هیچ‌وقت منفی نیست؛ پس هیچ نقطه‌ای با فاصلهٔ ' + M(tx(d)) + ' از ' + M(tx(c)) + ' وجود ندارد.</p>' : '<p>از ' + M(tx(c)) + ' به هر دو سمت ' + fa(d) + ' واحد می‌رویم:</p>' + AL([tx(c) + '-' + d + '&=' + tx(c - d), tx(c) + '+' + d + '&=' + tx(c + d)]) + '<div class="nleq vd sm"><i class="a">$' + tx(c - d) + '$</i><span class="or">و</span><i class="m">$' + tx(c + d) + '$</i></div>') + '</div>';
+          h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ درست است!' : 'درست نبود.') + '</div><div class="ex">' + (none ? '<p>فاصله هیچ‌وقت منفی نیست؛ پس هیچ نقطه‌ای با فاصلهٔ ' + M(tx(d)) + ' از ' + M(tx(c)) + ' وجود ندارد.</p>' : '<p>از ' + M(tx(c)) + ' به هر دو سمت ' + fa(d) + ' واحد می‌رویم:</p>' + AL([tx(c) + '-' + d + '&=' + tx(c - d), tx(c) + '+' + d + '&=' + tx(c + d)]) + '<div class="nleq vd"><i class="dpill is-accent">$' + tx(c - d) + '$</i><span class="or">و</span><i class="dpill is-pink">$' + tx(c + d) + '$</i></div>') + '</div>';
         }
         h += '<div class="opts n8-radar-new">' + (done ? '' : '<button type="button" class="btn" data-go="1">بررسی</button>') + '<button type="button" class="btn primary" data-nw="1" data-scroll>' + (done ? 'مسئلهٔ بعدی' : 'مسئلهٔ دیگر') + '</button></div>';
         host.innerHTML = rr(h);
@@ -246,7 +134,7 @@ window.LESSONS.N08 = {
       if (ty === 0) { neg = Math.random() < 0.3 ? false : true; }
       var sgn = neg ? -1 : 1, a = sgn * v, outer = ty === 1 || ty === 3;   // ty 1,3: با منفی بیرون
       q = (outer ? '-' : '') + AB(sg(x, neg)); c = (outer ? -1 : 1) * abs(a);
-      cand = uniq([{ v: c, ok: 1 }, { v: -c, m: outer ? 'منفی بیرونِ قدرمطلق می‌ماند؛ اول قدرمطلق را حساب کن و بعد منفی را بگذار.' : 'قدرمطلق هیچ‌وقت منفی نیست.' }, { v: a, m: 'قدرمطلق علامت منفیِ داخلش را برمی‌دارد.' }, { v: -a, m: 'این گزینه درست نیست.' }, { v: c + 1, m: 'این گزینه درست نیست.' }].filter(function (z) { return !(z.v === 0 && c !== 0); }));
+      cand = uniq([{ v: c, ok: 1 }, { v: -c, m: outer ? 'منفی بیرونِ قدرمطلق می‌ماند؛ اول قدرمطلق را حساب کن و بعد منفی را بگذار.' : 'قدرمطلق هیچ‌وقت منفی نیست.' }, { v: a, m: 'قدرمطلق علامت منفیِ داخلش را برمی‌دارد.' }, { v: -a, m: 'این گزینه درست نیست.' }, { v: c + 1, m: 'این گزینه درست نیست.' }, { v: c - 1, m: 'این گزینه درست نیست.' }, { v: c + 2, m: 'این گزینه درست نیست.' }, { v: c - 2, m: 'این گزینه درست نیست.' }].filter(function (z) { return !(z.v === 0 && c !== 0); }));
       var wr = shuffle(cand.slice(1)).slice(0, 3);
       return { q: q, x: x, neg: neg, outer: outer, c: c, a: a, opts: shuffle([cand[0]].concat(wr).map(function (z) { return { h: M(valTex(z.v)), ok: !!z.ok, m: z.m || '' }; })) };
     }
@@ -275,7 +163,7 @@ window.LESSONS.N08 = {
       var a, b, c, cand;
       do { a = R(-9, 9); b = R(-9, 9); } while (a === b || abs(a - b) < 2);
       c = abs(a - b);
-      cand = uniq([{ v: c, ok: 1 }, { v: a - b, m: 'تفاضل می‌تواند منفی شود، اما فاصله نامنفی است.' }, { v: abs(a) + abs(b), m: 'این روش فقط وقتی درست است که دو نقطه دو طرف صفر باشند؛ قاعدهٔ کلی ' + M('|a-b|') + ' است.' }, { v: a + b, m: 'فاصله را با جمع حساب نمی‌کنیم؛ باید تفاضل را بگیری.' }, { v: abs(abs(a) - abs(b)), m: 'این روش فقط وقتی درست است که دو نقطه یک طرف صفر باشند؛ قاعدهٔ کلی ' + M('|a-b|') + ' است.' }, { v: c + 1, m: 'این گزینه درست نیست.' }, { v: c - 1, m: 'این گزینه درست نیست.' }].filter(function (z) { return z.v >= -30; }));
+      cand = uniq([{ v: c, ok: 1 }, { v: a - b, m: 'تفاضل می‌تواند منفی شود، اما فاصله نامنفی است.' }, { v: abs(a) + abs(b), m: 'این روش فقط وقتی درست است که دو نقطه دو طرف صفر باشند؛ قاعدهٔ کلی ' + M('|a-b|') + ' است.' }, { v: a + b, m: 'فاصله را با جمع حساب نمی‌کنیم؛ باید تفاضل را بگیری.' }, { v: abs(abs(a) - abs(b)), m: 'این روش فقط وقتی درست است که دو نقطه یک طرف صفر باشند؛ قاعدهٔ کلی ' + M('|a-b|') + ' است.' }, { v: c + 1, m: 'این گزینه درست نیست.' }, { v: c - 1, m: 'این گزینه درست نیست.' }, { v: c + 2, m: 'این گزینه درست نیست.' }, { v: c - 2, m: 'این گزینه درست نیست.' }].filter(function (z) { return z.v >= -30; }));
       return { a: a, b: b, c: c, opts: shuffle([cand[0]].concat(shuffle(cand.slice(1)).slice(0, 3)).map(function (z) { return { h: M(tx(z.v)), ok: !!z.ok, m: z.m || '' }; })) };
     }
     function exA3(g) { return '<p>فاصلهٔ دو نقطه برابر قدرمطلق تفاضل آن‌هاست:</p>' + AL(['|' + pn(g.a) + '-' + pn(g.b) + '|&=|' + tx(g.a - g.b) + '|=' + g.c]) + figDist(g.a, g.b); }
@@ -328,13 +216,13 @@ window.LESSONS.N08 = {
       return { ask: 'کدام جمله درست است؟', cls: 'm1', opts: all.map(function (x) { return { h: '<span class="snt">' + x.h + '</span>', ok: x === t, m: 'این جمله درست نیست.' }; }), expl: function () { return all.map(function (x) { return '<div class="trow"><span class="tm ' + (x === t ? 'oky' : 'nox') + '">' + (x === t ? '✓' : '✗') + '</span><span class="snt">' + x.h + '</span></div>'; }).join('') + t.e; } };
     }
     K.absFinal = function (host) {
-      function m1() { var g = genA1(); g.opts = shuffle([g.opts.find(function (o) { return o.ok; }), g.opts.find(function (o) { return !o.ok; })]); return { ask: 'حاصل را پیدا کن:', cls: 'm2', cq: M(g.q), opts: g.opts, expl: function () { return exA1(g); } }; }
+      function m1() { var g = genA1(); return { ask: 'حاصل را پیدا کن:', cls: 'm2', cq: M(g.q), opts: g.opts, expl: function () { return exA1(g); } }; }
       function m2() { var g = genA2(); return { ask: 'حاصل را پیدا کن:', cls: 'm2', cq: M(g.q), opts: g.opts, expl: function () { return exA2(g); } }; }
       function m3() { var t = genA3(); return { ask: 'فاصلهٔ دو نقطهٔ ' + M(tx(t.a)) + ' و ' + M(tx(t.b)) + ' چقدر است؟', cls: 'm2', cq: '', opts: t.opts, expl: function () { return exA3(t); } }; }
       H.final(host, [m1, m2, m3, qSet, qTrue], fixK);
     };
-    var cards3 = function (cells) { return '<div class="sg sg3">' + cells.map(function (c) { return '<div class="' + c.c + '"><b>' + c.h + '</b><span>' + c.t + '</span></div>'; }).join('') + '</div>'; };
-    var cards2 = function (cells) { return '<div class="sg">' + cells.map(function (c) { return '<div class="' + c.c + '"><b>' + c.t + '</b><span>' + c.r + '</span>' + (c.e ? K.dm(c.e) : '') + '</div>'; }).join('') + '</div>'; };
+    var cards3 = H.cards3;
+    var cards2 = H.cards2;
     var one = function (a, b, c, d) { return ax({ lo: a, step: 1, n: b - a, lab: c, pts: d.pts, arcs: d.arcs, cap: d.cap }); };
 
     return {

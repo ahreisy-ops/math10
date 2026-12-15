@@ -1,7 +1,7 @@
 /* درس مهارت P01 — احتمال ساده در حالت‌های هم‌شانس (فصل ۷) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.P01 = {
+window.LESSONS.P01 = { css: true,
   needs: ['utils', 'exsteps', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -10,20 +10,16 @@ window.LESSONS.P01 = {
     var H = K0.lk(K);
     var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick;  /* ابزارهای مشترک: lessonkit.js */
     var T = String.raw;
-    function css(id, txt) { if (document.getElementById(id)) { return; } var s = document.createElement('style'); s.id = id; s.textContent = txt; document.head.appendChild(s); }
     var HX = ['#0e8f7e', '#d6457a', '#4c5fd5', '#e08a00', '#ffc233'];
-    var gcd = function (a, b) { a = abs(a); b = abs(b); while (b) { var t = a % b; a = b; b = t; } return a; };
+    var gcd = H.gcd;
     var tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
-    var cards3 = function (cells) { return '<div class="sg sg3">' + cells.map(function (c) { return '<div class="' + c.c + '"><b>' + c.h + '</b><span>' + c.t + '</span></div>'; }).join('') + '</div>'; };
+    var cards3 = H.cards3;
     var fr = function (n, d) { var g = gcd(n, d) || 1; n /= g; d /= g; return d === 1 ? String(n) : '\\dfrac{' + n + '}{' + d + '}'; };
     var frU = function (n, d) { return '\\dfrac{' + n + '}{' + d + '}'; };
-    var nf = function (v) { var s = String(+(+v).toFixed(4)); return s === '-0' ? '0' : s; };
+    var nf = H.numFmt(4);
     /* جدول فراوانی/داده جمع‌وجور؛ rows: آرایهٔ ردیف‌ها (ردیف اول سرستون) — hl: اندیس ستون برجسته */
     /* نمودار ستونی SVG: o={labels,vals,max,step,w,h,hi(اندیس برجسته),showVals,ylab,title,interactive} */
 
-    /* ---- استایل اختصاصی؛ فقط از رنگ‌ها و قالب‌های موجود پروژه ---- */
-    css('css-P01', ['.sg.sg3{grid-template-columns:repeat(3,1fr)}.sg.sg3>div{text-align:center;padding:8px 4px}.sg.sg3 b .katex{font-size:1.3em}', '.sg.sg3>div>span{display:block;font-size:.84rem;color:var(--ink-soft);line-height:1.6;margin-top:2px}', '.nleq i{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:3px 11px;line-height:1.3;margin:2px;vertical-align:middle}', '.nleq i.n{background:#fff}.nleq.vd{margin:8px 0 12px}.nleq.sm{font-size:1rem}.nleq.sm i{min-height:32px;padding:2px 8px}', '.nleq.wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 2px}', '.nleq .tg{display:inline-block;font:bold .85rem Tahoma,sans-serif;color:var(--ink-soft);margin:0 6px;direction:rtl;vertical-align:middle}', '.nleq .or{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--line);font:bold .8rem Tahoma,sans-serif;direction:rtl;color:var(--ink-soft);vertical-align:middle}', '.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 4px;direction:ltr}', '.chip{min-width:48px;min-height:42px;border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);padding:2px 10px;box-shadow:2px 2px 0 var(--ink)}', '.chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}.chip.on{background:var(--mark)}.chip.ok{background:#d2f0e9;border-color:var(--accent)}.chip.no{background:#fbd5d5;border-color:#b23a3a}.chip:disabled{opacity:.55;cursor:default}', '.mc.m1{grid-template-columns:1fr}.mc.m3{grid-template-columns:repeat(3,1fr)}.mc.m2{grid-template-columns:repeat(2,1fr)}', '.opt svg{display:inline-block;width:auto;max-width:none;height:auto}', '.cq{direction:ltr;text-align:center;margin:8px 0}.cq .katex{font-size:1.4em}', '.legend{text-align:center;font-size:.84rem;color:var(--ink-soft);margin:2px 0 8px}', '.sgnrow{display:flex;gap:12px;justify-content:center;margin:10px 0;direction:ltr}.sgnrow .btn{min-width:84px;min-height:54px;font-size:1.1rem;font-weight:bold}', '.sgnrow .btn.right{background:#d2f0e9;border-color:var(--accent)}.sgnrow .btn.wrong{background:#fbd5d5;border-color:#b23a3a}.sgnrow .btn:disabled{opacity:1}', '.snt{display:block;direction:rtl;font-size:1rem;line-height:1.9;text-align:center}.snt .katex{font-size:1.1em}', '.trow{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0;direction:ltr}.trow .tm{font:bold 1.1rem Tahoma;flex:none}.trow .tm.oky{color:var(--accent-dark)}.trow .tm.nox{color:#b23a3a}', '.ft{border-collapse:separate;border-spacing:0;margin:8px auto;direction:rtl;font-size:.92rem;max-width:100%}', '.ft th,.ft td{border:2px solid var(--ink);padding:4px 10px;text-align:center;background:#fff;min-width:42px}', '.ft th{background:#e6f6f3;font-weight:bold;color:var(--ink)}.ft td.hl{background:var(--amber)}.ft th.hl{background:var(--mark)}', '.ft tr:first-child th:first-child{border-top-right-radius:10px}.ft tr:first-child th:last-child{border-top-left-radius:10px}.ft tr:last-child td:first-child,.ft tr:last-child th:first-child{border-bottom-right-radius:10px}.ft tr:last-child td:last-child{border-bottom-left-radius:10px}', '.tblw{overflow-x:auto;direction:ltr;text-align:center}', '.ico{display:inline-block;vertical-align:middle}', '@media(max-width:520px){.mc.m3{gap:6px}}', '.pbar{position:relative;height:16px;border:2.5px solid var(--ink);border-radius:10px;background:linear-gradient(90deg,#fde7ef,#e6f6f3);margin:70px 30px 34px;direction:ltr}', '.pbar .pm{position:absolute;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:2px 9px;font-weight:bold;white-space:nowrap;line-height:1.3}', '.pbar .pm:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}', '.pbar .pd{position:absolute;top:-3px;width:16px;height:16px;border-radius:50%;border:2.5px solid var(--ink);transform:translateX(-50%);background:var(--c,var(--mark))}', '.pbar .pe{position:absolute;top:24px;font:bold .74rem Tahoma,sans-serif;color:var(--ink-soft);white-space:nowrap}', '.wheelw{position:relative;width:175px;margin:6px auto}', '.wheelw .ptr{position:absolute;left:50%;top:-6px;margin-left:-11px;width:0;height:0;border:11px solid transparent;border-top:20px solid var(--ink);border-bottom:0;z-index:2}', '.wheelw svg{display:block;width:100%;height:auto}', '.stp{direction:ltr;display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0}.stp .chip{min-width:42px;font-weight:bold}.stp b{min-width:96px;text-align:center}', '.die{display:inline-block;margin:2px}'].join('\n'));
-    css('css-P01w', '.pbar .pm{text-align:center}.wheelw .seg{cursor:pointer}.wheelw .seg:focus{outline:none;stroke:#e08a00;stroke-width:5}');
     /* ---- شکل‌ها ---- */
     function dieFace(n, sz, fill) {
       var P = { 1: [[2, 2]], 2: [[1, 1], [3, 3]], 3: [[1, 1], [2, 2], [3, 3]], 4: [[1, 1], [3, 1], [1, 3], [3, 3]], 5: [[1, 1], [3, 1], [2, 2], [1, 3], [3, 3]], 6: [[1, 1], [3, 1], [1, 2], [3, 2], [1, 3], [3, 3]] }[n], s = '<svg class="ico die" viewBox="0 0 40 40" width="' + sz + '" height="' + sz + '"><rect x="2" y="2" width="36" height="36" rx="7" fill="' + (fill || '#fff') + '" stroke="#14213d" stroke-width="2.5"/>';
@@ -111,8 +107,8 @@ window.LESSONS.P01 = {
         h += wheelBox(sel, n, true);
         h += '<p class="legend">روی هر قسمتِ چرخ بزن تا سبز یا غیرسبز شود.</p>';
         h += K.dm('P=\\dfrac{' + k + '}{' + n + '}' + (k > 0 && g > 1 ? '=' + ps : ''));
-        h += '<div class="opts p7-ops"><button type="button" class="btn" data-clr="1">بازنشانی</button></div>';
-        if (ok) { h += '<div class="fb ok">' + ms.win(k) + '</div><div class="opts p7-pair"><button type="button" class="btn primary" data-nx="1" data-scroll>' + (m < MS.length - 1 ? 'ماموریت بعدی' : 'شروع بازی') + '</button></div>'; }
+        h += '<div class="opts ops-row"><button type="button" class="btn" data-clr="1">بازنشانی</button></div>';
+        if (ok) { h += '<div class="fb ok">' + ms.win(k) + '</div><div class="opts pair-row"><button type="button" class="btn primary" data-nx="1" data-scroll>' + (m < MS.length - 1 ? 'ماموریت بعدی' : 'شروع بازی') + '</button></div>'; }
         else { h += '<p class="legend">' + ms.hint(k) + '</p>'; }
         return h;
       }
@@ -121,14 +117,14 @@ window.LESSONS.P01 = {
         h += wheelBox(rd.sel, rd.n, false);
         h += '<p class="legend">' + fa(rd.k) + ' قسمت سبز و ' + fa(rd.n - rd.k) + ' قسمت غیرسبز، از ' + fa(rd.n) + ' قسمتِ هم‌اندازه</p>';
         if (!res) {
-          h += '<div class="opts p7-ops"><button type="button" class="btn" data-bet="1"' + (busy ? ' disabled' : '') + '>شرط روی سبز</button><button type="button" class="btn" data-bet="0"' + (busy ? ' disabled' : '') + '>شرط روی غیرسبز</button></div>';
+          h += '<div class="opts ops-row"><button type="button" class="btn" data-bet="1"' + (busy ? ' disabled' : '') + '>شرط روی سبز</button><button type="button" class="btn" data-bet="0"' + (busy ? ' disabled' : '') + '>شرط روی غیرسبز</button></div>';
         } else {
           c = res.bet ? rd.k : rd.n - rd.k; w = res.win; pc = c / rd.n;
           msg = pc === 0.5 ? 'هر دو انتخاب شانسِ برابر داشتند؛ نتیجه فقط تصادف بود.'
             : pc > 0.5 ? (w ? 'انتخابِ خوبی بود و نتیجه هم به نفعت شد.' : 'انتخابت درست بود، اما احتمالِ بالا یعنی «محتمل‌تر»، نه «قطعی». این‌بار تصادف به ضرر تو شد.')
               : (w ? 'این‌بار شانس آوردی؛ احتمالِ انتخابت کمتر از نصف بود و در دورهای زیاد بیشتر می‌بازی.' : 'انتخابت شانسِ کمی داشت؛ سمتِ دیگر محتمل‌تر بود.');
           h += '<div class="fb' + (pc > 0.5 ? ' ok' : pc < 0.5 ? ' bad' : '') + '"><b>چرخ روی ' + (res.g ? 'سبز' : 'غیرسبز') + ' ایستاد؛ ' + (w ? 'بردی.' : 'باختی.') + '</b> شانسِ انتخابت ' + M(frU(c, rd.n)) + ' بود. ' + msg + '</div>';
-          h += '<div class="opts p7-pair"><button type="button" class="btn primary" data-next="1" data-scroll>' + (ri < ROUNDS - 1 ? 'دور بعد' : 'نتیجهٔ بازی') + '</button></div>';
+          h += '<div class="opts pair-row"><button type="button" class="btn primary" data-next="1" data-scroll>' + (ri < ROUNDS - 1 ? 'دور بعد' : 'نتیجهٔ بازی') + '</button></div>';
         }
         h += '<p class="legend">امتیاز: ' + fa(wins) + ' برد از ' + fa(ri + (res ? 1 : 0)) + ' دور</p>';
         return h;
@@ -136,7 +132,7 @@ window.LESSONS.P01 = {
       function paintEnd() {
         return '<div class="fb ok"><b>' + fa(wins) + ' بار از ' + fa(ROUNDS) + ' دور بردی.</b> ' + fa(smart) + ' بار روی سمتی شرط بستی که شانسش دست‌کم نصف بود.</div>' +
           '<p>انتخابِ درست، برد را تضمین نکرد و گاهی انتخابِ ضعیف هم برد؛ چون چرخش <b>تصادفی</b> است. اما کسی که همیشه روی سمتِ بزرگ‌تر شرط ببندد، در دورهای زیاد بیشتر می‌برد. احتمال دقیقاً همین را می‌سنجد: نه «چه می‌شود»، بلکه «چقدر محتمل است». این موضوع را در پرتاب‌های زیاد، در بخش ' + fa(4) + ' هم می‌بینی.</p>' +
-          '<div class="opts p7-pair"><button type="button" class="btn primary" data-again="1" data-scroll>دوباره بازی کن</button></div>';
+          '<div class="opts pair-row"><button type="button" class="btn primary" data-again="1" data-scroll>دوباره بازی کن</button></div>';
       }
       function paint() {
         var body = phase === 0 ? paintBuild() : phase === 1 ? paintPlay() : paintEnd(), h, f;
@@ -190,8 +186,8 @@ window.LESSONS.P01 = {
         for (i = 0; i < n; i++) { run += flips[i]; pts.push(x(i + 1).toFixed(1) + ',' + y(run / (i + 1)).toFixed(1)); }
         if (n) { s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#0e8f7e" stroke-width="1.8" stroke-linejoin="round"/><circle cx="' + x(n) + '" cy="' + y(up / n) + '" r="4.5" fill="#ffc233" stroke="#14213d" stroke-width="2"/>'; }
         s += '<text x="' + (W / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12" font-family="Tahoma" fill="#5a6a85">تعداد پرتاب‌ها: ' + fa(n) + '</text></svg>';
-        h = '<div class="opts p7-ops"><button type="button" class="btn" data-c="1">۱ پرتاب</button><button type="button" class="btn" data-c="10">۱۰ پرتاب</button><button type="button" class="btn" data-c="100">۱۰۰ پرتاب</button><button type="button" class="btn" data-clr="1">بازنشانی</button></div>' + s;
-        h += '<div class="nleq vd sm"><i class="a">' + (n ? 'رو: ' + fa(up) : 'رو: ۰') + '</i><i class="m">' + (n ? 'پشت: ' + fa(n - up) : 'پشت: ۰') + '</i></div>';
+        h = '<div class="opts ops-row"><button type="button" class="btn" data-c="1">۱ پرتاب</button><button type="button" class="btn" data-c="10">۱۰ پرتاب</button><button type="button" class="btn" data-c="100">۱۰۰ پرتاب</button><button type="button" class="btn" data-clr="1">بازنشانی</button></div>' + s;
+        h += '<div class="nleq vd"><i class="dpill is-accent">' + (n ? 'رو: ' + fa(up) : 'رو: ۰') + '</i><i class="dpill is-pink">' + (n ? 'پشت: ' + fa(n - up) : 'پشت: ۰') + '</i></div>';
         h += '<p class="legend" style="font-size:.92rem;color:var(--ink)">' + (n ? 'نسبت «رو» تا اینجا: ' + M('\\dfrac{' + up + '}{' + n + '}=' + nf(up / n)) + (last === null ? '' : ' — آخرین پرتاب: ' + (last ? 'رو' : 'پشت')) : 'چند بار سکه بینداز و ببین نسبت «رو» به کجا نزدیک می‌شود.') + '</p>';
         host.innerHTML = rr(h);
       }
@@ -230,7 +226,7 @@ window.LESSONS.P01 = {
       var t = R(0, 2);
       if (t === 0) {
         var A = [{ n: 'عددِ رو شده ۷ باشد', p: 0 }, { n: 'عددِ رو شده کمتر از ۷ باشد', p: 1 }, { n: 'عددِ رو شده بیشتر از ۶ باشد', p: 0 }, { n: 'عددِ رو شده از ۱ تا ۶ باشد', p: 1 }], a = pick(A);
-        return { ask: 'یک تاس سالم پرتاب می‌شود. احتمال اینکه «' + a.n + '» چقدر است؟', fig: '', cq: '', cls: 'm3', opts: [{ h: M('0'), ok: a.p === 0, m: 'این پیشامد در تاس همیشه رخ می‌دهد؛ پس احتمالش ۱ است.' }, { h: M('\\dfrac{1}{6}'), ok: false, m: 'یک حالتِ مطلوب نداریم؛ یا هیچ‌کدام یا همهٔ حالت‌ها مطلوب‌اند.' }, { h: M('1'), ok: a.p === 1, m: 'این پیشامد هیچ‌وقت رخ نمی‌دهد؛ پس احتمالش ۰ است.' }], expl: function () { return '<p>' + (a.p ? 'هر شش وجه تاس این پیشامد را برآورده می‌کنند: ' : 'هیچ‌یک از شش وجه تاس این پیشامد را برآورده نمی‌کنند: ') + M(a.p ? '\\dfrac{6}{6}=1' : '\\dfrac{0}{6}=0') + '.</p>'; } };
+        return { ask: 'یک تاس سالم پرتاب می‌شود. احتمال اینکه «' + a.n + '» چقدر است؟', fig: '', cq: '', cls: 'm3', opts: [{ h: M('0'), ok: a.p === 0, m: 'این پیشامد در تاس همیشه رخ می‌دهد؛ پس احتمالش ۱ است.' }, { h: M('\\dfrac{1}{6}'), ok: false, m: 'یک حالتِ مطلوب نداریم؛ یا هیچ‌کدام یا همهٔ حالت‌ها مطلوب‌اند.' }, { h: M('\\dfrac{1}{2}'), ok: false, m: 'این پیشامد یا همیشه رخ می‌دهد یا هرگز؛ پس احتمالش نمی‌تواند بین ۰ و ۱ باشد.' }, { h: M('1'), ok: a.p === 1, m: 'این پیشامد هیچ‌وقت رخ نمی‌دهد؛ پس احتمالش ۰ است.' }], expl: function () { return '<p>' + (a.p ? 'هر شش وجه تاس این پیشامد را برآورده می‌کنند: ' : 'هیچ‌یک از شش وجه تاس این پیشامد را برآورده نمی‌کنند: ') + M(a.p ? '\\dfrac{6}{6}=1' : '\\dfrac{0}{6}=0') + '.</p>'; } };
       }
       if (t === 1) {
         var n1 = R(1, 4), d1 = R(n1 + 1, 8), n2, d2; do { n2 = R(1, 5); d2 = R(n2 + 1, 9); } while (n1 * d2 === n2 * d1);

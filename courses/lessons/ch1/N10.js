@@ -1,7 +1,7 @@
 /* درس مهارت N10 — مضرب مشترک و مخرج مشترک کسرها (فصل ۱) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.N10 = {
+window.LESSONS.N10 = { css: true,
   needs: ['utils', 'frac', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -10,58 +10,8 @@ window.LESSONS.N10 = {
     var K = Object.create(K0), H = K0.lk(K);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس؛ H = ابزار مشترک (kit)
     var refs = H.refs;  /* ابزارهای مشترک: lessonkit.js */
 
-    /* ---- استایل اختصاصی این درس؛ فقط از رنگ‌ها و قالب‌های موجود پروژه ---- */
-    (function () {
-      if (document.getElementById('css-N10')) { return; }
-      var s = document.createElement('style'); s.id = 'css-N10';
-      s.textContent = [
-        '.sg.sg3{grid-template-columns:repeat(3,1fr)}.sg.sg3>div{text-align:center;padding:8px 4px}.sg.sg3 b .katex{font-size:1.3em}',
-        '.sg.sg3>div>span{display:block;font-size:.84rem;color:var(--ink-soft);line-height:1.6;margin-top:2px}',
-        '.nleq i{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:3px 11px;line-height:1.3;margin:2px;vertical-align:middle}',
-        '.nleq i.n{background:#fff}.nleq.vd{margin:8px 0 12px}.nleq.sm{font-size:1rem}.nleq.sm i{min-height:32px;padding:2px 8px}',
-        '.nleq.wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 2px}',
-        '.nleq .tg{display:inline-block;font:bold .85rem Tahoma,sans-serif;color:var(--ink-soft);margin:0 6px;direction:rtl;vertical-align:middle}',
-        '.nleq .or{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--line);font:bold .8rem Tahoma,sans-serif;direction:rtl;color:var(--ink-soft);vertical-align:middle}',
-        '.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 4px;direction:ltr}',
-        '.chip{min-width:48px;height:48px;min-height:42px;border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);padding:2px 10px;box-shadow:2px 2px 0 var(--ink)}',
-        '.chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}.chip.on{background:var(--mark)}.chip.star{border-color:var(--accent);background:#e6f6f3}.chip.on.star{background:var(--mark)}.chip:disabled{opacity:.5;cursor:default}',
-        '.mc.m1{grid-template-columns:1fr}.mc.m3{grid-template-columns:repeat(3,1fr)}.mc.m2{grid-template-columns:repeat(2,1fr)}',
-        '.cq{direction:ltr;text-align:center;margin:8px 0}.cq .katex{font-size:1.4em}',
-        '.legend{text-align:center;font-size:.84rem;color:var(--ink-soft);margin:2px 0 8px}',
-        '.standard-n6-10 .sgnrow{display:flex;gap:12px;justify-content:center;margin:10px 0;direction:rtl;flex-wrap:wrap}.standard-n6-10 .sgnrow button.btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:132px;min-width:132px;height:54px;min-height:54px;padding:8px 14px;font-family:inherit;font-size:1.04rem;font-weight:700;line-height:1.4;border-radius:12px;box-shadow:2px 2px 0 var(--ink);transform:none}',
-        '.standard-n6-10 .sgnrow button.btn.right{background:#d2f0e9;border-color:var(--accent)}.standard-n6-10 .sgnrow button.btn.wrong{background:#fbd5d5;border-color:#b23a3a}.standard-n6-10 .sgnrow button.btn:disabled{opacity:1}',
-        '.standard-n6-10 .sgnrow button.btn:not(:disabled):active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}',
-        '.trow{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0;direction:ltr}.trow .tm{font:bold 1.1rem Tahoma;flex:none}.trow .tm.oky{color:var(--accent-dark)}.trow .tm.nox{color:#b23a3a}',
-        /* تجزیه */
-        '.ftr{direction:ltr;margin:8px auto;max-width:420px}',
-        '.ftr .stp{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0}',
-        '.ftr .stp .katex{font-size:1.2em}',
-        '.ftr .pr{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff;border:2px solid var(--ink);font-weight:bold;box-shadow:2px 2px 0 var(--ink)}',
-        '.ftr .pr .katex{font-size:1.1em}',
-        '.ftr .rm{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:40px;border-radius:10px;background:var(--accent);color:#fff;border:2px solid var(--ink);font-weight:bold;box-shadow:2px 2px 0 var(--ink)}',
-        '.ftr .ar{font:bold 1.2rem Tahoma;color:var(--ink-soft)}',
-        '.ftr .dbox{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:8px 12px;border:2px dashed #bcc9de;border-radius:14px;background:#fff;margin:0 auto;max-width:340px}',
-        '.ftr .dbox .katex{font-size:1.18em}',
-        '.ftr .stepTag{display:flex;align-items:center;justify-content:center;width:56px;min-height:28px;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;border:2px solid var(--ink);font:bold 1.2rem Tahoma,sans-serif;box-shadow:2px 2px 0 var(--ink);margin:8px auto}',
-        '.ftr .stepTag .katex{font-size:1.02em;color:inherit}',
-        '.n10-fact-actions,.n10-ladder-actions{display:flex;flex-direction:row;direction:rtl;justify-content:center;width:100%;gap:12px}.n10-fact-actions:has(> :nth-child(2)),.n10-ladder-actions:has(> :nth-child(2)){justify-content:space-between}.n10-fact-actions .btn,.n10-ladder-actions .btn{min-width:120px;min-height:36px;font-size:.88rem}',
-        '.n10-ladder-work{text-align:center;margin:8px auto 12px;max-width:420px}.n10-ladder-work .dm{margin:4px auto}',
-        '.pk{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;direction:ltr;margin:8px 0}.pk .chip{min-width:52px;height:52px;font-weight:bold}',
-        /* نردبان تقسیم */
-        '.dv{direction:ltr;margin:8px auto;display:grid;grid-template-columns:48px 1px auto;max-width:260px;justify-content:center;align-items:center}',
-        '.dv .p{grid-column:1;text-align:right;padding:2px 8px 2px 0;font-weight:bold;color:var(--pink)}',
-        '.dv .vl{grid-column:2;background:var(--ink);align-self:stretch}',
-        '.dv .nn{grid-column:3;display:flex;gap:26px;padding:2px 12px;font-weight:bold}',
-        '.dv .nn span{min-width:44px;text-align:center}',
-        '.dv .ln{grid-column:1 / span 3;height:2px;background:var(--ink);margin:2px 0}',
-        '.n10-restart{font-weight:700;box-shadow:2px 2px 0 var(--ink)}.n10-restart:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}',
-        '@media(max-width:520px){.mc.m3{gap:6px}}'
-      ].join('\n');
-      document.head.appendChild(s);
-    })();
-
     /* ================= ابزارهای مشترک ================= */
-    var AL = function (lines) { return K.dm('\\begin{aligned}' + lines.join('\\\\') + '\\end{aligned}'); };
+    var AL = H.AL;
     var CL = ['var(--accent)', 'var(--pink)', '#4c5fd5', '#e08a00', 'var(--mark)'];
     var PR = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29];
     var pf = function (n) { var o = [], p = 2; while (n > 1) { while (n % p === 0) { o.push(p); n /= p; } p++; } return o; };
@@ -69,8 +19,8 @@ window.LESSONS.N10 = {
     var fexp = function (n) { var m = pfm(n), k = Object.keys(m).map(Number).sort(function (a, b) { return a - b; }); return k.map(function (p) { return m[p] > 1 ? p + '^{' + m[p] + '}' : String(p); }).join('\\times'); };
     var fprod = function (n) { return pf(n).join('\\times'); };
     var tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
-    var gv = function (a, b, g) { return tg('ب.م.م', '<i class="n">$(' + a + ',\\,' + b + ')$</i><i class="b">$=$</i><i class="a">$' + g + '$</i>'); };
-    var lv = function (a, b, l) { return tg('ک.م.م', '<i class="n">$[' + a + ',\\,' + b + ']$</i><i class="b">$=$</i><i class="m">$' + l + '$</i>'); };
+    var gv = function (a, b, g) { return tg('ب.م.م', '<i class="dpill">$(' + a + ',\\,' + b + ')$</i><i class="dpill is-mark">$=$</i><i class="dpill is-accent">$' + g + '$</i>'); };
+    var lv = function (a, b, l) { return tg('ک.م.م', '<i class="dpill">$[' + a + ',\\,' + b + ']$</i><i class="dpill is-mark">$=$</i><i class="dpill is-pink">$' + l + '$</i>'); };
     var uniq = function (arr) { var s = {}; return arr.filter(function (x) { var k = String(x.v); if (s[k]) { return false; } s[k] = 1; return true; }); };
     function genPair(r1) {
       var g = [2, 3, 4, 5, 6, 8, 9, 10, 12][R(0, 8)], r, s;
@@ -309,8 +259,8 @@ window.LESSONS.N10 = {
       }
       H.final(host, [function () { return mkq(genS2); }, function () { return mkq(genS3); }, qSimp, function () { return mkq(genS4); }, qWord]);
     };
-    var cards2 = function (cells) { return '<div class="sg">' + cells.map(function (c) { return '<div class="' + c.c + '"><b>' + c.t + '</b><span>' + c.r + '</span>' + (c.e ? K.dm(c.e) : '') + '</div>'; }).join('') + '</div>'; };
-    var primeChips = function () { return '<div class="nleq wrap sm">' + PR.map(function (p) { return '<i class="n">$' + p + '$</i>'; }).join('') + '</div>'; };
+    var cards2 = H.cards2;
+    var primeChips = function () { return '<div class="nleq wrap">' + PR.map(function (p) { return '<i class="dpill">$' + p + '$</i>'; }).join('') + '</div>'; };
 
     return {
       html: function () {

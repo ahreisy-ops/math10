@@ -1,7 +1,7 @@
 /* درس N06 — توان‌های صحیح و قوانین ساده‌ی توان
    تمام تمرین‌ها اعداد تصادفی می‌سازند و پاسخ را با محاسبهٔ دقیق (کسری) می‌سنجند. */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.N06 = {
+window.LESSONS.N06 = { css: true,
   needs: ['utils', 'inputs', 'kit'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
@@ -12,54 +12,12 @@ window.LESSONS.N06 = {
     var pick = H.pick;  /* ابزارهای مشترک: lessonkit.js */
     var T = String.raw, NL = '\\\\', tm = '\\times', dv = '\\div';
 
-    /* ---------- استایل مخصوص این درس (فقط یک بار) ---------- */
-    if (!document.getElementById('n6css')) {
-      var st = document.createElement('style'); st.id = 'n6css';
-      st.textContent = [
-        '.n6-w{font-size:.95em}.n6-w .btn{min-height:34px;min-width:0;padding:2px 14px;font-size:.88rem}.n6-w .ask{font-size:.95rem}.n6-w .opts{gap:6px}',
-        '.n6-w .mc .opt{min-height:44px;font-size:1rem}',
-        '#n6d,#n6e{font-size:1em}.n6-w .end-actions>.btn{min-width:120px;min-height:36px;padding:6px 14px;font-size:.9rem}',
-        '.n6-chip{padding:2px 12px;border:2px solid var(--ink);border-radius:99px;background:#fff;font:inherit;font-size:.95rem;cursor:pointer;direction:ltr}',
-        '.n6-chip.sel{background:var(--mark)}',
-        '#n6a .n6-base-btn{min-width:73px;min-height:39px;display:inline-flex;justify-content:center;align-items:center}',
-        '#n6a .n6-sign-step{width:38px;height:38px;min-width:38px;min-height:38px;padding:0;border-radius:50%;display:inline-flex;justify-content:center;align-items:center;font-size:1.12rem;line-height:1}',
-        '#n6a>:nth-child(3){direction:ltr}',
-        '#n6a .n6-mode-btn{direction:rtl;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px}',
-        '.n6-line{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px 0}',
-        '.n6-in{width:6.5em;min-height:0;padding:4px 8px;font:inherit;font-size:.95rem}.n6-in::placeholder{text-align:center}',
-        '.n6-tk{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:26px;height:26px;line-height:1;margin:2px;border-radius:50%;text-align:center;color:#fff;font-weight:bold;font-size:.78rem}',
-        '.n6-tk.g1{background:blue}.n6-tk.g2{background:green}.n6-tk.cx{background:#c9d1da;text-decoration:line-through;color:#6b7686}',
-        '.n6-bar{border-top:3px solid var(--ink);margin:4px auto;width:60%;min-width:110px;height:0}',
-        '.n6-tks{direction:ltr;text-align:center}',
-        '.n6-count-modes{display:flex;direction:rtl;justify-content:center;gap:9px;flex-wrap:wrap;margin:4px 0 12px}',
-        '.n6-count-modes .n6-count-mode{font:inherit;font-size:.9rem;min-height:40px;min-width:75px;padding:5px 15px;border:2px solid var(--ink);border-radius:13px;background:#fff;box-shadow:2px 2px 0 var(--ink);cursor:pointer}',
-        '.n6-count-modes .n6-count-mode.sel{background:var(--mark)}',
-        '.n6-count-modes .n6-count-mode:focus-visible{outline:2px solid var(--accent);outline-offset:3px}',
-        '#n6b .n6-in{box-sizing:border-box;height:44px;min-height:44px;width:104px;max-width:104px;font-size:1rem;line-height:1.3;padding:8px 10px}',
-        '#n6b .btn[data-ck],#n6b .btn[data-nx]{box-sizing:border-box;min-height:44px;height:44px;font-size:1rem;line-height:1.3;padding:8px 16px}',
-        ':is(#n6c,#n6-static) .n6-pr{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);align-items:center;column-gap:6px;width:min(100%,285px);min-height:44px;padding:5px 12px;margin:3px auto;direction:ltr;border:2px dashed #c8d4e6;border-radius:13px;background:#fff}',
-        ':is(#n6c,#n6-static) .n6-pr .e{min-width:0;text-align:center}:is(#n6c,#n6-static) .n6-pr .eq{min-width:0;text-align:center}:is(#n6c,#n6-static) .n6-pr .v{min-width:0;text-align:center}',
-        ':is(#n6c,#n6-static) .n6-pr .n6-in{box-sizing:border-box;width:94px;max-width:100%;height:44px;min-height:44px;margin:0 auto;padding:6px 7px;font-size:1rem}',
-        ':is(#n6c,#n6-static) .n6-div-step{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);column-gap:6px;align-items:center;width:min(100%,285px);height:27px;padding:0 12px;margin:0 auto;direction:ltr}',
-        ':is(#n6c,#n6-static) .n6-div-step .n6-div-pill{grid-column:3;justify-self:center}',
-        ':is(#n6c,#n6-static) .n6-div-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:52px;height:24px;box-sizing:border-box;padding:2px 9px;border:1.5px solid #c52b47;border-radius:999px;background:#d64564;color:white;font:bold .85rem/1 Tahoma,sans-serif;direction:ltr;unicode-bidi:isolate;white-space:nowrap}',
-        ':is(#n6c,#n6-static) .n6-div-pill .n6-down{font-size:1.05rem;line-height:1}',
-        '#n6c .btn[data-ck],#n6c .btn[data-nx]{box-sizing:border-box;min-height:44px;height:44px;font-size:1rem;line-height:1.3;padding:8px 16px}',
-        '#n6d .mc{grid-template-columns:1fr;justify-items:center;gap:8px}#n6d .mc .opt{width:min(100%,300px);max-width:300px;min-height:44px;padding:5px 10px;text-align:initial}',
-        '#n6d .n6-inspect-option{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}#n6d .n6-sl{flex:0 0 auto;font-size:.82rem;color:#5b6675;margin:0;white-space:nowrap}#n6d .n6-inspect-math{flex:1;min-width:0;text-align:center}',
-                '#n6a{overflow-anchor:none}',
-        '.n6-mk{min-width:1.2em;font-weight:bold}.n6-msg{text-align:center;font-size:1rem;color:#9b2c2c;min-height:1em}',
-        '.n06-division-examples .n06-division-examples-desktop .dm{padding-top: 5px;}'
-      ].join('\n');
-      document.head.appendChild(st);
-    }
-
     var fix = H.fix, rr = H.rr, M = H.M, AL = H.AL;
     var tipBtn = function (key, title, html) { return K.info(key, title, fix(html)); };
     var BL = function (s) { return '{\\color{blue}' + s + '}'; }, CR = function (s) { return '{\\color{crimson}' + s + '}'; }, GR = function (s) { return '{\\color{green}' + s + '}'; };
 
     /* ---------- محاسبهٔ دقیق (نسبت‌های صحیح) ---------- */
-    function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+    var gcd = H.gcd;
     function simp(n, d) { if (d < 0) { n = -n; d = -d; } var g = gcd(n, d) || 1; return { n: n / g, d: d / g }; }
     function inv(r) { return simp(r.d, r.n); }
     function rpow(a, e) { var k = Math.abs(e), r = simp(Math.pow(a.n, k), Math.pow(a.d, k)); return e >= 0 ? r : inv(r); }
@@ -69,16 +27,8 @@ window.LESSONS.N06 = {
     var Z = function (n) { return { n: n, d: 1 }; };
 
     /* ---------- خواندن پاسخ دانش‌آموز: عدد صحیح، کسر a/b یا اعشار ---------- */
-    function norm(s) {
-      return String(s).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; })
-        .replace(/[٫,،]/g, '.').replace(/\s/g, '').replace(/[−–]/g, '-').replace(/÷/g, '/');
-    }
-    function pval(s) {
-      s = norm(s); var m = /^(-?)(\d+)\/(\d+)$/.exec(s);
-      if (m) { var d = parseInt(m[3], 10); return d ? simp((m[1] ? -1 : 1) * parseInt(m[2], 10), d) : null; }
-      m = /^(-?)(\d*)\.?(\d*)$/.exec(s); if (!m || (m[2] === '' && m[3] === '') || m[3].length > 6) { return null; }
-      return simp((m[1] ? -1 : 1) * parseInt((m[2] || '0') + m[3], 10), Math.pow(10, m[3].length));
-    }
+    var norm = H.norm, pval = H.pval;
+    
 
     /* ============ ۱) علامت‌یاب: توان، پرانتز و علامت ============ */
     K.signLab = function (host) {
@@ -86,7 +36,7 @@ window.LESSONS.N06 = {
       function paint() {
         var neg = b < 0, h = '', fac = [], i, ex, val, note;
         h = '<div class="n6-line" style="direction:rtl;flex-wrap:wrap"><span>پایه:</span><span style="display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center;direction:ltr">'; BASES.forEach(function (x) { h += '<button type="button" class="n6-chip n6-base-btn' + (x === b ? ' sel' : '') + '" data-b="' + x + '">' + M(x < 0 ? '(' + x + ')' : x) + '</button>'; });
-        h += '</span></div><div class="n6-line" style="direction:rtl"><span>توان:</span><span style="direction:ltr;display:inline-flex;gap:8px;align-items:center"><button type="button" class="btn n6-sign-step" data-n="-1">−</button><b>' + fa(n) + '</b><button type="button" class="btn n6-sign-step" data-n="1">+</button></span></div>';
+        h += '</span></div><div class="n6-line" style="direction:rtl"><span>توان:</span><span style="direction:ltr;display:inline-flex;gap:8px;align-items:center"><button type="button" class="btn btn-ic round n6-sign-step" data-n="-1">−</button><b>' + fa(n) + '</b><button type="button" class="btn btn-ic round n6-sign-step" data-n="1">+</button></span></div>';
         if (neg) { h += '<div class="n6-line" style="direction:rtl"><button type="button" class="n6-chip n6-mode-btn' + (par ? ' sel' : '') + '" data-p="1"><span>با پرانتز:</span><span dir="ltr">' + M('(' + b + ')^{' + n + '}') + '</span></button><button type="button" class="n6-chip n6-mode-btn' + (!par ? ' sel' : '') + '" data-p="0"><span>بدون پرانتز:</span><span dir="ltr">' + M(b + '^{' + n + '}') + '</span></button></div>'; }
         if (!neg || par) {
           for (i = 0; i < n; i++) { fac.push(bt(Z(b))); }
@@ -241,7 +191,7 @@ window.LESSONS.N06 = {
       return { tex: ok ? good : bad, good: good, why: '<p>برابری درست: ' + M(good) + '</p>' + (ok ? '' : '<p>' + why + '</p>') };
     }
     K.finalN06 = function (host) {
-      var uniq = function (opts) { var seen = {}, out = []; opts.forEach(function (o) { if (!seen[o.h]) { seen[o.h] = 1; out.push(o); } }); return out; };
+      var uniq = H.uniqH;
       var mk = function (tex, mm) { return { h: M(tex), m: mm }; };
       function qValue() {
         var a = pick([Z(-2), Z(-3), Z(2), Z(3), Z(-4), simp(1, 2), simp(2, 3), simp(-1, 2)]), n = R(2, 4), c = rpow(a, n), ex = pt(a, n), neg = function (r) { return simp(-r.n, r.d); };

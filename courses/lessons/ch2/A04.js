@@ -1,6 +1,6 @@
 /* A04 — ضرب عبارت‌های جبری، نمایش تصویری و کارگاه تعاملی */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.A04 = {
+window.LESSONS.A04 = { css: true,
   needs: ['utils', 'algebra2', 'kit'], setup: function (K0) {
     var K = Object.create(K0);
     return {

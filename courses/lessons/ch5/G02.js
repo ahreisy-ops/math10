@@ -8,15 +8,15 @@ window.LESSONS.G02 = {
     var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
     var K = Object.create(K0);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
     var H = K0.lk(K);
-    var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, f2 = H.f2, mkO = H.mkO, fig1 = H.fig1, gslider = H.gradSlider;  /* ابزارهای مشترک: lessonkit.js */
+    var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, f2 = H.f2, mkO = H.mkO, numO = H.numO, fig1 = H.fig1, gslider = H.gradSlider;  /* ابزارهای مشترک: lessonkit.js */
     var T = String.raw;
     var INK = '#14213d', TEAL = '#0e8f7e', PINK = '#d6457a', BLUE = '#4c5fd5', AMB = '#e08a00', YEL = '#ffc233', MINT = '#7fd0c3', RED = '#c62f2f', GREY = '#5a6a85';
     var D2R = Math.PI / 180;
-    var nf = function (v) { var s = String(+(+v).toFixed(2)); return s === '-0' ? '0' : s; };
+    var nf = H.numFmt(2);
     var dg = function (n) { return '<bdi style="direction:ltr;unicode-bidi:isolate">' + fa(n) + '°</bdi>'; };
 
     /* ---------- ابزارهای SVG ---------- */
-    var T3 = K0.tri({ fmin: 12, defaults: { hov: 1 } }), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP, triSVG = T3.triSVG, rotPts = T3.rotPts, triFromAng = T3.triFromAng;  /* ابزارهای مشترک رسم مثلث: js/shared/trikit.js */
+    var T3 = K0.tri({ fmin: 12, defaults: { hov: 1 } }), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP, triSVG = T3.triSVG, rotPts = T3.rotPts, triFromAng = T3.triFromAng;  /* ابزارهای مشترک رسم مثلث: shared/ui/trikit.js */
     function dist(a, b) { return Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1])); }
     /* زاویه: o={deg, rot, l1, l2, lab, W, H, mark(قائمه), fill} — شکل با مختصات ریاضی ساخته و در کادر وسط‌چین می‌شود */
     /* نقاله: o={deg, base:'R'|'L', hi(true: مقیاس درست پررنگ)} — مقیاس بیرونی صفرش سمت راست، مقیاس درونی صفرش سمت چپ */
@@ -40,13 +40,7 @@ window.LESSONS.G02 = {
     /* ---------- گزینه‌ساز مشترک ---------- */
     /* correct/wrongs: {t, m} — t: عبارت TeX (یا HTML وقتی raw=true) */
     /* گزینه‌های عددی: ans عدد درست؛ wrongs: [{v, m}]؛ suf پسوند TeX مثل ^\circ */
-    function numO(ans, wrongs, suf) {
-      suf = suf || ''; var seen = {}, w = [], offs = [2, -2, 3, -3, 1, -1, 5, -5, 10], i = 0, v, k;
-      seen[nf(ans)] = 1;
-      wrongs.forEach(function (x) { k = nf(x.v); if (x.v > 0 && !seen[k]) { seen[k] = 1; w.push(x); } });
-      while (w.length < 3 && i < offs.length) { v = ans + offs[i++]; k = nf(v); if (v > 0 && !seen[k]) { seen[k] = 1; w.push({ v: v, m: 'این عدد درست نیست؛ یک بار دیگر محاسبه کن.' }); } }
-      return mkO({ t: nf(ans) + suf }, w.map(function (x) { return { t: nf(x.v) + suf, m: x.m }; }));
-    }
+    
 
     var NAMES = [['A', 'B', 'C'], ['K', 'L', 'M'], ['P', 'Q', 'R'], ['D', 'E', 'F'], ['X', 'Y', 'Z']];
     var sideNm = function (nm, i) { return nm[i] + nm[(i + 1) % 3]; };
@@ -69,7 +63,7 @@ window.LESSONS.G02 = {
     /* ---------- آزمایشگاه ۲: مثلثِ زنده (مجموع زاویه‌ها) ---------- */
     K.liveTri = function (host) {
       var A = [40, 168], B = [260, 168], C = [112, 60];
-      host.innerHTML = rr('<p class="ask">روی رأس بالایی (C) بزن؛ بعد آن را بکش یا با کلیدهای جهت‌نما حرکت بده:</p><div id="ltf"></div><div class="gval" id="ltv"></div><p class="legend" id="ltl"></p><div class="opts g-ops"><button type="button" class="btn" data-sn="1">قائمه‌اش کن</button><button type="button" class="btn primary" data-nw="1" data-scroll>مثلث دیگر</button></div>');
+      host.innerHTML = rr('<p class="ask">روی رأس بالایی (C) بزن؛ بعد آن را بکش یا با کلیدهای جهت‌نما حرکت بده:</p><div id="ltf"></div><div class="gval" id="ltv"></div><p class="legend" id="ltl"></p><div class="opts ops-row"><button type="button" class="btn" data-sn="1">قائمه‌اش کن</button><button type="button" class="btn primary" data-nw="1" data-scroll>مثلث دیگر</button></div>');
       var box = host.querySelector('#ltf');
       function ang(P, Q, S) { var u = unit(P, Q), w = unit(P, S); return Math.acos(Math.max(-1, Math.min(1, u[0] * w[0] + u[1] * w[1]))) / D2R; }
       function paint() {
@@ -84,7 +78,7 @@ window.LESSONS.G02 = {
         s += '<circle id="ltc" cx="' + C[0] + '" cy="' + C[1] + '" r="20" fill="rgba(255,194,51,.55)" stroke="' + INK + '" stroke-width="2" tabindex="0" role="slider" aria-label="رأس C" style="cursor:grab;touch-action:none"/>';
         box.innerHTML = s + '</svg>';
         if (sel) { box.querySelector('#ltc').focus({ preventScroll: true }); }
-        host.querySelector('#ltv').innerHTML = '<i>A: ' + dg(a) + '</i><i>B: ' + dg(b) + '</i><i>C: ' + dg(c) + '</i><i class="' + (isR ? 'g' : 'y') + '">مجموع: ' + dg(a + b + c) + '</i>';
+        host.querySelector('#ltv').innerHTML = '<i class="dpill">A: ' + dg(a) + '</i><i class="dpill">B: ' + dg(b) + '</i><i class="dpill">C: ' + dg(c) + '</i><i class="dpill' + (isR ? ' is-teal' : ' is-mark') + '">مجموع: ' + dg(a + b + c) + '</i>';
         host.querySelector('#ltl').innerHTML = rr(isR ? 'یکی از زاویه‌ها ' + M('90^\\circ') + ' شد؛ مثلث <b>قائم‌الزاویه</b> است.' : 'هر جا ببری، مجموع سه زاویه ' + M('180^\\circ') + ' می‌ماند.');
       }
       function setC(x, y) {
@@ -134,7 +128,7 @@ window.LESSONS.G02 = {
         if (picked !== null) {
           h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ درست است!' : 'این ضلع وتر نیست.') + '</div><div class="ex"><p>وتر روبه‌روی زاویهٔ قائمه است؛ اینجا قائمه در رأس ' + q.nm[q.r] + ' است، پس وتر ' + M(sideNm(q.nm, hy)) + ' است. دو ضلع دیگر «ضلع قائم» نام دارند.</p></div>';
         }
-        h += '<div class="opts g-ops"><button type="button" class="btn primary" data-nw="1" data-scroll>شکل دیگر</button></div>';
+        h += '<div class="opts ops-row"><button type="button" class="btn primary" data-nw="1" data-scroll>شکل دیگر</button></div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) { var l = e.target.closest('.hitline'), b = e.target.closest('button'); if (l && picked === null) { picked = +l.dataset.s; paint(); } else if (b && b.dataset.nw) { nw(); paint(); } });
@@ -148,7 +142,7 @@ window.LESSONS.G02 = {
       function paint() {
         var a = +ia.value, b = +ib.value, c = 180 - a - b, r = a === 90 || b === 90 || c === 90, ri = c === 90 ? 2 : -1;
         host.querySelector('#tkf').innerHTML = triSVG({ pts: triFromAng(a, b, 100), names: ['A', 'B', 'C'], al: [fa(a) + '°', fa(b) + '°', fa(c) + '°'], right: ri < 0 ? undefined : ri, arcs: ri < 0, fill: r ? '#d2f0e9' : '#eef4ff', W: 300, H: 200 });
-        host.querySelector('#tkv').innerHTML = '<i><small>مجموع A و B</small><span>' + dg(a) + ' + ' + dg(b) + ' = ' + dg(a + b) + '</span></i><i class="' + (r ? 'g' : 'y') + '"><small>زاویهٔ C (۱۸۰ − مجموع)</small><span>' + dg(c) + '</span></i>';
+        host.querySelector('#tkv').innerHTML = '<i class="dpill"><small>مجموع A و B</small><span>' + dg(a) + ' + ' + dg(b) + ' = ' + dg(a + b) + '</span></i><i class="dpill' + (r ? ' is-teal' : ' is-mark') + '"><small>زاویهٔ C (۱۸۰ − مجموع)</small><span>' + dg(c) + '</span></i>';
         host.querySelector('#tkl').innerHTML = rr(r ? 'مجموع دو زاویه ' + M('90^\\circ') + ' است؛ پس زاویهٔ سوم ' + M('90^\\circ') + ' می‌شود و مثلث <b>قائم‌الزاویه</b> است (حتی اگر علامت قائمه نکشیده باشند).' : 'زاویهٔ سوم ' + M('180-' + (a + b) + '=' + c) + ' است؛ ' + M('90^\\circ') + ' نیست، پس قائم‌الزاویه نیست.');
       }
       ia.addEventListener('input', paint); ib.addEventListener('input', paint); paint();

@@ -1,0 +1,65 @@
+{
+ "1": {
+  "input": 16,
+  ".stg": 24,
+  ".ask": 45,
+  ".numin": 10,
+  ".lk-num": 0,
+  "[data-nw]": 7,
+  "[data-go]": 6
+ },
+ "2": {
+  "input": 3,
+  ".stg": 10,
+  ".ask": 13,
+  ".numin": 1,
+  ".lk-num": 0,
+  "[data-nw]": 0,
+  "[data-go]": 0
+ },
+ "3": {
+  "input": 11,
+  ".stg": 6,
+  ".ask": 16,
+  ".numin": 5,
+  ".lk-num": 1,
+  "[data-nw]": 0,
+  "[data-go]": 1
+ },
+ "4": {
+  "input": 9,
+  ".stg": 10,
+  ".ask": 15,
+  ".numin": 6,
+  ".lk-num": 0,
+  "[data-nw]": 0,
+  "[data-go]": 0
+ },
+ "5": {
+  "input": 12,
+  ".stg": 15,
+  ".ask": 34,
+  ".numin": 3,
+  ".lk-num": 0,
+  "[data-nw]": 7,
+  "[data-go]": 3
+ },
+ "6": {
+  "input": 6,
+  ".stg": 4,
+  ".ask": 13,
+  ".numin": 6,
+  ".lk-num": 0,
+  "[data-nw]": 0,
+  "[data-go]": 1
+ },
+ "7": {
+  "input": 2,
+  ".stg": 15,
+  ".ask": 22,
+  ".numin": 0,
+  ".lk-num": 0,
+  "[data-nw]": 3,
+  "[data-go]": 1
+ }
+}

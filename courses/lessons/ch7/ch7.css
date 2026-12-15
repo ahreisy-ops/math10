@@ -1,0 +1,180 @@
+/* ch7.css — استایل مشترکِ درس‌های فصل 7 (فقط وقتی همین فصل باز است لود می‌شود). */
+.lesson .opts:not(.end-actions)>.btn {
+  height: auto;
+  padding: 5px 12px;
+  font-weight: 700
+}
+
+@media(max-width:400px) {
+  .lesson .opts:not(.end-actions)>.btn {
+    min-width: 0;
+      flex: 1 1 auto;
+      padding: 5px 10px
+  }
+}
+
+.p7-act .btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px
+}
+
+.p7-act .chips.p7-fa {
+  direction: rtl
+}
+
+.p7-act .stp .chip {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  align-self: center;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.2rem;
+  line-height: 1
+}
+
+.p7-act input[type=range] {
+  appearance: auto;
+  -webkit-appearance: auto;
+  direction: ltr;
+  accent-color: #078b80;
+  cursor: pointer
+}
+
+.p7-act input[type=range]:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 3px;
+  border-radius: 5px
+}
+
+
+@media (max-width:480px) {
+  .p7-act .chips {
+    gap: 6px
+  }
+}
+
+#p-P01 .tw td {
+  text-align: right;
+}
+
+#p-P01 .tw td,
+#p-P03 .tw td,
+#p-P05 .tw td {
+  border-left: 1px dashed var(--ink);
+}
+
+#p-P01 .tw td:last-child,
+#p-P03 .tw td:last-child,
+#p-P05 .tw td:last-child {
+  border-left: none;
+}
+
+#p-P03 .ftt td.hl {
+  background: var(--amber);
+}
+
+#p-P01 .box.err .figs figure {
+  background: transparent;
+  border-color: var(--amber-d);
+}
+
+.lesson svg[viewBox][style*="max-width:100%"] {
+  max-width: min(420px, 100%) !important;
+}
+
+#p-P03 .box.err .figs {
+  grid-template-columns: repeat(2, minmax(0, 40%));
+  justify-content: center;
+}
+
+@media (max-width: 560px) {
+  #p-P03 .box.err .figs {
+    grid-template-columns: minmax(0, 260px);
+  }
+}
+
+#p-P03 .box.err .figs svg {
+  max-width: 100% !important;
+}
+
+#p-P05 .tw td {
+  background: var(--white);
+}
+
+#p-P05 .tw td.rh {
+  background: var(--teal-bg);
+  font-weight: bold;
+}
+
+#p-P05 .tw td.hl {
+  background: var(--amber);
+}
+
+#p-P05 .tw th.hl {
+  background: var(--mark);
+  color: var(--ink);
+}
+
+#p-P05 .tw td.pk {
+  cursor: pointer;
+}
+
+#p-P05 .tw td.pk:hover {
+  background: #ffe08a;
+}
+
+#p-P05 .tw td.row {
+  background: #fff6d6;
+}
+
+#p-P05 .tw td.ok {
+  background: var(--teal-line);
+  box-shadow: inset 0 0 0 3px #078b80;
+  font-weight: bold;
+}
+
+#p-P05 .tw td.bad {
+  background: var(--bad-line);
+  box-shadow: inset 0 0 0 3px var(--bad);
+  font-weight: bold;
+}
+
+#p-P05 .tw td.hint {
+  background: #ffe8a3;
+}
+
+#p-P05 .tw td.hv {
+  background: #fff6d6;
+}
+
+#p-P05 .tw th.hv {
+  background: var(--mark);
+  color: var(--ink);
+}
+
+/* ── قاعده‌های مشترکِ درس‌ها (از <id>.css منتقل شد؛ مستقل از ترتیب باز شدن درس‌ها) ── */
+.sg.sg3{grid-template-columns:repeat(3,1fr)}
+.sg.sg3>div{padding:8px 4px}
+.sg.sg3 b .katex{font-size:1.3em}
+.nleq.vd{margin:8px 0 12px}
+.sgnrow{justify-content:center;}
+.sgnrow .btn{font-size:1.1rem;font-weight:bold}
+.trow .tm.oky{color:var(--accent-dark)}
+.trow .tm.nox{color:#b23a3a}
+:where(#p-P01,#p-P02,#p-P03,#p-P04) .ft{border-collapse:separate;border-spacing:0;margin:8px auto;direction:rtl;font-size:.92rem;max-width:100%}
+.ft th{border:2px solid var(--ink);padding:4px 10px;text-align:center;min-width:42px;background:#e6f6f3;font-weight:bold;color:var(--ink)}
+.ft td{border:2px solid var(--ink);padding:4px 10px;text-align:center;background:#fff;min-width:42px}
+.ft td.hl{background:var(--amber)}
+.ft th.hl{background:var(--mark)}
+.ft tr:first-child th:first-child{border-top-right-radius:10px}
+.ft tr:first-child th:last-child{border-top-left-radius:10px}
+.ft tr:last-child td:first-child{border-bottom-right-radius:10px}
+.ft tr:last-child th:first-child{border-bottom-right-radius:10px}
+.ft tr:last-child td:last-child{border-bottom-left-radius:10px}
+:where(#p-P01,#p-P02,#p-P03,#p-P04) .tblw{overflow-x:auto;direction:ltr;text-align:center}
+.ico{display:inline-block;vertical-align:middle}
+:where(#p-P01,#p-P04) .stp{direction:ltr;display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0}
+:where(#p-P01,#p-P04) .stp .chip{font-weight:bold}
+:where(#p-P01,#p-P04) .stp b{text-align:center;min-width:110px}

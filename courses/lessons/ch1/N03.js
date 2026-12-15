@@ -1,7 +1,7 @@
 /* درس N03 — تبدیل کسر، اعشار و درصد
    تمام تمرین‌ها اعداد تصادفی می‌سازند و پاسخ را با محاسبهٔ دقیق (کسری) می‌سنجند؛ هیچ پاسخی ثابت نیست. */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.N03 = {
+window.LESSONS.N03 = { css: true,
   needs: ['utils', 'inputs', 'kit', 'binsort'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
@@ -10,46 +10,6 @@ window.LESSONS.N03 = {
     var _i = K0._i, fb = _i.fb;
     var K = Object.create(K0), H = K0.lk(K);
     var T = String.raw, NL = '\\\\', dv = '\\div', tm = '\\times';
-
-    /* ---------- استایل مخصوص این درس (فقط یک بار) ---------- */
-    if (!document.getElementById('n3css')) {
-      var st = document.createElement('style'); st.id = 'n3css';
-      st.textContent = [
-        '.wf{direction:rtl;text-align:center;margin:12px 0;font-size:1.15em;line-height:2.2}',
-        '.wf .hf{display:inline-block;vertical-align:middle;text-align:center;margin:0 8px;line-height:1.6}',
-        '.wf .hf>span{display:block;padding:0 8px}.wf .hf>span:first-child{border-bottom:2px solid currentColor}',
-        '.n3-w .ask{font-size:.95rem}.n3-w .opts{gap:6px}.n3-w .tlf .fb,.n3-w .tlf .ex{font-size:1rem}',
-        '.n3-w .mc .opt, #n3e .plf, #n3b .plf, #n3c .pmf, #n3c .pmo{min-height:44px;font-size:1rem}',
-        '#n3b .plf:empty{display:none}',
-        '#n3c .pmo:empty{display:none}',
-        '#n3e .plf:empty{display:none}',
-        '.n3-chip{display:inline-block;padding:1px 10px;border:2px solid;border-radius:99px;font-size:.85rem;font-weight:bold;white-space:nowrap}',
-        '.n3-given{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0}.n3-val .katex{font-size:1.5em}',
-        '.n3-in{width:8.5em;min-height:0;padding:4px 8px;font:inherit;font-size:1rem}.n3-in::placeholder{text-align:center}',
-        '.n3-mk{min-width:1.4em;font-weight:bold}.n3-msg{text-align:center;font-size:.9rem;color:#9b2c2c}',
-        '.n3-pv{display:flex;justify-content:center;align-items:flex-start;gap:7px;margin:8px 0;direction:rtl}',
-        '.n3-pv>div{text-align:center;min-width:2.8em}.n3-pv b{display:block;font-size:1.3em;line-height:1.3}',
-        '.n3-pv i{display:block;font-style:normal;font-size:.75rem;color:#5b6675}.n3-pv .dot{min-width:.8em}',
-        '.scw{text-align:center;margin:10px auto}.scan{display:inline-grid;direction:ltr;gap:6px;align-items:center;justify-items:center;padding:4px 2px}.scan .ph{font:.72rem/1.3 Tahoma,sans-serif;color:var(--ink-soft);padding:2px 4px;border-radius:6px;text-align:center}.scan .rl i{display:inline-block;outline:1.75px solid var(--ink);border-radius:8px;padding:0 8px;line-height:1.55;color:#fff;font-weight:bold;white-space:nowrap;background:var(--accent,#0d8f87);font-style:normal}.scan .t{width:44px;height:48px;border-radius:10px;border:2px solid var(--line,#c5d0db);background:#f3f6fa;display:grid;place-items:center;font:bold 1.4rem Tahoma,sans-serif;color:var(--ink)}.scan .pt{width:10px;height:48px;display:grid;align-items:end;justify-items:center;font:bold 1.6rem/.9 Tahoma,sans-serif;color:var(--ink)}.n3-scan{margin:0 auto}',
-        '.n3-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px) minmax(0,150px) minmax(0,1fr);justify-content:center;align-items:center;column-gap:14px;margin:8px 0 2px;width:100%;max-width:100%;direction:ltr;box-sizing:border-box}.n3-langmeta{grid-column:3;grid-row-end:1;display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:8px;width:100%;max-width:150px;font-size:.92rem;white-space:nowrap}.n3-langlabel{line-height:1.2}.n3-language-icon{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;position:relative}.n3-language-icon.fr{display:block;width:28px;height:28px;border-radius:50%;border:2.5px solid var(--ink);box-sizing:border-box;background:conic-gradient(#0f8f7e 0 50%,#f6c9dc 0);overflow:hidden}.n3-language-icon.fr::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2.5px;margin-left:-1.25px;background:var(--ink)}.n3-fr-num,.n3-fr-den,.n3-fr-bar{display:none}.n3-language-icon.dec{width:26px;height:26px}.n3-dec-outer{position:absolute;width:20px;height:20px;border:2.5px solid var(--ink);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);box-sizing:border-box}.n3-dec-inner{position:absolute;width:7px;height:7px;background:var(--ink);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}.n3-language-icon.pct{font:700 1rem/1 Tahoma,sans-serif;color:var(--ink);border:2px solid var(--ink);border-radius:50%;width:26px;height:26px;box-sizing:border-box}.n3-inbox,.n3-row .n3-in{grid-column:2;grid-row-end:1;width:100%;max-width:150px;height:40px;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;display:grid;place-items:center;padding:0 8px;font:inherit;font-size:1rem;text-align:center;direction:ltr;background:#fff}.n3-inbox.n3-given-box{background:#eef3f7;border-color:#b8c4ce;pointer-events:none}.n3-row .n3-in{display:block;line-height:38px}.n3-row .n3-mk{grid-column:3;grid-row-end:1;justify-self:end;width:24px;margin-right:-32px;text-align:center;font-weight:bold}.n3-msg{max-width:380px;margin:0 auto 4px;text-align:center;font-size:.88rem;color:#9b2c2c}.n3-row>.numgrp.numgrp{grid-column:2;width:100%;max-width:none}.n3-row .n3-in{padding-left:4px;padding-right:4px}.n3-row .n3-in::placeholder{font-size:.9rem}@media (max-width:340px){.n3-row .n3-in::placeholder,.n3-pm-entry .n3-in::placeholder{font-size:.78rem}}@media (max-width:520px){.n3-row{grid-template-columns:minmax(0,1fr) minmax(100px,140px) minmax(88px,130px) minmax(0,1fr);column-gap:8px;padding:0 6px}.n3-inbox,.n3-row .n3-in{max-width:140px}.n3-langmeta{max-width:130px}.n3-row .n3-mk{margin-right:0}}',
-        '.n3-bins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;direction:rtl}',
-        '.n3-bin{border:2px dashed var(--line);border-radius:12px;padding:6px;min-height:96px;text-align:center;cursor:pointer;background:#fafcfe}',
-        '.n3-bin:hover{border-color:var(--accent)}.n3-bin>b{display:block;font-size:.9rem;margin-bottom:4px}',
-        '.n3-it{font-size:.85rem;direction:ltr;margin:2px 0}',
-        '.n3-cards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}',
-        '.n3-card .katex{font-size:1.2em}.n3-card{padding:4px 14px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer;font:inherit}',
-        '.n3-card.sel{background:var(--mark);box-shadow:3px 3px 0 var(--ink)}',
-        '.n3-pm-controls .btn.primary{min-width:120px;min-height:36px;font-size:.88rem;padding:5px 14px}',
-        '.n3-card{touch-action:none;cursor:grab}.n3-card:active{cursor:grabbing}.n3-bin.over{border-color:var(--accent);background:#e6f6f3}',
-        '.n3-dv{display:inline-grid;grid-template-columns:auto auto;direction:ltr;font-size:1.3em;margin:6px 0}',
-        '.n3-dv span{padding:2px 12px;text-align:center}.n3-dv .a,.n3-dv .s,.n3-dv .r{border-right:2px solid var(--ink)}',
-        '.n3-longdiv{display:inline-grid;grid-template-columns:auto auto;direction:ltr;align-items:start;margin:4px auto 0;font-size:1.25em}.n3-longdiv .lhs{display:grid;grid-template-rows:auto auto auto;justify-items:center;min-width:78px}.n3-longdiv .top,.n3-longdiv .sub,.n3-longdiv .rem{padding:2px 10px;min-width:72px;text-align:center}.n3-longdiv .sub{border-bottom:2px solid var(--ink)}.n3-longdiv .rhs{display:grid;grid-template-rows:auto auto;min-width:44px}.n3-longdiv .divisor{display:grid;place-items:center;min-height:30px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:0 10px}.n3-longdiv .quot{display:grid;place-items:center;min-height:30px;border-left:2px solid var(--ink);padding:0 10px}.n3-longdiv .katex{font-size:1em}',
-        '.n3-place-den .btn{border:2px solid #162947;border-radius:11px;box-shadow:3px 4px 0 #162947;background:#fff;font-weight:700;min-width:63px}.n3-place-den .btn:active{box-shadow:1px 1px 0 #162947;transform:translate(2px,3px)}.n3-place-answer{display:flex!important;grid-template-columns:none!important;justify-content:center!important;align-items:center;gap:4px!important;max-width:none!important;direction:rtl}.n3-place-answer .n3-in{grid-column:auto;margin:0}.n3-pm-controls{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px auto;width:min(100%,290px)}.n3-pm-entry{display:flex;direction:ltr;align-items:center;gap:8px;width:100%}.n3-pm-entry{align-items:stretch}.n3-pm-entry .numgrp{flex:1 1 auto;min-width:0;width:auto}.n3-pm-entry .n3-in{flex:1 1 auto;width:auto;min-width:0;height:44px;box-sizing:border-box}.n3-pm-controls>[data-go]{width:100%}.n3-pm-rnd{display:grid;place-items:center;color:#fff!important;background:#19a7a0!important;min-width:44px;height:auto;min-height:44px;padding:0;border-radius:9px;font-size:1rem;line-height:1}.n3-pm-rnd svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}',
-        '.n3-actions-44{display:flex;direction:rtl;justify-content:center;gap:8px;flex-wrap:nowrap}.n3-actions-44 .btn{font-size:.9rem}',
-        '.n3-dv .b{border-bottom:2px solid var(--ink)}.tipg{cursor:pointer}.tipg:hover rect{fill:#f3f6fa}.trifig.n3-compact,.n3-tiplist{display:none!important}.n3-tipbtn{min-height:44px;border:2px solid;border-radius:12px;background:#fff;font:inherit;font-weight:700;font-size:.85rem;padding:4px 4px;white-space:nowrap}.n3-tipbtn .n3-i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:.78rem;font-style:italic}@media(max-width:560px){.trifig.n3-wide{display:none!important}.trifig.n3-compact{display:block!important}.n3-tiplist{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}.n3-tipbtn{padding:4px 2px;font-size:.82rem}}'
-      ].join('\n');
-      document.head.appendChild(st);
-    }
 
     var fix = H.fix, rr = H.rr, M = H.M, AL = H.AL;
     /* ضرب/تقسیم صورت و مخرج: عدد با رنگ قرمز، جداگانه در صورت و مخرج (مثل درس قبل) */
@@ -60,7 +20,7 @@ window.LESSONS.N03 = {
     var tipBtn = function (key, title, html) { return K.info(key, title, fix(html)); };
 
     /* ---------- محاسبهٔ دقیق ---------- */
-    function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+    var gcd = H.gcd;
     function simp(n, d) { var g = gcd(n, d) || 1; return { n: n / g, d: d / g }; }
     function eq(a, b) { return a.n * b.d === b.n * a.d; }
     /* بسط اعشاری n/d با تشخیص دوره: {ip, pre, rep, term} */
@@ -408,7 +368,7 @@ window.LESSONS.N03 = {
 
     /* ============ آزمون پایانی (۵ سؤال تصادفی) ============ */
     K.finalN03 = function (host) {
-      var uniq = function (opts) { var seen = {}, out = []; opts.forEach(function (o) { if (!seen[o.h]) { seen[o.h] = 1; out.push(o); } }); return out; };
+      var uniq = H.uniqH;
       var mk = function (tex, mm) { return { h: M(tex), m: mm }; };
       function qFracToDec() {
         var v = pickVal(false), n = v.n, d = v.d, D = decTex(n, d), rev = simp(d, n), wrong4Tex, wrong4Msg;

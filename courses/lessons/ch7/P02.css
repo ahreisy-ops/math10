@@ -1,0 +1,23 @@
+/* P02.css — استایل اختصاصی درس P02 (هنگام باز شدن همین درس لود می‌شود). */
+
+:where(#p-P02) .oc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl;margin:8px 0}
+:where(#p-P02) .oc .o{min-width:58px;font-weight:bold;text-align:center;cursor:default;direction:rtl;font-size:.95rem}
+:where(#p-P02) .oc button.o{cursor:pointer;font:inherit;font-weight:bold;color:var(--ink)}
+:where(#p-P02) .oc .o.on{background:var(--mark)}
+:where(#p-P02) .oc .o.hit{background:#bfe8e0}
+:where(#p-P02) .oc .o.ok{background:#d2f0e9;outline-color:var(--accent)}
+:where(#p-P02) .oc .o.bad{background:#fbd5d5;outline-color:#b23a3a}
+:where(#p-P02) .oc.num .o{min-width:48px;font-size:1.2rem}
+:where(#p-P02) .set{direction:ltr;text-align:center;font-weight:bold;font-size:1.05rem;margin:6px 0;line-height:1.9}
+:where(#p-P02) .dg6{direction:ltr;display:grid;grid-template-columns:28px repeat(6,1fr);gap:3px;max-width:340px;margin:8px auto}
+:where(#p-P02) .dg6 span{display:grid;place-items:center;min-height:34px;border:1.5px solid var(--line);border-radius:7px;background:#fff;font-size:.78rem}
+:where(#p-P02) .dg6 span.h{background:#f3f6fa;font-weight:bold;border-color:transparent}
+:where(#p-P02) .dg6 span.hit{background:#7fd0c3;border-color:var(--accent);font-weight:bold}
+:where(#p-P02) .appear{animation:p02-apr .35s both}
+@keyframes p02-apr{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+:where(#p-P02) .ltr{direction:ltr;display:inline-block}
+:where(#p-P02) .setx span{unicode-bidi:isolate;white-space:nowrap}
+:where(#p-P02) .oc.num{direction:ltr}
+:where(#p-P02) .sx{display:inline-flex;flex-wrap:wrap;direction:ltr;font-size:.88rem;gap:2px 4px;align-items:center;justify-content:center;max-width:100%}
+:where(#p-P02) .sx .it{direction:rtl;white-space:nowrap}
+:where(#p-P02) .sx .cm{margin:0 -2px}

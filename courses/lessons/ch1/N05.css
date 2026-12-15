@@ -1,0 +1,11 @@
+/* N05.css — استایل اختصاصی درس N05 (هنگام باز شدن همین درس لود می‌شود). */
+
+
+:where(#p-N05) .lv .arc{top:92px;height:32px;border-radius:999px 999px 0 0}
+:where(#p-N05) .lv.lo .arc{top:50px}
+
+:where(#p-N05) #lr #lc{position:relative;z-index:5}
+:where(#p-N05) #lr .lz{position:relative;z-index:1}
+:where(#p-N05) #lr .lv .hit{z-index:0}
+:where(#p-N05) #sr .ex>.dm{min-height:44px}
+

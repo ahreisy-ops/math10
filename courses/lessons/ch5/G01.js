@@ -8,17 +8,17 @@ window.LESSONS.G01 = {
     var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
     var K = Object.create(K0);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
     var H = K0.lk(K);
-    var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, f2 = H.f2, mkO = H.mkO, fig1 = H.fig1, fan = H.fan, gslider = H.gradSlider;  /* ابزارهای مشترک: lessonkit.js */
+    var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, f2 = H.f2, mkO = H.mkO, numO = H.numO, fig1 = H.fig1, fan = H.fan, gslider = H.gradSlider;  /* ابزارهای مشترک: lessonkit.js */
     var T = String.raw;
     var INK = '#14213d', TEAL = '#0e8f7e', PINK = '#d6457a', BLUE = '#4c5fd5', AMB = '#e08a00', YEL = '#ffc233', MINT = '#7fd0c3', RED = '#c62f2f', GREY = '#5a6a85';
     var D2R = Math.PI / 180;
-    var nf = function (v) { var s = String(+(+v).toFixed(2)); return s === '-0' ? '0' : s; };
+    var nf = H.numFmt(2);
     var dg = function (n) { return '<bdi style="direction:ltr;unicode-bidi:isolate">' + fa(n) + '°</bdi>'; };
-    var cards3 = function (cells) { return '<div class="sg sg3">' + cells.map(function (c) { return '<div class="' + c.c + '"><b>' + c.h + '</b><span>' + c.t + '</span></div>'; }).join('') + '</div>'; };
+    var cards3 = H.cards3;
     var figs2 = function (a, ca, b, cb) { return '<div class="figs"><figure>' + a + '<figcaption>' + ca + '</figcaption></figure><figure>' + b + '<figcaption>' + cb + '</figcaption></figure></div>'; };
 
     /* ---------- ابزارهای SVG ---------- */
-    var T3 = K0.tri({ fmin: 12 }), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP;  /* ابزارهای مشترک رسم مثلث: js/shared/trikit.js */
+    var T3 = K0.tri({ fmin: 12 }), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP;  /* ابزارهای مشترک رسم مثلث: shared/ui/trikit.js */
     /* زاویه: o={deg, rot, l1, l2, lab, W, H, mark(قائمه), fill} — شکل با مختصات ریاضی ساخته و در کادر وسط‌چین می‌شود */
     function angSVG(o) {
       var W = o.W || 300, H = o.H || 170, rot = o.rot || 0, l1 = o.l1 || 110, l2 = o.l2 || 110, a2 = rot + o.deg, d1 = [Math.cos(rot * D2R), Math.sin(rot * D2R)], d2 = [Math.cos(a2 * D2R), Math.sin(a2 * D2R)];
@@ -72,13 +72,7 @@ window.LESSONS.G01 = {
     /* ---------- گزینه‌ساز مشترک ---------- */
     /* correct/wrongs: {t, m} — t: عبارت TeX (یا HTML وقتی raw=true) */
     /* گزینه‌های عددی: ans عدد درست؛ wrongs: [{v, m}]؛ suf پسوند TeX مثل ^\circ */
-    function numO(ans, wrongs, suf) {
-      suf = suf || ''; var seen = {}, w = [], offs = [2, -2, 3, -3, 1, -1, 5, -5, 10], i = 0, v, k;
-      seen[nf(ans)] = 1;
-      wrongs.forEach(function (x) { k = nf(x.v); if (x.v > 0 && !seen[k]) { seen[k] = 1; w.push(x); } });
-      while (w.length < 3 && i < offs.length) { v = ans + offs[i++]; k = nf(v); if (v > 0 && !seen[k]) { seen[k] = 1; w.push({ v: v, m: 'این عدد درست نیست؛ یک بار دیگر محاسبه کن.' }); } }
-      return mkO({ t: nf(ans) + suf }, w.map(function (x) { return { t: nf(x.v) + suf, m: x.m }; }));
-    }
+    
 
     /* ---------- آزمایشگاه ۱: زاویه‌ساز ---------- */
     var TYN = ['تند', 'قائمه', 'باز', 'مستقیم'];
@@ -90,7 +84,7 @@ window.LESSONS.G01 = {
       function paint() {
         var d = +inp.value, t = tyOf(d);
         host.querySelector('#amf').innerHTML = angSVG({ deg: d, rot: 90 - d / 2, l1: 120, l2: 120, lab: fa(d) + '°', fill: t === 1 ? '#d2f0e9' : '#fde7ef' });
-        host.querySelector('#amt').innerHTML = TYN.map(function (n, i) { return '<i class="' + (i === t ? 'y' : '') + '">' + n + '</i>'; }).join('');
+        host.querySelector('#amt').innerHTML = TYN.map(function (n, i) { return '<i class="dpill' + (i === t ? ' is-mark' : '') + '">' + n + '</i>'; }).join('');
         host.querySelector('#aml').innerHTML = 'زاویهٔ <b>' + dg(d) + '</b> «' + TYN[t] + '» است: ' + TYI[t] + '.';
       }
       inp.addEventListener('input', paint); paint();
@@ -106,7 +100,7 @@ window.LESSONS.G01 = {
         if (ang > 0) { s += arcP([cx, cy], mt, tip, 26, PINK, 'rgba(214,69,122,.18)'); }
         s += sln([cx, cy], mt, BLUE, 3.5) + sln([cx, cy], tip, RED, 5) + '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="' + INK + '"/>';
         host.querySelector('#ckf').innerHTML = s + '</svg>';
-        host.querySelector('#ckt').innerHTML = ang === 0 ? '<i>هر دو عقربه روی هم‌اند؛ زاویه صفر</i>' : '<i class="' + (ang === 90 ? 'g' : 'y') + '">زاویه: ' + dg(ang) + '</i><i>' + TYN[tyOf(ang)] + '</i>';
+        host.querySelector('#ckt').innerHTML = ang === 0 ? '<i class="dpill">هر دو عقربه روی هم‌اند؛ زاویه صفر</i>' : '<i class="dpill' + (ang === 90 ? ' is-teal' : ' is-mark') + '">زاویه: ' + dg(ang) + '</i><i class="dpill">' + TYN[tyOf(ang)] + '</i>';
       }
       inp.addEventListener('input', paint); paint();
     };
@@ -119,7 +113,7 @@ window.LESSONS.G01 = {
       function paint() {
         var d = +inp.value, w = 180 - d;
         host.querySelector('#plf').innerHTML = protSVG({ deg: d, base: base, hi: true, zero: true });
-        host.querySelector('#plt').innerHTML = '<i class="g">مقیاس درست: ' + dg(d) + '</i><i class="p">مقیاس دیگر: ' + dg(w) + '</i>';
+        host.querySelector('#plt').innerHTML = '<i class="dpill is-teal">مقیاس درست: ' + dg(d) + '</i><i class="dpill is-rose">مقیاس دیگر: ' + dg(w) + '</i>';
         host.querySelector('#pll').innerHTML = base === 'R' ? 'ضلع پایه روی صفرِ <b>سمت راست</b> است؛ پس عددها را از <b>مقیاس بیرونی</b> می‌خوانیم.' : 'ضلع پایه روی صفرِ <b>سمت چپ</b> است؛ پس عددها را از <b>مقیاس درونی</b> می‌خوانیم.';
       }
       host.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) { return; } base = b.dataset.b; chips(); paint(); });
@@ -143,7 +137,7 @@ window.LESSONS.G01 = {
         var h = '<p class="ask">دو زاویهٔ الف و ب را مقایسه کن:</p>';
         h += '<div class="figs one"><figure>' + (over ? ovr() : sepAll()) + '<figcaption>' + (over ? 'الف (صورتی) روی ب (آبی)' : 'زاویهٔ الف (راست) و زاویهٔ ب (چپ)') + '</figcaption></figure></div>';
         h += '<p class="legend" style="min-height:3.4rem">' + (over ? 'یک ضلع را روی هم گذاشتیم؛ ضلع دوم هر کدام که بازتر باشد، زاویه‌اش بزرگ‌تر است: <b>زاویهٔ ' + (a > b ? 'الف' : 'ب') + '</b>.' : 'اول با چشم حدس بزن کدام بازتر است، بعد «روی هم بگذار» را بزن.') + '</p>';
-        h += '<div class="opts g-ops"><button type="button" class="btn" data-t="1">' + (over ? 'جدا کن' : 'روی هم بگذار') + '</button><button type="button" class="btn primary" data-nw="1" data-scroll>زاویه‌های دیگر</button></div>';
+        h += '<div class="opts ops-row"><button type="button" class="btn" data-t="1">' + (over ? 'جدا کن' : 'روی هم بگذار') + '</button><button type="button" class="btn primary" data-nw="1" data-scroll>زاویه‌های دیگر</button></div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) { return; } if (x.dataset.t) { over = !over; paint(); } else if (x.dataset.nw) { nw(); paint(); } });

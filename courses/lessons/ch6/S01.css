@@ -1,0 +1,74 @@
+/* S01.css — استایل اختصاصی درس S01 (هنگام باز شدن همین درس لود می‌شود). */
+:where(#p-S01) .s1-guest span{
+  transition: background .15s ease, border-color .15s ease
+}
+
+:where(#p-S01) .s1-time{
+  height: 8px;
+  margin: 14px 0 4px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--white)
+}
+
+:where(#p-S01) .s1-time i{
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: right center;
+  animation: s01-s1t linear forwards
+}
+
+@keyframes s01-s1t {
+  0% {
+    transform: scaleX(1);
+    background: var(--accent)
+  }
+
+  83% {
+    background: var(--accent)
+  }
+
+  84% {
+    background: var(--bad)
+  }
+
+  100% {
+    transform: scaleX(0);
+    background: var(--bad)
+  }
+}
+
+:where(#p-S01) .s1-stats{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 10px 0
+}
+
+:where(#p-S01) .s1-stats>span{
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-weight: 700;
+  background: var(--white)
+}
+
+:where(#p-S01) .s1-chips{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin: 8px 0
+}
+
+:where(#p-S01) .s1-chips>span{
+  border: 2px solid var(--bad);
+  background: var(--bad-bg);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: .88rem;
+  font-weight: 700
+}

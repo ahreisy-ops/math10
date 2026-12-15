@@ -1,0 +1,290 @@
+/* course.css — چیدمان صفحهٔ درسنامه (هیرو، فهرست مهارت‌ها، «+»، نوار بالا). فقط course.html این فایل را می‌گیرد. */
+:root {
+  --pink: #d6457a;
+    --amber: #fff1bd;
+    --amber-d: #b8860b
+}
+
+.page.wide {
+  max-width: 960px
+}
+
+.hero {
+  padding: 14px 4px 10px
+}
+
+.hero .titlebar {
+  margin: 8px 0 2px
+}
+
+.hero h1 {
+  margin: 0;
+    font-size: 2.1rem;
+    }
+
+.pill {
+  display: inline-block;
+    border: 2px solid var(--ink);
+    background: var(--mark);
+    border-radius: 999px;
+    padding: 0 14px;
+    font-weight: bold;
+    font-size: .9rem
+}
+
+.card.start-actions {
+  margin: 6px 0 22px
+}
+
+.skills-heading {
+  display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 4px 16px;
+}
+
+.listhead {
+  margin: 0;
+    font-size: 1.25rem;
+    min-width: 0;
+}
+
+.listhead small {
+  display: block;
+    margin-top: 3px;
+    font-weight: normal;
+    font-size: .88rem;
+    color: var(--ink-soft)
+}
+
+.skills-toggle-all {
+  display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 8px 13px;
+    border: 2px solid var(--ink);
+    border-radius: 9px;
+    background: var(--ink);
+    color: var(--white);
+    font: inherit;
+    font-size: .94rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink);
+    transition: background .18s, box-shadow .18s, transform .18s;
+}
+
+.skills-toggle-all:hover {
+  background: var(--mark);
+    box-shadow: 2px 2px 0 var(--ink);
+    transform: translate(-1px, -1px);
+}
+
+.skills-toggle-all:focus-visible {
+  outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.toggle-all-icon {
+  display: block;
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 430px) {
+  .skills-heading {
+          gap: 8px;
+  }
+  .listhead {
+    font-size: 1rem;
+          line-height: 1.45;
+  }
+  .listhead small {
+          font-size: .72rem;
+          line-height: 1.4;
+  }
+  .skills-toggle-all {
+    gap: 5px;
+          min-height: 40px;
+          padding: 6px 8px;
+          font-size: .78rem;
+          white-space: nowrap;
+          border-radius: 8px;
+  }
+  .skills-toggle-all:hover {
+    box-shadow: 2px 2px 0 var(--ink);
+          transform: none;
+  }
+  .toggle-all-icon {
+    width: 18px;
+          height: 18px;
+          flex-basis: 18px;
+  }
+}
+
+@media (max-width: 350px) {
+  .skills-heading {
+    gap: 5px;
+          margin-right: 2px;
+          margin-left: 2px;
+  }
+  .listhead {
+    font-size: .94rem;
+  }
+  .skills-toggle-all {
+    gap: 4px;
+          min-height: 38px;
+          padding: 5px 6px;
+          font-size: .73rem;
+  }
+  .toggle-all-icon {
+    width: 17px;
+          height: 17px;
+          flex-basis: 17px;
+  }
+}
+
+.skills {
+  display: flex;
+    flex-direction: column;
+    gap: 14px
+}
+
+.skill {
+  background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: box-shadow .2s, transform .2s
+}
+
+.skill:not(.open):hover {
+  transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--ink)
+}
+
+.skhead {
+  display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px
+}
+
+.skplus {
+  flex: none;
+    width: 46px;
+    height: 46px;
+    border: 2.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--white);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background .2s, transform .3s
+}
+
+.skplus span {
+  font: bold 1.9rem/1 Tahoma, sans-serif;
+    transition: transform .3s;
+    margin-top: -3px
+}
+
+.skplus:hover {
+  background: var(--accent-dark)
+}
+
+.skill.open .skplus {
+  background: var(--mark);
+    color: var(--ink)
+}
+
+.skill.open .skplus span {
+  transform: rotate(45deg)
+}
+
+.sktext {
+  flex: 1;
+    min-width: 0;
+    position: relative;
+    padding-right: 40px
+}
+
+.sknum {
+  position: absolute;
+    right: 0;
+    top: 3px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--grid);
+    border: 2px solid var(--ink);
+    text-align: center;
+    font-size: .9rem;
+    line-height: 26px;
+    font-weight: bold
+}
+
+.sktext h2 {
+  margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.7
+}
+
+.sktext p {
+  margin: 0;
+    font-size: .88rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    text-align: justify
+}
+
+@media(max-width:520px) {
+  .hero h1 {
+    font-size: 1.6rem
+  }
+  .skhead {
+    padding: 12px
+  }
+}
+
+.prereqs {
+  display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-top: 8px;
+    font-size: .85rem
+}
+
+.prereqs span {
+  opacity: .7
+}
+
+.prereqs a {
+  padding: 2px 10px;
+    border-radius: 99px;
+    background: rgba(0, 0, 0, .06);
+    color: inherit;
+    text-decoration: none
+}
+
+.prereqs a:hover {
+  background: rgba(0, 0, 0, .12)
+}
+
+
+.prereqs a.ext {
+  border: 0;
+  background: rgba(0, 0, 0, .06);
+  }

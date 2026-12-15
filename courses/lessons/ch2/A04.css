@@ -1,0 +1,13 @@
+/* A04.css — استایل اختصاصی درس A04 (هنگام باز شدن همین درس لود می‌شود). */
+:where(#p-A04) .a04-figure svg{
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+}
+
+:where(#p-A04) .a04-figure figcaption{
+  font-size: .89rem;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}

@@ -1,7 +1,7 @@
 /* درس S01 — عضویت، زیرمجموعه و برابری مجموعه‌ها
    تمام تمرین‌ها اعداد تصادفی می‌سازند و پاسخ را با محاسبهٔ دقیق می‌سنجند. */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.S01 = {
+window.LESSONS.S01 = { css: true,
   needs: ['utils', 'inputs', 'kit'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
@@ -31,7 +31,7 @@ window.LESSONS.S01 = {
       }
       function endBtns(first) { return '<div class="opts end-actions"><button type="button" class="btn primary" data-' + first[0] + '="1" data-scroll>' + first[1] + '</button><button type="button" class="btn primary" data-' + first[2] + '="1" data-scroll>' + first[3] + '</button></div>'; }
       function paint() {
-        var h, g, st = picked, mk = {}, cl = st ? (st.ok ? ' ok' : ' bad') : '', dots = '<div class="stg">' + q.map(function (x, k) { return '<span class="' + (res[k] === undefined ? (k === i ? 'cu' : '') : res[k] ? 'dn' : 'wr') + '"></span>'; }).join('') + '</div>';
+        var h, g, st = picked, mk = {}, cl = st ? (st.ok ? ' ok' : ' bad') : '', dots = K.strip(q.map(function (x, k) { return res[k] === undefined ? (k === i ? 'cu' : '') : res[k] ? 'dn' : 'wr'; }), { dots: true });
         if (i >= q.length) {
           var s = res.filter(Boolean).length;
           host.innerHTML = rr(dots + K.dm('A=' + setTex(A)) + window.CourseKit.res(s, q.length) + endBtns(['fast', 'دروازه‌بان سریع', 'nx', 'سؤال‌های جدید'])); return;
@@ -158,7 +158,7 @@ window.LESSONS.S01 = {
 
     /* ============ آزمونک پایانی (۵ سؤال تصادفی) ============ */
     K.finalS01 = function (host) {
-      var uniq = function (opts) { var seen = {}, out = []; opts.forEach(function (o) { if (!seen[o.h]) { seen[o.h] = 1; out.push(o); } }); return out; };
+      var uniq = H.uniqH;
       var o = function (tex, ok, m) { return { h: M(tex), ok: ok, m: m }; };
       var asA = function (A) { return M('A=' + setTex(A)); };
       function qMember() {

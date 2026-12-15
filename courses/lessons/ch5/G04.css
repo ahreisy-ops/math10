@@ -1,0 +1,7 @@
+/* G04.css — استایل اختصاصی درس G04 (هنگام باز شدن همین درس لود می‌شود). */
+:where(#p-G04) .pcard{display:flex;flex-direction:column;align-items:center;width:100%}
+:where(#p-G04) .pcard b,:where(#p-G04) .pfig b{display:block;width:100%;text-align:right;font-size:.85rem;line-height:1.5}
+:where(#p-G04) .pfig figure{padding:8px 6px}
+:where(#p-G04) .pfig figure.ref{border-style:dashed;background:#f7f9fc}
+:where(#p-G04) .g5-scope .g-act .pcard svg.gsv,:where(#p-G04) .g5-scope .g-act .pfig svg.gsv{max-width:210px;margin:2px auto 0}
+:where(#p-G04) .g-act .mc .opt{height:auto}

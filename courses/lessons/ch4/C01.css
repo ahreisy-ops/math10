@@ -1,0 +1,13 @@
+/* C01.css — استایل اختصاصی درس C01 (هنگام باز شدن همین درس لود می‌شود). */
+:where(#p-C01) .cd-sgrow{
+  display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 8px 0
+}
+
+:where(#p-C01) .cd-sgrow>span:not(.cd-tg){
+  min-width: 2.5em;
+    text-align: center
+}

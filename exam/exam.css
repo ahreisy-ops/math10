@@ -1,0 +1,266 @@
+/* exam.css — ظاهر مخصوص صفحهٔ آزمون (فقط exam.html این فایل را می‌گیرد). */
+
+.rules {
+  margin: 0 0 18px;
+  padding-right: 1.3em;
+}
+
+.rules li {
+  margin-bottom: 6px;
+}
+
+/* ---------- نوار پیشرفت (شبیه محور اعداد) ---------- */
+
+.topbar {
+  margin-bottom: 14px;
+}
+
+.track {
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(100% / 11 - 2px), var(--line) calc(100% / 11 - 2px) calc(100% / 11)),
+    var(--white);
+  overflow: hidden;
+}
+
+.ptext {
+  margin-top: 4px;
+  font-size: .88rem;
+  color: var(--ink-soft);
+}
+
+.qhead {
+  margin-bottom: 8px;
+}
+
+.qnum {
+  display: inline-block;
+  font-weight: bold;
+  font-size: .92rem;
+  padding: 0 12px;
+  background: var(--mark);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
+.qtext {
+  font-size: 1.12rem;
+  line-height: 2.1;
+}
+
+.bullet {
+  flex: none;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: bold;
+  background: var(--white);
+}
+
+.otxt {
+  flex: 1;
+}
+
+/* پاسخ عددی */
+
+.numwrap {
+  margin-top: 14px;
+}
+
+/* مرتب‌سازی */
+
+.ordlabel {
+  margin: 14px 0 6px;
+  font-size: .92rem;
+  color: var(--ink-soft);
+}
+
+.linkbtn {
+  font: inherit;
+  margin-top: 12px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--accent-dark);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* تطبیق */
+
+.matchbox {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.mrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+}
+
+.mleft {
+  min-width: 64px;
+  text-align: center;
+  font-size: 1.15rem;
+}
+
+.msel {
+  font: inherit;
+  flex: 1;
+  min-height: 44px;
+  padding: 4px 10px;
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+}
+
+/* محور اعداد */
+
+.nline {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.nline .tick {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.nline .tick.major {
+  stroke-width: 2.5;
+}
+
+.nline .tlabel {
+  font-size: 15px;
+  fill: var(--ink);
+  font-family: Tahoma, sans-serif;
+}
+
+.nline .plabel {
+  font-size: 15px;
+  font-weight: bold;
+  fill: var(--ink);
+  font-family: Tahoma, sans-serif;
+}
+
+/* نمی‌دانم */
+
+.unsure {
+  font: inherit;
+  display: block;
+  margin: 20px 0 0;
+  min-height: 44px;
+  padding: 6px 18px;
+  color: var(--ink-soft);
+  background: var(--white);
+  border: 2px dashed var(--ink-soft);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.unsure:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.separator {
+  margin-bottom: 0;
+  padding-bottom: 14px;
+  border-bottom: 2px dashed var(--line)
+}
+
+/* ---------- صفحهٔ نتیجه ---------- */
+
+.savebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.saveact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .mrow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .mleft {
+    text-align: right;
+  }
+}
+
+/* ---------- برچسب زیرمبحث بالای شمارهٔ سؤال ---------- */
+
+.qhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.qtopic {
+  font-size: .86rem;
+  color: var(--ink-soft);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 0 10px;
+  background: var(--surface);
+}
+
+.qtext .mathline,
+.qtext .figrow {
+  text-align: center;
+}
+
+/* ---------- نوار ذخیره: متن بالا و سه دکمه وسط‌چین زیر آن ---------- */
+
+.savebar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.savebar .savetext {
+  flex: none;
+}
+
+.saveact {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- انیمیشن تغییر رنگ ملایم برای آیکون i در صفحه نتیجه---------- */
+
+.tipicon {
+  animation: icon-glow 2.5s infinite cubic-bezier(1, 0, 0, 1);
+}

@@ -1,0 +1,24 @@
+/* E04.css — استایل اختصاصی درس E04 (هنگام باز شدن همین درس لود می‌شود). */
+:where(#p-E04) .e3x .e4-ros> :nth-child(7){
+  --d: 0s;
+}
+
+:where(#p-E04) .e3x .e4-ros> :nth-child(11){
+  --d: 1.6s;
+}
+
+:where(#p-E04) .e3x .e4-ros> :nth-child(15){
+  --d: 3.2s;
+}
+
+:where(#p-E04) .e3x .e4-ros:not(.live)>.e4-ros-c,
+:where(#p-E04) .e3x .e4-ros:not(.live)>.e4-ros-c::before{
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(#p-E04) .e3x .e4-ros>.e4-ros-c,
+    :where(#p-E04) .e3x .e4-ros>.e4-ros-c::before{
+    animation: none;
+  }
+}

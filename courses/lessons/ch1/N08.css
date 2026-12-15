@@ -1,0 +1,34 @@
+/* N08.css — استایل اختصاصی درس N08 (هنگام باز شدن همین درس لود می‌شود). */
+
+
+:where(#p-N08) .lv .arc{top:104px;height:24px;border-radius:16px 16px 0 0}
+:where(#p-N08) .lv.lo .arc{top:60px}
+
+:where(#p-N08) .n8-foldbtns .btn{box-shadow:2px 2px 0 var(--ink)}
+:where(#p-N08) .n8-foldbtns .btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+
+:where(#p-N08) .fold{position:relative;height:156px;direction:ltr;margin:8px 34px 0;perspective:900px}
+:where(#p-N08) .fold .layer{position:absolute;top:0;bottom:0;width:50%}
+:where(#p-N08) .fold .fr{left:50%}
+:where(#p-N08) .fold .fl{left:0;transform-origin:100% 50%;background:linear-gradient(90deg,rgba(214,69,122,.04),rgba(214,69,122,.14));border-radius:8px 0 0 8px}
+:where(#p-N08) .fold .fb{left:50%;transform-origin:0 50%;background:linear-gradient(270deg,rgba(214,69,122,.04),rgba(214,69,122,.14));border-radius:0 8px 8px 0}
+:where(#p-N08) .fold .ax{position:absolute;left:0;right:0;top:104px;border-top:2.5px solid var(--ink)}
+:where(#p-N08) .fold .fb .ax{border-color:var(--pink)}
+:where(#p-N08) .fold .tk{position:absolute;top:97px;height:14px;border-left:2px solid var(--ink)}
+:where(#p-N08) .fold .fb .tk{border-color:var(--pink)}
+:where(#p-N08) .fold .tk.z{top:93px;height:22px;border-left-width:3px}
+:where(#p-N08) .fold .tn{position:absolute;top:116px;transform:translateX(-50%);font:bold .8rem Tahoma,sans-serif;white-space:nowrap}
+:where(#p-N08) .fold .fb .tn{color:var(--pink)}
+:where(#p-N08) .fold .dot{position:absolute;top:95px;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);transform:translateX(-50%);background:var(--c,var(--accent));box-shadow:0 2px 0 rgba(20,33,61,.3)}
+:where(#p-N08) .fold .tip{position:absolute;bottom:60px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:3px 10px;line-height:1.25;white-space:nowrap;font-weight:bold;z-index:2}
+:where(#p-N08) .fold .tip:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
+:where(#p-N08) .fold .side{position:absolute;top:2px;font:bold .74rem Tahoma,sans-serif;color:var(--ink-soft)}
+:where(#p-N08) .pn{display:inline-block;direction:ltr}
+
+:where(#p-N08) .fold .ghost{position:absolute;left:0;width:50%;top:0;bottom:0;border:2px dashed var(--line);border-radius:8px 0 0 8px}
+
+:where(#p-N08) .n8-steps-options{display:grid!important;grid-template-columns:minmax(180px,300px)!important;justify-content:center;gap:8px}
+
+:where(#p-N08) .lv .hover-dot{position:absolute;top:131px;width:22px;height:22px;border:2px dashed var(--ink);border-radius:50%;transform:translate(-50%,-2px);pointer-events:none;z-index:5;background:rgba(20,33,61,.08)}
+:where(#p-N08) .lv .hover-tip{position:absolute;top:89px;transform:translateX(-50%);background:var(--ink);border-radius:9px;color:white;padding:3px 8px;white-space:nowrap;pointer-events:none;z-index:6;font-size:.82rem}
+:where(#p-N08) .lv .hover-tip:after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}

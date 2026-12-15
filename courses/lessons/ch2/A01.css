@@ -1,0 +1,6 @@
+/* A01.css — استایل اختصاصی درس A01 (هنگام باز شدن همین درس لود می‌شود). */
+:where(#p-A01) .a01-interaction label{
+  font-weight: bold;
+  display: block;
+  margin: 10px 0 7px;
+}

@@ -1,96 +1,22 @@
 /* درس مهارت N05 — نمایش و خواندن عدد روی محور (فصل ۱) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.N05 = {
+window.LESSONS.N05 = { css: true,
   needs: ['utils', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
-    var K = Object.create(K0), H = K0.lk(K);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
+    var K = Object.create(K0), H = K0.lk(K);
+    var AX = H.axisKit({ look: 'a', arcLabel: function (t) { return '<i>' + arcMathLabel(t) + '</i>'; } }), ax = AX.ax, axisHTML = AX.axisHTML, lab = H.axLab, CL = H.CL;   /* محور اعداد: lessonkit.js */   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
     var refs = H.refs;  /* ابزارهای مشترک: lessonkit.js */
 
-    /* ---- استایل اختصاصی این درس؛ فقط از رنگ‌ها و قالب‌های موجود پروژه ---- */
-    (function () {
-      if (document.getElementById('css-N05')) { return; }
-      var s = document.createElement('style'); s.id = 'css-N05';
-      s.textContent = [
-        '.sg.sg3{grid-template-columns:repeat(3,1fr)}',
-        '.sg.sg3>div{text-align:center;padding:8px 4px}',
-        '.sg.sg3 b .katex{font-size:1.5em}',
-        '.sg.sg3>div>span{display:block;font-size:.84rem;color:var(--ink-soft);line-height:1.6;margin-top:2px}',
-        '.nleq i{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:3px 12px;line-height:1.3;margin:0 2px;vertical-align:middle}',
-        '.nleq i.n{background:#fff}.nleq.vd{margin:8px 0 12px}',
-        /* محور افقی */
-        '.lv{position:relative;height:178px;direction:ltr;margin:6px 34px 0}',
-        '.lv.lo{height:132px;margin-top:6px}',
-        '.lv.lo .ax{top:94px}.lv.lo .tk{top:87px}.lv.lo .tk.mn{top:90px}.lv.lo .tk.z{top:83px}.lv.lo .tn{top:100px;line-height:1}.lv.lo .dot{top:85px}.lv.lo .hit{top:50px;height:80px}',
-        '.lv.lo .stem{bottom:41px}',
-        '.lv .ax{position:absolute;left:-16px;right:-16px;top:140px;border-top:2.5px solid var(--ink)}',
-        '.lv .ax:before,.lv .ax:after{content:"";position:absolute;top:-7px;border:6px solid transparent}',
-        '.lv .ax:after{right:-2px;border-left:9px solid var(--ink);border-right:0}',
-        '.lv .ax:before{left:-2px;border-right:9px solid var(--ink);border-left:0}',
-        '.lv .tk{position:absolute;top:133px;height:14px;border-left:2px solid var(--ink)}',
-        '.lv .tk.mn{top:136px;height:8px;border-color:#aab4c4}',
-        '.lv .tk.z{top:129px;height:22px;border-left-width:3px}',
-        '.lv .tn{position:absolute;top:146px;transform:translateX(-50%);font:bold .84rem Tahoma,sans-serif;white-space:nowrap;line-height:1}',
-        '.lv .hit{position:absolute;top:50px;height:110px;cursor:pointer;border-radius:8px}',
-        '.lv .hit:hover{background:transparent}', ,
-        '.lv .hit.ok{background:rgba(14,143,126,.18)}.lv .hit.no{background:rgba(214,69,122,.18)}',
-        '.lv .dot{position:absolute;top:131px;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);transform:translateX(-50%);background:var(--c,var(--accent));box-shadow:0 2px 0 rgba(20,33,61,.3);pointer-events:none}',
-        '.lv .dot.gh{background:#fff;border-style:dashed;box-shadow:none;width:12px;height:12px;margin-top:3px}',
-        '.lv .stem{position:absolute;bottom:47px;width:0;margin-left:-1px;border-left:2px solid var(--ink);pointer-events:none}',
-        '.lv .tip{position:absolute;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:3px 10px;line-height:1.25;white-space:nowrap;z-index:2;pointer-events:none;font-weight:bold}',
-        '.lv .tip:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}',
-        '.lv .arc{position:absolute;top:92px;height:32px;border:2px solid var(--pink);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}',
-        '.lv.lo .arc{top:50px}',
-        '.lv .arc i{position:absolute;left:50%;top:-26px;transform:translateX(-50%);font:bold .76rem Tahoma,sans-serif;font-style:normal;color:var(--pink);white-space:nowrap;background:#fff;padding:0 4px}',
-        '.lv .arc.g{border-color:var(--accent)}.lv .arc.g i{color:var(--accent-dark)}',
-        /* محور عمودی */
-        '.lvv{position:relative;height:250px;width:190px;margin:8px auto;direction:ltr}',
-        '.lvv .ax{position:absolute;left:92px;top:-4px;bottom:-4px;border-left:2.5px solid var(--ink)}',
-        '.lvv .ax:before{content:"";position:absolute;left:-7px;top:-4px;border:6px solid transparent;border-bottom:9px solid var(--ink);border-top:0}',
-        '.lvv .tk{position:absolute;left:84px;width:16px;border-top:2px solid var(--ink)}',
-        '.lvv .tk.mn{left:87px;width:10px;border-color:#aab4c4}',
-        '.lvv .tn{position:absolute;left:0;width:76px;text-align:right;transform:translateY(-50%);font:bold .84rem Tahoma,sans-serif}',
-        '.lvv .dot{position:absolute;left:92px;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);transform:translate(-50%,-50%);background:var(--c,var(--mark));box-shadow:0 2px 0 rgba(20,33,61,.3)}',
-        '.lvv .tip{position:absolute;left:112px;transform:translateY(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:2px 10px;font-weight:bold;white-space:nowrap}',
-        '.lvv .tip:before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right-color:var(--ink);border-left:0}',
-        '.lvv .hit{position:absolute;left:30px;width:150px;cursor:pointer;border-radius:8px}',
-        '.lvv .hit:hover{background:transparent}',
-        '.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 4px;direction:ltr}',
-        '#lr #lc{position:relative;z-index:5}',
-        '#lr .lz{position:relative;z-index:1}',
-        '#lr .lv .hit{z-index:0}',
-        '#sr .ex>.dm{min-height:44px}',
-        '.chip{min-width:56px;min-height:42px;border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);padding:2px 10px;box-shadow:2px 2px 0 var(--ink)}',
-        '.chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}',
-        '.chip.on{background:var(--mark)}.chip.bad{background:#fbd5d5;border-color:#b23a3a}.chip:disabled{opacity:.6;cursor:default}',
-        '.rng{display:flex;align-items:center;gap:10px;direction:ltr;margin:6px 8px;font-size:.85rem;color:var(--ink-soft)}',
-        '.rng input{flex:1;accent-color:var(--accent);height:30px}',
-        '.mc.m1{grid-template-columns:1fr}.mc.m3{grid-template-columns:repeat(3,1fr)}.mc.m2{grid-template-columns:repeat(2,1fr)}',
-        '.cq{direction:ltr;text-align:center;margin:8px 0}.cq .katex{font-size:1.4em}',
-        '.legend{text-align:center;font-size:.84rem;color:var(--ink-soft);margin:2px 0 8px}',
-        '.dgs{display:flex;gap:6px;justify-content:center;align-items:flex-end;direction:ltr;margin:8px 0}',
-        '.dgs .t{width:44px;height:50px;border-radius:10px;border:2px solid var(--line);background:#f3f6fa;display:grid;place-items:center;font:bold 1.4rem Tahoma,sans-serif;color:#b9c2d0}',
-        '.dgs .t.on{background:var(--amber);border-color:var(--amber-d);color:var(--ink)}.dgs .t.dn{background:#e6f6f3;border-color:var(--accent);color:var(--accent-dark)}',
-        '.dgs .p{font:bold 1.6rem/1 Tahoma;padding-bottom:6px}',
-        '.dgs small{display:block;text-align:center;font:.7rem Tahoma;color:var(--ink-soft);margin-bottom:2px}',
-        '@media(max-width:520px){.lv{margin:6px 30px 0}.mc.m3{gap:6px}.dgs .t{width:38px;height:44px}}',
-        '.opts:has([data-p="1"]):has([data-nx="1"]){display:flex;justify-content:space-between;direction:rtl;gap:12px;width:100%}',
-        '.opts:has([data-p="1"]):has([data-nx="1"]) .btn{min-height:36px}'
-      ].join('\n');
-      document.head.appendChild(s);
-    })();
-
     /* ================= ابزارهای مشترک ================= */
-    var gcd = function (a, b) { a = abs(a); b = abs(b); while (b) { var t = a % b; a = b; b = t; } return a; };
-    var nf = function (v) { var s = String(+(+v).toFixed(6)); return s === '-0' ? '0' : s; };            // رشتهٔ اعشاری تمیز
-    var lab = function (v) { var s = nf(abs(v)); return (v < -1e-9 ? '\u2212' : '') + fa(s); };         // برچسب فارسی (محور)
+    var gcd = H.gcd;
+    var nf = H.numFmt(6);            // رشتهٔ اعشاری تمیز
     var tx = function (v) { return nf(v); };                                                              // برای KaTeX (علامت - ASCII)
     var frT = function (n, d) { var g = gcd(n, d); n /= g; d /= g; return d === 1 ? String(n) : (n < 0 ? '-' : '') + '\\dfrac{' + abs(n) + '}{' + d + '}'; };
-    var AL = function (lines) { return K.dm('\\begin{aligned}' + lines.join('\\\\') + '\\end{aligned}'); };
-    var verdict = function (parts) { return '<div class="nleq vd">' + parts.map(function (p) { return '<i class="' + p[0] + '">$' + p[1] + '$</i>'; }).join('') + '</div>'; };
-    var CL = ['var(--accent)', 'var(--pink)', '#4c5fd5', '#e08a00', 'var(--mark)'];
+    var AL = H.AL;
+    var verdict = H.verdict;
 
     /* برچسب گام روی قوس: تبدیل ارقام فارسی و کسر یک‌چهارم به فرمول KaTeX */
     function arcMathLabel(t) {
@@ -101,28 +27,9 @@ window.LESSONS.N05 = {
     }
     /* ---- محور افقی HTML ---- */
     /* o: {min,max,ticks:[{v,t,mn,z}], hits:[{v,c}] , hw, arcs:[{a,b,t,g}], cls}؛ marks: [{v,c,h,lv,gh}] */
-    function axisHTML(o, marks) {
-      var sp = o.max - o.min, pc = function (v) { return (v - o.min) / sp * 100; }, h = '<div class="lv ' + (o.cls || '') + '"><i class="ax"></i>';
-      (o.arcs || []).forEach(function (a) { h += '<span class="arc' + (a.g ? ' g' : '') + '" style="left:' + pc(a.a) + '%;width:' + (pc(a.b) - pc(a.a)) + '%">' + (a.t ? '<i>' + arcMathLabel(a.t) + '</i>' : '') + '</span>'; });
-      (o.ticks || []).forEach(function (t) { h += '<i class="tk' + (t.mn ? ' mn' : '') + (t.z ? ' z' : '') + '" style="left:' + pc(t.v) + '%"></i>' + (t.t ? '<span class="tn" dir="ltr" style="left:' + pc(t.v) + '%">' + t.t + '</span>' : ''); });
-      (o.hits || []).forEach(function (x, i) { h += '<b class="hit' + (x.k ? ' ' + x.k : '') + '" data-i="' + i + '" data-v="' + x.v + '" data-label="' + lab(x.v) + '" style="left:' + (pc(x.v) - 50 * o.hw / sp) + '%;width:' + (100 * o.hw / sp) + '%"></b>'; });
-      (marks || []).forEach(function (m) {
-        var hs = m.lv ? 66 : 10, low = (o.cls || '').indexOf('lo') >= 0;
-        if (m.lv && m.h) { h += '<i class="stem" style="left:' + pc(m.v) + '%;height:' + (hs + 14) + 'px"></i>'; }
-        h += '<i class="dot' + (m.gh ? ' gh' : '') + '" style="left:' + pc(m.v) + '%;--c:' + m.c + '"></i>';
-        if (m.h) { h += '<span class="tip" style="left:' + pc(m.v) + '%;bottom:' + (60 + hs - (low ? 4 : 0)) + 'px">' + m.h + '</span>'; }
-      });
-      return h + '</div>';
-    }
+    
     /* محور ساده با گام مشخص: o={lo,step,n,lab:[اندیس‌های دارای برچسب]|'all',pts:[{i,c,h,lv}],arcs:[{a,b,t}] (به اندیس),cap,cls,f} */
-    function ax(o) {
-      var ticks = [], marks = [], arcs = [], i, v, all = o.lab === 'all', st = o.step;
-      for (i = 0; i <= o.n; i++) { v = o.lo + i * st; ticks.push({ v: v, mn: !(all || (o.lab || []).indexOf(i) > -1 || abs(v) < 1e-9), z: abs(v) < 1e-9, t: (all || (o.lab || []).indexOf(i) > -1 || abs(v) < 1e-9) ? (o.f ? o.f(v) : lab(v)) : '' }); }
-      var hasArc = (o.arcs || []).length > 0 && (o.pts || []).length > 0;
-      (o.pts || []).forEach(function (p) { marks.push({ v: o.lo + p.i * st, c: p.c || CL[4], h: p.h, lv: hasArc && p.lv === undefined ? 1 : p.lv, gh: p.gh }); });
-      (o.arcs || []).forEach(function (a) { arcs.push({ a: o.lo + a.a * st, b: o.lo + a.b * st, t: a.t, g: a.g }); });
-      return '<div class="nl">' + axisHTML({ min: o.lo - .5 * st, max: o.lo + (o.n + .5) * st, ticks: ticks, arcs: arcs, cls: o.cls !== undefined ? o.cls : (hasArc || (o.pts && o.pts.some(function (p) { return p.lv; })) ? '' : 'lo') }, marks) + (o.cap ? '<p class="legend">' + o.cap + '</p>' : '') + '</div>';
-    }
+    
     /* محور عمودی (بالا = مثبت): o={lo,step,n,lab,pt:{i,h}} */
     function vax(o) {
       var h = '<div class="lvv"><i class="ax"></i>', H = 250, pad = 14, yy = function (i) { return pad + (1 - i / o.n) * (H - 2 * pad); }, i, v, all = o.lab === 'all';
@@ -231,11 +138,11 @@ window.LESSONS.N05 = {
         var n = S.length, s = S[i], q, h, opts, sc;
         if (i === n) {
           sc = S.filter(good).length;
-          host.innerHTML = rr(K.res(sc, n) + '<div class="opts end-actions"><button type="button" class="btn" data-pv="1" data-scroll>مرور سؤال‌ها</button><button type="button" class="btn primary" data-r="1" data-scroll>سؤال‌های جدید</button></div>');
+          host.innerHTML = rr(K.endActions(sc, n));
           return;
         }
         q = s.q;
-        h = '<div class="stg">' + ST.map(function (nm, k) { var st = k === s.si ? 'cu' : stageState(k); return '<span class="' + st + '">' + (st === 'dn' ? '✓ ' : '') + nm + '</span>'; }).join('') + '</div>';
+        h = K.strip(ST.map(function (nm, k) { return k === s.si ? 'cu' : stageState(k); }), { names: ST }) + '';
         h += '<p class="stage-progress-meta">مرحلهٔ ' + fa(s.si + 1) + ' — سؤال ' + fa(s.k + 1) + ' از ' + fa(per) + '</p><div class="cq">' + M('\\text{} ' + q.tex).replace('\\text{} ', '') + '</div>';
         h += '<p class="ask">' + (s.phase === 'parts' ? 'هر واحد را به چند قسمتِ مساوی تقسیم کنیم تا این عدد روی یکی از خط‌ها بیفتد؟' : s.done ? 'جای درست عدد روی محور:' : 'حالا روی جای درست عدد بزن.') + '</p>';
         h += axisFor(s);
@@ -245,7 +152,7 @@ window.LESSONS.N05 = {
         }
         if (s.msg) { h += '<div class="fb ' + (s.done ? 'ok' : 'bad') + '">' + s.msg + '</div>'; }
         if (s.done) { h += '<div class="ex"><p>مخرج ' + M(String(q.den)) + ' یعنی هر واحد را به ' + fa(q.den) + ' قسمت مساوی تقسیم کنیم؛ سپس ' + fa(abs(q.num)) + ' گام از صفر به ' + (q.v > 0 ? 'راست' : 'چپ') + ' می‌رویم:</p>' + K.dm(q.dc ? tx(q.v) + '=' + (q.v < 0 ? '-' : '') + tx(abs(q.v) * 10) + '\\times0.1' : q.tex + '=' + (q.num < 0 ? '-' : '') + abs(q.num) + '\\times\\dfrac{1}{' + q.den + '}') + '</div>'; }
-        h += '<div class="opts"><button type="button" class="btn" data-p="1"' + (i ? '' : ' disabled') + ' data-scroll>سؤال قبلی</button><button type="button" class="btn primary" data-nx="1"' + (s.done ? '' : ' disabled') + ' data-scroll>' + (i === n - 1 ? 'مشاهدهٔ نتیجه' : 'سؤال بعدی') + '</button></div>';
+        h += K.nav({ first: !i, off: !s.done, last: i === n - 1 });
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {
@@ -353,7 +260,7 @@ window.LESSONS.N05 = {
     K.scaleFinal = function (host) {
       H.final(host, [function () { return qRead(0, false, 'step'); }, function () { return qRead(1, false, 'val'); }, qLetters, qPick, function () { return qRead(3, true, 'val'); }]);
     };
-    var cards3 = function (cells) { return '<div class="sg sg3">' + cells.map(function (c) { return '<div class="' + c.c + '"><b>' + c.h + '</b><span>' + c.t + '</span></div>'; }).join('') + '</div>'; };
+    var cards3 = H.cards3;
     var arcsRange = function (a, b, t, g) { var o = [], i; for (i = a; i < b; i++) { o.push({ a: i, b: i + 1, t: i === a ? t : '', g: g }); } return o; };
     var fig1 = function (inner, cap) { return '<div class="figs one"><figure>' + inner + '<figcaption>' + cap + '</figcaption></figure></div>'; };
 

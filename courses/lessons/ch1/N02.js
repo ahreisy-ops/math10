@@ -110,13 +110,13 @@ window.LESSONS.N02 = {
       s += '<g stroke="#14213d" stroke-width="2" fill="none"><line x1="82" y1="2" x2="82" y2="152"/><line x1="162" y1="2" x2="162" y2="152"/><line x1="2" y1="77" x2="242" y2="77"/><rect x="2" y="2" width="240" height="150" stroke-width="2.5"/></g>';
       return '<div class="figs one"><figure><svg viewBox="0 0 244 154" aria-hidden="true">' + s + '</svg><figcaption>ستون آبی، ' + M('{\\color{royalblue}\\frac{1}{3}}') + ' شکل است و ناحیهٔ هاشورخورده (قرمز)، ' + M('{\\color{crimson}\\frac{1}{2}}') + ' شکل. جایی که هر دو هستند، ۱ قسمت از ۶ قسمت مساوی است: ' + M('\\frac{1}{2}\\times\\frac{1}{3}=\\frac{1}{6}') + '</figcaption></figure></div>';
     };
-    K.refs = function (cells) { return '<div class="sg refs">' + cells.map(function (c) { return '<div class="' + c.c + '"><b>' + c.t + '</b><span>' + c.r + '</span>' + K.dm(c.e) + '</div>'; }).join('') + '</div>'; };
+    K.refs = H.refs;
 
     return {
       html: function () {
         var T = String.raw, tm = '\\times', dv = '\\div', NL = '\\\\';
         var C = function (n, d, o, k) { var c = '{\\color{crimson}\\scriptsize' + o + k + '}'; return '\\frac{' + n + c + '}{' + d + c + '}'; };
-        var AL = function (lines) { return K.dm('\\begin{aligned}' + lines.join(NL) + '\\end{aligned}'); };
+        var AL = H.AL;
         return [
           '<div class="lesson-bridge"><span class="lesson-bridge-title">از عددهای صحیح تا عددهای گویا</span><p>در درس قبل، چهار عمل را روی عددهای صحیح تمرین کردی. حالا می‌بینیم همین چهار عمل برای عددهایی مانند $\\frac{3}{4}$ و $-\\frac{2}{3}$ چگونه انجام می‌شوند. پیش از یادگرفتن روش‌ها، باید معنای کسر و دلیل درست‌بودن قاعده‌ها را بفهمیم.</p><div class="lesson-bridge-route" aria-label="مسیر این درس"><span>شناخت کسر</span><i aria-hidden="true">←</i><span>کسرهای معادل</span><i aria-hidden="true">←</i><span>چهار عمل</span><i aria-hidden="true">←</i><span>تمرین و کاربرد</span></div></div>',
           K.sn('۱', 'کسر چیست؟'),

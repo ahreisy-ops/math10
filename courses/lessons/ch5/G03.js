@@ -2,20 +2,20 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.G03 = {
-  needs: ['utils', 'kit', 'tri'],
+  needs: ['utils', 'kit', 'tri', 'exsteps'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
     var K = Object.create(K0);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
     var H = K0.lk(K);
-    var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, f2 = H.f2, mkO = H.mkO, fig1 = H.fig1, fan = H.fan;  /* ابزارهای مشترک: lessonkit.js */
+    var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, f2 = H.f2, mkO = H.mkO, numO = H.numO, fig1 = H.fig1, fan = H.fan;  /* ابزارهای مشترک: lessonkit.js */
     var T = String.raw;
     var INK = '#14213d', TEAL = '#0e8f7e', PINK = '#d6457a', BLUE = '#4c5fd5', AMB = '#e08a00', YEL = '#ffc233', MINT = '#7fd0c3', RED = '#c62f2f', GREY = '#5a6a85';
     var D2R = Math.PI / 180;
-    var nf = function (v) { var s = String(+(+v).toFixed(2)); return s === '-0' ? '0' : s; };
+    var nf = H.numFmt(2);
 
     /* ---------- ابزارهای SVG ---------- */
-    var T3 = K0.tri(), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP, triSVG = T3.triSVG, rotPts = T3.rotPts, triFromAng = T3.triFromAng;  /* ابزارهای مشترک رسم مثلث: js/shared/trikit.js */
+    var T3 = K0.tri(), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP, triSVG = T3.triSVG, rotPts = T3.rotPts, triFromAng = T3.triFromAng;  /* ابزارهای مشترک رسم مثلث: shared/ui/trikit.js */
     /* زاویه: o={deg, rot, l1, l2, lab, W, H, mark(قائمه), fill} — شکل با مختصات ریاضی ساخته و در کادر وسط‌چین می‌شود */
     /* نقاله: o={deg, base:'R'|'L', hi(true: مقیاس درست پررنگ)} — مقیاس بیرونی صفرش سمت راست، مقیاس درونی صفرش سمت چپ */
     /* مثلث قائم‌الزاویه با ضلع‌های قائم a و b؛ رأس قائمه روی اندیس r و چرخش دلخواه (هر سه رأس به ترتیب ساعت‌گرد یا پادساعت‌گرد) */
@@ -32,46 +32,9 @@ window.LESSONS.G03 = {
     /* ---------- گزینه‌ساز مشترک ---------- */
     /* correct/wrongs: {t, m} — t: عبارت TeX (یا HTML وقتی raw=true) */
     /* گزینه‌های عددی: ans عدد درست؛ wrongs: [{v, m}]؛ suf پسوند TeX مثل ^\circ */
-    function numO(ans, wrongs, suf) {
-      suf = suf || ''; var seen = {}, w = [], offs = [2, -2, 3, -3, 1, -1, 5, -5, 10], i = 0, v, k;
-      seen[nf(ans)] = 1;
-      wrongs.forEach(function (x) { k = nf(x.v); if (x.v > 0 && !seen[k]) { seen[k] = 1; w.push(x); } });
-      while (w.length < 3 && i < offs.length) { v = ans + offs[i++]; k = nf(v); if (v > 0 && !seen[k]) { seen[k] = 1; w.push({ v: v, m: 'این عدد درست نیست؛ یک بار دیگر محاسبه کن.' }); } }
-      return mkO({ t: nf(ans) + suf }, w.map(function (x) { return { t: nf(x.v) + suf, m: x.m }; }));
-    }
+    
 
-    /* ---------- تمرین عددیِ مشترک: بنویس، بررسی کن، مسئلهٔ دیگر ---------- */
-    /* gen() → {ask, fig, cq, ans, unit, hint, expl()} */
-    K.numLab = function (host, gen, o) {
-      o = o || {}; var q, done, tries, fbh, val;
-      function nw() { q = gen(); done = false; tries = 0; fbh = ''; val = ''; }
-      function parseNum(s) {
-        s = (s || '').replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 1776; }).replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; }).replace(/[٫,،]/g, '.').replace(/[−–—]/g, '-').replace(/\s/g, '');
-        return /^-?\d+(\.\d+)?$/.test(s) ? +s : null;
-      }
-      function paint() {
-        var h = '<p class="ask">' + q.ask + '</p>' + (q.fig || '') + (q.cq ? '<div class="cq">' + q.cq + '</div>' : '');
-        h += '<div class="numrow"><input class="numin" data-nosign="1" id="gin" type="text" inputmode="decimal" autocomplete="off" aria-label="پاسخ"' + (done ? ' disabled' : '') + 'placeholder="?"><span class="unit">' + (q.unit || '') + '</span></div>' + fbh;
-        if (done) { h += '<div class="ex">' + q.expl() + '</div>'; }
-        h += done ? '<div class="opts g-ops"><button type="button" class="btn primary" data-nw="1" data-scroll>مسئلهٔ دیگر</button></div>' : '<div class="opts g-pair"><button type="button" class="btn" data-go="1">بررسی</button><button type="button" class="btn primary" data-nw="1" data-scroll>مسئلهٔ دیگر</button></div>';
-        host.innerHTML = rr(h); var inp = host.querySelector('#gin'); inp.value = val;
-      }
-      function check() {
-        var inp = host.querySelector('#gin'), v; val = inp.value; v = parseNum(val);
-        if (v === null) { fbh = '<div class="fb bad">یک عدد بنویس (فقط عدد، بدون واحد).</div>'; paint(); host.querySelector('#gin').focus(); return; }
-        tries++;
-        if (abs(v - q.ans) < 1e-6) { done = true; fbh = '<div class="fb ok">' + (o.ok || '✓ آفرین، درست حل کردی!') + '</div>'; }
-        else if (tries >= 2) { done = true; fbh = '<div class="fb bad">پاسخ درست ' + fan(q.ans) + ' است؛ راه‌حل را ببین.</div>'; }
-        else { fbh = '<div class="fb bad">' + (q.hint || 'درست نیست؛ دوباره امتحان کن.') + '</div>'; }
-        paint(); if (!done) { host.querySelector('#gin').focus(); }
-      }
-      host.addEventListener('click', function (e) {
-        var b = e.target.closest('button'); if (!b || b.disabled) { return; }
-        if (b.dataset.go) { check(); } else if (b.dataset.nw) { nw(); paint(); }
-      });
-      host.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'gin' && !done) { e.preventDefault(); check(); } });
-      nw(); paint();
-    };
+    K.numLab = H.numLab;
 
     var TRP = [[3, 4, 5], [6, 8, 10], [9, 12, 15], [12, 16, 20], [5, 12, 13], [10, 24, 26], [8, 15, 17], [7, 24, 25], [15, 20, 25]];
     var NAMES = [['A', 'B', 'C'], ['K', 'L', 'M'], ['P', 'Q', 'R'], ['D', 'E', 'F']];
@@ -110,7 +73,7 @@ window.LESSONS.G03 = {
         host.querySelector('#sqc').innerHTML = TR.map(function (z, j) {
           return '<button type="button" class="chip' + (j === idx ? ' on' : '') + '" data-i="' + j + '">' + fa(z[0]) + '، ' + fa(z[1]) + '، ' + fa(z[2]) + '</button>';
         }).join('');
-        var bx = function (j, v, bad) { return '<i style="background:' + fills[j] + (bad ? ';outline-color:#c62f2f;color:#c62f2f' : '') + '">' + fa(v) + '</i>'; };
+        var bx = function (j, v, bad) { return '<i class="dpill" style="background:' + fills[j] + (bad ? ';outline-color:#c62f2f;color:#c62f2f' : '') + '">' + fa(v) + '</i>'; };
         host.querySelector('#sqv').innerHTML = bx(0, a * a) + ' + ' + bx(1, b * b) + ' = ' + (isR ? bx(2, c * c) : fa(a * a + b * b) + ' <b style="color:#c62f2f">≠</b> ' + bx(2, c * c, 1));
         host.querySelector('#sql').innerHTML = (isR ? 'مثلث قائم‌الزاویه است و مجموع مساحتِ دو مربعِ کوچک‌تر دقیقاً برابر مساحتِ مربعِ روی وتر شد.' : 'این مثلث قائم‌الزاویه نیست؛ پس مجموع دو مربع کوچک‌تر با مربع بزرگ برابر نشد.') + (c <= 6 ? ' هر خانهٔ شبکه ۱ واحد مربع است.' : '');
       }

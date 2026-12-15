@@ -1,10 +1,11 @@
 /* درس مهارت E05 — معادله‌های دارای کسر و عبارت جبری (فصل ۳) */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.E05 = {
+window.LESSONS.E05 = { css: true,
   needs: ['utils', 'gslider', 'exsteps', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, F = ML.fa, rr = ML.renderRich, abs = Math.abs, _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
     var K = Object.create(K0), H = K0.lk(K), T = String.raw;
+    var REFRESH = H.REFRESH, intro = H.intro, head = H.head, mark = H.mark, activity = H.activity;   /* قالب مشترک: lessonkit.js */
     var ltr = function (h) { return '<bdi style="direction:ltr;unicode-bidi:isolate">' + h + '</bdi>'; };
     var choose = function (a) { return a[R(0, a.length - 1)]; };
     var nz = function (a, b) { var v = 0; while (v === 0) { v = R(a, b); } return v; };
@@ -16,47 +17,18 @@ window.LESSONS.E05 = {
     var REL = { lt: '\\lt ', gt: '\\gt ', le: '\\leq ', ge: '\\geq ' }, RELT = { lt: '<', gt: '>', le: '≤', ge: '≥' };
     var RELS = ['lt', 'gt', 'le', 'ge'];
     var uniqBy = _u.uniqBy, mc = _u.mc;
-    function mark(ok, text) { return '<div class="fb ' + (ok ? 'ok' : 'bad') + '" role="status">' + text + '</div>'; }
-    function activity(title, id, lead) { return '<h4 class="e02-activity-title">' + title + '</h4><p class="e02-activity-lead">' + lead + '</p><div class="e01-interaction e02-activity" id="' + id + '" data-activity><div data-stage></div></div>'; }
-    function intro(kicker, p, route) { return '<div class="e01-intro"><span class="e01-kicker">' + kicker + '</span><p>' + p + '</p><div class="e01-route" aria-label="مسیر این درس">' + route.map(function (r) { return '<span>' + r + '</span>'; }).join('<i aria-hidden="true">←</i>') + '</div></div>'; }
-    var REFRESH = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg>';
-    function head(tex) { return '<div class="e02-problem-head"><span class="e02-problem-chip">' + M(tex) + '</span><button type="button" class="btn primary e01-station-refresh" data-fresh title="مسئلهٔ جدید" aria-label="تغییر مسئله">' + REFRESH + '</button></div>'; }
+    
+    
+    
+    
+    
 
 
 
     function more(label) { return '<div class="opts g-ops"><button type="button" class="btn primary" data-fresh data-scroll=".e02-problem-head" data-scroll-offset="100">' + label + '</button></div>'; }
     /* ---------- کارگاه گام‌به‌گام (انتخاب خط درست در هر گام؛ گام‌ها پشت‌سرهم می‌آیند) ----------
        gen() → {tex, steps:[{ask, opts:[{h,ok,m}], line, why}], end}؛ o.log=true → «مسیر ساخته‌شده» نمایش داده می‌شود */
-    K.guide = function (root, gen, o) {
-      var st = root.querySelector('[data-stage]'), p, si, tries, okIdx, last, wrong, log, done, withLog = !!(o && o.log);
-      function nw() {
-        p = gen(); si = 0; wrong = 0; log = []; done = false;
-        tries = p.steps.map(function () { return []; }); okIdx = p.steps.map(function () { return undefined; }); last = p.steps.map(function () { return undefined; });
-      }
-      function paint() {
-        var h = head(p.tex), j, s;
-        for (j = 0; j <= si; j++) {
-          s = p.steps[j];
-          if (withLog && j) { h += '<div class="e3-sep"><div class="e5-cur"><span>معادلهٔ فعلی</span><div dir="ltr">' + M((function () { for (var q = j - 1; q >= 0; q--) { if (p.steps[q].line.indexOf('=') > -1) { return p.steps[q].line; } } return p.tex; })()) + '</div></div></div>'; }
-          h += '<p class="ask e3-ask' + (j && !withLog ? ' e3-sep' : '') + '">' + F(j + 1) + '. ' + s.ask + '</p><div class="e01-answer-grid">' + s.opts.map(function (op, i) { var cl = okIdx[j] !== undefined ? (op.ok ? ' e01-right' : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : '')) : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : ''); return '<button type="button" class="btn e01-answer' + cl + '" data-pick="' + i + '"' + (okIdx[j] !== undefined || tries[j].indexOf(i) > -1 ? ' disabled' : '') + '>' + op.h + '</button>'; }).join('') + '</div>';
-          if (last[j] !== undefined) { var lo = s.opts[last[j]]; h += mark(lo.ok, lo.ok ? '✓ درست است. ' + s.why + (done && j === si ? '<br><b>حل کامل شد' + (wrong ? '' : ' (بدون خطا)') + '.</b> ' + (p.end || '') : '') : lo.m); }
-        }
-        if (done) { h += '<div class="opts g-ops"><button type="button" class="btn" data-solution>راه‌حل کامل را ببین</button><button type="button" class="btn primary" data-fresh data-scroll=".e02-problem-head" data-scroll-offset="100">مسئلهٔ دیگر</button></div>'; }
-        st.innerHTML = rr(h);
-      }
-      root.addEventListener('click', function (e) {
-        var b = e.target.closest('button'), i; if (!b || b.disabled) { return; }
-        if (b.hasAttribute('data-fresh')) { nw(); paint(); return; }
-        if (b.hasAttribute('data-pick')) {
-          i = +b.dataset.pick; last[si] = i;
-          if (p.steps[si].opts[i].ok) { okIdx[si] = i; log.push(p.steps[si].line); if (si === p.steps.length - 1) { done = true; } else { si++; } }
-          else { tries[si].push(i); wrong++; }
-          paint();
-        }
-      });
-      root.getProblem = function () { return p; };
-      nw(); paint();
-    };
+    K.guide = H.guide;
 
     /* ---------- آزمون پایانی چندشکلی ----------
        makers: آرایه‌ای از تابع‌ها؛ هر تابع آیتمی مثل
@@ -64,7 +36,7 @@ window.LESSONS.E05 = {
 
 
     /* ================= ابزارهای معادلهٔ کسری و پرانتزی ================= */
-    var gcd = function (a, b) { a = abs(a); b = abs(b); while (b) { var t = a % b; a = b; b = t; } return a; };
+    var gcd = H.gcd;
     var lcm = function (a, b) { return a * b / gcd(a, b); };
     var dfr = function (n, d) { return '\\dfrac{' + n + '}{' + d + '}'; };
     function rat(n, d) { var g = gcd(n, d) || 1, s = (n < 0) !== (d < 0) ? -1 : 1; n = abs(n) / g; d = abs(d) / g; return d === 1 ? String(s * n) : (s < 0 ? '-' : '') + dfr(n, d); }
@@ -134,7 +106,7 @@ window.LESSONS.E05 = {
       function draw() {
         var S = sides();
         st.innerHTML = rr(
-          '<div class="e02-problem-head"><span class="e02-problem-chip">' + M(dfr(sides()[0].tag, den) + '=' + dfr(sides()[1].tag, den)) + '</span><button type="button" class="btn primary e01-station-refresh" data-fresh title="عدد دیگر" aria-label="عدد دیگر">' + REFRESH + '</button></div>' +
+          '<div class="e02-problem-head"><span class="e02-problem-chip">' + M(dfr(sides()[0].tag, den) + '=' + dfr(sides()[1].tag, den)) + '</span><button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="عدد دیگر" aria-label="عدد دیگر">' + REFRESH + '</button></div>' +
           '<div id="z-gs"></div><div id="z-note"></div>'
         );
         GSlider.build(st.querySelector('#z-gs'), {
@@ -174,7 +146,7 @@ window.LESSONS.E05 = {
       function paint() {
         var a = p.a, b = p.b, c = p.c, A = a * 1, B = a * b, ex = (a === -1 ? '-' : a) + '(x' + sgn(b) + ')', res = [xs(a), (B < 0 ? '' : '+') + B];
         var inner = '<span class="e3-pill ' + (p.done[0] ? 'ok' : '') + '">' + M(xs(a)) + '</span><span class="e3-pill ' + (p.done[1] ? 'ok' : '') + '">' + M((B < 0 ? '' : '+') + B) + '</span>';
-        st.innerHTML = rr('<div class="e02-problem-head"><span class="e02-problem-chip">' + M(ex) + '</span><button type="button" class="btn primary e01-station-refresh" data-fresh title="عبارت جدید" aria-label="عبارت جدید">' + REFRESH + '</button></div><p class="e3-note">عددِ ' + M(String(a)) + ' بیرونِ پرانتز است. آن را در هر جملهٔ داخل پرانتز ضرب کن (روی هر دکمه بزن):</p><div class="e3-row"><button type="button" class="e3-op' + (p.done[0] ? ' is-on' : '') + '" data-t="0">' + M(fm(a) + '\\times x') + '</button><button type="button" class="e3-op' + (p.done[1] ? ' is-on' : '') + '" data-t="1">' + M(fm(a) + '\\times(' + b + ')') + '</button></div><div class="e3-eq" style="font-size:1.2rem">' + M(ex + '=' + (p.done[0] ? xs(a) : '?') + (p.done[1] ? (B < 0 ? '' : '+') + B : '+\\,?')) + '</div>' + (p.done[0] && p.done[1] ? mark(true, '✓ هر دو جمله را ضرب کردی: ' + M(ex + '=' + xs(a) + (B < 0 ? '' : '+') + B) + '. توجه: ' + (a < 0 ? 'ضرب در عددِ منفی علامتِ جمله‌ها را عوض می‌کند.' : 'علامتِ جملهٔ دوم به علامتِ ' + b + ' بستگی دارد.')) : (p.done[0] !== p.done[1] ? mark(false, 'فقط یک جمله را ضرب کرده‌ای؛ پرانتز دو جمله دارد و عدد بیرون باید در هر دو ضرب شود.') : '')));
+        st.innerHTML = rr('<div class="e02-problem-head"><span class="e02-problem-chip">' + M(ex) + '</span><button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="عبارت جدید" aria-label="عبارت جدید">' + REFRESH + '</button></div><p class="e3-note">عددِ ' + M(String(a)) + ' بیرونِ پرانتز است. آن را در هر جملهٔ داخل پرانتز ضرب کن (روی هر دکمه بزن):</p><div class="e3-row"><button type="button" class="e3-op' + (p.done[0] ? ' is-on' : '') + '" data-t="0">' + M(fm(a) + '\\times x') + '</button><button type="button" class="e3-op' + (p.done[1] ? ' is-on' : '') + '" data-t="1">' + M(fm(a) + '\\times(' + b + ')') + '</button></div><div class="e3-eq" style="font-size:1.2rem">' + M(ex + '=' + (p.done[0] ? xs(a) : '?') + (p.done[1] ? (B < 0 ? '' : '+') + B : '+\\,?')) + '</div>' + (p.done[0] && p.done[1] ? mark(true, '✓ هر دو جمله را ضرب کردی: ' + M(ex + '=' + xs(a) + (B < 0 ? '' : '+') + B) + '. توجه: ' + (a < 0 ? 'ضرب در عددِ منفی علامتِ جمله‌ها را عوض می‌کند.' : 'علامتِ جملهٔ دوم به علامتِ ' + b + ' بستگی دارد.')) : (p.done[0] !== p.done[1] ? mark(false, 'فقط یک جمله را ضرب کرده‌ای؛ پرانتز دو جمله دارد و عدد بیرون باید در هر دو ضرب شود.') : '')));
       }
       root.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.disabled) { return; } if (b.hasAttribute('data-fresh')) { nw(); paint(); } else if (b.hasAttribute('data-t')) { p.done[+b.dataset.t] = true; paint(); } });
       nw(); paint();

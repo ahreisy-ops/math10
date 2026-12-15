@@ -1,0 +1,105 @@
+/* ماژول numberline: کنترل‌ها (.ctl)، جعبهٔ اطلاعات (.nlinfo) و اسکرول افقی (.nl-sc) */
+.nlinfo {
+  display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 2px 0 8px
+}
+
+.nlinfo>div {
+  outline: 1.75px dashed var(--ink);
+    border-radius: 10px;
+    padding: 4px 6px;
+    text-align: center;
+    font-size: .86rem;
+    line-height: 1.5;
+    background: var(--paper)
+}
+
+.nlinfo b {
+  display: block;
+    font-size: 1.12rem
+}
+
+.nlinfo .a {
+  background: var(--accent);
+    color: var(--white)
+}
+
+.nlinfo .m {
+  background: var(--pink);
+    color: var(--white)
+}
+
+.nlinfo .b {
+  background: var(--mark)
+}
+
+.nl .ctl {
+  display: flex;
+    gap: 8px;
+    justify-content: center
+}
+
+.nl .ctl .btn {
+  flex: 1 1 0;
+    max-width: 210px;
+    min-height: 36px;
+    padding: 5px 12px;
+    font-size: .88rem;
+    white-space: nowrap;
+    box-shadow: 2px 2px 0 var(--ink)
+}
+
+.nl .ctl .btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--ink)
+}
+
+@media(max-width:520px) {
+  .nlinfo b {
+    font-size: 1rem
+  }
+}
+
+.nlinfo {
+  direction: ltr
+}
+
+.nlinfo>div {
+  direction: rtl
+}
+
+@media(max-width:520px) {
+  .nl .ctl {
+    flex-wrap: wrap;
+      align-items: stretch
+  }
+  .nl .ctl .btn {
+    flex: 1 1 calc(50% - 8px);
+      min-width: 0;
+      max-width: none;
+      white-space: normal;
+      }
+  .nl .ctl .btn:nth-child(3) {
+    flex: 1 1 100%;
+      }
+}
+
+.nl .nl-scrollhint {
+  display: none;
+  margin: 2px 0 0;
+  font-size: .82rem;
+  color: var(--ink-soft);
+  text-align: center
+}
+
+@media(max-width:560px) {
+  .nl .nl-sc svg {
+    width: 560px;
+      max-width: none
+  }
+  .nl .nl-scrollhint {
+    display: block
+  }
+}

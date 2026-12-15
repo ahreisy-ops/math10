@@ -1,127 +1,17 @@
 /* درس مهارت N04 — مقایسه و مرتب‌کردن اعداد (فصل ۱) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.N04 = {
+window.LESSONS.N04 = { css: true,
   needs: ['utils', 'kit', 'slotfill'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
-    var K = Object.create(K0), H = K0.lk(K);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
+    var K = Object.create(K0), H = K0.lk(K);
+    var CL = H.CL;   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
     var refs = H.refs;  /* ابزارهای مشترک: lessonkit.js */
 
-    /* ---- استایل اختصاصی این درس؛ فقط از رنگ‌ها و قالب‌های موجود پروژه استفاده شده ---- */
-    (function () {
-      if (document.getElementById('css-N04')) { return; }
-      var s = document.createElement('style'); s.id = 'css-N04';
-      s.textContent = [
-        '.n4-act3{flex-wrap:nowrap;gap:6px}.n4-act3 .btn{font-size:.9rem}',
-        /* کارت‌های سه‌تایی (نمادها) */
-        '.sg.sg3{grid-template-columns:repeat(3,1fr)}',
-        '.sg.sg3>div{text-align:center;padding:8px 4px}',
-        '.sg.sg3 b .katex{font-size:1.5em}',
-        '.sg.sg3>div>span{display:block;font-size:.84rem;color:var(--ink-soft);line-height:1.6;margin-top:2px}',
-        /* دوئل و حکم */
-        '.nleq.duel{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 12px}',
-        '.nleq i{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:3px 12px;line-height:1.3;margin:0 2px;vertical-align:middle}',
-        '.nleq i.n{background:#fff}.nleq i.k2{background:#4c5fd5;color:#fff}.nleq i.k3{background:#e08a00;color:#fff}',
-        '.nleq .or{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--line);font:bold .76rem Tahoma,sans-serif;direction:rtl;color:var(--ink-soft)}',
-        '.nleq.vd{margin:8px 0 12px}.nleq.sm{font-size:1rem}.nleq.sm i{min-height:32px;padding:2px 7px;margin:0 1px}',
-        /* ریل رقم‌ها (اسکن) */
-        '.scw{margin:12px 0}',
-        '.scan{display:inline-grid;direction:ltr;gap:6px;align-items:center;justify-items:center;padding:4px 2px}',
-        '.scan .ph{font:.8rem/1.3 Tahoma,sans-serif;color:var(--ink-soft);padding:2px 4px;border-radius:6px;text-align:center}',
-        '.scan .ph.dc{background:var(--mark);color:var(--ink);font-weight:bold}',
-        '.scan .rl i{display:inline-block;outline:1.75px dashed var(--ink);border-radius:8px;padding:0 8px;line-height:1.55;color:#fff;font-weight:bold;white-space:nowrap;background:var(--accent)}',
-        '.scan .rl i.k1{background:var(--pink)}.scan .rl i.k2{background:#4c5fd5}.scan .rl i.k3{background:#e08a00}',
-        '.scan .t{width:44px;height:48px;border-radius:10px;border:2px solid var(--line);background:#f3f6fa;display:grid;place-items:center;font:bold 1.4rem Tahoma,sans-serif;color:var(--ink-soft)}',
-        '.scan .t.pd{border-style:dashed}',
-        '.scan .pt{width:10px;height:48px;display:grid;align-items:end;font:bold 1.6rem/.9 Tahoma,sans-serif;color:var(--ink)}',
-        '.scan.go .t{animation:scq .32s forwards;animation-delay:calc(var(--i)*.42s)}',
-        '.scan.go .t.dc{animation-name:scd;animation-duration:.55s}',
-        '.scan.go .t.af{animation-name:scf}',
-        '@keyframes scq{to{background:#e6f6f3;border-color:var(--accent);color:var(--accent-dark)}}',
-        '@keyframes scd{55%{transform:scale(1.25)}to{transform:scale(1);background:var(--amber);border-color:var(--amber-d);color:var(--ink)}}',
-        '@keyframes scf{to{background:#fff;border-color:var(--line);color:#b9c2d0}}',
-        '.scan.go .t.dc.w{animation-name:scw}',
-        '@keyframes scw{55%{transform:scale(1.25)}to{transform:scale(1);background:var(--mark);border-color:var(--ink);color:var(--ink)}}',
-        '@media(prefers-reduced-motion:reduce){.scan .t.q{background:#e6f6f3;border-color:var(--accent)}.scan .t.dc{background:var(--amber);border-color:var(--amber-d)}.scan .t.dc.w{background:var(--mark)}.scan.go .t{animation:none}}',
-        '.sccap{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:.88rem;color:var(--ink-soft);margin-top:4px;margin-bottom: 12px;}',
-        '.rp{border:2px solid var(--line);background:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer;font:bold 1rem/1 Tahoma;color:var(--ink-soft)}',
-        '.rp:hover{border-color:var(--ink);color:var(--ink)}',
-        /* محور HTML */
-        '.lv{position:relative;height:178px;direction:ltr;margin:6px 34px 0}',
-        '.lv.has-feedback{height:178px;margin-bottom:28px}',
-        '.lv .ax{position:absolute;left:-16px;right:-16px;top:140px;border-top:2.5px solid var(--ink)}',
-        '.lv .ax:before,.lv .ax:after{content:"";position:absolute;top:-7px;border:6px solid transparent}',
-        '.lv .ax:after{right:-2px;border-left:9px solid var(--ink);border-right:0}',
-        '.lv .ax:before{left:-2px;border-right:9px solid var(--ink);border-left:0}',
-        '.lv .tk{position:absolute;top:133px;height:14px;border-left:2px solid var(--ink)}',
-        '.lv .tk.mn{top:136px;height:8px;border-color:#aab4c4}',
-        '.lv .tk.z{top:129px;height:22px;border-left-width:3px}',
-        '.lv .tn{position:absolute;top:153px;transform:translateX(-50%);font:bold .84rem Tahoma,sans-serif;white-space:nowrap}',
-        '.lv .hit{position:absolute;top:50px;height:110px;cursor:pointer;border-radius:8px}',
-        '.lv .hit:hover{background:transparent}',
-        '.lv .dot{position:absolute;top:131px;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);transform:translateX(-50%);background:var(--c,var(--accent));box-shadow:0 2px 0 rgba(20,33,61,.3);pointer-events:none}',
-        '.lv .dot.gh{background:#fff;border-style:dashed;box-shadow:none;width:12px;height:12px;margin-top:3px}',
-        '.lv .stem{position:absolute;bottom:47px;width:0;margin-left:-1px;border-left:2px solid var(--ink);pointer-events:none}',
-        '.lv .tip{position:absolute;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:3px 10px;line-height:1.25;white-space:nowrap;z-index:2;pointer-events:none;font-weight:bold}',
-        '.lv .tip:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}',
-        '.lv .tip[data-reveal]{pointer-events:auto;cursor:pointer}',
-        '.lv .tip.tip-ok{background:#198754}',
-        '.lv .tip.tip-ok:after{border-top-color:#198754}',
-        '.lv .tip.tip-bad{background:#c53030}',
-        '.lv .tip.tip-bad:after{border-top-color:#c53030}',
-        '.lv .edge{position:absolute;top:104px;background:#fff;border:2px dashed var(--line);border-radius:9px;padding:1px 9px;color:var(--ink-soft);font-weight:bold;white-space:nowrap}',
-        '.lv.lo{margin-top:-40px !important}.lv.lo .hit{top:80px;height:84px}',
-        '.chips.n04-compare{position:relative;z-index:3}',
-        '.lv .mark-result{position:absolute;transform:translateX(-50%);font:bold 1.2rem/1 Tahoma,sans-serif;pointer-events:none;z-index:4;text-shadow:0 1px 2px #fff,0 -1px 2px #fff}',
-        '.lv .mark-result.below{top:168px;bottom:auto}',
-        '.lv .lv-arr{position:absolute;top:152px;transform:translateX(-50%);z-index:5;pointer-events:none;transition:left .45s cubic-bezier(.22,.61,.36,1)}',
-        '.lv .lv-arr:after{content:"";display:block;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:14px solid currentColor;filter:drop-shadow(0 1px 1px rgba(20,33,61,.25))}',
-        '.lv .lv-arr.ok{color:#198754}',
-        '.lv .lv-arr.bad{color:#c53030}',
-        /* چیپ‌ها و کارت‌های ترتیب */
-        '.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 4px;direction:ltr}',
-        '.chip{min-width:66px;min-height:44px;border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);padding:2px 10px;box-shadow:2px 2px 0 var(--ink)}',
-        '.chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}',
-        '.chip.on{background:var(--mark)}',
-        '.chip.put{background:#f3f6fa;box-shadow:none;color:var(--ink-soft)}',
-        '.chip .dtag{display:block;font-size:.7rem;color:var(--ink-soft)}',
-        '.lad4{display:flex;gap:6px;justify-content:center;direction:ltr;margin:25px 0 4px}',
-        '.lad4 .sl{flex:1;max-width:96px;min-height:70px;border:2px dashed #9aa6b8;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#fff;position:relative}',
-        '.lad4 .sl .no{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#fff;border:2px solid var(--line);border-radius:999px;font:bold .7rem Tahoma;padding:0 7px;color:var(--ink-soft)}',
-        '.lad4 .sl.fill{background:#fbe4ec;border-style:solid;border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}',
-        '.lad4 .sl.ok{background:#d2f0e9;border-color:var(--accent);box-shadow:2px 2px 0 var(--accent)}',
-        '.lad4 .sl.bd{background:#fbd5d5;border-color:#b23a3a;box-shadow:2px 2px 0 #b23a3a}',
-        '.ladn{display:flex;justify-content:space-between;align-items:center;direction:ltr;font-size:.8rem;color:var(--ink-soft);margin:0 4px 8px}.ladn a{color:var(--accent-dark);text-decoration:underline;cursor:pointer}',
-        '.lad4 .sl:hover{border-color:var(--accent-dark);background:#eef5fb}',
-        '.lad4 .sl.fill{touch-action:none;cursor:grab}.lad4 .sl.fill:active{cursor:grabbing}',
-        '.lad4 .sl[draggable=true]{user-select:none}',
-        '.chips .chip[draggable=true]{touch-action:none;cursor:grab}.chips .chip[draggable=true]:active{cursor:grabbing}',
-        /* اسلایدر */
-        '.rng{display:flex;align-items:center;gap:10px;direction:ltr;margin:6px 8px;font-size:.85rem;color:var(--ink-soft)}',
-        '.quiz44-zoom .nl{transition:opacity .24s ease,transform .24s ease}.quiz44-zoom.changing .nl{opacity:.4;transform:scale(.97)}',
-        '.rng input{flex:1;accent-color:var(--accent);height:30px}',
-        '.rng.sq{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:10px}.rng.sq .mid{display:flex;flex-direction:column;gap:4px}',
-        /* علامت‌ها */
-        '.sgnrow{display:flex;gap:12px;justify-content:center;margin:10px 0;direction:ltr}',
-        '.sgnrow .btn{min-width:84px;min-height:54px;font-size:1.4rem;font-weight:bold;box-shadow:2px 2px 0 var(--ink)}@media(max-width:380px){.sgnrow{gap:8px}.sgnrow .btn{min-width:0;flex:1 1 0;max-width:84px}}',
-        '.sgnrow .btn:not(:disabled):active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}',
-        '.sgnrow .btn.right{background:#d2f0e9;border-color:var(--accent)}.sgnrow .btn.wrong{background:#fbd5d5;border-color:#b23a3a}.sgnrow .btn:disabled{opacity:1}',
-        '.mc.m1{grid-template-columns:1fr}.mc.m3{grid-template-columns:repeat(3,1fr)}',
-        '.cq{direction:ltr;text-align:center;margin:8px 0}.cq .katex{font-size:1.5em}',
-        '.legend{text-align:center;font-size:.84rem;color:var(--ink-soft);margin:2px 0 8px}',
-        '.irow{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;direction:ltr;margin:6px 0;padding:4px 6px;border-bottom:1px dashed var(--line)}.irow:last-child{border:0}.irow b.y{color:var(--accent-dark)}.irow b.x{color:#b23a3a}.irow .v{font:bold .8rem Tahoma;padding:1px 10px;border-radius:999px;direction:rtl}.irow .v.y{background:#d2f0e9;color:var(--accent-dark)}.irow .v.x{background:#fbd5d5;color:#b23a3a}',
-        '.pickr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;direction:rtl}',
-        '.pickr .btn{min-width:0;font-size:1.1rem;font-weight:bold;padding:4px 2px}.pickr .btn:disabled{opacity:1}',
-        '.pickr .btn.on{background:var(--mark)}@media(max-width:360px){.pickr{gap:5px}.pickr .btn{font-size:.8rem;padding:4px 0}}.pickr .btn.right{background:#d2f0e9;border-color:var(--accent)}.pickr .btn.wrong{background:#fbd5d5;border-color:#b23a3a}',
-        '@media(max-width:520px){.lv{margin:6px 30px 0}.mc.m3{gap:6px}.scan .t{width:38px;height:44px;font-size:1.25rem}.scan{gap:4px}}'
-      ].join('\n');
-      document.head.appendChild(s);
-    })();
-
     /* ================= مدل عدد و ابزارهای مشترک ================= */
-    var gcd = function (a, b) { a = abs(a); b = abs(b); while (b) { var t = a % b; a = b; b = t; } return a; };
+    var gcd = H.gcd;
     var lcm = function (a, b) { return a / gcd(a, b) * b; };
     var SG = function (c) { return c < 0 ? '\\lt' : c > 0 ? '\\gt' : '='; };
     var cmp = function (x, y) { var l = x.n * y.d, r = y.n * x.d; return l < r ? -1 : l > r ? 1 : 0; };
@@ -137,13 +27,13 @@ window.LESSONS.N04 = {
     }
     var dtx = function (x, pl) { return x.s !== undefined ? x.s : dexp(x, pl || 4).tex; };
     var lab = function (v, p) { var s = String(+abs(v).toFixed(p === undefined ? 4 : p)); return (v < 0 && +s !== 0 ? '\u2212' : '') + fa(s); };
-    var AL = function (lines) { return K.dm('\\begin{aligned}' + lines.join('\\\\') + '\\end{aligned}'); };
+    var AL = H.AL;
     var KC = ['a', 'm', 'n', 'b'];
     /* دوئل: دو عدد کنار هم؛ حکم: رابطهٔ نهایی. رنگ هر عدد در کل مثال یکسان می‌ماند */
-    var duel = function (a, b, w) { return '<div class="nleq duel"><i class="a">$' + a + '$</i><span class="or">' + (w || 'یا') + '</span><i class="m">$' + b + '$</i></div>'; };
-    var verdict = function (parts) { return '<div class="nleq vd">' + parts.map(function (p) { return '<i class="' + p[0] + '">$' + p[1] + '$</i>'; }).join('') + '</div>'; };
+    var duel = function (a, b, w) { return '<div class="nleq duel"><i class="dpill is-accent">$' + a + '$</i><span class="or">' + (w || 'یا') + '</span><i class="dpill is-pink">$' + b + '$</i></div>'; };
+    var verdict = H.verdict;
     var vd2 = function (a, s, b) { return verdict([['a', a], ['b', s], ['m', b]]); };
-    var chainV = function (L, s) { var o = []; L.forEach(function (x, i) { if (i) { o.push(['b', s || '\\lt']); } o.push(['n', tex(x)]); }); return verdict(o).replace('nleq vd', 'nleq vd sm'); };
+    var chainV = function (L, s) { var o = []; L.forEach(function (x, i) { if (i) { o.push(['b', s || '\\lt']); } o.push(['n', tex(x)]); }); return verdict(o); };
 
     /* ---- ریل رقم‌ها: رقم‌ها را زیر هم می‌گذارد و اولین رقم متفاوت را با انیمیشن پیدا می‌کند ---- */
     var PLACES = ['دهم', 'صدم', 'هزارم', 'ده‌هزارم', 'صدهزارم', 'میلیونیم', 'ده‌میلیونیم', 'صدمیلیونیم'];
@@ -212,7 +102,6 @@ window.LESSONS.N04 = {
     K.zoom = function (lo, hi, tks, pts, cap) {
       return '<div class="nl">' + axisHTML({ min: lo, max: hi, ticks: tks.map(function (v) { return { v: v, t: lab(v) }; }) }, pts.map(function (p) { return { v: p.v, h: p.h, c: p.c, lv: p.lv }; })) + (cap ? '<p class="legend">' + cap + '</p>' : '') + '</div>';
     };
-    var CL = ['var(--accent)', 'var(--pink)', '#4c5fd5', '#e08a00', 'var(--mark)'];
     /* دماسنج ثابت */
     K.thermo = function () {
       var top = 10, h = 12, y = function (v) { return 20 + (4 - v) * 20; }, s = '', v;
@@ -477,7 +366,7 @@ window.LESSONS.N04 = {
           r = rounds[i]; bigger = cmp(r[0], r[1]) > 0 ? 0 : 1; lo = abs(r[0].v) < abs(r[1].v) ? 0 : 1; hi = 1 - lo;
           return {
             ask: 'کدام عدد بزرگ‌تر است؟', cls: 'm2 n4-neg-choices',
-            opts: [0, 1].map(function (k) { return { h: M(tex(r[k])), ok: k === bigger, m: 'این همان تله است: اندازهٔ ' + M(tex(r[hi])) + ' بزرگ‌تر است، ولی چون هر دو منفی‌اند ترتیب برعکس می‌شود.' }; }),
+            opts: shuffle([0, 1].map(function (k) { return { h: M(tex(r[k])), ok: k === bigger, m: 'این همان تله است: اندازهٔ ' + M(tex(r[hi])) + ' بزرگ‌تر است، ولی چون هر دو منفی‌اند ترتیب برعکس می‌شود.' }; }).concat(shuffle(FP.slice()).slice(0, 2).map(function (p) { return { h: M(tex(fra(-(p[0] + p[1]), p[1]))), ok: false, m: 'قدرمطلق این عدد از ۱ بیشتر و خودش منفی است؛ پس از هر دو عدد دیگر کوچک‌تر است.' }; }))),
             expl: function () { return '<p>اندازه‌ها (بدون علامت):</p>' + AL([tex(neg(r[0])) + '&=' + dtx(neg(r[0])), tex(neg(r[1])) + '&=' + dtx(neg(r[1]))]) + '<p>اندازهٔ ' + M(tex(neg(r[lo]))) + ' کوچک‌تر است؛ یعنی ' + M(tex(r[lo])) + ' به صفر نزدیک‌تر و در نتیجه بزرگ‌تر است:</p>' + vd2(tex(r[bigger]), '\\gt', tex(r[1 - bigger])) + K.zoom(zl(r), zh(r), zt(r), [{ v: r[lo].v, h: M(tex(r[lo])), c: CL[0], lv: 0 }, { v: r[hi].v, h: M(tex(r[hi])), c: CL[1], lv: 1 }], 'سمت راست‌تر، بزرگ‌تر است.'); }
           };
         };

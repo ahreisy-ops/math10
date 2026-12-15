@@ -1,0 +1,19 @@
+/* binsort.css — استایل این ماژول (پیش‌تر درون binsort.js تزریق می‌شد؛ حالا همراه ماژول لود می‌شود). */
+.bs-tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.bs-tray.ltr{direction:ltr}
+.bs-tile{padding:6px 14px;min-height:40px;border:2px solid var(--ink);border-radius:10px;background:#fff;font:inherit;font-size:1rem;color:var(--ink);box-shadow:2px 2px 0 var(--ink);cursor:grab;touch-action:none}
+.bs-tile:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink);cursor:grabbing}
+.bs-tile.sel{background:var(--mark)}
+.bs-tile.shk{animation:bsshk .3s}
+.bs-grid{display:grid;gap:8px;margin:0 0 8px}
+.bs-bin{border:2px dashed var(--ink);border-radius:12px;padding:8px 6px;text-align:center;background:#fff;font:inherit;color:var(--ink);cursor:pointer;min-height:96px}
+.bs-bin.hot{background:#fff1bd}
+.bs-bin.over{border-style:solid;border-color:var(--accent);background:#e6f6f3}
+.bs-bin:active{transform:translate(1px,1px)}
+.bs-bin b{display:block;font-size:.95rem}
+.bs-bin small{display:block;font-size:.78rem;color:var(--ink-soft);margin-bottom:4px}
+.bs-bin>span{display:inline-block;margin:2px;padding:0 6px;border:1.5px solid var(--ink);border-radius:8px;background:#d9f2e3;font-size:.9rem}
+.bs-grid.ltr .bs-bin>span{direction:ltr}
+.bs-end{display:flex;justify-content:center;margin:10px 0 0}
+@keyframes bsshk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.bs-tile:active,.bs-bin:active{transform:none}.bs-tile.shk{animation:none}}

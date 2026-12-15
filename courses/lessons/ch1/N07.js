@@ -1,71 +1,20 @@
 /* درس مهارت N07 — جذر و ریشهٔ دوم (فصل ۱) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.N07 = {
+window.LESSONS.N07 = { css: true,
   needs: ['utils', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
-    var K = Object.create(K0), H = K0.lk(K);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس؛ H = ابزار مشترک (kit)
+    var K = Object.create(K0), H = K0.lk(K);
+    var AX = H.axisKit({ zero: false, capCls: 'legend n7-axis-cap' }), ax = AX.ax, axisHTML = AX.axisHTML, lab = H.axLab, CL = H.CL;   /* محور اعداد: lessonkit.js */   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس؛ H = ابزار مشترک (kit)
     var refs = H.refs;  /* ابزارهای مشترک: lessonkit.js */
 
-    /* ---- استایل اختصاصی این درس؛ فقط از رنگ‌ها و قالب‌های موجود پروژه ---- */
-    (function () {
-      if (document.getElementById('css-N07')) { return; }
-      var s = document.createElement('style'); s.id = 'css-N07';
-      s.textContent = [
-        '.sg.sg3{grid-template-columns:repeat(3,1fr)}.sg.sg3>div{text-align:center;padding:8px 4px}.sg.sg3 b .katex{font-size:1.4em}',
-        '.sg.sg3>div>span{display:block;font-size:.84rem;color:var(--ink-soft);line-height:1.6;margin-top:2px}',
-        '.nleq i{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:3px 11px;line-height:1.3;margin:2px;vertical-align:middle}',
-        '.nleq i.n{background:#fff}.nleq.vd{margin:8px 0 12px}.nleq.sm{font-size:1rem}.nleq.sm i{min-height:32px;padding:2px 8px}',
-        '.nleq.wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 2px}',
-        /* مربع‌ها */
-        '.sqw{text-align:center;margin:8px 0}',
-        '.sqg{display:grid;gap:2px;direction:ltr;margin:4px auto;width:max-content;padding:5px;border:2.5px solid var(--ink);border-radius:8px;background:#fff}',
-        '.sqg i{width:var(--c);height:var(--c);background:#bfe8e0;border:1.5px solid var(--accent);border-radius:3px}',
-        '.sqs{font:bold .86rem Tahoma,sans-serif;color:var(--ink-soft);margin:2px 0}',
-        '.machine{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;direction:ltr;margin:8px 0}',
-        '.machine .ar{font:bold 1.3rem Tahoma;color:var(--ink-soft)}',
-        /* محور */
-        '.lv{position:relative;height:178px;direction:ltr;margin:6px 34px 0}.lv.lo{height:132px}',
-        '.lv.lo .ax{top:94px}.lv.lo .tk{top:87px}.lv.lo .tk.mn{top:90px}.lv.lo .tk.z{top:83px}.lv.lo .tn{top:107px}.lv.lo .dot{top:85px}.lv.lo .stem{bottom:41px}',
-        '.lv .ax{position:absolute;left:-16px;right:-16px;top:140px;border-top:2.5px solid var(--ink)}',
-        '.lv .ax:before,.lv .ax:after{content:"";position:absolute;top:-7px;border:6px solid transparent}',
-        '.lv .ax:after{right:-2px;border-left:9px solid var(--ink);border-right:0}.lv .ax:before{left:-2px;border-right:9px solid var(--ink);border-left:0}',
-        '.lv .tk{position:absolute;top:133px;height:14px;border-left:2px solid var(--ink)}.lv .tk.mn{top:136px;height:8px;border-color:#aab4c4}.lv .tk.z{top:129px;height:22px;border-left-width:3px}',
-        '.lv .tn{position:absolute;top:153px;transform:translateX(-50%);font:bold .84rem Tahoma,sans-serif;white-space:nowrap}',
-        '.lv .dot{position:absolute;top:131px;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);transform:translateX(-50%);background:var(--c,var(--accent));box-shadow:0 2px 0 rgba(20,33,61,.3);pointer-events:none}',
-        '.lv .stem{position:absolute;bottom:47px;width:0;margin-left:-1px;border-left:2px solid var(--ink);pointer-events:none}',
-        '.lv .tip{position:absolute;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:3px 10px;line-height:1.25;white-space:nowrap;z-index:2;pointer-events:none;font-weight:bold}',
-        '.lv .tip:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}',
-        '.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 4px;direction:ltr}',
-        '.chip{min-width:52px;min-height:42px;border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);padding:2px 10px;box-shadow:2px 2px 0 var(--ink)}',
-        '.chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}.chip.on{background:var(--mark)}',
-        '.rng{display:flex;align-items:center;gap:10px;direction:ltr;margin:6px 8px;font-size:.85rem;color:var(--ink-soft)}.rng input{flex:1;accent-color:var(--accent);height:30px}.rng.sq{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:10px}.rng.sq .mid{display:flex;flex-direction:column;gap:4px}.rng.sq .ticks{display:grid;grid-template-columns:repeat(11,1fr);font:.72rem Tahoma,sans-serif;color:var(--ink-soft)}.rng.sq .ticks span{text-align:center}.rng.sq .ticks > span:before{content:"";display:block;width:1px;height:6px;background:#aab4c4;margin:0 auto 2px}',
-        '.mc.m1{grid-template-columns:1fr}.mc.m3{grid-template-columns:repeat(3,1fr)}.mc.m2{grid-template-columns:repeat(2,1fr)}',
-        '.cq{direction:ltr;text-align:center;margin:8px 0}.cq .katex{font-size:1.45em}',
-        '.legend{text-align:center;font-size:.84rem;color:var(--ink-soft);margin:2px 0 8px}',
-        '.hist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:ltr;margin:8px 0}',
-        '.hist>span{border:2px solid var(--line);border-radius:10px;padding:2px 10px;font-size:.9rem;background:#fff}.hist>span.lo{background:#d2f0e9;border-color:var(--accent)}.hist>span.hi{background:#fde7ef;border-color:var(--pink)}',
-        '.step6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr;margin:8px 0}.step6 .btn{min-height:44px;font-weight:bold;padding:2px}',
-        '.sgnrow{display:flex;gap:12px;justify-content:center;margin:10px 0;direction:ltr}.sgnrow .btn{min-width:84px;min-height:54px;font-size:1.3rem;font-weight:bold}',
-        '.n7-bet{max-width:300px;margin:8px auto 10px;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;row-gap:2px;column-gap:6px;direction:ltr;align-items:center}', '.n7-bet .tag{justify-self:center;display:inline-flex;align-items:center;justify-content:center;min-width:60px;height:26px;padding:0 10px;border-radius:999px;background:#4c5fd5;color:#fff;font:bold .84rem Tahoma,sans-serif;box-shadow:1px 1px 0 var(--ink)}', '.n7-bet .tag .katex{font-size:1em;color:#fff}', '.n7-bet .bar{justify-self:center;color:#8091aa;font:bold 1.15rem/1 Tahoma,sans-serif;letter-spacing:-1px}', '.n7-bet .num{justify-self:center;font:bold 1.15rem Tahoma,sans-serif}', '.n7-bet .mid{justify-self:center;font:bold 1.15rem Tahoma,sans-serif;white-space:nowrap}', '.n7-rel{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;direction:ltr;margin:8px 0 10px}', '.n7-rel i{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:2px 10px;border:2px solid var(--ink);border-radius:10px;font-style:normal;background:#fff}', '.n7-rel i.g{background:var(--accent);color:#fff}', '.n7-rel i.y{background:var(--mark);color:var(--ink)}', '.n7-rel i.p{background:var(--pink);color:#fff}', '.n7-rel i.w{background:#fff}', '.n7-rel.sm i{min-height:30px;padding:2px 8px}',
-        '.n7-hunt-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:400px;margin:10px auto;direction:ltr}', '.n7-hunt-controls .btn{min-height:44px;font-size:1rem;padding:5px 8px;box-shadow:2px 2px 0 var(--ink)}', '.n7-hunt-controls .btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}', '.n7-hunt-new{display:flex;justify-content:center;margin:12px auto 0}', '.standard-n6-10 .n7-hunt-new .btn{min-width:120px;min-height:36px;font-size:.88rem;padding:5px 12px}', '.n7-axis-cap .katex{margin:0!important}', '.n7-hunt-modes{display:flex;gap:8px;justify-content:center;margin:10px 0}', '.n7-hunt-visual{max-width:520px;margin:10px auto 18px;text-align:center}', '.n7-hunt-grid{display:grid;grid-template-columns:auto 26px max-content 26px auto;justify-content:center;column-gap:10px;row-gap:4px;align-items:center}', '.n7-hunt-grid .cap{display:inline-flex;align-items:center;justify-content:center;border:1.75px dashed #c8d4e6;border-radius:10px;padding:4px 10px;background:#fff;min-height:30px;box-sizing:border-box;justify-self:center;white-space:nowrap}', '.n7-hunt-grid .arrow{color:#71809b;line-height:1;justify-self:center;font-size:1.18rem}', '.n7-hunt-box{min-width:104px;box-sizing:border-box;outline:1.75px dashed var(--ink);border-radius:10px;padding:7px 10px;background:var(--mark);font-weight:bold;transition:background .15s,opacity .15s;text-align:center;justify-self:center}', '.n7-hunt-box.dim{background:#edf0f4;color:#526177;border-color:#8a98a9}', '.n7-hunt-box.solved{background:#bfe8e0!important;border-color:#15947e!important;color:var(--ink)!important;opacity:1}', '.n7-hunt-less{color:var(--ink)}', '.n7-hunt-radicand{font-size:1.2rem}', '.n7-hunt-feedback{max-width:460px;margin:10px auto}', '.n7-hunt-result{max-width:460px;margin:10px auto;border:2px dashed #c8d4e6;border-radius:12px;padding:10px}', '.n7-hunt-controls{grid-template-columns:repeat(2,minmax(0,92px));justify-content:center;max-width:210px}',
-        '#rs .mc .opt{min-height:44px;height:auto;font-size:1rem;padding:5px 10px;font-weight:600;white-space:normal;overflow-wrap:anywhere}',
-        '#tf .sgnrow .btn{min-width:120px;min-height:36px;height:auto;font-size:.88rem;font-weight:600;padding:5px 12px;box-shadow:2px 2px 0 var(--ink)}',
-        '#tf .sgnrow .btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}',
-        '@media(max-width:520px){.lv{margin:6px 30px 0}.mc.m3{gap:6px}}', '.n7-scale{max-width:390px;margin:10px auto;direction:ltr}', '.n7-scale .row,.n7-scale .step{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,.75fr) minmax(0,.9fr);gap:8px;align-items:center}', '.n7-scale .row{margin:0 auto 6px}', '.n7-scale .step{margin:-2px auto 6px}', '.n7-scale .c{border:2px dashed #c8d4e6;border-radius:16px;min-height:42px;padding:8px 12px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center}', '.n7-scale .tag{display:inline-flex;align-items:center;justify-content:center;min-width:58px;height:26px;padding:0 10px;border-radius:999px;background:var(--accent);color:#fff;font:bold .82rem Tahoma,sans-serif;justify-self:center}', '.n7-scale .skip{min-height:1px}', '@media(max-width:400px){.n7-hunt-grid{grid-template-columns:auto 18px max-content 18px auto;column-gap:5px}.n7-hunt-box{min-width:0;padding:7px 6px}.n7-hunt-grid .cap{font-size:.86em;padding:4px 3px}.n7-hunt-grid .cap{padding:4px 6px}}', '@media(max-width:380px){.n7-scale .row,.n7-scale .step{gap:5px}.n7-scale .c{padding:6px 3px;border-radius:12px;font-size:.92em}.n7-scale .tag{min-width:0;padding:0 6px}}'
-      ].join('\n');
-      document.head.appendChild(s);
-    })();
-
     /* ================= ابزارهای مشترک ================= */
-    var nf = function (v) { var s = String(+(+v).toFixed(6)); return s === '-0' ? '0' : s; };
-    var lab = function (v) { var s = nf(abs(v)); return (v < -1e-9 ? '\u2212' : '') + fa(s); };
-    var AL = function (lines) { return K.dm('\\begin{aligned}' + lines.join('\\\\') + '\\end{aligned}'); };
-    var verdict = function (parts, cls) { return '<div class="nleq vd ' + (cls || '') + '">' + parts.map(function (p) { return '<i class="' + p[0] + '">$' + p[1] + '$</i>'; }).join('') + '</div>'; };
-    var CL = ['var(--accent)', 'var(--pink)', '#4c5fd5', '#e08a00', 'var(--mark)'];
-    var gcd = function (a, b) { a = abs(a); b = abs(b); while (b) { var t = a % b; a = b; b = t; } return a; };
+    var nf = H.numFmt(6);
+    var AL = H.AL;
+    var verdict = H.verdict;
+    var gcd = H.gcd;
     var SQ = function (n) { return '\\sqrt{' + n + '}'; };
     var fr = function (n, d) { return '\\dfrac{' + n + '}{' + d + '}'; };
     /* قانون .opt svg در style.css اندازهٔ علامت ریشهٔ KaTeX را خراب می‌کند؛ اندازهٔ اصلی را برمی‌گردانیم */
@@ -73,23 +22,8 @@ window.LESSONS.N07 = {
     var isSq = function (n) { var r = Math.round(Math.sqrt(n)); return r * r === n; };
 
     /* ---- محور افقی HTML ---- */
-    function axisHTML(o, marks) {
-      var sp = o.max - o.min, pc = function (v) { return (v - o.min) / sp * 100; }, h = '<div class="lv ' + (o.cls || '') + '"><i class="ax"></i>';
-      (o.ticks || []).forEach(function (t) { h += '<i class="tk' + (t.mn ? ' mn' : '') + (t.z ? ' z' : '') + '" style="left:' + pc(t.v) + '%"></i>' + (t.t ? '<span class="tn" dir="ltr" style="left:' + pc(t.v) + '%">' + t.t + '</span>' : ''); });
-      (marks || []).forEach(function (m) {
-        var hs = m.lv ? 66 : 10, low = (o.cls || '').indexOf('lo') >= 0;
-        if (m.lv && m.h) { h += '<i class="stem" style="left:' + pc(m.v) + '%;height:' + (hs + 4) + 'px"></i>'; }
-        h += '<i class="dot" style="left:' + pc(m.v) + '%;--c:' + m.c + '"></i>';
-        if (m.h) { h += '<span class="tip" style="left:' + pc(m.v) + '%;bottom:' + (55 + hs - 10 - (low ? 6 : 0)) + 'px">' + m.h + '</span>'; }
-      });
-      return h + '</div>';
-    }
-    function ax(o) {
-      var ticks = [], marks = [], i, v, st = o.step;
-      for (i = 0; i <= o.n; i++) { v = o.lo + i * st; ticks.push({ v: v, mn: (o.lab || []).indexOf(i) < 0, t: (o.lab || []).indexOf(i) > -1 ? lab(v) : '' }); }
-      (o.pts || []).forEach(function (p) { marks.push({ v: o.lo + p.i * st, c: p.c || CL[4], h: p.h, lv: p.lv }); });
-      return '<div class="nl">' + axisHTML({ min: o.lo - .5 * st, max: o.lo + (o.n + .5) * st, ticks: ticks, cls: (o.pts && o.pts.some(function (p) { return p.lv; })) ? '' : 'lo' }, marks) + (o.cap ? '<p class="legend n7-axis-cap">' + o.cap + '</p>' : '') + '</div>';
-    }
+    
+    
     /* مربع‌شمار: n×n خانه */
     function grid(n, big) {
       var B = Math.min(250, Math.max(180, (document.documentElement.clientWidth || 360) - 100)), c = Math.max(10, Math.min(big ? 26 : 22, Math.floor(B / n) - 2)), h = '<div class="sqg" style="grid-template-columns:repeat(' + n + ',' + c + 'px);--c:' + c + 'px">', i;
@@ -104,11 +38,11 @@ window.LESSONS.N07 = {
         '<rect x="' + X + '" y="' + Y + '" width="' + sn + '" height="' + sn + '" fill="var(--mark)" stroke="#14213d" stroke-width="2.5" stroke-dasharray="6 4"/>' +
         '<rect x="' + X + '" y="' + Y + '" width="' + sk + '" height="' + sk + '" fill="var(--accent)" stroke="#14213d" stroke-width="2.5"/></svg>';
       return '<div class="figs one"><figure>' + svg
-        + '<figcaption><div class="n7-rel sm"><i class="g">' + M(String(k) + '^{2}=' + (k * k)) + '</i><i class="w">' + M('\\lt') + '</i><i class="y">' + M(String(N)) + '</i><i class="w">' + M('\\lt') + '</i><i class="p">' + M(String(k + 1) + '^{2}=' + ((k + 1) * (k + 1))) + '</i></div>'
+        + '<figcaption><div class="n7-rel"><i class="dpill is-accent">' + M(String(k) + '^{2}=' + (k * k)) + '</i><i class="dpill">' + M('\\lt') + '</i><i class="dpill is-mark">' + M(String(N)) + '</i><i class="dpill">' + M('\\lt') + '</i><i class="dpill is-pink">' + M(String(k + 1) + '^{2}=' + ((k + 1) * (k + 1))) + '</i></div>'
         + 'مربع سبز، مربع زردِ خط‌چین (مساحت ' + fa(N) + ') را در خود جا می‌دهد و خودش در مربع صورتی جا می‌شود.</figcaption></figure></div>';
     }
     function rootRange(n, a, b) {
-      return '<div class="n7-rel sm"><i class="g">' + M(String(a)) + '</i><i class="w">' + M('\\lt') + '</i><i class="y">' + M('\\sqrt{' + n + '}') + '</i><i class="w">' + M('\\lt') + '</i><i class="p">' + M(String(b)) + '</i></div>';
+      return '<div class="n7-rel"><i class="dpill is-accent">' + M(String(a)) + '</i><i class="dpill">' + M('\\lt') + '</i><i class="dpill is-mark">' + M('\\sqrt{' + n + '}') + '</i><i class="dpill">' + M('\\lt') + '</i><i class="dpill is-pink">' + M(String(b)) + '</i></div>';
     }
     function scaleSqrt() {
       var rows = [[36, 6], [3600, 60], [360000, 600]], h = '<div class="n7-scale">';
@@ -134,7 +68,7 @@ window.LESSONS.N07 = {
       function paint() {
         var a = n * n, h;
         h = '<div class="sqw"><div class="sqs">ضلع ' + fa(n) + '</div>' + grid(n, true) + '</div>';
-        h += '<div class="nleq vd">' + (back ? '<i class="m">$' + a + '$</i><i class="b">$\\sqrt{\\ \\ }$</i><i class="a">$' + n + '$</i>' : '<i class="a">$' + n + '$</i><i class="b">$^2$</i><i class="m">$' + a + '$</i>') + '</div>';
+        h += '<div class="nleq vd">' + (back ? '<i class="dpill is-pink">$' + a + '$</i><i class="dpill is-mark">$\\sqrt{\\ \\ }$</i><i class="dpill is-accent">$' + n + '$</i>' : '<i class="dpill is-accent">$' + n + '$</i><i class="dpill is-mark">$^2$</i><i class="dpill is-pink">$' + a + '$</i>') + '</div>';
         h += K.dm(back ? '\\sqrt{' + a + '}=' + n : n + '^2=' + a);
         h += '<p class="legend" style="font-size:.95rem;color:var(--ink)">' + (back ? 'مساحت ' + fa(a) + ' است؛ ضلعی که در خودش ضرب شود و ' + fa(a) + ' بشود، ' + fa(n) + ' است.' : 'ضلع ' + fa(n) + ' را در خودش ضرب کردیم و مساحت ' + fa(a) + ' شد.') + '</p>';
         out.innerHTML = rr(h);
@@ -171,8 +105,8 @@ window.LESSONS.N07 = {
         h += '<p class="ask">جذر عدد زیر را بین دو عدد اعشاریِ پشت‌سرهم پیدا کن. ابتدا کران موردنظر را انتخاب کن و با دکمه‌ها مقدارش را تغییر بده:</p>';
         h += '<div class="n7-hunt-visual" dir="ltr">';
         h += '<div class="n7-hunt-grid">';
-        h += '<span class="cap" style="grid-column:1;grid-row:1">' + M(fmt(low) + '^{2}=' + fmt(square(low))) + '</span>';
-        h += '<span class="cap" style="grid-column:5;grid-row:1">' + M(fmt(high) + '^{2}=' + fmt(square(high))) + '</span>';
+        h += '<span class="dpill cap" style="grid-column:1;grid-row:1">' + M(fmt(low) + '^{2}=' + fmt(square(low))) + '</span>';
+        h += '<span class="dpill cap" style="grid-column:5;grid-row:1">' + M(fmt(high) + '^{2}=' + fmt(square(high))) + '</span>';
         h += '<span class="arrow" style="grid-column:1;grid-row:2">⇓</span>';
         h += '<span class="arrow" style="grid-column:5;grid-row:2">⇓</span>';
         h += '<span style="grid-column:1;grid-row:3">' + box('low') + '</span>';
@@ -301,8 +235,8 @@ window.LESSONS.N07 = {
       function mk3() { var t = genS3(); return { ask: 'جذر عدد زیر بین کدام دو عدد صحیحِ پشت‌سرهم است؟', cls: 'm2', cq: M(SQ(t.N)), opts: t.opts, expl: function () { return exS3(t); } }; }
       H.final(host, [mk1, mk2, mk3, qCompare, qTrue], fixK);
     };
-    var cards2 = function (cells) { return '<div class="sg">' + cells.map(function (c) { return '<div class="' + c.c + '"><b>' + c.t + '</b><span>' + c.r + '</span>' + (c.e ? K.dm(c.e) : '') + '</div>'; }).join('') + '</div>'; };
-    var sqChips = function () { var h = '<div class="nleq wrap sm">', k; for (k = 1; k <= 15; k++) { h += '<i class="n">$' + k + '^2=' + k * k + '$</i>'; } return h + '</div>'; };
+    var cards2 = H.cards2;
+    var sqChips = function () { var h = '<div class="nleq wrap">', k; for (k = 1; k <= 15; k++) { h += '<i class="dpill">$' + k + '^2=' + k * k + '$</i>'; } return h + '</div>'; };
 
     return {
       html: function () {

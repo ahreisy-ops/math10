@@ -2,21 +2,9 @@
 (function () {
   'use strict';
   window.LESSONS = window.LESSONS || {};
-  window.LESSONS.E02 = {
+  window.LESSONS.E02 = { css: true,
     needs: ['exsteps', 'kit', 'slotfill'], setup: function (K) {
       var ML = window.MathLite, H = window.CourseKit.lk(K);
-      if (!document.getElementById('css-E2detect-frame')) {
-        var st0 = document.createElement('style');
-        st0.id = 'css-E2detect-frame';
-        st0.textContent = [
-          '.e02-lesson .e02-detect-folder .e02-detect-row{border:1.5px solid var(--line);border-radius:11px;background:#fff;margin:8px 0 0;min-height:52px;width:100%;box-shadow:none}',
-          '.e02-lesson .e02-detect-folder .e02-detect-row:disabled,.e02-lesson .e02-detect-folder .e02-detect-row:disabled:hover{background:#fff}',
-          '.e02-lesson .e02-detect-folder .e02-detect-row:hover:not(.is-selected):not(:disabled),.e02-lesson .e02-detect-folder .e02-detect-row:focus-visible:not(.is-selected):not(:disabled){background:#f0f5fb}',
-          '.e02-lesson .e02-detect-folder .e02-detect-row.is-selected,.e02-lesson .e02-detect-folder .e02-detect-row.is-selected:hover,.e02-lesson .e02-detect-folder .e02-detect-row.is-selected:focus,.e02-lesson .e02-detect-folder .e02-detect-row.is-selected:focus-visible,.e02-lesson .e02-detect-folder .e02-detect-row.is-selected:disabled,.e02-lesson .e02-detect-folder .e02-detect-row.is-selected:disabled:hover{background:#e7f0fb !important;border-color:#527cb4 !important;box-shadow:inset -3px 0 #527cb4 !important;border-radius:11px}',
-          '.e02-lesson .e02-detect-folder .e02-detect-row.is-selected .e02-detect-num{border-color:#527cb4 !important}'
-        ].join('\n');
-        document.head.appendChild(st0);
-      }
       function M(s) { return ML.renderRich('$' + s + '$'); }
       function R(s) { return ML.renderRich(s); }
       function F(n) { return ML.fa(n); }
@@ -33,7 +21,7 @@
       function mark(ok, s) { return '<div class="fb ' + (ok ? 'ok' : 'bad') + '" role="status">' + s + '</div>'; }
       var refreshSvg = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg>';
       function activity(title, id, lead) { return '<h4 class="e02-activity-title">' + title + '</h4><p class="e02-activity-lead">' + lead + '</p><div class="e01-interaction e02-activity" id="' + id + '"><div data-stage></div></div>'; }
-      function problemHead(tex) { return '<div class="e02-problem-head"><span class="e02-problem-chip">' + M(tex) + '</span><button type="button" class="btn primary e01-station-refresh" data-fresh title="مسئلهٔ جدید" aria-label="تغییر مسئله">' + refreshSvg + '</button></div>'; }
+      function problemHead(tex) { return '<div class="e02-problem-head"><span class="e02-problem-chip">' + M(tex) + '</span><button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="مسئلهٔ جدید" aria-label="تغییر مسئله">' + refreshSvg + '</button></div>'; }
       function bind(id, generate, paint, handle) {
         var root = document.getElementById(id); if (!root) return; var state;
         function repaint() { root.querySelector('[data-stage]').innerHTML = paint(state); if (id === 'e02-route') { var log = root.querySelector('.e02-route-scroll'); if (log) log.scrollTop = log.scrollHeight; } }
@@ -81,10 +69,10 @@
         // All controls act on the CURRENT equation; the ledger preserves the original.
         var equation = '<div class="e02-route-control-row e02-route-equation-row">' +
           '<span class="e02-route-field-label">معادله</span><div class="e02-route-value-pair">' +
-          '<div class="e02-route-group e02-route-equation-group"><div class="e02-live-bars" aria-label="معادلهٔ فعلی"><span class="e02-bar-x">' + M(ax(s.a)) + '</span>' +
-          (s.b ? '<span class="e02-bar-c">' + M(signed(s.b)) + '</span>' : '') +
-          '<span class="e02-bar-eq">=</span><span class="e02-bar-num">' + M(String(s.c)) + '</span></div></div>' +
-          '<button type="button" class="btn primary e01-station-refresh" data-fresh title="معادلهٔ تازه" aria-label="تغییر معادله">' + refreshSvg + '</button></div></div>';
+          '<div class="e02-route-group e02-route-equation-group"><div class="e02-live-bars" aria-label="معادلهٔ فعلی"><span class="dpill e02-bar-x">' + M(ax(s.a)) + '</span>' +
+          (s.b ? '<span class="dpill e02-bar-c">' + M(signed(s.b)) + '</span>' : '') +
+          '<span class="e02-bar-eq">=</span><span class="dpill e02-bar-num">' + M(String(s.c)) + '</span></div></div>' +
+          '<button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="معادلهٔ تازه" aria-label="تغییر معادله">' + refreshSvg + '</button></div></div>';
         // Dotted connector is aligned with the operation-and-arrow badge between equations.
         var pathContent = s.history.length ?
           '<div class="e02-route-sequence" role="list">' +
@@ -99,8 +87,8 @@
           '<div class="e02-route-caption">مسیر ساخته‌شده</div><div class="e02-route-scroll" aria-live="polite">' + pathContent + '</div></aside>';
         var disabled = locked ? ' disabled' : '';
         return '<div class="e02-route-layout"><div class="e02-workspace">' + equation +
-          '<div class="e02-route-control-row"><span class="e02-route-field-label">عملیات</span><div class="e02-operation-picker e02-route-group" role="group" aria-label="نوع عملیات">' + kind.map(function (k) { return '<button type="button" class="btn e02-op ' + (s.op === k[0] ? 'is-current' : '') + '" data-op="' + k[0] + '" aria-pressed="' + (s.op === k[0]) + '"' + disabled + '>' + M(k[1]) + '</button>'; }).join('') + '</div></div>' +
-          '<div class="e02-route-control-row"><label class="e02-route-field-label" for="e02-move-number">مقدار عملیات</label><div class="e02-number-control e02-route-group"><button type="button" class="btn" data-delta="1" aria-label="افزایش مقدار"' + (locked || s.amount >= 12 ? ' disabled' : '') + '>' + M('+') + '</button><input class="numin" id="e02-move-number" type="number" step="1" min="' + (nonnegative ? '0' : '-12') + '" max="12" value="' + s.amount + '" inputmode="numeric"' + disabled + '><button type="button" class="btn" data-delta="-1" aria-label="کاهش مقدار"' + (locked || s.amount <= (nonnegative ? 0 : -12) ? ' disabled' : '') + '>' + M('-') + '</button></div></div>' +
+          '<div class="e02-route-control-row"><span class="e02-route-field-label">عملیات</span><div class="e02-operation-picker e02-route-group" role="group" aria-label="نوع عملیات">' + kind.map(function (k) { return '<button type="button" class="btn btn-ic e02-op ' + (s.op === k[0] ? 'is-current' : '') + '" data-op="' + k[0] + '" aria-pressed="' + (s.op === k[0]) + '"' + disabled + '>' + M(k[1]) + '</button>'; }).join('') + '</div></div>' +
+          '<div class="e02-route-control-row"><label class="e02-route-field-label" for="e02-move-number">مقدار عملیات</label><div class="e02-number-control e02-route-group"><button type="button" class="btn btn-ic" data-delta="1" aria-label="افزایش مقدار"' + (locked || s.amount >= 12 ? ' disabled' : '') + '>' + M('+') + '</button><input class="numin" id="e02-move-number" type="number" step="1" min="' + (nonnegative ? '0' : '-12') + '" max="12" value="' + s.amount + '" inputmode="numeric"' + disabled + '><button type="button" class="btn btn-ic" data-delta="-1" aria-label="کاهش مقدار"' + (locked || s.amount <= (nonnegative ? 0 : -12) ? ' disabled' : '') + '>' + M('-') + '</button></div></div>' +
           '<div class="e02-route-actions"><button type="button" class="btn e02-route-action" data-apply ' + (locked ? 'disabled' : '') + '>اجرای عملیات</button><button type="button" class="btn e02-route-action" data-undo ' + (!s.history.length ? 'disabled' : '') + '>بازگشت یک گام</button></div>' +
           '<div class="e02-route-message" aria-live="polite">' + (solved ? mark(true, 'مجهول تنها شد؛ مسیر کامل در سمت چپ ثبت شده است.') : (s.note ? (s.note.ok ? '<div class="e02-info">' + s.note.text + '</div>' : mark(false, s.note.text)) : '')) + '</div></div>' + path + '</div>';
       }

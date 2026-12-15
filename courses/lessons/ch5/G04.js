@@ -1,25 +1,24 @@
 /* درس مهارت G04 — تشابه مثلث‌ها و تناسب ضلع‌های متناظر (فصل ۵) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.G04 = {
+window.LESSONS.G04 = { css: true,
   needs: ['utils', 'kit', 'tri'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
     var K = Object.create(K0);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
     var H = K0.lk(K);
-    var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, f2 = H.f2, mkO = H.mkO, fan = H.fan, gslider = H.gradSlider;  /* ابزارهای مشترک: lessonkit.js */
+    var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, f2 = H.f2, mkO = H.mkO, numO = H.numO, fan = H.fan, gslider = H.gradSlider;  /* ابزارهای مشترک: lessonkit.js */
     var T = String.raw;
-    function css(id, txt) { if (document.getElementById(id)) { return; } var s = document.createElement('style'); s.id = id; s.textContent = txt; document.head.appendChild(s); }
     var INK = '#14213d', TEAL = '#0e8f7e', PINK = '#d6457a', BLUE = '#4c5fd5', AMB = '#e08a00', YEL = '#ffc233', MINT = '#7fd0c3', RED = '#c62f2f', GREY = '#5a6a85';
     var D2R = Math.PI / 180;
-    var nf = function (v) { var s = String(+(+v).toFixed(2)); return s === '-0' ? '0' : s; };
+    var nf = H.numFmt(2);
     var TRI = { W: 180, H: 140, pad: 36, max: 210 };
     function tri(o) { o.W = o.W || TRI.W; o.H = o.H || TRI.H; o.pad = o.pad || TRI.pad; return triSVG(o); }
     function figsP(a, ca, b, cb, ka, kb) { return '<div class="figs pfig"><figure class="' + (ka || '') + '"><b>' + ca + '</b>' + a + '</figure><figure class="' + (kb || '') + '"><b>' + cb + '</b>' + b + '</figure></div>'; }
 
     /* ---------- ابزارهای SVG ---------- */
-    var T3 = K0.tri({ fmin: 14, defaults: { hov: 1, hitOff: 1, arcAuto: 1 } }), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP, triSVG = T3.triSVG, rotPts = T3.rotPts, triFromAng = T3.triFromAng, triFromSides = T3.triFromSides;  /* ابزارهای مشترک رسم مثلث: js/shared/trikit.js */
+    var T3 = K0.tri({ fmin: 14, defaults: { hov: 1, hitOff: 1, arcAuto: 1 } }), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP, triSVG = T3.triSVG, rotPts = T3.rotPts, triFromAng = T3.triFromAng, triFromSides = T3.triFromSides;  /* ابزارهای مشترک رسم مثلث: shared/ui/trikit.js */
     /* زاویه: o={deg, rot, l1, l2, lab, W, H, mark(قائمه), fill} — شکل با مختصات ریاضی ساخته و در کادر وسط‌چین می‌شود */
     /* نقاله: o={deg, base:'R'|'L', hi(true: مقیاس درست پررنگ)} — مقیاس بیرونی صفرش سمت راست، مقیاس درونی صفرش سمت چپ */
     /* مثلث قائم‌الزاویه با ضلع‌های قائم a و b؛ رأس قائمه روی اندیس r و چرخش دلخواه (هر سه رأس به ترتیب ساعت‌گرد یا پادساعت‌گرد) */
@@ -31,48 +30,10 @@ window.LESSONS.G04 = {
     /* ---------- گزینه‌ساز مشترک ---------- */
     /* correct/wrongs: {t, m} — t: عبارت TeX (یا HTML وقتی raw=true) */
     /* گزینه‌های عددی: ans عدد درست؛ wrongs: [{v, m}]؛ suf پسوند TeX مثل ^\circ */
-    function numO(ans, wrongs, suf) {
-      suf = suf || ''; var seen = {}, w = [], offs = [2, -2, 3, -3, 1, -1, 5, -5, 10], i = 0, v, k;
-      seen[nf(ans)] = 1;
-      wrongs.forEach(function (x) { k = nf(x.v); if (x.v > 0 && !seen[k]) { seen[k] = 1; w.push(x); } });
-      while (w.length < 3 && i < offs.length) { v = ans + offs[i++]; k = nf(v); if (v > 0 && !seen[k]) { seen[k] = 1; w.push({ v: v, m: 'این عدد درست نیست؛ یک بار دیگر محاسبه کن.' }); } }
-      return mkO({ t: nf(ans) + suf }, w.map(function (x) { return { t: nf(x.v) + suf, m: x.m }; }));
-    }
+    
 
-    /* ---------- تمرین عددیِ مشترک: بنویس، بررسی کن، مسئلهٔ دیگر ---------- */
-    /* gen() → {ask, fig, cq, ans, unit, hint, expl()} */
-    K.numLab = function (host, gen, o) {
-      o = o || {}; var q, done, tries, fbh, val;
-      function nw() { q = gen(); done = false; tries = 0; fbh = ''; val = ''; }
-      function parseNum(s) {
-        s = (s || '').replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 1776; }).replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; }).replace(/[٫,،]/g, '.').replace(/[−–—]/g, '-').replace(/\s/g, '');
-        return /^-?\d+(\.\d+)?$/.test(s) ? +s : null;
-      }
-      function paint() {
-        var h = '<p class="ask">' + q.ask + '</p>' + (q.fig || '') + (q.cq ? '<div class="cq">' + q.cq + '</div>' : '');
-        h += '<div class="numrow"><input class="numin" data-nosign="1" id="gin" type="text" inputmode="decimal" autocomplete="off" aria-label="پاسخ"' + (done ? ' disabled' : '') + 'placeholder="?"><span class="unit">' + (q.unit || '') + '</span></div>' + fbh;
-        if (done) { h += '<div class="ex">' + q.expl() + '</div>'; }
-        h += done ? '<div class="opts g-ops"><button type="button" class="btn primary" data-nw="1" data-scroll>مسئلهٔ دیگر</button></div>' : '<div class="opts g-pair"><button type="button" class="btn" data-go="1">بررسی</button><button type="button" class="btn primary" data-nw="1" data-scroll>مسئلهٔ دیگر</button></div>';
-        host.innerHTML = rr(h); var inp = host.querySelector('#gin'); inp.value = val;
-      }
-      function check() {
-        var inp = host.querySelector('#gin'), v; val = inp.value; v = parseNum(val);
-        if (v === null) { fbh = '<div class="fb bad">یک عدد بنویس (فقط عدد، بدون واحد).</div>'; paint(); host.querySelector('#gin').focus(); return; }
-        tries++;
-        if (abs(v - q.ans) < 1e-6) { done = true; fbh = '<div class="fb ok">' + (o.ok || '✓ آفرین، درست حل کردی!') + '</div>'; }
-        else if (tries >= 2) { done = true; fbh = '<div class="fb bad">پاسخ درست ' + fan(q.ans) + ' است؛ راه‌حل را ببین.</div>'; }
-        else { fbh = '<div class="fb bad">' + (q.hint || 'درست نیست؛ دوباره امتحان کن.') + '</div>'; }
-        paint(); if (!done) { host.querySelector('#gin').focus(); }
-      }
-      host.addEventListener('click', function (e) {
-        var b = e.target.closest('button'); if (!b || b.disabled) { return; }
-        if (b.dataset.go) { check(); } else if (b.dataset.nw) { nw(); paint(); }
-      });
-      host.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'gin' && !done) { e.preventDefault(); check(); } });
-      nw(); paint();
-    };
+    K.numLab = H.numLab;
 
-    css('css-G04', '.pcard{display:flex;flex-direction:column;align-items:center;width:100%}.pcard b,.pfig b{display:block;width:100%;text-align:right;font-size:.85rem;line-height:1.5}.pfig figure{padding:8px 6px}.pfig figure.ref{border-style:dashed;background:#f7f9fc}.g5-scope .g-act .pcard svg.gsv,.g5-scope .g-act .pfig svg.gsv{max-width:' + TRI.max + 'px;margin:2px auto 0}.g-act .mc .opt.on{background:var(--mark)}.g-act .mc .opt{height:auto;padding:6px 4px}');
     var BASES = [[3, 4, 5], [4, 5, 6], [2, 3, 4], [5, 6, 7], [3, 5, 6], [4, 6, 8], [6, 8, 10], [3, 4, 6]];
     var ANGS = [[40, 60, 80], [30, 60, 90], [50, 60, 70], [45, 45, 90], [35, 55, 90], [40, 50, 90], [30, 70, 80], [50, 50, 80], [35, 65, 80], [20, 60, 100]];
     /* ---------- آزمایشگاه ۱: بزرگ‌نمایی ---------- */
@@ -93,7 +54,7 @@ window.LESSONS.G04 = {
         s += stx(fan(3 * k), (O[0] + qa[0]) / 2, oy + 28, { fs: 17, b: 1, c: PINK }) + stx(fan(4 * k), ox - 19, (O[1] + qb[1]) / 2, { fs: 17, b: 1, c: PINK, a: 'end' });
         s += stx(fa(53) + '°', qa[0] + 5, oy + 17, { fs: 16, b: 1, c: PINK, a: 'start' }) + stx(fa(37) + '°', qb[0] - 7, qb[1] - 10, { fs: 16, b: 1, c: PINK, a: 'end' });
         host.querySelector('#zmf').innerHTML = s + '</svg>';
-        host.querySelector('#zmv').innerHTML = '<i class="b">' + fa(3) + ' ← ' + fan(3 * k) + '</i><i class="b">' + fa(4) + ' ← ' + fan(4 * k) + '</i><i class="b">' + fa(5) + ' ← ' + fan(5 * k) + '</i>';
+        host.querySelector('#zmv').innerHTML = '<i class="dpill is-blue">' + fa(3) + ' ← ' + fan(3 * k) + '</i><i class="dpill is-blue">' + fa(4) + ' ← ' + fan(4 * k) + '</i><i class="dpill is-blue">' + fa(5) + ' ← ' + fan(5 * k) + '</i>';
         host.querySelector('#zml').innerHTML = rr('هر ضلع در ' + M(nf(k)) + ' ضرب شد؛ پس نسبت هر ضلعِ جدید به ضلعِ قدیمی همان ' + M(nf(k)) + ' است. زاویه‌ها ' + M('37^\\circ') + ' و ' + M('53^\\circ') + ' و ' + M('90^\\circ') + ' ماندند.');
       }
       inp.addEventListener('input', paint); paint();
@@ -118,7 +79,7 @@ window.LESSONS.G04 = {
         });
         h += '</div>';
         if (done) { var ok = sel.slice().sort().join() === ans.slice().sort().join(); h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ درست است!' : 'این دو متشابه نیستند.') + '</div><div class="ex"><p>مثلث ' + NAMS[ans[0]] + ' و ' + NAMS[ans[1]] + ' زاویه‌های یکسان دارند (فقط ترتیبشان فرق می‌کند)، پس متشابه‌اند. برابر بودنِ یک زاویه کافی نیست؛ همهٔ زاویه‌ها باید پشت‌سرهم یکی شوند (دو زاویهٔ برابر کافی است، چون سومی خودکار برابر می‌شود).</p></div>'; }
-        h += '<div class="opts g-ops"><button type="button" class="btn primary" data-nw="1" data-scroll>مجموعهٔ دیگر</button></div>';
+        h += '<div class="opts ops-row"><button type="button" class="btn primary" data-nw="1" data-scroll>مجموعهٔ دیگر</button></div>';
         host.innerHTML = rr(h);
         host.querySelectorAll('.opt.on').forEach(function (b) { b.style.background = 'var(--mark)'; });
       }
@@ -137,8 +98,8 @@ window.LESSONS.G04 = {
         var cols = [TEAL, PINK, BLUE], n1 = ['A', 'B', 'C'], n2 = ['D', 'E', 'F'], a = base, b = a.map(function (v) { return v * k; });
         var f1 = tri({ pts: triFromSides(a[0], a[1], a[2]), names: n1, hl: { side: s, c: cols[s] }, sl: a.map(fa), slc: INK, hit: true });
         var f2_ = tri({ pts: rotPts(triFromSides(b[0], b[1], b[2]), rot), names: n2, hl: { side: s, c: cols[s] }, sl: b.map(fa), slc: INK });
-        // host.innerHTML = rr('<p class="ask">روی یکی از ضلع‌های مثلث ABC بزن؛ ضلعِ متناظرش در DEF روشن می‌شود:</p><div class="figs"><figure class="good">' + f1 + '<figcaption>مثلث ABC</figcaption></figure><figure style="border-style:dashed;background:#f7f9fc">' + f2_ + '<figcaption>مثلث DEF</figcaption></figure></div><div class="gval"><i class="' + (s === 0 ? 'g' : s === 1 ? 'p' : 'b') + '">' + [sideNmL(0), sideNmL(1), sideNmL(2)][s] + '</i><i>' + fa(a[s]) + ' ← ' + fa(b[s]) + '</i></div><p class="legend">حرف‌ها به ترتیب متناظرند: ABC ~ DEF؛ پس AB با DE، BC با EF و CA با FD متناظرند. نسبتِ هر دو ضلعِ متناظر برابر ' + fa(k) + ' است.</p>');
-        host.innerHTML = rr('<p class="ask">روی یکی از ضلع‌های مثلث ABC بزن؛ ضلعِ متناظرش در DEF روشن می‌شود:</p>' + figsP(f1, 'مثلث ABC — اینجا بزن', f2_, 'مثلث DEF — جواب', 'good', 'ref') + '<div class="gval"><i class="' + (s === 0 ? 'g' : s === 1 ? 'p' : 'b') + '">' + [sideNmL(0), sideNmL(1), sideNmL(2)][s] + '</i><i>' + fa(a[s]) + ' ← ' + fa(b[s]) + '</i></div><p class="legend">حرف‌ها به ترتیب متناظرند: ABC ~ DEF؛ پس AB با DE، BC با EF و CA با FD متناظرند. نسبتِ هر دو ضلعِ متناظر برابر ' + fa(k) + ' است.</p>');
+        // host.innerHTML = rr('<p class="ask">روی یکی از ضلع‌های مثلث ABC بزن؛ ضلعِ متناظرش در DEF روشن می‌شود:</p><div class="figs"><figure class="good">' + f1 + '<figcaption>مثلث ABC</figcaption></figure><figure style="border-style:dashed;background:#f7f9fc">' + f2_ + '<figcaption>مثلث DEF</figcaption></figure></div><div class="gval"><i class="dpill' + (s === 0 ? ' is-teal' : s === 1 ? ' is-rose' : ' is-blue') + '">' + [sideNmL(0), sideNmL(1), sideNmL(2)][s] + '</i><i class="dpill">' + fa(a[s]) + ' ← ' + fa(b[s]) + '</i></div><p class="legend">حرف‌ها به ترتیب متناظرند: ABC ~ DEF؛ پس AB با DE، BC با EF و CA با FD متناظرند. نسبتِ هر دو ضلعِ متناظر برابر ' + fa(k) + ' است.</p>');
+        host.innerHTML = rr('<p class="ask">روی یکی از ضلع‌های مثلث ABC بزن؛ ضلعِ متناظرش در DEF روشن می‌شود:</p>' + figsP(f1, 'مثلث ABC — اینجا بزن', f2_, 'مثلث DEF — جواب', 'good', 'ref') + '<div class="gval"><i class="dpill' + (s === 0 ? ' is-teal' : s === 1 ? ' is-rose' : ' is-blue') + '">' + [sideNmL(0), sideNmL(1), sideNmL(2)][s] + '</i><i class="dpill">' + fa(a[s]) + ' ← ' + fa(b[s]) + '</i></div><p class="legend">حرف‌ها به ترتیب متناظرند: ABC ~ DEF؛ پس AB با DE، BC با EF و CA با FD متناظرند. نسبتِ هر دو ضلعِ متناظر برابر ' + fa(k) + ' است.</p>');
       }
       function sideNmL(i) { return ['AB متناظر DE', 'BC متناظر EF', 'CA متناظر FD'][i]; }
       host.addEventListener('click', function (e) { var l = e.target.closest('.hitline'); if (l) { s = +l.dataset.s; paint(); } });
@@ -165,7 +126,7 @@ window.LESSONS.G04 = {
       function paint() {
         var th = +inp.value, t = Math.tan(th * D2R), s1 = 2 / t, s2 = 8 / t;
         host.querySelector('#shf').innerHTML = scene(2, th, 0) + scene(8, th, 1);
-        host.querySelector('#shv').innerHTML = '<i class="g">' + fa(2) + ' ÷ ' + fan(s1) + ' = ' + fan(2 / s1) + '</i><i class="p">' + fa(8) + ' ÷ ' + fan(s2) + ' = ' + fan(8 / s2) + '</i>';
+        host.querySelector('#shv').innerHTML = '<i class="dpill is-teal">' + fa(2) + ' ÷ ' + fan(s1) + ' = ' + fan(2 / s1) + '</i><i class="dpill is-rose">' + fa(8) + ' ÷ ' + fan(s2) + ' = ' + fan(8 / s2) + '</i>';
         host.querySelector('#shl').innerHTML = 'هر دو مثلثِ سایه با پرتوی خورشید زاویه‌های یکسان دارند؛ پس متشابه‌اند و نسبتِ ارتفاع به سایه در هر دو یکی است (اینجا ' + fan(t) + ').';
       }
       inp.addEventListener('input', paint); paint();

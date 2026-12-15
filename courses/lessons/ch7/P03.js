@@ -1,7 +1,7 @@
 /* درس مهارت P03 — شناخت، سازمان‌دهی و نمایش داده‌ها (فصل ۷) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.P03 = {
+window.LESSONS.P03 = { css: true,
   needs: ['utils', 'kit', 'binsort'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -10,11 +10,10 @@ window.LESSONS.P03 = {
     var H = K0.lk(K);
     var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, fig1 = H.fig1;  /* ابزارهای مشترک: lessonkit.js */
     var T = String.raw;
-    function css(id, txt) { if (document.getElementById(id)) { return; } var s = document.createElement('style'); s.id = id; s.textContent = txt; document.head.appendChild(s); }
     var tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
-    var cards2 = function (cells) { return '<div class="sg">' + cells.map(function (c) { return '<div class="' + c.c + '"><b>' + c.t + '</b><span>' + c.r + '</span>' + (c.e ? K.dm(c.e) : '') + '</div>'; }).join('') + '</div>'; };
-    var cards3 = function (cells) { return '<div class="sg sg3">' + cells.map(function (c) { return '<div class="' + c.c + '"><b>' + c.h + '</b><span>' + c.t + '</span></div>'; }).join('') + '</div>'; };
-    var nf = function (v) { var s = String(+(+v).toFixed(4)); return s === '-0' ? '0' : s; };
+    var cards2 = H.cards2;
+    var cards3 = H.cards3;
+    var nf = H.numFmt(4);
     /* جدول فراوانی/داده جمع‌وجور؛ rows: آرایهٔ ردیف‌ها (ردیف اول سرستون) — hl: اندیس ستون برجسته */
     function ftab(rows, o) {
       o = o || {}; var h = '<div class="tw"><table class="ftt">';
@@ -39,8 +38,6 @@ window.LESSONS.P03 = {
       return s + '</svg>';
     }
 
-    /* ---- استایل اختصاصی؛ فقط از رنگ‌ها و قالب‌های موجود پروژه ---- */
-    css('css-P03', ['.sg.sg3{grid-template-columns:repeat(3,1fr)}.sg.sg3>div{text-align:center;padding:8px 4px}.sg.sg3 b .katex{font-size:1.3em}', '.sg.sg3>div>span{display:block;font-size:.84rem;color:var(--ink-soft);line-height:1.6;margin-top:2px}', '.nleq i{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:3px 11px;line-height:1.3;margin:2px;vertical-align:middle;box-shadow:2px 2px 0 var(--ink)}', '.nleq i.n{background:#fff}.nleq.vd{margin:8px 0 12px}.nleq.sm{font-size:1rem}.nleq.sm i{min-height:32px;padding:2px 8px}', '.nleq.wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 2px}', '.nleq .tg{display:inline-block;font:bold .85rem Tahoma,sans-serif;color:var(--ink-soft);margin:0 6px;direction:rtl;vertical-align:middle}', '.nleq .or{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--line);font:bold .8rem Tahoma,sans-serif;direction:rtl;color:var(--ink-soft);vertical-align:middle}', '.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 4px;direction:ltr}', '.chip{min-width:48px;min-height:42px;border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);padding:2px 10px;box-shadow:2px 2px 0 var(--ink)}', '.chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}.chip.on{background:var(--mark)}.chip.ok{background:#d2f0e9;border-color:var(--accent)}.chip.no{background:#fbd5d5;border-color:#b23a3a}.chip:disabled{opacity:.55;cursor:default}', '.mc.m1{grid-template-columns:1fr}.mc.m3{grid-template-columns:repeat(3,1fr)}.mc.m2{grid-template-columns:repeat(2,1fr)}', '.opt svg{display:inline-block;width:auto;max-width:none;height:auto}', '.cq{direction:ltr;text-align:center;margin:8px 0}.cq .katex{font-size:1.4em}', '.legend{text-align:center;font-size:.84rem;color:var(--ink-soft);margin:2px 0 8px}', '.sgnrow{display:flex;gap:12px;justify-content:center;margin:10px 0;direction:ltr}.sgnrow .btn{min-width:84px;min-height:54px;font-size:1.1rem;font-weight:bold}', '.sgnrow .btn.right{background:#d2f0e9;border-color:var(--accent)}.sgnrow .btn.wrong{background:#fbd5d5;border-color:#b23a3a}.sgnrow .btn:disabled{opacity:1}', '.snt{display:block;direction:rtl;font-size:1rem;line-height:1.9;text-align:center}.snt .katex{font-size:1.1em}', '.trow{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0;direction:ltr}.trow .tm{font:bold 1.1rem Tahoma;flex:none}.trow .tm.oky{color:var(--accent-dark)}.trow .tm.nox{color:#b23a3a}', '.ft{border-collapse:separate;border-spacing:0;margin:8px auto;direction:rtl;font-size:.92rem;max-width:100%}', '.ft th,.ft td{border:2px solid var(--ink);padding:4px 10px;text-align:center;background:#fff;min-width:42px}', '.ft th{background:#e6f6f3;font-weight:bold;color:var(--ink)}.ft td.hl{background:var(--amber)}.ft th.hl{background:var(--mark)}', '.ft tr:first-child th:first-child{border-top-right-radius:10px}.ft tr:first-child th:last-child{border-top-left-radius:10px}.ft tr:last-child td:first-child,.ft tr:last-child th:first-child{border-bottom-right-radius:10px}.ft tr:last-child td:last-child{border-bottom-left-radius:10px}', '.tblw{overflow-x:auto;direction:ltr;text-align:center}', '.ico{display:inline-block;vertical-align:middle}', '@media(max-width:520px){.mc.m3{gap:6px}}', '.dcard{margin:10px auto;max-width:320px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;box-shadow:3px 3px 0 var(--ink);padding:14px 10px;text-align:center;font-size:1.25rem;font-weight:bold}', '.dcard small{display:block;font-size:.8rem;color:var(--ink-soft);font-weight:normal;margin-top:4px}', '.rawrow{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;direction:rtl;margin:8px 0}', '.rawrow span{min-width:34px;padding:2px 8px;border:1.75px dashed var(--ink);border-radius:9px;background:#fff;font-size:.9rem;text-align:center}.rawrow span.cur{border-color:var(--ink);background:var(--mark);font-weight:bold;box-shadow:2px 2px 0 var(--ink)}.rawrow span.dn{background:#e6f6f3;border-color:var(--accent);color:var(--ink-soft)}', '.tally{font:bold 1.25rem Tahoma,sans-serif;letter-spacing:1px;direction:ltr;display:inline-block}', '.tally .g5{position:relative;display:inline-block;margin-right:6px}.tally .g5:after{content:"";position:absolute;left:-3px;right:-3px;top:50%;border-top:2.5px solid var(--pink);transform:rotate(-18deg)}', '.ftt td{background:#fff;cursor:default}.ftt tr.tot td{background:#e6f6f3;font-weight:bold}', '.ftt tr.pickr td{cursor:pointer}.ftt tr.pickr:hover td{background:#ffe08a}.ftt tr.flash td{background:#d2f0e9}.ftt tr.bad td{background:#fbd5d5}', '.ftt td.tt{min-width:120px}', '.mini{display:inline-block;vertical-align:middle;margin:0 6px}', '.shake{animation:shk .35s}@keyframes shk{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}'].join('\n'));
     /* ---- شکل‌های نمودار ---- */
     function pieSVG(vals, labs, cols, sz) {
       var tot = vals.reduce(function (a, b) { return a + b; }, 0), a0 = -Math.PI / 2, s = '<svg viewBox="0 0 220 220" style="max-width:' + (sz || 220) + 'px;display:block;margin:6px auto" aria-hidden="true">';
@@ -84,10 +81,10 @@ window.LESSONS.P03 = {
       var CATS = ['فوتبال', 'والیبال', 'شنا', 'پینگ‌پنگ'], raw, i, cnt, msg, flash;
       function nw() { var n = 18, k; raw = []; for (k = 0; k < n; k++) { raw.push(CATS[[0, 0, 0, 1, 1, 2, 2, 3, 0, 1][R(0, 9)]]); } i = 0; cnt = [0, 0, 0, 0]; msg = ''; flash = -1; }
       function paint() {
-        var done = i >= raw.length, h = '<p class="ask">ورزش مورد علاقهٔ ' + fa(raw.length) + ' دانش‌آموز پرسیده شده. داده‌ها را یکی‌یکی بشمار: روی ردیفِ درستِ جدول بزن.</p><div class="rawrow">' + raw.map(function (r, k) { return '<span class="' + (k === i ? 'cur' : k < i ? 'dn' : '') + '">' + r + '</span>'; }).join('') + '</div>';
+        var done = i >= raw.length, h = '<p class="ask">ورزش مورد علاقهٔ ' + fa(raw.length) + ' دانش‌آموز پرسیده شده. داده‌ها را یکی‌یکی بشمار: روی ردیفِ درستِ جدول بزن.</p><div class="rawrow">' + raw.map(function (r, k) { return '<span class="dpill' + (k === i ? ' cur' : k < i ? ' dn' : '') + '">' + r + '</span>'; }).join('') + '</div>';
         h += '<div class="tw"><table class="ftt"><tr><th>ورزش</th><th>شمارش</th><th>فراوانی</th></tr>' + CATS.map(function (c, k) { return '<tr class="' + (done ? '' : 'pickr') + (flash === k ? ' flash' : '') + '" data-c="' + k + '"><td>' + c + '</td><td class="tt">' + tallyHTML(cnt[k]) + '</td><td>' + fa(cnt[k]) + '</td></tr>'; }).join('') + '<tr class="tot"><td colspan="2">جمع</td><td>' + fa(cnt.reduce(function (a, b) { return a + b; })) + '</td></tr></table></div>';
         if (!done) { h += '<p class="legend" style="font-size:.92rem;color:var(--ink)">' + (msg || 'داده‌ای که زرد شده «' + raw[i] + '» است.') + '</p>'; }
-        else { h += '<div class="fb ok"><b>تمام شد!</b> جمع فراوانی‌ها ' + fa(raw.length) + ' شد؛ برابر با تعداد همهٔ داده‌ها. (اگر برابر نبود یعنی جایی غلط شمرده‌ای.)</div>' + barSVG({ labels: CATS, vals: cnt, max: Math.max(4, Math.ceil(Math.max.apply(null, cnt) / 2) * 2), step: 2, title: 'ورزش مورد علاقه', ylab: 'تعداد', showVals: true, colors: ['#0e8f7e', '#d6457a', '#4c5fd5', '#e08a00'] }) + '<p class="legend">از روی جدول، یک نمودار ساختیم؛ این شکل «نمودار ستونی» نام دارد. در بخش بعد با آن و دو نمودار دیگر آشنا می‌شویم.</p><div class="opts p7-ops"><button type="button" class="btn primary" data-nw="1" data-scroll>داده‌های دیگر</button></div>'; }
+        else { h += '<div class="fb ok"><b>تمام شد!</b> جمع فراوانی‌ها ' + fa(raw.length) + ' شد؛ برابر با تعداد همهٔ داده‌ها. (اگر برابر نبود یعنی جایی غلط شمرده‌ای.)</div>' + barSVG({ labels: CATS, vals: cnt, max: Math.max(4, Math.ceil(Math.max.apply(null, cnt) / 2) * 2), step: 2, title: 'ورزش مورد علاقه', ylab: 'تعداد', showVals: true, colors: ['#0e8f7e', '#d6457a', '#4c5fd5', '#e08a00'] }) + '<p class="legend">از روی جدول، یک نمودار ساختیم؛ این شکل «نمودار ستونی» نام دارد. در بخش بعد با آن و دو نمودار دیگر آشنا می‌شویم.</p><div class="opts ops-row"><button type="button" class="btn primary" data-nw="1" data-scroll>داده‌های دیگر</button></div>'; }
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {
@@ -129,7 +126,7 @@ window.LESSONS.P03 = {
       ti = R(0, 3); var mx = Math.max.apply(null, cnt), mxi = cnt.indexOf(mx), tie = cnt.filter(function (x) { return x === mx; }).length > 1;
       if (t === 1 && tie) { t = 0; }
       var ask = t === 0 ? 'در دادهٔ زیر، فراوانی «' + cats[ti] + '» چند است؟' : 'در دادهٔ زیر، کدام مقدار بیشترین فراوانی را دارد؟';
-      var fig = '<div class="rawrow">' + raw.map(function (r) { return '<span>' + r + '</span>'; }).join('') + '</div>';
+      var fig = '<div class="rawrow">' + raw.map(function (r) { return '<span class="dpill">' + r + '</span>'; }).join('') + '</div>';
       var opts;
       if (t === 0) { var f = cnt[ti]; opts = (function (l) { return shuffle([l[0]].concat(shuffle(l.slice(1)).slice(0, 3))); })(uniqBy([{ h: M(String(f)), ok: true }, { h: M(String(f + 1)), ok: false, m: 'یکی بیشتر شمرده‌ای؛ دوباره بشمار.' }, { h: M(String(f - 1)), ok: false, m: 'یکی را جا انداخته‌ای؛ دوباره بشمار.' }, { h: M(String(n)), ok: false, m: 'این تعداد کلِ داده‌هاست، نه فراوانی یک مقدار.' }, { h: M(String(f + 2)), ok: false, m: 'بیشتر از مقدار واقعی شمرده‌ای؛ دوباره بشمار.' }, { h: M(String(f + 3)), ok: false, m: 'بیشتر از مقدار واقعی شمرده‌ای؛ دوباره بشمار.' }].filter(function (x) { return +x.h.replace(/\D/g, '') >= 0 && x.h.indexOf('-') < 0; }), function (x) { return x.h; })); }
       else { opts = cats.map(function (c, i) { return { h: c, ok: i === mxi, m: 'فراوانیِ «' + c + '» برابر ' + fa(cnt[i]) + ' است؛ فراوانی‌ها را مقایسه کن.' }; }); }
@@ -137,7 +134,7 @@ window.LESSONS.P03 = {
     }
     function genD3() {
       var q = pick(SC);
-      return { ask: 'برای نمایش «' + q.t + '» کدام نمودار مناسب‌تر است؟', fig: '', cq: '', cls: 'm1', opts: CNAME.map(function (n, k) { return { h: n, ok: q.a === k, m: 'این نمودار برای این‌جور داده مناسب نیست.' }; }), expl: function () { return '<p>' + q.w + '</p>'; } };
+      return { ask: 'برای نمایش «' + q.t + '» کدام نمودار مناسب‌تر است؟', fig: '', cq: '', cls: 'm1', opts: CNAME.concat(['نمودار ساقه و برگ']).map(function (n, k) { return { h: n, ok: q.a === k, m: 'این نمودار برای این‌جور داده مناسب نیست.' }; }), expl: function () { return '<p>' + q.w + '</p>'; } };
     }
     var TFP = [
       { h: 'شمارهٔ دانش‌آموزی داده‌ای عددی است، چون با رقم نوشته می‌شود.', ok: 0, e: '<p>شماره فقط برچسب است و میانگین‌گرفتن از آن معنی ندارد؛ پس داده‌ای دسته‌ای است.</p>' },

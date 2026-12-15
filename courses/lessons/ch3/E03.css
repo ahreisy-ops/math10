@@ -1,0 +1,6 @@
+/* E03.css — استایل اختصاصی درس E03 (هنگام باز شدن همین درس لود می‌شود). */
+:where(#p-E03) .e02-lesson.e3x .e02-detect-folder .e02-detect-row.is-selected{
+  background: #e7f0fb;
+  border-color: #527cb4;
+  box-shadow: inset -3px 0 #527cb4
+}

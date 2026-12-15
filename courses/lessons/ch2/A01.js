@@ -1,6 +1,6 @@
 /* درس A01 — شناخت جملهٔ جبری و جایگذاری؛ بارگذاری درخواستی */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.A01 = {
+window.LESSONS.A01 = { css: true,
   needs: ['utils', 'a01lab', 'kit'],
   setup: function (K0) {
     var K = Object.create(K0), ML = window.MathLite;
