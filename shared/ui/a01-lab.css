@@ -1,0 +1,61 @@
+/* ماژول a01lab (آزمایشگاه کارت‌های A01): a01-three، a01-card-entry، a01-number-input، a01-center، a01-expression-list؛ با needs: a01lab لود می‌شود. قاعده‌های #A01-lab و #A01-quiz مخصوص درس‌اند و در ch2.css می‌مانند. */
+.a01-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.a01-three .cd {
+  min-height: 154px;
+  justify-content: center;
+}
+
+.a01-three .cd small {
+  text-align: center;
+  line-height: 1.6;
+}
+
+.a01-card-entry {
+  margin: 10px 0 4px;
+}
+
+.a01-number-input {
+  width: 215px;
+  max-width: 100%;
+  min-height: 0;
+  padding: 9px 12px;
+  font: inherit;
+  text-align: left;
+}
+
+.a01-number-input::placeholder {
+  direction: rtl;
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+.a01-center {
+  justify-content: center !important;
+}
+
+.a01-expression-list {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+@media (max-width:650px) {
+  .a01-three {
+    grid-template-columns: 1fr;
+  }
+  .a01-three .cd {
+    min-height: 110px;
+  }
+}
+
+.a01-card-entry {
+  display: flex;
+  justify-content: center;
+}
+
+.a01-card-entry .numgrp {
+  width: min(250px, 100%);
+}

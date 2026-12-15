@@ -169,7 +169,7 @@
     frac: { src: '../shared/ui/frac.js', needs: ['utils'] },
     algebra2: { src: '../shared/ui/algebra2.js', css: '../shared/ui/algebra2.css' },
     linearvalues: { src: '../shared/ui/linear-values.js' },
-    a01lab: { src: '../shared/ui/a01-lab.js', needs: ['linearvalues'] },
+    a01lab: { src: '../shared/ui/a01-lab.js', css: '../shared/ui/a01-lab.css', needs: ['linearvalues'] },
     a06lab: { src: '../shared/ui/a06-lab.js' },
     a78lab: { src: '../shared/ui/a07a08-labs.js', css: '../shared/ui/a07a08-labs.css', needs: ['gslider'] },
     a05lab: { src: '../shared/ui/a05-lab.js', css: '../shared/ui/a05-lab.css' },
