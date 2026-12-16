@@ -3797,6 +3797,7 @@
 }
 
 .e3x .e5-stn-c .btn {
+  min-height: 44px;
   flex: none;
   padding: 8px 4px;
   font-size: .86rem;

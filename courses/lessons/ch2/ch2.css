@@ -1151,9 +1151,9 @@
 #A07-explore .a78-predict .btn,
 #A08-factor-check .a78-predict .btn,
 #A08-explore .a78-predict .btn {
-  min-height: 52px;
+  min-height: 44px;
   min-width: 132px;
-  padding: 8px 13px;
+  padding: 5px 13px;
   font-size: 1rem;
   font-weight: 700;
   box-shadow: 2px 2px 0 var(--ink);

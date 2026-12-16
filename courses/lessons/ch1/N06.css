@@ -1,6 +1,6 @@
 /* N06.css — استایل اختصاصی درس N06 (هنگام باز شدن همین درس لود می‌شود). */
 :where(#p-N06) .n6-w{font-size:.95em}
-:where(#p-N06) .n6-w .btn{min-height:34px;min-width:0;padding:2px 14px;font-size:.88rem}
+:where(#p-N06) .n6-w .btn{min-height:36px;min-width:0;padding:2px 14px;font-size:.88rem}
 :where(#p-N06) .n6-w .opts{gap:6px}
 :where(#p-N06) #n6d,:where(#p-N06) #n6e{font-size:1em}
 :where(#p-N06) .n6-w .end-actions>.btn{min-width:120px;min-height:36px;padding:5px 12px;font-size:.9rem}

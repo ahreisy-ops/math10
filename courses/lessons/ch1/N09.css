@@ -1,6 +1,6 @@
 /* N09.css — استایل اختصاصی درس N09 (هنگام باز شدن همین درس لود می‌شود). */
 :where(#p-N09) .n9-w{font-size:.95em}
-:where(#p-N09) .n9-w .btn{min-height:34px;min-width:0;padding:2px 14px;font-size:.88rem}
+:where(#p-N09) .n9-w .btn{min-height:36px;min-width:0;padding:2px 14px;font-size:.88rem}
 :where(#p-N09) .n9-w .opts{gap:6px}
 :where(#p-N09) .n9-responsive-proof .n9-proof-mobile{display:none}
 :where(#p-N09) .n9-responsive-proof .n9-proof-desktop .dm{white-space:nowrap;overflow:visible;padding:10px 0 12px;line-height:1.6}
