@@ -1,0 +1,71 @@
+/* ماژول frac (ورودی کسر و نمایش کسر): fin، fr2، fnote، fqw، fq؛ با needs: frac لود می‌شود. */
+.fin {
+  display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    direction: ltr;
+    margin: 8px 0
+}
+
+.fr2 {
+  display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px
+}
+
+.fr2 input {
+  width: 110px;
+    min-height: 40px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    text-align: center;
+    font: bold 1.1rem Tahoma, sans-serif
+}
+
+.fr2 .bar {
+  display: block;
+    width: 130px;
+    border-top: 3px solid var(--ink)
+}
+
+.fnote {
+  margin: 0;
+    text-align: center;
+    font-size: .82rem;
+    color: var(--ink-soft)
+}
+
+.fqw {
+  display: inline-flex;
+    align-items: center;
+    gap: 3px
+}
+
+.fq {
+  display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.3
+}
+
+.fq span:first-child {
+  border-bottom: 2.5px solid currentColor;
+    padding: 0 8px
+}
+
+.fr2 .dd {
+  width: 130px
+}
+
+.fr2 .dd::placeholder {
+  color: #8b98ad;
+}
+
+.fr2 .numgrp.numgrp>.numin {
+  width: 94px;
+    min-height: 40px;
+    font: bold 1.1rem Tahoma, sans-serif;
+    text-align: center
+}

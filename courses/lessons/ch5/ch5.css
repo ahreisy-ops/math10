@@ -24,15 +24,6 @@
 }
 
 
-.g5-scope .g-act svg.gsv {
-  display: block;
-    margin: 6px auto 0 auto;
-    max-width: 100%;
-    height: auto;
-    max-height: clamp(200px, calc(100vh - 380px), 560px);
-    direction: ltr
-}
-
 .g5-scope .g-act #ltf,
 .g5-scope .g-act #ltf svg {
   touch-action: none
@@ -108,34 +99,6 @@
     font-size: .85rem;
     color: var(--ink-soft);
     margin-bottom: 2px
-}
-
-.g5-scope .g-act .hitline {
-  cursor: pointer
-}
-
-.g5-scope .g-act .hitline:focus {
-  outline: none
-}
-
-.g5-scope .g-act .hitg .hov {
-  fill: rgba(20, 33, 61, .08);
-    stroke: var(--ink);
-    stroke-width: 2;
-    stroke-dasharray: 4 3;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .15s
-}
-
-@media (hover: hover) {
-  .g5-scope .g-act .hitg:hover .hov {
-    opacity: 1
-  }
-}
-
-.g5-scope .g-act .hitg:has(.hitline:focus-visible) .hov {
-  opacity: 1
 }
 
 .g5-scope .sv-note {

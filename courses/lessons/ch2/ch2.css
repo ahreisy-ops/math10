@@ -847,12 +847,6 @@
   margin: 0;
 }
 
-.a06-goal {
-  margin: 12px 0 0;
-  color: var(--ink-soft);
-  font-size: .94rem;
-}
-
 .a78-inline-math {
   display: inline-block;
   direction: ltr;
