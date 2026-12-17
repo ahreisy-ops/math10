@@ -274,6 +274,7 @@
           /* ماژول‌ها (JS+CSS) ← CSS اختصاصی درس (css:true ⇒ lessons/chN/<id>.css) ← ساخت بدنه */
           return need(Ls.needs)
             .then(function () { return Ls.css ? window.Loader.css('lessons/ch' + C.n + '/' + sid + '.css') : 0; })
+            .then(function () { return Ls.calc ? load('lessons/ch' + C.n + '/' + sid + '.calc.js') : 0; })
             .then(function () { panel.dataset.done = 1; show(sid, panel); });
         })
         .catch(function () { panel.innerHTML = '<p class="soon">بارگذاری نشد؛ دوباره «+» را بزن.</p>'; });

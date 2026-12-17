@@ -78,10 +78,11 @@ write(P('courses/lessons/ch' + n, sid + '.js'), `/* درس ${sid} — نام ا�
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.${sid} = {
   css: true,   /* ⇒ ${sid}.css کنار همین فایل هنگام باز شدن درس لود می‌شود */
+  calc: true,  /* ⇒ ${sid}.calc.js (محاسبه و تولید سؤال، بدون DOM) قبل از setup لود می‌شود؛ اگر درس داده نمی‌سازد، این خط و فایل را حذف کن */
   needs: ['utils', 'inputs', 'kit'],
   setup: function (K0) {
     var K = Object.create(K0), H = K0.lk(K);
-    var M = H.M;
+    var M = H.M, C = window.CALC.${sid}(H);   /* فقط نمایش اینجا؛ محاسبه در ${sid}.calc.js */
     return {
       html: function () {
         return [
@@ -92,6 +93,19 @@ window.LESSONS.${sid} = {
       init: function (panel) { /* اتصال تمرین‌ها: مثلاً H.final(panel.querySelector('#id'), ...) */ }
     };
   }
+};
+`);
+
+/* ---- محاسبه (جدا از نمایش؛ نمونه: lessons/ch6/S02.calc.js و tools/test-calc.js) ---- */
+write(P('courses/lessons/ch' + n, sid + '.calc.js'), `/* ${sid}.calc.js — محاسبه و تولید داده (توابع خالص؛ بدون document/window؛ ورودی و خروجی فقط داده‌های ساده).
+   تصادفی‌بودن فقط از u.pick/u.shuffle/u.sample و Math.random. ترتیب فراخوانی‌های تصادفی را بعداً تغییر نده (test-flow به آن وابسته است).
+   درس: var C = window.CALC.${sid}(H);   تست: tools/test-calc.js */
+window.CALC = window.CALC || {};
+window.CALC.${sid} = function (u) {
+  var pick = u.pick, shuffle = u.shuffle;
+  return {
+    /* نمونه: newQ() { return { ... }; }  ·  check(q, answer) { return { ok: ... }; } */
+  };
 };
 `);
 
@@ -115,7 +129,7 @@ console.log('فصل ' + n + ' («' + title + '») ساخته و ثبت شد.\n')
 console.log('حالا این کارها با خودت است:');
 console.log('  1) data/ch' + n + '.js: نام، prereq و توضیح مهارت‌ها و متن‌های meta را بنویس (مهارت‌ها: ' + letter + '01, ' + letter + '02, …)');
 console.log('  2) exam/questions-chapter' + n + '.js: سؤال‌های آزمون را جایگزین سؤال نمونه کن');
-console.log('  3) courses/lessons/ch' + n + '/' + sid + '.js (+ ' + sid + '.css): درس را بنویس (برای هر مهارت یک فایل؛ نام فایل = شناسهٔ مهارت؛ استایل اختصاصی در همان <id>.css)');
+console.log('  3) courses/lessons/ch' + n + '/' + sid + '.js (+ ' + sid + '.css + ' + sid + '.calc.js): درس را بنویس (برای هر مهارت یک فایل؛ نام فایل = شناسهٔ مهارت؛ استایل اختصاصی در همان <id>.css)');
 console.log('  4) (اختیاری) تصویر بالای صفحه در shared/ui/heroes.js و تصویر کارت منو در ART داخل menu/menu.js');
 console.log('  5) node tools/sync-data.js   ← تعداد سؤال‌ها و فهرست درس‌های آماده را به‌روز می‌کند');
 console.log('  6) node tools/test-lessons.js --update   ← مبنای تست را برای فصل جدید بساز');

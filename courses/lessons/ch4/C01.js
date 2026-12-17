@@ -1,7 +1,7 @@
 /* درس C01 — دستگاه مختصات، محورها و ناحیه‌ها (فصل ۴)
    تمام تمرین‌ها تصادفی‌اند و پاسخ را با محاسبهٔ دقیق می‌سنجند. ابزار صفحهٔ مختصات: shared/ui/coord.js */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.C01 = { css: true,
+window.LESSONS.C01 = { css: true, calc: true,   /* منطق محاسبه در C01.calc.js (window.CALC.C01) */
   needs: ['utils', 'inputs', 'kit', 'coord'],
   setup: function (K0) {
     var K = Object.create(K0), C = K0.cd(K), H = C.H;
@@ -9,7 +9,7 @@ window.LESSONS.C01 = { css: true,
     var QN = C.QN, QF = C.QF, QC = C.QC, sg = C.sg;
     var sgn = function (v) { return v < 0 ? 'منفی' : 'مثبت'; };
     var RE = function (k) { return 'ناحیهٔ ' + QN[k]; };
-    var SIGN = { 1: [1, 1], 2: [-1, 1], 3: [-1, -1], 4: [1, -1] };
+    var CA = window.CALC.C01({ R: R, pick: pick, shuffle: shuffle, quad: C.quad, rp: C.rp }), SIGN = CA.SIGN;
     var stSigns = function (k) { return C.signs(SIGN[k][0], SIGN[k][1]); };
 
     /* ============ ۱) ساختن صفحه، مرحله‌به‌مرحله (ساختار مثال حل‌شدهٔ فصل ۳، بدون «مشاهدهٔ حل کامل») ============ */
@@ -47,14 +47,13 @@ window.LESSONS.C01 = { css: true,
 
     /* ============ ۲) نام را بشنو، جایش را لمس کن ============ */
     K.nameIt = function (host) {
-      function cls(x, y) { return x === 0 && y === 0 ? 'o' : y === 0 ? 'x' : x === 0 ? 'y' : 'q' + C.quad(x, y); }
       hunt(host, {
-        make: function () { return shuffle([{ t: 'x', p: pick(['محور افقی', 'محور ' + M('x')]) }, { t: 'y', p: pick(['محور عمودی', 'محور ' + M('y')]) }, { t: 'o', p: 'مبدأ مختصات' }, { t: 'q1', p: RE(1) }, { t: 'q2', p: RE(2) }, { t: 'q3', p: RE(3) }, { t: 'q4', p: RE(4) }]); },
+        make: function () { return CA.nameItems().map(function (e) { return { t: e.t, p: e.t === 'x' ? (e.alt ? 'محور ' + M('x') : 'محور افقی') : e.t === 'y' ? (e.alt ? 'محور ' + M('y') : 'محور عمودی') : e.t === 'o' ? 'مبدأ مختصات' : RE(+e.t.slice(1)) }; }); },
         ask: function (it) { return 'روی «' + it.p + '» بزن:'; },
         fig: function (it, s) { return C.plane(s.done ? { part: it.t } : { pick: true, part: s.wr >= 2 ? it.t : '' }); },
         act: function (e, it) {
           var t = C.hit(e); if (!t) { return null; }
-          return cls(t.x, t.y) === it.t ? true : 'آنجا «' + WH(t.x, t.y) + '» است' + (t.x === 0 && t.y === 0 ? '؛ مبدأ روی هر دو محور است. نقطه‌ای دیگر روی محور بزن.' : '. دوباره امتحان کن.');
+          return CA.classify(t.x, t.y) === it.t ? true : 'آنجا «' + WH(t.x, t.y) + '» است' + (t.x === 0 && t.y === 0 ? '؛ مبدأ روی هر دو محور است. نقطه‌ای دیگر روی محور بزن.' : '. دوباره امتحان کن.');
         }
       });
     };
@@ -75,8 +74,7 @@ window.LESSONS.C01 = { css: true,
       hunt(host, {
         once: true,
         make: function () {
-          var ms = shuffle(['A', 'A', 'A', 'B', 'B', 'B']), qs = shuffle([1, 2, 3, 4, pick([1, 2, 3, 4]), pick([1, 2, 3, 4])]);
-          return ms.map(function (m, k) { return { m: m, q: qs[k], tg: { x: 0, y: 0 }, pt: m === 'B' ? C.rp(4, { q: qs[k] }) : null }; });
+          return CA.signItems().map(function (e) { e.tg = { x: 0, y: 0 }; return e; });
         },
         ask: function (it) {
           return it.m === 'A' ? 'علامت‌های یک نقطه ' + stSigns(it.q) + ' است (علامت مؤلفهٔ ' + M('x') + '، سپس ' + M('y') + '). یک نقطه در ناحیه‌ای که این نقطه در آن است روی صفحه بزن:'
@@ -89,15 +87,15 @@ window.LESSONS.C01 = { css: true,
         },
         ctl: function (it, s) {
           if (it.m !== 'B') { return ''; }
-          if (s.done) { it.tg = { x: it.pt[0] > 0 ? 1 : -1, y: it.pt[1] > 0 ? 1 : -1 }; }
+          if (s.done) { it.tg = CA.signsOf(it.pt); }
           return '<div class="cd-sgrow">' + tgl(it, 'x', s.done) + '<span>' + M('x') + '</span></div><div class="cd-sgrow">' + tgl(it, 'y', s.done) + '<span>' + M('y') + '</span></div>';
         },
         chk: function (it) { return it.m === 'B'; },
         ready: function (it) { return !!(it.tg.x && it.tg.y); },
         check: function (it) {
-          var sx = it.pt[0] > 0 ? 1 : -1, sy = it.pt[1] > 0 ? 1 : -1;
-          if (it.tg.x === sx && it.tg.y === sy) { return true; }
-          return (it.tg.x !== sx ? 'نقطه ' + (sx > 0 ? 'سمت راست' : 'سمت چپ') + ' محور ' + M('y') + ' است، پس ' + M('x') + ' ' + sgn(sx) + ' است. ' : '') + (it.tg.y !== sy ? 'نقطه ' + (sy > 0 ? 'بالای' : 'پایین') + ' محور ' + M('x') + ' است، پس ' + M('y') + ' ' + sgn(sy) + ' است.' : '');
+          var c = CA.checkSigns(it.pt, it.tg), sx = c.sx, sy = c.sy;
+          if (c.ok) { return true; }
+          return (c.xBad ? 'نقطه ' + (sx > 0 ? 'سمت راست' : 'سمت چپ') + ' محور ' + M('y') + ' است، پس ' + M('x') + ' ' + sgn(sx) + ' است. ' : '') + (c.yBad ? 'نقطه ' + (sy > 0 ? 'بالای' : 'پایین') + ' محور ' + M('x') + ' است، پس ' + M('y') + ' ' + sgn(sy) + ' است.' : '');
         },
         act: function (e, it) {
           var b = e.target.closest('button'), t, q;
@@ -159,38 +157,37 @@ window.LESSONS.C01 = { css: true,
     K.finalC01 = function (host) {
       var o = function (h, ok, m) { return { h: h, ok: ok, m: m }; };
       var regs = function (k) { return [1, 2, 3, 4].map(function (j) { return o(RE(j), j === k, RE(j) + ' علامت‌هایش ' + stSigns(j) + ' است.'); }); };
-      var swapQ = { 1: 1, 2: 4, 3: 3, 4: 2 };
       function qSign() {
-        var k = pick([1, 2, 3, 4]), s = SIGN[k];
+        var k = CA.qSign().k, s = SIGN[k];
         return { kind: 'mcq', keep: true, ask: 'نقطه‌ای مؤلفهٔ ' + M('x') + ' ' + sgn(s[0]) + ' و مؤلفهٔ ' + M('y') + ' ' + sgn(s[1]) + ' دارد. این نقطه در کدام ناحیه است؟', opts: regs(k), expl: '<p>علامت‌ها ' + stSigns(k) + ' یعنی ' + (s[0] > 0 ? 'سمت راست' : 'سمت چپ') + ' و ' + (s[1] > 0 ? 'بالا' : 'پایین') + ' مبدأ؛ این ' + RE(k) + ' است.</p>' };
       }
       function qRegion() {
-        var k = pick([1, 2, 3, 4]), s = SIGN[k];
+        var k = CA.qRegion().k, s = SIGN[k];
         var ops = [1, 2, 3, 4].map(function (j) { return o(M('x') + ' ' + sgn(SIGN[j][0]) + ' و ' + M('y') + ' ' + sgn(SIGN[j][1]), j === k, 'علامت‌های ' + RE(j) + ' این است، نه ' + RE(k) + '.'); });
         return { kind: 'mcq', keep: true, ask: 'نقطه‌ای در ' + RE(k) + ' قرار دارد. علامت مؤلفه‌های آن چیست؟', opts: ops, expl: '<p>' + RE(k) + ' ' + (s[0] > 0 ? 'سمت راست' : 'سمت چپ') + ' محور ' + M('y') + ' و ' + (s[1] > 0 ? 'بالای' : 'پایین') + ' محور ' + M('x') + ' است؛ پس ' + M('x') + ' ' + sgn(s[0]) + ' و ' + M('y') + ' ' + sgn(s[1]) + '.</p>' };
       }
       function qFigure() {
-        var k = pick([1, 2, 3, 4]), L = ['الف', 'ب', 'ج', 'د'], ord = shuffle([1, 2, 3, 4]), pts = ord.map(function (q, j) { var p = C.rp(4, { q: q }); return { x: p[0], y: p[1], l: L[j], c: C.PINK, q: q }; });
+        var d = CA.qFigure(), k = d.k, L = ['الف', 'ب', 'ج', 'د'], pts = d.pts.map(function (p, j) { return { x: p.x, y: p.y, l: L[j], c: C.PINK, q: p.q }; });
         var ops = pts.map(function (p) { return o('نقطهٔ ' + p.l, p.q === k, 'نقطهٔ ' + p.l + ' در ' + RE(p.q) + ' است.'); });
         return { kind: 'mcq', keep: true, ask: 'کدام نقطه در ' + RE(k) + ' است؟', fig: C.plane({ pts: pts }), opts: ops, expl: '<p>' + RE(k) + ' یعنی علامت‌ها ' + stSigns(k) + '؛ نقطه‌ای را پیدا کن که در همان طرفِ دو محور باشد.</p>' };
       }
       function qSwap() {
-        var k = pick([1, 2, 3, 4]), a = R(1, 5) * SIGN[k][0], b = R(1, 5) * SIGN[k][1], t = swapQ[k];
+        var d = CA.qSwap(), k = d.k, a = d.a, b = d.b, t = d.t;
         return { kind: 'mcq', keep: true, ask: 'نقطهٔ ' + C.pt(a, b) + ' در ' + RE(k) + ' است. نقطهٔ ' + C.pt(b, a) + ' در کدام ناحیه است؟', opts: [1, 2, 3, 4].map(function (j) { return o(RE(j), j === t, j === k ? 'با جابه‌جا شدن مؤلفه‌ها علامت‌ها هم جابه‌جا می‌شوند؛ دوباره بررسی کن.' : 'علامت‌های ' + C.pt(b, a) + ' را بنویس: ' + stSigns(t) + '.'); }), expl: '<p>در ' + C.pt(b, a) + ' مؤلفهٔ اول ' + sgn(b) + ' و مؤلفهٔ دوم ' + sgn(a) + ' است؛ علامت‌ها ' + stSigns(t) + ' و این ' + RE(t) + ' است.</p>' };
       }
       function qName() {
-        var v = pick([0, 1, 2]), d = [
+        var v = CA.qName().v, d = [
           ['محور افقی چه نام دیگری دارد؟', [['محور ' + M('x'), 1], ['محور ' + M('y'), 0], ['مبدأ مختصات', 0], [RE(1), 0]], 'محور افقی همان محور ' + M('x') + ' است.'],
           ['نقطه‌ای که دو محور همدیگر را قطع می‌کنند چه نام دارد؟', [['مبدأ مختصات', 1], ['محور ' + M('x'), 0], ['محور ' + M('y'), 0], [RE(2), 0]], 'برخورد دو محور «مبدأ مختصات» نام دارد.'],
           ['محور عمودی کدام است؟', [['محور ' + M('y'), 1], ['محور ' + M('x'), 0], ['مبدأ مختصات', 0], [RE(4), 0]], 'محور عمودی همان محور ' + M('y') + ' است.']][v];
         return { kind: 'mcq', ask: d[0], opts: d[1].map(function (r) { return o(r[0], !!r[1], 'این نام برای چیز دیگری است.'); }), expl: '<p>' + d[2] + '</p>' };
       }
       function qAxis() {
-        var p = pick([[R(1, 5) * pick([-1, 1]), 0], [0, R(1, 4) * pick([-1, 1])]]), onX = p[1] === 0;
+        var ax = CA.qAxis(), p = ax.p, onX = ax.onX;
         return { kind: 'mcq', ask: 'نقطهٔ ' + C.pt(p[0], p[1]) + ' در کدام ناحیه است؟', opts: [o(RE(p[0] > 0 ? 1 : 2), false, 'این نقطه روی محور است و در هیچ ناحیه‌ای نیست.'), o(RE(p[1] > 0 ? 1 : 4), false, 'این نقطه روی محور است و در هیچ ناحیه‌ای نیست.'), o('روی محور ' + M(onX ? 'x' : 'y') + '، در هیچ ناحیه‌ای نیست', true), o('روی محور ' + M(onX ? 'y' : 'x') + '، در هیچ ناحیه‌ای نیست', false, 'مؤلفهٔ ' + (onX ? 'دوم' : 'اول') + ' صفر است؛ این نقطه روی محور ' + M(onX ? 'x' : 'y') + ' است.')], expl: '<p>وقتی یک مؤلفه صفر باشد، نقطه روی یکی از محورهاست و محورها جزو هیچ ناحیه‌ای نیستند.</p>' };
       }
       function qPick() {
-        var k = pick([1, 2, 3, 4]), sh = {}; sh[k] = QF[k];
+        var k = CA.qPick().k, sh = {}; sh[k] = QF[k];
         return { kind: 'pick', ask: 'یک نقطه در ' + RE(k) + ' روی صفحه مشخص کن.', plane: { qn: true }, test: function (x, y) { return C.quad(x, y) === k; }, bad: function (a) { return 'آن نقطه ' + C.where(a.x, a.y) + ' است؛ ' + RE(k) + ' علامت‌هایش ' + stSigns(k) + ' است.'; }, expl: '<p>هر نقطهٔ داخل ' + RE(k) + ' درست است: ' + (SIGN[k][0] > 0 ? 'سمت راست' : 'سمت چپ') + ' محور ' + M('y') + ' و ' + (SIGN[k][1] > 0 ? 'بالای' : 'پایین') + ' محور ' + M('x') + '.</p>' };
       }
       C.quiz(host, function () {
