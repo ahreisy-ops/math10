@@ -3,12 +3,15 @@ window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.G04 = { css: true,
   needs: ['utils', 'kit', 'tri'],
+  calc: true,   /* منطق محاسبه در G04.calc.js (window.CALC.G04) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
     var K = Object.create(K0);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
     var H = K0.lk(K);
     var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, f2 = H.f2, mkO = H.mkO, numO = H.numO, fan = H.fan, gslider = H.gradSlider;  /* ابزارهای مشترک: lessonkit.js */
+    var CA = window.CALC.G04({ R: R, pick: pick, shuffle: shuffle });   /* منطق محاسبه: G04.calc.js */
+    var WM = function (w, msgs) { return w.map(function (z) { return { v: z.v, m: msgs[z.why] }; }); };   /* جواب‌های غلط (از calc) + پیام هر کدام (نمایش) */
     var T = String.raw;
     var INK = '#14213d', TEAL = '#0e8f7e', PINK = '#d6457a', BLUE = '#4c5fd5', AMB = '#e08a00', YEL = '#ffc233', MINT = '#7fd0c3', RED = '#c62f2f', GREY = '#5a6a85';
     var D2R = Math.PI / 180;
@@ -34,8 +37,6 @@ window.LESSONS.G04 = { css: true,
 
     K.numLab = H.numLab;
 
-    var BASES = [[3, 4, 5], [4, 5, 6], [2, 3, 4], [5, 6, 7], [3, 5, 6], [4, 6, 8], [6, 8, 10], [3, 4, 6]];
-    var ANGS = [[40, 60, 80], [30, 60, 90], [50, 60, 70], [45, 45, 90], [35, 55, 90], [40, 50, 90], [30, 70, 80], [50, 50, 80], [35, 65, 80], [20, 60, 100]];
     /* ---------- آزمایشگاه ۱: بزرگ‌نمایی ---------- */
     function brace(a, b, n, c) {
       var L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = unit(a, b), r = Math.min(6, L / 4), g = 4, m = 6, t = 11;
@@ -62,15 +63,7 @@ window.LESSONS.G04 = { css: true,
     /* ---------- آزمایشگاه ۲: جفتِ متشابه ---------- */
     K.pairLab = function (host) {
       var T, sel, done, ans, NAMS = ['P', 'Q', 'R', 'S'];
-      function nw() {
-        var b = shuffle(pick(ANGS).slice()), a = b[0], c = b[1], d = b[2], tr = [], used = {}, k = function (z) { return z.slice().sort().join(); };
-        used[k(b)] = 1; var s2 = shuffle(b.slice()); tr.push(b, s2);
-        var y = pick([30, 35, 40, 45, 50, 55, 60, 65, 70, 75]); var z1 = [a, y, 180 - a - y]; if (used[k(z1)] || y === c || y === d || 180 - a - y < 20) { y = pick([25, 85]); z1 = [a, y, 180 - a - y]; }
-        used[k(z1)] = 1; tr.push(z1);
-        var z2 = [c + 10, d - 10, a]; if (used[k(z2)] || z2.some(function (v) { return v < 20; })) { z2 = [a + 5, c + 5, d - 10]; }
-        tr.push(z2);
-        T = shuffle(tr.map(function (v, i) { return { a: v, sim: i < 2 }; })); sel = []; done = false; ans = T.map(function (t, i) { return t.sim ? i : -1; }).filter(function (i) { return i >= 0; });
-      }
+      function nw() { var g = CA.newSimPairs(); T = g.T; ans = g.ans; sel = []; done = false; }
       function paint() {
         var h = '<p class="ask">دو مثلثی را که متشابه‌اند، انتخاب کن:</p><div class="mc m2" id="plg">';
         T.forEach(function (t, i) {
@@ -93,7 +86,7 @@ window.LESSONS.G04 = { css: true,
     /* ---------- آزمایشگاه ۳: ضلعِ متناظر ---------- */
     K.corrLab = function (host) {
       var base, k, rot, s = 0;
-      function nw() { base = pick(BASES); k = pick([2, 3]); rot = R(30, 330); s = 0; }
+      function nw() { var g = CA.newCorr(); base = g.base; k = g.k; rot = g.rot; s = 0; }
       function paint() {
         var cols = [TEAL, PINK, BLUE], n1 = ['A', 'B', 'C'], n2 = ['D', 'E', 'F'], a = base, b = a.map(function (v) { return v * k; });
         var f1 = tri({ pts: triFromSides(a[0], a[1], a[2]), names: n1, hl: { side: s, c: cols[s] }, sl: a.map(fa), slc: INK, hit: true });
@@ -132,10 +125,6 @@ window.LESSONS.G04 = { css: true,
       inp.addEventListener('input', paint); paint();
     };
     /* ---------- تمرین عددی: ضلع گمشده در دو مثلث متشابه ---------- */
-    function simData() {
-      var base = pick(BASES), k = pick([2, 3]), flip = R(0, 1), a = base.map(function (v) { return v * k; }), b = base.slice(), i = R(0, 2), j = (i + R(1, 2)) % 3, T1 = flip ? a : b, T2 = flip ? b : a;
-      return { T1: T1, T2: T2, i: i, j: j, rot: R(30, 330) };
-    }
     function simFig(d) {
       var n1 = ['A', 'B', 'C'], n2 = ['D', 'E', 'F'], s1 = ['', '', ''], s2 = ['', '', ''];
       s1[d.i] = fa(d.T1[d.i]); s1[d.j] = fa(d.T1[d.j]); s2[d.i] = fa(d.T2[d.i]); s2[d.j] = 'x';
@@ -143,7 +132,7 @@ window.LESSONS.G04 = { css: true,
     }
     var SN1 = ['AB', 'BC', 'CA'], SN2 = ['DE', 'EF', 'FD'];
     function genPP() {
-      var d = simData(), x = d.T2[d.j];
+      var d = CA.newProportionNum(), x = d.x;
       return {
         ask: 'دو مثلث ABC و DEF متشابه‌اند (رأس‌ها به همین ترتیب متناظرند). طول x را بنویس.', fig: simFig(d), ans: x, unit: 'واحد',
         hint: 'اول ضلع‌های متناظر را بنویس؛ سپس نسبتِ ' + SN1[d.i] + ' به ' + SN2[d.i] + ' را برابر نسبتِ ' + SN1[d.j] + ' به ' + SN2[d.j] + ' بگذار. به‌جای جمع‌وتفریق، ضرب و تقسیم.',
@@ -152,21 +141,17 @@ window.LESSONS.G04 = { css: true,
     }
     /* ================= تولید سؤال ================= */
     function genD1() {
-      var b = pick(ANGS), a = b[0], c = b[1], d = b[2], sh = shuffle(b.slice()), y = pick([30, 35, 40, 45, 50, 55, 60, 65, 70]);
-      var z1 = [a, y, 180 - a - y]; if (y === c || y === d || z1.some(function (v) { return v < 20; })) { y = 25; z1 = [a, y, 180 - a - y]; }
-      var z2 = [c + 10, d - 10, a]; if (z2.some(function (v) { return v < 20; })) { z2 = [a + 5, c + 5, d - 10]; }
-      var rows = shuffle([{ v: b, s: 1 }, { v: sh, s: 1 }, { v: z1, s: 0 }, { v: z2, s: 0 }]), N = ['P', 'Q', 'R', 'S'], sim = rows.map(function (r, i) { return r.s ? i : -1; }).filter(function (i) { return i >= 0; });
+      var q = CA.newSimilarQ(), rows = q.rows, N = ['P', 'Q', 'R', 'S'];
       var tbl = K.tbl(['مثلث', 'زاویهٔ اول', 'زاویهٔ دوم', 'زاویهٔ سوم'], rows.map(function (r, i) { return [M(N[i])].concat(r.v.map(function (v) { return M(v + '^\\circ'); })); }));
-      var pairs = [], i, j; for (i = 0; i < 4; i++) { for (j = i + 1; j < 4; j++) { pairs.push([i, j]); } }
-      var ok = pairs.filter(function (p) { return p[0] === sim[0] && p[1] === sim[1]; })[0], wr = shuffle(pairs.filter(function (p) { return p !== ok; })).slice(0, 3);
+      var ok = q.ok, wr = q.wr;
       return {
         ask: 'اندازهٔ زاویه‌های چهار مثلث در جدول داده شده است. کدام دو مثلث با هم متشابه‌اند؟', fig: tbl, cq: '', cls: 'm2',
-        opts: mkO({ t: M(N[ok[0]]) + ' و ' + M(N[ok[1]]) }, wr.map(function (p) { return { t: M(N[p[0]]) + ' و ' + M(N[p[1]]), m: rows[p[0]].v.slice().sort().join() === rows[p[1]].v.slice().sort().join() ? '' : 'زاویه‌های این دو مثلث یکی نیستند؛ فقط بعضی‌هایشان برابر است و برای تشابه همهٔ زاویه‌ها باید برابر شوند.' }; }), true),
+        opts: mkO({ t: M(N[ok[0]]) + ' و ' + M(N[ok[1]]) }, wr.map(function (p) { return { t: M(N[p[0]]) + ' و ' + M(N[p[1]]), m: CA.sameAngles(rows[p[0]].v, rows[p[1]].v) ? '' : 'زاویه‌های این دو مثلث یکی نیستند؛ فقط بعضی‌هایشان برابر است و برای تشابه همهٔ زاویه‌ها باید برابر شوند.' }; }), true),
         expl: function () { return '<p>مثلث‌های ' + M(N[ok[0]]) + ' و ' + M(N[ok[1]]) + ' هر سه زاویهٔ یکسان دارند؛ فقط ترتیب نوشتنشان فرق می‌کند. پس متشابه‌اند. دو مثلثی که فقط یک زاویهٔ برابر دارند متشابه نیستند.</p>'; }
       };
     }
     function genD2() {
-      var a = pick([[50, 60], [40, 70], [45, 65], [35, 75]]), k = pick([1.6, 2, 2.4]), rot = R(20, 340), n1 = pick([['A', 'B', 'C'], ['K', 'L', 'M']]), n2 = pick([['D', 'E', 'F'], ['P', 'Q', 'R']]);
+      var q = CA.newRatioQ(), a = q.a, k = q.k, rot = q.rot, n1 = q.n1, n2 = q.n2;
       var p1 = triFromAng(a[0], a[1], 100), p2 = rotPts(triFromAng(a[0], a[1], 100 * k), rot);
       var s = [0, 1, 2].map(function (i) { return n1[i] + n1[(i + 1) % 3]; }), t = [0, 1, 2].map(function (i) { return n2[i] + n2[(i + 1) % 3]; });
       var fr = function (x, y) { return '\\dfrac{' + x + '}{' + y + '}'; };
@@ -177,18 +162,19 @@ window.LESSONS.G04 = { css: true,
       };
     }
     function genD3() {
-      if (R(0, 1)) {
-        var d = simData(), x = d.T2[d.j], i = d.i, j = d.j, a1 = d.T1[i], a2 = d.T2[i], b1 = d.T1[j];
+      var q = CA.newSolveQ();
+      if (q.kind === 'sim') {
+        var d = q.d, x = q.ans, i = d.i, j = d.j, a1 = d.T1[i], a2 = d.T2[i], b1 = d.T1[j];
         return {
           ask: 'دو مثلث ABC و DEF متشابه‌اند (رأس‌ها به همین ترتیب متناظرند). طول x را بنویس.', fig: simFig(d), cq: '', cls: 'm2',
-          opts: numO(x, [{ v: b1 + (a2 - a1), m: 'اختلافِ طول‌ها را اضافه کرده‌ای؛ تشابه یعنی ضرب‌شدن ضلع‌ها در یک عدد، نه افزودن.' }, { v: Math.round(b1 * a1 / a2), m: 'نسبت را وارونه گذاشته‌ای (ضلع‌های متناظر باید روی هم قرار بگیرند).' }, { v: a1 + a2 + b1 - a1, m: 'ضلع‌ها را جمع نمی‌کنیم؛ تناسب می‌نویسیم.' }, { v: a2 - a1 + b1 + 1, m: 'تناسب بنویس و ضرب‌درضرب کن.' }]),
+          opts: numO(q.ans, WM(q.wrong, { addDiff: 'اختلافِ طول‌ها را اضافه کرده‌ای؛ تشابه یعنی ضرب‌شدن ضلع‌ها در یک عدد، نه افزودن.' , inverse: 'نسبت را وارونه گذاشته‌ای (ضلع‌های متناظر باید روی هم قرار بگیرند).' , sumAll: 'ضلع‌ها را جمع نمی‌کنیم؛ تناسب می‌نویسیم.' , plusOne: 'تناسب بنویس و ضرب‌درضرب کن.' })),
           expl: function () { return '<p>' + M(SN1[i]) + ' با ' + M(SN2[i]) + ' و ' + M(SN1[j]) + ' با ' + M(SN2[j]) + ' متناظرند:</p>' + K.dm('\\dfrac{' + a1 + '}{' + a2 + '}=\\dfrac{' + b1 + '}{x}\\ \\Rightarrow\\ x=\\dfrac{' + b1 + '\\times' + a2 + '}{' + a1 + '}=' + x); }
         };
       }
-      var h1 = pick([2, 3, 4]), s1 = pick([3, 4, 5]), k = pick([3, 4, 5]), s2 = s1 * k, h2 = h1 * k;
+      var h1 = q.h1, s1 = q.s1, s2 = q.s2, h2 = q.h2;
       return {
         ask: 'سایهٔ میله‌ای به ارتفاع ' + M(h1) + ' متر روی زمین ' + M(s1) + ' متر است. در همان لحظه سایهٔ یک درخت ' + M(s2) + ' متر است. ارتفاع درخت چند متر است؟ <small>(پرتوهای خورشید در یک لحظه موازی‌اند.)</small>', fig: '', cq: '', cls: 'm2',
-        opts: numO(h2, [{ v: h1 + (s2 - s1), m: 'اختلاف سایه‌ها را به ارتفاع اضافه کرده‌ای؛ تشابه یعنی ضرب، نه جمع.' }, { v: Math.round(s2 * s1 / h1), m: 'نسبت را وارونه یا نادرست گذاشته‌ای؛ ارتفاع با ارتفاع و سایه با سایه متناظر است.' }, { v: s2 + h1, m: 'جمع‌کردن عددها تناسب نیست.' }, { v: s2, m: 'این طول سایهٔ درخت است، نه ارتفاعش.' }]),
+        opts: numO(q.ans, WM(q.wrong, { addDiff: 'اختلاف سایه‌ها را به ارتفاع اضافه کرده‌ای؛ تشابه یعنی ضرب، نه جمع.' , inverse: 'نسبت را وارونه یا نادرست گذاشته‌ای؛ ارتفاع با ارتفاع و سایه با سایه متناظر است.' , sumAll: 'جمع‌کردن عددها تناسب نیست.' , shadowLen: 'این طول سایهٔ درخت است، نه ارتفاعش.' })),
         expl: function () { return '<p>میله و سایه‌اش با درخت و سایه‌اش دو مثلث قائم‌الزاویهٔ متشابه می‌سازند (زاویهٔ خورشید یکی است):</p>' + K.dm('\\dfrac{' + h1 + '}{' + s1 + '}=\\dfrac{h}{' + s2 + '}\\ \\Rightarrow\\ h=\\dfrac{' + h1 + '\\times' + s2 + '}{' + s1 + '}=' + h2); }
       };
     }

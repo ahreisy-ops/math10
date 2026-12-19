@@ -2,92 +2,27 @@
    تمام تمرین‌ها اعداد تصادفی می‌سازند و پاسخ را با محاسبهٔ دقیق (کسری) می‌سنجند؛ هیچ پاسخی ثابت نیست. */
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.N03 = { css: true,
+  calc: true,   /* منطق محاسبه در N03.calc.js (window.CALC.N03) */
   needs: ['utils', 'inputs', 'kit', 'binsort'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr0 = ML.renderRich;
-    var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
+    var _u = K0._u;
     var _i = K0._i, fb = _i.fb;
     var K = Object.create(K0), H = K0.lk(K);
     var T = String.raw, NL = '\\\\', dv = '\\div', tm = '\\times';
 
-    var fix = H.fix, rr = H.rr, M = H.M, AL = H.AL;
+    var fix = H.fix, rr = H.rr, M = H.M, AL = H.AL, gcd = H.gcd;
+    /* فقط نمایش اینجا؛ محاسبه در N03.calc.js */
+    var Calc = window.CALC.N03({ R: _u.R, shuffle: _u.shuffle, M: M, fa: fa, gcd: gcd });
+    var decTex = Calc.decTex, pctTex = Calc.pctTex, fracTex = Calc.fracTex, simp = Calc.simp;
+    var itemWhy = function (it) { return '<p>برابری درست: ' + M(it.good) + '</p>' + (it.ok ? '' : '<p>' + it.detail + '</p>'); };
     /* ضرب/تقسیم صورت و مخرج: عدد با رنگ قرمز، جداگانه در صورت و مخرج (مثل درس قبل) */
     var C = function (n, d, op, k) { var c = '{\\color{crimson}\\scriptsize' + op + k + '}'; return '\\frac{' + n + c + '}{' + d + c + '}'; };
     /* متن فارسی (بدون KaTeX) در یک خط راست‌به‌چپ؛ hf = کسر با متن فارسی */
     var W = function (h) { return '<div class="dm wf">' + h + '</div>'; };
     var hf = function (a, b) { return '<span class="hf"><span>' + a + '</span><span>' + b + '</span></span>'; };
     var tipBtn = function (key, title, html) { return K.info(key, title, fix(html)); };
-
-    /* ---------- محاسبهٔ دقیق ---------- */
-    var gcd = H.gcd;
-    function simp(n, d) { var g = gcd(n, d) || 1; return { n: n / g, d: d / g }; }
-    function eq(a, b) { return a.n * b.d === b.n * a.d; }
-    /* بسط اعشاری n/d با تشخیص دوره: {ip, pre, rep, term} */
-    function expand(n, d) {
-      var ip = Math.floor(n / d), r = n % d, digs = [], seen = {}, start = -1;
-      while (r !== 0 && digs.length < 40) {
-        if (seen[r] !== undefined) { start = seen[r]; break; }
-        seen[r] = digs.length; r *= 10; digs.push(Math.floor(r / d)); r = r % d;
-      }
-      if (r === 0 || start < 0) { return { ip: ip, pre: digs, rep: [], term: true }; }
-      return { ip: ip, pre: digs.slice(0, start), rep: digs.slice(start), term: false };
-    }
-    function decTex(n, d) {                  /* رشتهٔ TeX اعشار n/d (با خط تکرار برای متناوب) */
-      var e = expand(n, d), s = '' + e.ip;
-      if (e.pre.length || e.rep.length) { s += '\\text{٫}' + e.pre.join(''); }
-      if (!e.term) { s += '\\overline{' + e.rep.join('') + '}'; }
-      return s;
-    }
-    var pctTex = function (n, d) { return decTex(100 * n, d) + '\\%'; };
-    var fracTex = function (f) { return f.d === 1 ? '' + f.n : '\\frac{' + f.n + '}{' + f.d + '}'; };
-    var isTerm = function (n, d) { return expand(n, d).term; };
-    function fmt1(x) { var s = (Math.round(x * 10) / 10).toFixed(1); return s.replace(/\.0$/, ''); }
-
-    /* ---------- خواندن پاسخ دانش‌آموز ---------- */
-    function norm(s) {
-      return String(s).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; })
-        .replace(/[٫,،]/g, '.').replace(/[٪%\s]/g, '').replace(/[−–]/g, '-').replace(/[÷⁄]/g, '/');
-    }
-    function pdec(s) {                       /* "0.875" ← {n:875, d:1000} */
-      var m = /^(\d*)\.?(\d*)$/.exec(norm(s)); if (!m || (m[1] === '' && m[2] === '')) { return null; }
-      if (m[2].length > 6) { return null; }
-      return simp(parseInt((m[1] || '0') + m[2], 10), Math.pow(10, m[2].length));
-    }
-    var ppct = function (s) { var v = pdec(s); return v ? simp(v.n, v.d * 100) : null; };
-    function pfrac(s) {                      /* "7/8" ← {n:7, d:8} (ساده نمی‌شود تا «ساده‌نشدن» تشخیص داده شود) */
-      var m = /^(\d+)(?:\/(\d+))?$/.exec(norm(s)); if (!m) { return null; }
-      var n = parseInt(m[1], 10), d = m[2] === undefined ? 1 : parseInt(m[2], 10);
-      return d === 0 || n > 1e7 || d > 1e7 ? null : { n: n, d: d };
-    }
-    /* راهنما وقتی عدد اعشاری/درصد اشتباه است؛ kind: 'dec' | 'pct' */
-    function numHint(kind, u, v) {
-      var r = simp(u.n * v.d, u.d * v.n);        /* u / v */
-      if (r.n === 10 && r.d === 1) { return 'جواب تو ۱۰ برابر مقدار درست است؛ ممیز را یک جایگاه زیادی به راست برده‌ای.'; }
-      if (r.n === 1 && r.d === 10) { return 'جواب تو یک‌دهم مقدار درست است؛ ممیز را یک جایگاه زیادی به چپ برده‌ای.'; }
-      if (kind === 'dec' && r.n === 100 && r.d === 1) { return 'این عدد به‌جای اعشار، همان درصد است. برای اعشار باید درصد را بر ۱۰۰ تقسیم کنی.'; }
-      if (kind === 'pct' && r.n === 1 && r.d === 100) { return 'این همان عدد اعشاری است. برای درصد باید آن را در ۱۰۰ ضرب کنی.'; }
-      if (r.n === 100 && r.d === 1) { return 'جواب تو ۱۰۰ برابر مقدار درست است.'; }
-      if (r.n === 1 && r.d === 100) { return 'جواب تو یک‌صدم مقدار درست است.'; }
-      return 'درست نیست؛ یک بار دیگر محاسبه کن.';
-    }
-    function fracHint(u, v) {
-      if (u.d < 1 || u.n > 1e7 || u.d > 1e7) { return 'درست نیست؛ دوباره بررسی کن.'; }
-      return 'این کسر برابر ' + M(decTex(u.n, u.d)) + ' است؛ اما مقدار درست ' + M(decTex(v.n, v.d)) + ' است.';
-    }
-
-    /* ---------- تولید مقدارهای تصادفی ---------- */
-    var DENS = [2, 4, 5, 8, 20, 25, 40, 50, 2, 4, 5, 8, 20, 25, 125, 200];
-    function pickVal(allowBig) {
-      var d = DENS[R(0, DENS.length - 1)], n, t = 0, hi = allowBig && Math.random() < 0.15 ? 2 * d - 1 : d - 1;
-      do { n = R(1, hi); } while ((gcd(n, d) !== 1 || n === d) && t++ < 200);
-      return { n: n, d: d };
-    }
-    function pickDec(k) {                    /* اعشار با k رقم (رقم آخر ناصفر) */
-      var s = '', i, lead = Math.random() < 0.4;
-      for (i = 0; i < k; i++) { s += (i === 0 && lead && k > 1) ? '0' : String(i === k - 1 ? R(1, 9) : R(0, 9)); }
-      return { n: parseInt(s, 10), d: Math.pow(10, k) };
-    }
 
     /* ---------- رنگ و نام سه شکل (در همهٔ درس یکسان) ---------- */
     var COL = { f: 'var(--accent)', d: 'var(--ink)', p: 'var(--pink)' }, NAME = { f: 'کسر', d: 'عدد اعشاری', p: 'درصد' };
@@ -177,20 +112,11 @@ window.LESSONS.N03 = { css: true,
           '</div><div class="tlf"></div>');
         host.querySelectorAll('.n3-in').forEach(function (inp) { inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { check(); } }); });
       }
-      function newQ() { v = pickVal(true); start = ['f', 'd', 'p'][R(0, 2)]; targets = ['f', 'd', 'p'].filter(function (x) { return x !== start; }); paint(); }
+      function newQ() { var q = Calc.newTri(); v = q.v; start = q.start; targets = ['f', 'd', 'p'].filter(function (x) { return x !== start; }); paint(); }
       function check() {
         var allOk = true;
         targets.forEach(function (k) {
-          var inp = host.querySelector('.n3-in[data-k="' + k + '"]'), mk = host.querySelector('.n3-mk[data-k="' + k + '"]'), ms = host.querySelector('.n3-msg[data-k="' + k + '"]'), u, msg = '';
-          if (k === 'f') {
-            u = pfrac(inp.value);
-            if (!u) { msg = 'کسر را به شکل صورت/مخرج بنویس؛ مثلاً ' + M('3/4') + '.'; }
-            else if (!eq(u, v)) { msg = fracHint(u, v); }
-            else if (gcd(u.n, u.d) !== 1) { msg = 'مقدارش درست است، ولی کسر ساده نشده؛ صورت و مخرج را بر ' + fa(gcd(u.n, u.d)) + ' تقسیم کن.'; }
-          } else {
-            u = k === 'd' ? pdec(inp.value) : ppct(inp.value);
-            if (!u) { msg = 'یک عدد بنویس.'; } else if (!eq(u, v)) { msg = numHint(k === 'd' ? 'dec' : 'pct', u, v); }
-          }
+          var inp = host.querySelector('.n3-in[data-k="' + k + '"]'), mk = host.querySelector('.n3-mk[data-k="' + k + '"]'), ms = host.querySelector('.n3-msg[data-k="' + k + '"]'), msg = Calc.checkForm(k, inp.value, v);
           mk.textContent = msg ? '✗' : '✓'; mk.style.color = msg ? '#b83232' : '#1f8a4c'; ms.innerHTML = rr(msg);
           if (msg) { allOk = false; }
         });
@@ -207,7 +133,7 @@ window.LESSONS.N03 = { css: true,
     /* ============ ۲) آزمایشگاه ارزش مکانی ============ */
     K.placeLab = function (host) {
       var v, k, stage, msg, PL = ['دهم', 'صدم', 'هزارم'];
-      function newQ() { k = R(1, 3); v = pickDec(k); stage = 1; msg = ''; paint(); }
+      function newQ() { var q = Calc.newPlace(); k = q.k; v = q.v; stage = 1; msg = ''; paint(); }
       function chart() {
         var s = String(v.n), digs, h, full, i;
         while (s.length < k) { s = '0' + s; }
@@ -238,13 +164,8 @@ window.LESSONS.N03 = { css: true,
         var inp = host.querySelector('.n3-in'); if (inp) { inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { check(); } }); }
       }
       function check() {
-        var u = pfrac(host.querySelector('.n3-in').value), g;
-        if (!u) { msg = fb(false, 'کسر را به شکل صورت/مخرج بنویس؛ مثلاً ' + M('9/200') + '.'); paint(); return; }
-        if (!eq(u, v)) {
-          msg = fb(false, fracHint(u, v) + (eq(simp(u.n, u.d), { n: v.n * 10, d: v.d }) || eq(simp(u.n, u.d), { n: v.n, d: v.d * 10 }) ? ' دقت کن: صفرِ بلافاصله بعد از ممیز را نمی‌شود حذف کرد.' : '')); paint(); return;
-        }
-        g = gcd(u.n, u.d);
-        if (g !== 1) { msg = fb(false, 'مقدارش درست است، ولی ساده نشده؛ صورت و مخرج را بر ' + fa(g) + ' تقسیم کن.'); paint(); return; }
+        var r = Calc.checkPlace(host.querySelector('.n3-in').value, v);
+        if (!r.ok) { msg = fb(false, r.msg); paint(); return; }
         stage = 3; msg = fb(true, 'درست است! ✓') + '<div class="ex"><p>صورت و مخرج را بر ' + fa(gcd(v.n, v.d)) + ' تقسیم کردیم.</p></div>'; paint();
       }
       host.addEventListener('click', function (e) {
@@ -263,30 +184,19 @@ window.LESSONS.N03 = { css: true,
       host.innerHTML = rr('<p class="ask">یک کسر (مثل ۷/۸) یا یک عدد اعشاری (مثل ۰٫۳۷۵) بنویس. بعد روی دکمهٔ «درصدش چند است؟» بزن و در نهایت از میان چهار گزینه انتخاب کن. (اگر عددی به ذهنت نمی‌رسد، با دکمهٔ چرخشِ کنار کادر، یک مثال تصادفی بساز.)</p><div class="n3-pm-controls"><div class="n3-pm-entry"><input class="numin n3-in" data-nosign="1" type="text" dir="ltr" autocomplete="off" placeholder="مثلاً ۷/۸ یا ۰٫۳۷۵"><button type="button" class="btn n3-pm-rnd" data-rnd="1" aria-label="مثال تصادفی" title="مثال تصادفی"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg></button></div><button type="button" class="btn primary" data-go="1">درصدش چند است؟</button></div><div class="pmo"></div>');
       var inp = host.querySelector('.n3-in'), out = host.querySelector('.pmo');
       function go() {
-        var s = inp.value.trim(), u, v, isF = s.indexOf('/') > -1 || s.indexOf('÷') > -1;
-        if (isF) { u = pfrac(s); if (!u || u.d === 0 || u.n > 99999 || u.d > 99999) { out.innerHTML = rr(fb(false, 'کسر را به شکل صورت/مخرج بنویس (مخرج صفر نباشد)؛ مثلاً ' + M('7/8') + '.')); cur = null; lastInput = null; return; } v = simp(u.n, u.d); }
-        else { v = pdec(s); if (!v || String(v.d).length > 5) { out.innerHTML = rr(fb(false, 'یک عدد اعشاری با حداکثر چهار رقم اعشار بنویس؛ مثلاً ' + M('0.375') + '.')); cur = null; lastInput = null; return; } u = v; }
+        var s = inp.value.trim(), r = Calc.readPercent(s);
+        if (r.err) { out.innerHTML = rr(fb(false, r.err === 'frac' ? 'کسر را به شکل صورت/مخرج بنویس (مخرج صفر نباشد)؛ مثلاً ' + M('7/8') + '.' : 'یک عدد اعشاری با حداکثر چهار رقم اعشار بنویس؛ مثلاً ' + M('0.375') + '.')); cur = null; lastInput = null; return; }
         if (cur && lastInput === s) { return; }
         lastInput = s;
-        var term = isTerm(v.n, v.d), P = simp(100 * v.n, v.d), x = 100 * v.n / v.d;
-        var tx = function (mu, di) { if (term) { var q = simp(P.n * mu, P.d * di); return decTex(q.n, q.d) + '\\%'; } return '\\approx' + fmt1(x * mu / di) + '\\%'; };
-        var opts = [{ h: M(tx(1, 1)), ok: true }, { h: M(tx(10, 1)), m: 'ممیز را یک جایگاه زیادی به راست برده‌ای.' }, { h: M(tx(1, 10)), m: 'ممیز را یک جایگاه زیادی به چپ برده‌ای.' },
-        { h: M(tx(1, 100)), m: 'فقط حاصل تقسیم (یا همان عدد اعشاری) را با علامت درصد نوشته‌ای؛ باید آن را در ۱۰۰ هم ضرب کنی.' }, { h: M(tx(100, 1)), m: 'بیش از حد ضرب کرده‌ای؛ فقط یک بار در ۱۰۰ ضرب می‌کنیم.' }];
-        var seen = {}, list = []; opts.forEach(function (o) { if (!seen[o.h]) { seen[o.h] = 1; list.push(o); } });
-        list = [list[0]].concat(shuffle(list.slice(1)).slice(0, 3)); list = shuffle(list);
-        var dec = decTex(v.n, v.d), lines, fin;
-        if (isF) {
-          lines = ['\\frac{' + u.n + '}{' + u.d + '}&=' + u.n + dv + u.d + '=' + dec, dec + tm + '100&=' + decTex(100 * v.n, v.d) + (term ? '' : '\\approx' + fmt1(x)) + '\\%'];
-          fin = '\\frac{' + u.n + '}{' + u.d + '}' + (term ? '=' + dec + '=' + decTex(100 * v.n, v.d) : '\\approx' + fmt1(x)) + '\\%';
-        } else { lines = [dec + tm + '100&=' + decTex(100 * v.n, v.d) + '\\%']; fin = dec + '=' + decTex(100 * v.n, v.d) + '\\%'; }
-        cur = { list: list, lines: lines, fin: fin, note: isF && !term ? '<p>این کسر اعشار متناوب دارد؛ پس درصدش را تقریبی (با یک رقم اعشار) نوشته‌ایم.</p>' : '' };
-        out.innerHTML = rr('<div class="mc">' + list.map(function (o, i) { return '<button type="button" class="btn opt" data-q="' + i + '">' + o.h + '</button>'; }).join('') + '</div><div class="pmf"></div>');
+        var q = Calc.percentQ(r);
+        cur = { list: q.options.map(function (o) { return { h: M(o.tex), ok: o.ok, m: o.m }; }), lines: q.lines, fin: q.fin, note: q.approxFrac ? '<p>این کسر اعشار متناوب دارد؛ پس درصدش را تقریبی (با یک رقم اعشار) نوشته‌ایم.</p>' : '' };
+        out.innerHTML = rr('<div class="mc">' + cur.list.map(function (o, i) { return '<button type="button" class="btn opt" data-q="' + i + '">' + o.h + '</button>'; }).join('') + '</div><div class="pmf"></div>');
       }
       host.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b || b.disabled) { return; }
         if (b.dataset.go) { go(); }
         else if (b.dataset.rnd) {
-          if (Math.random() < 0.5) { var f = pickVal(true); inp.value = f.n + '/' + f.d; } else { var dd = pickDec(R(1, 3)); inp.value = (dd.n / dd.d).toString(); }
+          inp.value = Calc.randomPercentInput();
           go();
         } else if (b.dataset.q !== undefined && cur) {
           var i = +b.dataset.q, o = cur.list[i];
@@ -297,41 +207,6 @@ window.LESSONS.N03 = { css: true,
       inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { go(); } });
     };
 
-    /* ---------- برابری‌های درست و نادرست (برای «شکار خطا» و آزمونک) ----------
-       type: 0 کسر=اعشار  1 اعشار=کسر  2 اعشار=درصد  3 درصد=اعشار  4 درصد=کسر  5 کسر=درصد */
-    function mkItem(type, ok) {
-      var v = pickVal(true), n = v.n, d = v.d, F = fracTex(v), D = decTex(n, d), P = pctTex(n, d);
-      var sh = Math.random() < 0.5 ? 'up' : 'down';
-      var fracShift = function () { return (sh === 'down' && d % 10 === 0) ? simp(n, d / 10) : simp(n, d * 10); };
-      var good, bad, why;
-      if (type === 0) {
-        good = F + '=' + D; bad = F + '=' + (sh === 'up' ? decTex(10 * n, d) : decTex(n, 10 * d));
-        why = '<p>تقسیم صورت بر مخرج می‌دهد ' + M(F + '=' + n + '\\div' + d + '=' + D) + '. در برابری نادرست، ممیز یک جایگاه جابه‌جا شده است.</p>';
-      } else if (type === 1) {
-        var w = fracShift(); good = D + '=' + F; bad = D + '=' + fracTex(w);
-        why = '<p>کسر نادرست برابر ' + M(decTex(w.n, w.d)) + ' است، نه ' + M(D) + '. رقم‌های بعد از ممیز را بشمار و مخرج را درست انتخاب کن؛ صفرِ بلافاصله بعد از ممیز اهمیت دارد.</p>';
-      } else if (type === 2) {
-        good = D + '=' + P;
-        var wb = ['same', 'tenth', 'ten'][R(0, 2)];
-        bad = D + '=' + (wb === 'same' ? D + '\\%' : wb === 'tenth' ? decTex(10 * n, d) + '\\%' : decTex(1000 * n, d) + '\\%');
-        why = '<p>برای تبدیل اعشار به درصد در ۱۰۰ ضرب می‌کنیم (ممیز دو جایگاه به راست): ' + M(D + '\\times100=' + decTex(100 * n, d)) + '.</p>';
-      } else if (type === 3) {
-        good = P + '=' + D;
-        var wd = ['ten', 'thou', 'same'][R(0, 2)];
-        bad = P + '=' + (wd === 'ten' ? decTex(10 * n, d) : wd === 'thou' ? decTex(n, 10 * d) : decTex(100 * n, d));
-        why = '<p>درصد یعنی «از هر ۱۰۰»؛ پس برای تبدیل به اعشار بر ۱۰۰ تقسیم می‌کنیم (ممیز دو جایگاه به چپ): ' + M(P + '=' + decTex(100 * n, d) + '\\div100=' + D) + '.</p>';
-      } else if (type === 4) {
-        var w4 = fracShift(); good = P + '=' + F; bad = P + '=' + fracTex(w4);
-        why = '<p>درصد یعنی عدد روی ۱۰۰: ' + M(P + '=\\frac{' + decTex(100 * n, d) + '}{100}=' + F) + '. کسر نادرست برابر ' + M(pctTex(w4.n, w4.d)) + ' است.</p>';
-      } else {
-        good = F + '=' + P;
-        var dig = parseInt('' + n + d, 10), cand = simp(dig, 100);
-        bad = F + '=' + ((!eq(cand, v) && dig < 1000) ? dig + '\\%' : decTex(1000 * n, d) + '\\%');
-        why = '<p>درصد را با «ضرب در ۱۰۰» می‌سازیم، نه با کنار هم نوشتن صورت و مخرج: ' + M(F + '=' + D + '=' + P) + '.</p>';
-      }
-      return { tex: ok ? good : bad, ok: ok, good: good, why: '<p>برابری درست: ' + M(good) + '</p>' + (ok ? '' : why) };
-    }
-
     /* ---------- آزمون سؤال‌به‌سؤال: «سؤال n از m»، قبلی/بعدی، نتیجه و مجموعهٔ جدید ---------- */
 
     /* ============ ۴) شکار خطا ============ */
@@ -340,23 +215,21 @@ window.LESSONS.N03 = { css: true,
       H.final(host, [0, 1, 2, 3, 4].map(function (k) {
         return function () {
           var it, ok;
-          if (k === 0) { plan = { flags: shuffle(Math.random() < 0.5 ? [true, true, false, false, false] : [true, true, true, false, false]), types: shuffle([0, 1, 2, 3, 4, 5]).slice(0, 5) }; }
-          ok = plan.flags[k]; it = mkItem(plan.types[k], ok);
-          return H.fixQ({ ask: 'این برابری درست است یا نادرست؟', fig: K.dm(it.tex), expl: function () { return it.why; }, opts: [{ h: 'درست', ok: ok, m: 'این برابری نادرست است.' }, { h: 'نادرست', ok: !ok, m: 'این برابری درست است.' }] });
+          if (k === 0) { plan = Calc.errPlan(); }
+          ok = plan.flags[k]; it = Calc.mkItem(plan.types[k], ok);
+          return H.fixQ({ ask: 'این برابری درست است یا نادرست؟', fig: K.dm(it.tex), expl: function () { return itemWhy(it); }, opts: [{ h: 'درست', ok: ok, m: 'این برابری نادرست است.' }, { h: 'نادرست', ok: !ok, m: 'این برابری درست است.' }] });
         };
       }));
     };
 
     /* ============ ۵) پایان‌پذیر یا متناوب؟ — بازی دسته‌بندی: کارت را بردار، در سینی بگذار ============ */
     K.periodLab = function (host) {
-      var POOL = { 0: [4, 5, 8, 20, 25], 1: [3, 9, 11], 2: [6, 12, 15] }, TITLES = ['پایان‌پذیر', 'متناوب ساده', 'متناوب مرکب'];
+      var TITLES = ['پایان‌پذیر', 'متناوب ساده', 'متناوب مرکب'];
       var WHY = ['تقسیم تمام شد (باقی‌مانده صفر).', 'تکرار درست بعد از ممیز شروع می‌شود.', 'ابتدا چند رقم غیرتکراری می‌آید، بعد تکرار شروع می‌شود.'];
       function cards() {
-        var used = {};
-        return shuffle([0, 0, 1, 1, 2, 2]).map(function (c) {
-          var d, n, t = 0; do { d = POOL[c][R(0, POOL[c].length - 1)]; n = R(1, d - 1); } while ((gcd(n, d) !== 1 || used[n + '/' + d]) && t++ < 200);
-          used[n + '/' + d] = 1; var e = expand(n, d), k = e.term ? 0 : (e.pre.length ? 2 : 1), dec = decTex(n, d), f = '\\frac{' + n + '}{' + d + '}';
-          return { t: '$' + f + '$', p: '$' + f + '=' + dec + '$', b: String(k), w: 'درست است! ' + WHY[k], x: 'بسط اعشاری این کسر ' + M(f + '=' + dec) + ' است. ببین تقسیم تمام می‌شود یا نه، و اگر تمام نمی‌شود تکرار از کجا شروع می‌شود؛ بعد دوباره امتحان کن.' };
+        return Calc.periodCards().map(function (c) {
+          var f = c.frac, dec = c.dec;
+          return { t: '$' + f + '$', p: '$' + f + '=' + dec + '$', b: String(c.k), w: 'درست است! ' + WHY[c.k], x: 'بسط اعشاری این کسر ' + M(f + '=' + dec) + ' است. ببین تقسیم تمام می‌شود یا نه، و اگر تمام نمی‌شود تکرار از کجا شروع می‌شود؛ بعد دوباره امتحان کن.' };
         });
       }
       K.binSort(host, {
@@ -368,67 +241,16 @@ window.LESSONS.N03 = { css: true,
 
     /* ============ آزمون پایانی (۵ سؤال تصادفی) ============ */
     K.finalN03 = function (host) {
-      var uniq = H.uniqH;
-      var mk = function (tex, mm) { return { h: M(tex), m: mm }; };
-      function qFracToDec() {
-        var v = pickVal(false), n = v.n, d = v.d, D = decTex(n, d), rev = simp(d, n), wrong4Tex, wrong4Msg;
-        if (isTerm(rev.n, rev.d) && expand(rev.n, rev.d).pre.length <= 3) {
-          wrong4Tex = decTex(rev.n, rev.d);
-          wrong4Msg = 'مخرج را بر صورت تقسیم کرده‌ای؛ باید صورت را بر مخرج تقسیم کنیم.';
-        } else {
-          wrong4Tex = decTex(d - n, d);
-          wrong4Msg = 'به‌جای تقسیم، صورت را از مخرج کم کرده‌ای. برای ساختن عدد اعشاری باید صورت را بر مخرج تقسیم کنیم.';
-        }
-        return {
-          ask: 'کسر ' + M(fracTex(v)) + ' برابر کدام عدد اعشاری است؟', expl: function () { return '<p>' + M(fracTex(v) + '=' + n + '\\div' + d + '=' + D) + '</p>'; }, opts: [{ h: M(D), ok: true },
-          mk(decTex(10 * n, d), 'ممیز را یک جایگاه به راست برده‌ای؛ تقسیم ' + fa(n) + ' بر ' + fa(d) + ' را دوباره حساب کن.'),
-          mk(decTex(n, 10 * d), 'ممیز را یک جایگاه زیادی به چپ برده‌ای.'), mk(wrong4Tex, wrong4Msg)]
-        };
-      }
-
-      function qDecToFrac() {
-        var v, s, t = 0; do { v = pickDec(3); s = simp(v.n, v.d); } while (s.d === 1000 && t++ < 200);
-        var D = decTex(v.n, v.d);
-        return {
-          ask: 'عدد ' + M(D) + ' با کدام کسرِ ساده‌شده برابر است؟', expl: function () { return '<p>' + M(D + '=\\frac{' + v.n + '}{1000}=' + fracTex(s)) + '</p>'; }, opts: [{ h: M(fracTex(s)), ok: true },
-          { h: M('\\frac{' + v.n + '}{1000}'), m: 'این کسر با عدد برابر است، اما ساده نشده؛ ساده‌ترین شکل را خواسته‌ایم.' },
-          mk(fracTex(simp(v.n, 100)), 'این کسر برابر ' + M(decTex(v.n, 100)) + ' است؛ صفرِ بعد از ممیز را حذف کرده‌ای یا رقم‌ها را اشتباه شمرده‌ای.'),
-          mk(fracTex(simp(v.n, 10000)), 'این کسر برابر ' + M(decTex(v.n, 10000)) + ' است؛ مخرج را بزرگ‌تر از لازم گرفته‌ای.')]
-        };
-      }
-      function qFracToPct() {
-        var v = pickVal(true), n = v.n, d = v.d, dig = parseInt('' + n + d, 10);
-        return {
-          ask: 'کسر ' + M(fracTex(v)) + ' برابر چند درصد است؟', expl: function () { return '<p>' + M(fracTex(v) + '=' + decTex(n, d) + '\\Rightarrow ' + decTex(n, d) + '\\times100=' + decTex(100 * n, d)) + '</p>'; }, opts: [{ h: M(pctTex(n, d)), ok: true },
-          mk(dig + '\\%', 'صورت و مخرج را کنار هم نوشته‌ای! ابتدا باید تقسیم کنی و بعد در ۱۰۰ ضرب کنی.'),
-          mk(decTex(1000 * n, d) + '\\%', 'ممیز را یک جایگاه زیادی به راست برده‌ای.'), mk(decTex(10 * n, d) + '\\%', 'ممیز را یک جایگاه زیادی به چپ برده‌ای.')]
-        };
-      }
-      function qPctToDec() {
-        var P = [[8, 1], [35, 1], [6, 1], [72, 1], [15, 1], [125, 1], [150, 1], [45, 10], [125, 10], [5, 10], [75, 10], [375, 10], [625, 10], [8, 10], [25, 10]][R(0, 14)], pn = P[0], pd = P[1];
-        return {
-          ask: 'عدد ' + M(decTex(pn, pd) + '\\%') + ' به شکل اعشاری کدام است؟', expl: function () { return '<p>' + M(decTex(pn, pd) + '\\%=' + decTex(pn, pd) + '\\div100=' + decTex(pn, pd * 100)) + '</p>'; }, opts: [{ h: M(decTex(pn, pd * 100)), ok: true },
-          mk(decTex(pn, pd * 10), 'بر ۱۰ تقسیم کرده‌ای؛ درصد یعنی «از هر ۱۰۰»، پس باید بر ۱۰۰ تقسیم کنی.'),
-          mk(decTex(pn, pd * 1000), 'بر ۱۰۰۰ تقسیم کرده‌ای؛ باید فقط بر ۱۰۰ تقسیم کنی.'), mk(decTex(pn, pd), 'عدد درصد را بدون تغییر نوشته‌ای؛ برای اعشار باید بر ۱۰۰ تقسیم کنی.')]
-        };
-      }
-      function qWhichTrue() {
-        var ty = shuffle([0, 1, 2, 3, 4, 5]).slice(0, 4),
-          g = mkItem(ty[0], true),
-          opts = [{
-            h: M(g.tex),
-            ok: true
-          }];
-        [1, 2, 3].forEach(function (x) {
-          var w = mkItem(ty[x], false);
-          opts.push({
-            h: M(w.tex),
-            m: 'این برابری نادرست است.' + w.why
-          });
-        });
-        return { ask: 'کدام برابری درست است؟', expl: function () { return g.why; }, opts: opts };
-      }
-      H.final(host, [qFracToDec, qDecToFrac, qFracToPct, qPctToDec, qWhichTrue].map(function (f) { return function () { var q, tries = 0; do { q = f(); tries++; } while (uniq(q.opts).length !== 4 && tries < 120); q.opts = shuffle(uniq(q.opts)); return H.fixQ(q); }; }));
+      var opt = function (o) { return { h: M(o.tex), ok: o.ok, m: o.m }; };
+      /* متن سؤال و توضیح هر نوع؛ عددها و گزینه‌ها از N03.calc.js */
+      var VIEW = {
+        fracToDec: function (q) { var n = q.v.n, d = q.v.d; return { ask: 'کسر ' + M(fracTex(q.v)) + ' برابر کدام عدد اعشاری است؟', why: '<p>' + M(fracTex(q.v) + '=' + n + '\\div' + d + '=' + decTex(n, d)) + '</p>', opts: q.options.map(opt) }; },
+        decToFrac: function (q) { var D = decTex(q.v.n, q.v.d); return { ask: 'عدد ' + M(D) + ' با کدام کسرِ ساده‌شده برابر است؟', why: '<p>' + M(D + '=\\frac{' + q.v.n + '}{1000}=' + fracTex(q.s)) + '</p>', opts: q.options.map(opt) }; },
+        fracToPct: function (q) { var n = q.v.n, d = q.v.d; return { ask: 'کسر ' + M(fracTex(q.v)) + ' برابر چند درصد است؟', why: '<p>' + M(fracTex(q.v) + '=' + decTex(n, d) + '\\Rightarrow ' + decTex(n, d) + '\\times100=' + decTex(100 * n, d)) + '</p>', opts: q.options.map(opt) }; },
+        pctToDec: function (q) { var P = decTex(q.v.n, q.v.d); return { ask: 'عدد ' + M(P + '\\%') + ' به شکل اعشاری کدام است؟', why: '<p>' + M(P + '\\%=' + P + '\\div100=' + decTex(q.v.n, q.v.d * 100)) + '</p>', opts: q.options.map(opt) }; },
+        whichTrue: function (q) { return { ask: 'کدام برابری درست است؟', why: itemWhy(q.good), opts: q.options.map(function (o) { return o.ok ? { h: M(o.tex), ok: true } : { h: M(o.tex), m: 'این برابری نادرست است.' + itemWhy(o.item) }; }) }; }
+      };
+      H.final(host, Calc.KINDS.map(function (kind) { return function () { var v = VIEW[kind](Calc.finalQ(kind)); return H.fixQ({ ask: v.ask, expl: function () { return v.why; }, opts: v.opts }); }; }));
     };
 
     /* ---------- محتوای دیالوگ‌های i ---------- */

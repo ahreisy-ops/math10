@@ -2,6 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.N10 = { css: true,
+  calc: true,   /* منطق محاسبه در N10.calc.js (window.CALC.N10) */
   needs: ['utils', 'frac', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -14,20 +15,15 @@ window.LESSONS.N10 = { css: true,
     var AL = H.AL;
     var CL = ['var(--accent)', 'var(--pink)', '#4c5fd5', '#e08a00', 'var(--mark)'];
     var PR = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29];
-    var pf = function (n) { var o = [], p = 2; while (n > 1) { while (n % p === 0) { o.push(p); n /= p; } p++; } return o; };
+    var C = window.CALC.N10({ R: R, shuffle: shuffle, gcd: gcd, lcm: lcm, divs: divs });   /* فقط نمایش اینجا؛ محاسبه در N10.calc.js */
+    var pf = C.pf;
     var pfm = function (n) { var m = {}; pf(n).forEach(function (p) { m[p] = (m[p] || 0) + 1; }); return m; };
     var fexp = function (n) { var m = pfm(n), k = Object.keys(m).map(Number).sort(function (a, b) { return a - b; }); return k.map(function (p) { return m[p] > 1 ? p + '^{' + m[p] + '}' : String(p); }).join('\\times'); };
     var fprod = function (n) { return pf(n).join('\\times'); };
     var tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
     var gv = function (a, b, g) { return tg('ب.م.م', '<i class="dpill">$(' + a + ',\\,' + b + ')$</i><i class="dpill is-mark">$=$</i><i class="dpill is-accent">$' + g + '$</i>'); };
     var lv = function (a, b, l) { return tg('ک.م.م', '<i class="dpill">$[' + a + ',\\,' + b + ']$</i><i class="dpill is-mark">$=$</i><i class="dpill is-pink">$' + l + '$</i>'); };
-    var uniq = function (arr) { var s = {}; return arr.filter(function (x) { var k = String(x.v); if (s[k]) { return false; } s[k] = 1; return true; }); };
-    function genPair(r1) {
-      var g = [2, 3, 4, 5, 6, 8, 9, 10, 12][R(0, 8)], r, s;
-      if (r1 && Math.random() < 0.15) { return [g, g * R(2, 6)]; }
-      do { r = R(2, 9); s = R(2, 9); } while (gcd(r, s) !== 1 || r === s);
-      return [g * r, g * s];
-    }
+    var genPair = C.genPair;
     /* نوارهای مخرج مشترک */
     function bars(a, b) {
       var L = lcm(a[1], b[1]), W = 288, w = W / L, n1 = a[0] * L / a[1], n2 = b[0] * L / b[1], s = '', rows = [[a, n1, '#7fd0c3', 14], [b, n2, '#f2a6c0', 78]], i;
@@ -42,8 +38,8 @@ window.LESSONS.N10 = { css: true,
 
     /* ---- تجزیه: عددی را با تقسیم بر عددهای اول بشکن ---- */
     K.factorTree = function (host) {
-      var NS = [12, 18, 20, 24, 28, 30, 36, 40, 45, 48, 50, 60, 72, 84, 90, 100, 126, 150], n, cur, steps, msg;
-      function nw() { n = NS[R(0, NS.length - 1)]; cur = n; steps = []; msg = ''; }
+      var n, cur, steps, msg;
+      function nw() { n = C.newTree(); cur = n; steps = []; msg = ''; }
       function divisionBox(before, divisor, after) {
         return '<div class="dbox">' + M(String(before) + '\\div' + divisor + '=' + after) + '</div>';
       }
@@ -155,48 +151,37 @@ window.LESSONS.N10 = { css: true,
       var m = maxE(a, b), g = gcd(a, b);
       return '<p>هر دو عدد را به عامل‌های اول می‌شکنیم:</p>' + AL([a + '&=' + fexp(a), b + '&=' + fexp(b)]) + '<p>از هر عامل (مشترک یا غیرمشترک)، توانِ بزرگ‌تر را برمی‌داریم:</p>' + K.dm(m.t + '=' + m.v) + '<p>برای وارسی: حاصل‌ضرب دو عدد برابر حاصل‌ضرب ب.م.م و ک.م.م آن‌هاست، پس ک.م.م = حاصل‌ضرب ÷ ب.م.م:</p>' + K.dm('\\dfrac{' + a + '\\times' + b + '}{' + g + '}=' + a * b / g) + lv(a, b, m.v);
     }
-    function mk(cand, pick) {
-      // Some generated distractors coincide with the correct answer or each other.
-      // Always return exactly four distinct numerical choices.
-      var valid = [], seen = {}, correct = cand[0].v, delta = 1;
-      cand.forEach(function (z) { var key = String(z.v); if (!seen[key]) { seen[key] = true; valid.push(z); } });
-      while (valid.length < 4) {
-        var candidate = Number(correct) + delta;
-        if (candidate > 0 && !seen[String(candidate)]) {
-          seen[String(candidate)] = true;
-          valid.push({ v: candidate, m: 'این مقدار پاسخ درست نیست؛ شرط مسئله را دوباره بررسی کن.' });
-        }
-        delta++;
-      }
-      return shuffle([valid[0]].concat(shuffle(valid.slice(1)).slice(0, 3)).map(function (z) {
-        return { h: M(String(z.v)), ok: !!z.ok, m: z.m || 'این گزینه درست نیست.' };
-      }));
+    var FILL = 'این مقدار پاسخ درست نیست؛ شرط مسئله را دوباره بررسی کن.';
+    function mkOpt(opts, MSG) {   /* {v, ok, k} ← گزینه‌های calc + پیام هر نوع اشتباه */
+      MSG.fill = FILL;
+      return opts.map(function (z) { return { h: M(String(z.v)), ok: z.ok, m: (z.k && MSG[z.k]) || 'این گزینه درست نیست.' }; });
     }
     function genS1() {
-      var t = R(0, 2), k, c, o, n, i, d;
-      if (t === 0) {
-        k = [3, 4, 6, 7, 8, 9][R(0, 5)]; c = k * R(3, 9);
-        return { ask: 'کدام عدد مضرب ' + fa(k) + ' است؟', cq: '', opts: mk(uniq([{ v: c, ok: 1 }, { v: c + 1 }, { v: c - 1 }, { v: c + 2 }, { v: c - 2 }].map(function (z) { z.m = z.ok ? '' : 'این عدد مضرب ' + fa(k) + ' نیست؛ باقی‌ماندهٔ تقسیمش بر ' + fa(k) + ' صفر نمی‌شود.'; return z; })), 0), expl: function () { return '<p>مضرب‌های ' + M(String(k)) + ' از ضرب‌کردن آن در ' + M('1,\\ 2,\\ 3,\\ \\ldots') + ' به دست می‌آیند:</p>' + K.dm(k + '\\times' + c / k + '=' + c); } };
+      var d = C.genS1(), k, c, n, pr, dv, bad;
+      if (d.t === 0) {
+        k = d.k; c = d.c;
+        return { ask: 'کدام عدد مضرب ' + fa(k) + ' است؟', cq: '', opts: mkOpt(d.opts, { nm: 'این عدد مضرب ' + fa(k) + ' نیست؛ باقی‌ماندهٔ تقسیمش بر ' + fa(k) + ' صفر نمی‌شود.' }), expl: function () { return '<p>مضرب‌های ' + M(String(k)) + ' از ضرب‌کردن آن در ' + M('1,\\ 2,\\ 3,\\ \\ldots') + ' به دست می‌آیند:</p>' + K.dm(k + '\\times' + c / k + '=' + c); } };
       }
-      if (t === 1) {
-        var pr = [11, 13, 17, 19, 23, 29, 31, 37][R(0, 7)], cp = shuffle([21, 27, 33, 35, 39, 49, 51, 57, 63, 77, 91]).slice(0, 3);
-        return { ask: 'کدام عدد اول است؟', cq: '', opts: shuffle([{ h: M(String(pr)), ok: true, m: '' }].concat(cp.map(function (x) { d = pf(x)[0]; return { h: M(String(x)), ok: false, m: M(String(x)) + ' بر ' + M(String(d)) + ' بخش‌پذیر است؛ پس اول نیست.' }; }))), expl: function () { return '<p>عدد اول فقط دو مقسوم‌علیه دارد: ' + M('1') + ' و خودش. ' + M(String(pr)) + ' بر هیچ عدد اولِ کوچک‌تر از ' + M('\\sqrt{' + pr + '}') + ' بخش‌پذیر نیست؛ پس اول است.</p>' + K.dm(pr + '=1\\times' + pr); } };
+      if (d.t === 1) {
+        pr = d.pr;
+        return { ask: 'کدام عدد اول است؟', cq: '', opts: d.opts.map(function (z) { return { h: M(String(z.x)), ok: z.ok, m: z.ok ? '' : M(String(z.x)) + ' بر ' + M(String(z.d)) + ' بخش‌پذیر است؛ پس اول نیست.' }; }), expl: function () { return '<p>عدد اول فقط دو مقسوم‌علیه دارد: ' + M('1') + ' و خودش. ' + M(String(pr)) + ' بر هیچ عدد اولِ کوچک‌تر از ' + M('\\sqrt{' + pr + '}') + ' بخش‌پذیر نیست؛ پس اول است.</p>' + K.dm(pr + '=1\\times' + pr); } };
       }
-      n = [24, 36, 48, 60, 72][R(0, 4)]; var dv = divs(n), nd = []; for (i = 2; i < n; i++) { if (n % i) { nd.push(i); } }
-      var bad = nd[R(0, nd.length - 1)];
-      return { ask: 'کدام عدد مقسوم‌علیه ' + fa(n) + ' نیست؟', cq: '', opts: shuffle([{ h: M(String(bad)), ok: true, m: '' }].concat(shuffle(dv.filter(function (x) { return x > 1 && x < n; })).slice(0, 3).map(function (x) { return { h: M(String(x)), ok: false, m: M(String(x)) + ' مقسوم‌علیه ' + M(String(n)) + ' است: ' + M(String(n) + '\\div' + x + '=' + n / x) + '.' }; }))), expl: function () { return '<p>مقسوم‌علیه‌های ' + M(String(n)) + ':</p>' + K.dm(dv.join(',\\ ')) + '<p>' + M(String(bad)) + ' در این فهرست نیست.</p>'; } };
+      n = d.n; dv = d.dv; bad = d.bad;
+      return { ask: 'کدام عدد مقسوم‌علیه ' + fa(n) + ' نیست؟', cq: '', opts: d.opts.map(function (z) { return { h: M(String(z.x)), ok: z.ok, m: z.ok ? '' : M(String(z.x)) + ' مقسوم‌علیه ' + M(String(n)) + ' است: ' + M(String(n) + '\\div' + z.x + '=' + n / z.x) + '.' }; }), expl: function () { return '<p>مقسوم‌علیه‌های ' + M(String(n)) + ':</p>' + K.dm(dv.join(',\\ ')) + '<p>' + M(String(bad)) + ' در این فهرست نیست.</p>'; } };
     }
-    function genS2() { var p = genPair(true), a = p[0], b = p[1], g = gcd(a, b), l = lcm(a, b), sd = pf(g)[0], c = uniq([{ v: g, ok: 1 }, { v: l, m: 'این ک.م.م است؛ ب.م.م باید دو عدد را بشمارد و از هر دو کوچک‌تر (یا مساوی) باشد.' }, { v: g / sd, m: 'این یک شمارندهٔ مشترک است، اما بزرگ‌ترین نیست.' }, { v: Math.min(a, b), m: 'باید هر دو عدد را بشمارد.' }, { v: g * 2, m: M(String(g * 2)) + ' هر دو عدد را نمی‌شمارد.' }].filter(function (z) { return z.v >= 1; })); return { a: a, b: b, ask: 'ب.م.م دو عدد زیر چند است؟', cq: M('(' + a + ',\\,' + b + ')'), opts: mk(c), expl: function () { return exGcd(a, b); } }; }
-    function genS3() { var p = genPair(true), a = p[0], b = p[1], g = gcd(a, b), l = lcm(a, b), c = uniq([{ v: l, ok: 1 }, { v: a * b, m: 'حاصل‌ضرب همیشه کوچک‌ترین مضرب مشترک نیست؛ ب.م.م این دو عدد ' + fa(g) + ' است و باید بر آن تقسیم شود.' }, { v: g, m: 'این ب.م.م است؛ ک.م.م باید مضرب هر دو عدد باشد.' }, { v: Math.max(a, b), m: 'باید مضرب هر دو عدد باشد.' }, { v: l + Math.max(a, b), m: 'این یک مضرب مشترک است، اما کوچک‌ترین نیست.' }]); return { a: a, b: b, ask: 'ک.م.م دو عدد زیر چند است؟', cq: M('[' + a + ',\\,' + b + ']'), opts: mk(c), expl: function () { return exLcm(a, b); } }; }
+    function genS2() {
+      var d = C.genS2(), a = d.a, b = d.b, g = d.g;
+      return { a: a, b: b, ask: 'ب.م.م دو عدد زیر چند است؟', cq: M('(' + a + ',\\,' + b + ')'), opts: mkOpt(d.opts, { l: 'این ک.م.م است؛ ب.م.م باید دو عدد را بشمارد و از هر دو کوچک‌تر (یا مساوی) باشد.', half: 'این یک شمارندهٔ مشترک است، اما بزرگ‌ترین نیست.', min: 'باید هر دو عدد را بشمارد.', dbl: M(String(g * 2)) + ' هر دو عدد را نمی‌شمارد.' }), expl: function () { return exGcd(a, b); } };
+    }
+    function genS3() {
+      var d = C.genS3(), a = d.a, b = d.b, g = d.g;
+      return { a: a, b: b, ask: 'ک.م.م دو عدد زیر چند است؟', cq: M('[' + a + ',\\,' + b + ']'), opts: mkOpt(d.opts, { prod: 'حاصل‌ضرب همیشه کوچک‌ترین مضرب مشترک نیست؛ ب.م.م این دو عدد ' + fa(g) + ' است و باید بر آن تقسیم شود.', g: 'این ب.م.م است؛ ک.م.م باید مضرب هر دو عدد باشد.', max: 'باید مضرب هر دو عدد باشد.', plus: 'این یک مضرب مشترک است، اما کوچک‌ترین نیست.' }), expl: function () { return exLcm(a, b); } };
+    }
     function genS4() {
-      var p = genPair(), b = p[0], d = p[1], n1, n2, l, g, cand, k1, k2, h;
-      b = Math.min(b, 36); d = Math.min(d, 36); if (b === d) { d = b + 2; }
-      do { n1 = R(1, b - 1); } while (gcd(n1, b) !== 1); do { n2 = R(1, d - 1); } while (gcd(n2, d) !== 1);
-      l = lcm(b, d); g = gcd(b, d); k1 = l / b; k2 = l / d;
-      cand = uniq([{ v: l, ok: 1 }, { v: b * d, m: 'این هم یک مخرج مشترک است و کار می‌کند، اما کوچک‌ترین نیست؛ محاسبه‌ها را بزرگ می‌کند.' }, { v: g, m: 'این ب.م.م مخرج‌هاست؛ مخرج مشترک باید مضرب هر دو مخرج باشد.' }, { v: Math.max(b, d), m: 'این عدد مضرب مخرجِ دیگر نیست.' }]);
+      var d = C.genS4(), b = d.b, dd = d.d, n1 = d.n1, n2 = d.n2, l = d.l, k1 = d.k1, k2 = d.k2;
       return {
-        ask: 'کوچک‌ترین مخرج مشترکِ این دو کسر چند است؟', cq: M('\\dfrac{' + n1 + '}{' + b + '}') + ' و ' + M('\\dfrac{' + n2 + '}{' + d + '}'), opts: mk(cand),
-        expl: function () { var cc = function (n, dd, k) { var c = '{\\color{crimson}\\scriptsize\\times' + k + '}'; return '\\dfrac{' + n + c + '}{' + dd + c + '}'; }; return '<p>ک.م.م دو مخرج را می‌گیریم:</p>' + lv(b, d, l) + '<p>هر کسر را طوری بزرگ می‌کنیم که مخرجش ' + M(String(l)) + ' شود:</p>' + AL([cc(n1, b, k1) + '&=\\dfrac{' + n1 * k1 + '}{' + l + '}', cc(n2, d, k2) + '&=\\dfrac{' + n2 * k2 + '}{' + l + '}']) + (l <= 24 ? bars([n1, b], [n2, d]) : ''); }
+        ask: 'کوچک‌ترین مخرج مشترکِ این دو کسر چند است؟', cq: M('\\dfrac{' + n1 + '}{' + b + '}') + ' و ' + M('\\dfrac{' + n2 + '}{' + dd + '}'), opts: mkOpt(d.opts, { prod: 'این هم یک مخرج مشترک است و کار می‌کند، اما کوچک‌ترین نیست؛ محاسبه‌ها را بزرگ می‌کند.', g: 'این ب.م.م مخرج‌هاست؛ مخرج مشترک باید مضرب هر دو مخرج باشد.', max: 'این عدد مضرب مخرجِ دیگر نیست.' }),
+        expl: function () { var cc = function (n, dn, k) { var c = '{\\color{crimson}\\scriptsize\\times' + k + '}'; return '\\dfrac{' + n + c + '}{' + dn + c + '}'; }; return '<p>ک.م.م دو مخرج را می‌گیریم:</p>' + lv(b, dd, l) + '<p>هر کسر را طوری بزرگ می‌کنیم که مخرجش ' + M(String(l)) + ' شود:</p>' + AL([cc(n1, b, k1) + '&=\\dfrac{' + n1 * k1 + '}{' + l + '}', cc(n2, dd, k2) + '&=\\dfrac{' + n2 * k2 + '}{' + l + '}']) + (l <= 24 ? bars([n1, b], [n2, dd]) : ''); }
       };
     }
     var G = [genS1, genS2, genS3, genS4];
@@ -230,18 +215,13 @@ window.LESSONS.N10 = { css: true,
 
     /* ---- آزمون پایانی ---- */
     function qSimp() {
-      var g = [4, 6, 8, 9, 10, 12][R(0, 5)], r, s, a, b, ps, p, cand;
-      do { r = R(1, 8); s = R(2, 9); } while (gcd(r, s) !== 1 || r >= s);
-      a = g * r; b = g * s; ps = pf(g); p = ps[0];
-      cand = uniq([{ v: r + '/' + s, ok: 1, t: '\\dfrac{' + r + '}{' + s + '}' }, { v: (a / p) + '/' + (b / p), m: 'هنوز می‌شود ساده‌ترش کرد؛ باید بر ب.م.م (' + fa(g) + ') تقسیم کنی.', t: '\\dfrac{' + a / p + '}{' + b / p + '}' }, { v: r + '/' + b, m: 'صورت و مخرج را باید بر یک عدد تقسیم کنی، نه فقط صورت را.', t: '\\dfrac{' + r + '}{' + b + '}' }, { v: a + '/' + s, m: 'صورت و مخرج را باید بر یک عدد تقسیم کنی، نه فقط مخرج را.', t: '\\dfrac{' + a + '}{' + s + '}' }]);
-      if (g === p) { cand = cand.filter(function (z) { return z.v !== (a / p) + '/' + (b / p) || z.ok; }); }
-      return { ask: 'کسر ' + M('\\dfrac{' + a + '}{' + b + '}') + ' را کاملاً ساده کن:', cls: 'm2', cq: '', opts: shuffle(cand.slice(0, 4).map(function (z) { return { h: M(z.t), ok: !!z.ok, m: z.m || '' }; })), expl: function () { return exGcd(a, b) + '<p>صورت و مخرج را بر ' + M(String(g)) + ' تقسیم می‌کنیم:</p>' + K.dm('\\dfrac{' + a + '{\\color{crimson}\\div' + g + '}}{' + b + '{\\color{crimson}\\div' + g + '}}=\\dfrac{' + r + '}{' + s + '}'); } };
+      var d = C.qSimp(), g = d.g, r = d.r, s = d.s, a = d.a, b = d.b, MSG = { again: 'هنوز می‌شود ساده‌ترش کرد؛ باید بر ب.م.م (' + fa(g) + ') تقسیم کنی.', num: 'صورت و مخرج را باید بر یک عدد تقسیم کنی، نه فقط صورت را.', den: 'صورت و مخرج را باید بر یک عدد تقسیم کنی، نه فقط مخرج را.' };
+      return { ask: 'کسر ' + M('\\dfrac{' + a + '}{' + b + '}') + ' را کاملاً ساده کن:', cls: 'm2', cq: '', opts: d.opts.map(function (z) { return { h: M('\\dfrac{' + z.f[0] + '}{' + z.f[1] + '}'), ok: z.ok, m: z.ok ? '' : MSG[z.k] }; }), expl: function () { return exGcd(a, b) + '<p>صورت و مخرج را بر ' + M(String(g)) + ' تقسیم می‌کنیم:</p>' + K.dm('\\dfrac{' + a + '{\\color{crimson}\\div' + g + '}}{' + b + '{\\color{crimson}\\div' + g + '}}=\\dfrac{' + r + '}{' + s + '}'); } };
     }
     function qWord() {
-      var p = genPair(), a = p[0], b = p[1], g = gcd(a, b), l = lcm(a, b), lights = Math.random() < 0.5, cand;
-      if (lights) { cand = uniq([{ v: l, ok: 1 }, { v: g, m: 'دنبال اولین زمانی هستیم که هر دو هم‌زمان بزنند؛ باید مضرب مشترک بگیری، نه شمارندهٔ مشترک.' }, { v: a * b, m: 'این عدد درست است که یک زمان هم‌زمانی است، اما اولین نیست؛ ک.م.م کوچک‌تر است.' }, { v: a + b, m: 'جمع دو زمان معنایی ندارد؛ باید ک.م.م را بگیری.' }]); return { ask: 'دو چراغ هر ' + fa(a) + ' و هر ' + fa(b) + ' ثانیه یک‌بار چشمک می‌زنند و همین حالا با هم زده‌اند. بعد از چند ثانیه دوباره هم‌زمان می‌زنند؟', cls: 'm2', cq: '', opts: mk(cand, 0), expl: function () { return exLcm(a, b); } }; }
-      cand = uniq([{ v: g, ok: 1 }, { v: l, m: 'کاشی نمی‌تواند از خودِ زمین بزرگ‌تر باشد؛ باید ب.م.م را بگیری.' }, { v: Math.min(a, b), m: 'این عدد ضلعِ دیگر را نمی‌شمارد و کاشی دقیقاً جا نمی‌شود.' }, { v: g / pf(g)[0], m: 'این کاشی هم جا می‌شود، اما بزرگ‌ترین نیست.' }].filter(function (z) { return z.v >= 1; }));
-      return { ask: 'زمینی ' + fa(a) + ' در ' + fa(b) + ' متر را می‌خواهیم با کاشی‌های مربعی هم‌اندازه، بدون برش، فرش کنیم. ضلع بزرگ‌ترین کاشیِ ممکن چند متر است؟', cls: 'm2', cq: '', opts: mk(cand, 0), expl: function () { return exGcd(a, b); } };
+      var d = C.qWord(), a = d.a, b = d.b;
+      if (d.lights) { return { ask: 'دو چراغ هر ' + fa(a) + ' و هر ' + fa(b) + ' ثانیه یک‌بار چشمک می‌زنند و همین حالا با هم زده‌اند. بعد از چند ثانیه دوباره هم‌زمان می‌زنند؟', cls: 'm2', cq: '', opts: mkOpt(d.opts, { g: 'دنبال اولین زمانی هستیم که هر دو هم‌زمان بزنند؛ باید مضرب مشترک بگیری، نه شمارندهٔ مشترک.', prod: 'این عدد درست است که یک زمان هم‌زمانی است، اما اولین نیست؛ ک.م.م کوچک‌تر است.', sum: 'جمع دو زمان معنایی ندارد؛ باید ک.م.م را بگیری.' }), expl: function () { return exLcm(a, b); } }; }
+      return { ask: 'زمینی ' + fa(a) + ' در ' + fa(b) + ' متر را می‌خواهیم با کاشی‌های مربعی هم‌اندازه، بدون برش، فرش کنیم. ضلع بزرگ‌ترین کاشیِ ممکن چند متر است؟', cls: 'm2', cq: '', opts: mkOpt(d.opts, { l: 'کاشی نمی‌تواند از خودِ زمین بزرگ‌تر باشد؛ باید ب.م.م را بگیری.', min: 'این عدد ضلعِ دیگر را نمی‌شمارد و کاشی دقیقاً جا نمی‌شود.', half: 'این کاشی هم جا می‌شود، اما بزرگ‌ترین نیست.' }), expl: function () { return exGcd(a, b); } };
     }
     K.gcmFinal = function (host) {
       function mkq(g) {

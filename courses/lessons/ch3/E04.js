@@ -1,20 +1,15 @@
 /* درس مهارت E04 — نمایش جواب روی محور و بازه (فصل ۳) */
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.E04 = { css: true,
+  calc: true,   /* منطق محاسبه در E04.calc.js (window.CALC.E04) */
   needs: ['utils', 'exsteps', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, F = ML.fa, rr = ML.renderRich, abs = Math.abs, _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
     var K = Object.create(K0), H = K0.lk(K), T = String.raw;
     var REFRESH = H.REFRESH, intro = H.intro, head = H.head, mark = H.mark, activity = H.activity;   /* قالب مشترک: lessonkit.js */
     var ltr = function (h) { return '<bdi style="direction:ltr;unicode-bidi:isolate">' + h + '</bdi>'; };
-    var choose = function (a) { return a[R(0, a.length - 1)]; };
-    var nz = function (a, b) { var v = 0; while (v === 0) { v = R(a, b); } return v; };
-    var coef = function (a) { return a === 1 ? '' : a === -1 ? '-' : String(a); };
-    var ax = function (a) { return coef(a) + 'x'; };
-    var lin = function (a, b) { var s = ax(a); if (b > 0) { s += '+' + b; } else if (b < 0) { s += '-' + (-b); } return s; };
-    var REL = { lt: '\\lt ', gt: '\\gt ', le: '\\leq ', ge: '\\geq ' }, RELT = { lt: '<', gt: '>', le: '≤', ge: '≥' };
-    var flipRel = function (r) { return { lt: 'gt', gt: 'lt', le: 'ge', ge: 'le' }[r]; };
-    var RELS = ['lt', 'gt', 'le', 'ge'];
+    var C = window.CALC.E04({ R: R, M: M, shuffle: shuffle, mc: _u.mc, uniqBy: _u.uniqBy, fa: F });   /* فقط نمایش اینجا؛ محاسبه در E04.calc.js */
+    var REL = C.REL, RELS = C.RELS, interval = C.interval, relTex = C.relTex, iq4 = C.iq4, genFull = C.genFull;
     var uniqBy = _u.uniqBy, mc = _u.mc;
     
     
@@ -66,17 +61,6 @@ window.LESSONS.E04 = { css: true,
 
 
     /* ================= ابزارهای محور و بازه ================= */
-    var INF = '\\infty';
-    // جواب x REL v → بازه (TeX)
-    function interval(rel, v) {
-      if (rel === 'lt') { return '(-' + INF + ',\\ ' + v + ')'; }
-      if (rel === 'le') { return '(-' + INF + ',\\ ' + v + ']'; }
-      if (rel === 'gt') { return '(' + v + ',\\ +' + INF + ')'; }
-      return '[' + v + ',\\ +' + INF + ')';
-    }
-    var relTex = function (rel, v) { return 'x' + REL[rel] + v; };
-    // بازه به‌صورت متن ساده (برای <option> که HTML/KaTeX نمی‌پذیرد)
-    function plainIv(rel, v) { var n = (v < 0 ? '−' : '') + F(abs(v)); return rel === 'lt' ? '(−∞, ' + n + ')' : rel === 'le' ? '(−∞, ' + n + ']' : rel === 'gt' ? '(' + n + ', +∞)' : '[' + n + ', +∞)'; }
     // محور: ناحیهٔ جواب با دایرهٔ باز/بسته. opts: {min,max,v,rel,W,H,mini}
     function ray(o) {
       var W = o.W || 320, H = o.H || 78, min = o.min, max = o.max, pad = 22, sc = (W - 2 * pad) / (max - min), y = o.mini ? 36 : 40, X = function (v) { return pad + (v - min) * sc; }, v, svg = '<svg class="e3-svg e4-svg-draw" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-hidden="true">';
@@ -87,16 +71,6 @@ window.LESSONS.E04 = { css: true,
       for (v = min; v <= max; v++) { svg += '<line x1="' + X(v) + '" y1="' + (y - 5) + '" x2="' + X(v) + '" y2="' + (y + 5) + '" stroke="#14213d" stroke-width="1.5"/><text x="' + X(v) + '" y="' + (y + 22) + '" text-anchor="middle" font-size="14.5" fill="#14213d" font-family="Tahoma,sans-serif">' + (v < 0 ? '−' : '') + F(abs(v)) + '</text>'; }
       svg += '<circle cx="' + X(o.v) + '" cy="' + y + '" r="8" fill="' + (closed ? '#0e8f7e' : '#fff') + '" stroke="#0e8f7e" stroke-width="3.2"/>';
       return svg + '</svg>';
-    }
-    function iq4() { var v = nz(-4, 4), rel = choose(RELS); return { v: v, rel: rel, tex: relTex(rel, v), iv: interval(rel, v) }; }
-    function wrongIntervals(q) {
-      var v = q.v, r = q.rel, set = [
-        { t: interval(r === 'lt' ? 'le' : r === 'le' ? 'lt' : r === 'gt' ? 'ge' : 'gt', v), m: 'نوع پرانتز یا کروشه را اشتباه گرفته‌ای: برای ≤ و ≥ کروشه و برای < و > پرانتز می‌آید.' },
-        { t: interval(flipRel(r), v), m: 'جهتِ بازه با جهتِ نامعادله نمی‌خواند (کوچک‌تر از به چپ و بزرگ‌تر از به راست).' },
-        { t: interval(r, -v), m: 'علامت عدد مرزی را اشتباه کرده‌ای.' },
-        { t: (r === 'gt' || r === 'ge') ? '[' + v + ',\\ +' + INF + ']' : '[-' + INF + ',\\ ' + v + ']', m: 'بی‌نهایت یک عدد نیست و هرگز با کروشه نوشته نمی‌شود.' }
-      ];
-      return set;
     }
     /* ---------- کارگاه ۱: مترجم سه‌زبانه ---------- */
     function transLab(root) {
@@ -128,8 +102,7 @@ window.LESSONS.E04 = { css: true,
       function grid(opts, tries, okIdx, att) { return '<div class="e01-answer-grid">' + opts.map(function (o, i) { var cl = okIdx !== null ? (o.ok ? ' e01-right' : (tries.indexOf(i) > -1 ? ' e01-wrong' : '')) : (tries.indexOf(i) > -1 ? ' e01-wrong' : ''); return '<button type="button" class="btn e01-answer' + cl + '" ' + att + '="' + i + '"' + (okIdx !== null || tries.indexOf(i) > -1 ? ' disabled' : '') + '>' + o.h + '</button>'; }).join('') + '</div>'; }
       var A, B;
       function build() {
-        A = mc({ t: relTex(q.rel, q.v) }, [{ t: relTex(flipRel(q.rel), q.v), m: 'به جهتِ ناحیهٔ سبز نگاه کن.' }, { t: relTex(q.rel === 'lt' || q.rel === 'gt' ? (q.rel === 'lt' ? 'le' : 'ge') : (q.rel === 'le' ? 'lt' : 'gt'), q.v), m: 'دایرهٔ توپر یا توخالی را اشتباه خوانده‌ای.' }, { t: relTex(q.rel, -q.v), m: 'عدد مرزی را اشتباه خوانده‌ای.' }]);
-        var wi = wrongIntervals(q); B = mc({ t: q.iv }, wi);
+        var r = C.readOpts(q); A = r.A; B = r.B;
       }
       function paint() {
         if (!A) { build(); }
@@ -154,8 +127,7 @@ window.LESSONS.E04 = { css: true,
       var st = root.querySelector('[data-stage]'), q, opts, picked, done;
       function nw() {
         q = iq4(); done = false; picked = [];
-        var right = q.rel === 'gt' || q.rel === 'ge', closed = q.rel === 'ge' || q.rel === 'le', cand = [{ rel: q.rel, v: q.v, ok: 1 }, { rel: flipRel(q.rel), v: q.v, ok: 0, m: 'جهت سبز با بازه نمی‌خواند.' }, { rel: (q.rel === 'lt' ? 'le' : q.rel === 'le' ? 'lt' : q.rel === 'gt' ? 'ge' : 'gt'), v: q.v, ok: 0, m: 'دایرهٔ توپر/توخالی با کروشه/پرانتز نمی‌خواند.' }, { rel: q.rel, v: -q.v, ok: 0, m: 'عدد مرزی را اشتباه خوانده‌ای.' }];
-        opts = shuffle(cand);
+        opts = C.drawOpts(q);
       }
       function paint() {
         var h = '<p class="ask e3-ask">کدام محور، بازهٔ ' + M(q.iv) + ' را نشان می‌دهد؟</p><div class="e01-answer-grid e3-svgopts">';
@@ -172,62 +144,10 @@ window.LESSONS.E04 = { css: true,
       nw(); paint();
     }
     /* ---------- کارگاه ۴: از نامعادله تا بازه (حل کامل) ---------- */
-    function iqS(kind) { // از E03: a x + b rel c
-      var a, b, x0 = nz(-6, 6), rel = choose(RELS), c, L;
-      if (kind === 'C') { a = -R(2, 5); b = nz(-9, 9); L = String(b) + (a === -1 ? '-x' : '-' + (-a) + 'x'); }
-      else if (kind === 'B') { a = -R(2, 5); b = 0; L = ax(a); }
-      else { a = choose([2, 3, 4, 5]); b = nz(-9, 9); L = lin(a, b); }
-      c = a * x0 + b; return { a: a, b: b, x0: x0, rel: rel, c: c, L: L, tex: L + REL[rel] + c, rel2: a < 0 ? flipRel(rel) : rel };
-    }
-    function genFull() {
-      var kind = choose(['C', 'D', 'B', 'C']), q = iqS(kind), steps = [], mid = ax(q.a) + REL[q.rel] + (q.c - q.b);
-      if (kind !== 'B') {
-        steps.push({ ask: 'ابتدا عدد ثابت را حذف می‌کنیم. خط بعدی کدام است؟', opts: mc({ t: mid }, [{ t: ax(q.a) + REL[q.rel] + (q.c + q.b), m: 'برای حذف عدد ثابت باید عملِ وارون انجام دهی.' }, { t: ax(q.a) + REL[flipRel(q.rel)] + (q.c - q.b), m: 'جمع و تفریق جهت را برعکس نمی‌کنند.' }, { t: ax(-q.a) + REL[q.rel] + (q.c - q.b), m: 'علامت جملهٔ x را بی‌دلیل عوض کرده‌ای.' }]), line: mid, why: 'جملهٔ ثابت حذف شد و جهت ماند.' });
-      }
-      steps.push({ ask: 'دو طرف را بر ' + M(String(q.a)) + (q.a < 0 ? ' (عددی منفی)' : ' (عددی مثبت)') + ' تقسیم می‌کنیم. جواب نامعادله کدام است؟', opts: mc({ t: 'x' + REL[q.rel2] + q.x0 }, [{ t: 'x' + REL[q.a < 0 ? q.rel : flipRel(q.rel)] + q.x0, m: q.a < 0 ? 'تقسیم بر عددِ منفی جهت را برعکس می‌کند.' : 'تقسیم بر عددِ مثبت جهت را برعکس نمی‌کند.' }, { t: 'x' + REL[q.rel2] + (-q.x0), m: 'علامت عدد را اشتباه کرده‌ای.' }, { t: 'x' + REL[flipRel(q.rel2)] + (-q.x0), m: 'هم جهت و هم علامت اشتباه است.' }]), line: 'x' + REL[q.rel2] + q.x0, why: 'جواب نامعادله به دست آمد.' });
-      steps.push({ ask: 'حالا جواب ' + M('x' + REL[q.rel2] + q.x0) + ' را به‌صورت بازه بنویس.', opts: mc({ t: interval(q.rel2, q.x0) }, wrongIntervals({ v: q.x0, rel: q.rel2 })), line: interval(q.rel2, q.x0), why: 'کروشه برای ≤ و ≥، پرانتز برای < و >، و بی‌نهایت همیشه پرانتز.' });
-      return { tex: q.tex, steps: steps, end: 'جواب: ' + M(interval(q.rel2, q.x0)) };
-    }
     /* ================= آزمون پایانی ================= */
-    function mkF1() {
-      var q = iq4(), right = q.rel === 'gt' || q.rel === 'ge', closed = q.rel === 'ge' || q.rel === 'le';
-      return { type: 'mc', ask: 'این محور کدام بازه را نشان می‌دهد؟', fig: ray({ min: -5, max: 5, v: q.v, rel: q.rel }), opts: mc({ t: q.iv }, wrongIntervals(q)), why: 'سه پرسش را از محور بپرس: دایره روی ' + M(String(q.v)) + ' است؛ دایره ' + (closed ? 'توپر است (کروشه)' : 'توخالی است (پرانتز)') + '؛ ناحیهٔ سبز به سمت ' + (right ? 'راست' : 'چپ') + ' می‌رود (' + M(right ? '+\\infty' : '-\\infty') + ' با پرانتز). پس ' + M(q.iv) + '.' };
-    }
-    function mkF2() {
-      var q = iq4(), right = q.rel === 'gt' || q.rel === 'ge', mk = function (rel, v) { return ray({ min: -4, max: 4, v: v, rel: rel, W: 280, H: 62, mini: 1 }); };
-      var v = Math.max(-3, Math.min(3, q.v)); q = { v: v, rel: q.rel, tex: relTex(q.rel, v), iv: interval(q.rel, v) };
-      var cand = [{ rel: q.rel, v: q.v, ok: 1 }, { rel: flipRel(q.rel), v: q.v, ok: 0 }, { rel: (q.rel === 'lt' ? 'le' : q.rel === 'le' ? 'lt' : q.rel === 'gt' ? 'ge' : 'gt'), v: q.v, ok: 0 }, { rel: q.rel, v: -q.v, ok: 0 }];
-      cand = uniqBy(cand, function (c) { return c.rel + c.v; });
-      if (cand.length < 4) { cand.push({ rel: flipRel(q.rel) === 'lt' ? 'le' : 'ge', v: q.v + 1, ok: 0 }); }
-      return { type: 'mc', ask: 'بازهٔ ' + M(q.iv) + ' روی کدام محور درست نشان داده شده است؟', opts: shuffle(cand).slice(0, 4).map(function (c) { return { h: mk(c.rel, c.v), ok: !!c.ok }; }), why: 'دایرهٔ ' + (q.rel === 'ge' || q.rel === 'le' ? 'توپر (عدد مرزی جزو جواب است)' : 'توخالی (عدد مرزی جزو جواب نیست)') + ' و ناحیهٔ سبز به سمت ' + (q.rel === 'gt' || q.rel === 'ge' ? 'راست' : 'چپ') + '.' };
-    }
-    function mkF3() {
-      var vs = shuffle([-3, -2, -1, 1, 2, 3, 4]).slice(0, 3), rels = shuffle(['lt', 'le', 'ge', 'gt']).slice(0, 3), left = rels.map(function (r, i) { return M(relTex(r, vs[i])); }), swap = function (r) { return r === 'lt' ? 'le' : r === 'le' ? 'lt' : r === 'gt' ? 'ge' : 'gt'; }, rows;
-      rows = rels.map(function (r, i) { var v = vs[i], o = shuffle([{ t: plainIv(r, v), ok: 1 }, { t: plainIv(swap(r), v), ok: 0 }, { t: plainIv(flipRel(r), v), ok: 0 }, { t: plainIv(r, -v), ok: 0 }]); return { opts: o, key: o.findIndex(function (z) { return z.ok; }) }; });
-      var key = rows.map(function (r) { return r.key; });
-      return { type: 'match', ask: 'برای هر نامعادله، بازهٔ درست را از فهرست انتخاب کن.', left: left, rows: rows, key: key, why: 'کروشه برای ≤ و ≥ و پرانتز برای < و >؛ جهت بازه همان جهت نامعادله است.', show: left.map(function (l, i) { return l + ' ← ' + M(interval(rels[i], vs[i])); }).join('، ') };
-    }
-    function mkF4() {
-      var q = iq4(), right = q.rel === 'gt' || q.rel === 'ge', closed = q.rel === 'ge' || q.rel === 'le',
-        inSet = function (x) { return q.rel === 'lt' ? x < q.v : q.rel === 'gt' ? x > q.v : q.rel === 'le' ? x <= q.v : x >= q.v; },
-        nums = [q.v, q.v + 1, q.v - 1, right ? q.v + 3 : q.v - 3],
-        correct = nums.filter(inSet)[0];
-      return {
-        type: 'mc',
-        ask: 'کدام عدد جزو جواب بازهٔ ' + M(q.iv) + ' است؟',
-        opts: shuffle(nums.map(function (n) { return { h: M(String(n)), ok: n === correct }; })),
-        why: 'عدد مرزی ' + M(String(q.v)) + (closed ? ' با کروشه جزو جواب است' : ' با پرانتز جزو جواب نیست') + '؛ عددهای سمتِ ' + (right ? 'راست' : 'چپ') + ' (ناحیهٔ سبز) جواب‌اند.'
-      };
-    }
-    function mkF5() {
-      var q = iqS('C'), mid = ax(q.a) + REL[q.rel] + (q.c - q.b), good = 'x' + REL[q.rel2] + q.x0, ivOk = interval(q.rel2, q.x0), kind = R(0, 3), L2 = good, L3 = ivOk, bad = -1, txt, w;
-      if (kind === 0) { L2 = 'x' + REL[q.rel] + q.x0; L3 = interval(q.rel, q.x0); bad = 1; txt = 'خط ۲ نادرست است: در تقسیم بر ' + M(String(q.a)) + ' که منفی است، جهت علامت باید برگردد؛ پس ' + M(good) + ' و بازه ' + M(ivOk) + ' است.'; }
-      else if (kind === 1) { L2 = 'x' + REL[q.rel2] + (-q.x0); L3 = interval(q.rel2, -q.x0); bad = 1; txt = 'خط ۲ نادرست است: ' + M(String(q.a * q.x0)) + ' تقسیم بر ' + M(String(q.a)) + ' برابر ' + M(String(q.x0)) + ' است، نه ' + M(String(-q.x0)) + '؛ جواب ' + M(good) + ' و بازه ' + M(ivOk) + ' است.'; }
-      else if (kind === 2) { w = choose([wrongIntervals({ v: q.x0, rel: q.rel2 })[0], wrongIntervals({ v: q.x0, rel: q.rel2 })[3]]); L3 = w.t; bad = 2; txt = 'خط ۳ نادرست است: ' + w.m + ' درستش ' + M(ivOk) + ' است.'; }
-      else { txt = 'هر سه خط درست است: جهت پس از تقسیم بر عدد منفی برگشته و بازه با پرانتز و کروشهٔ درست نوشته شده است.'; }
-      return { type: 'mc', ask: 'نامعادلهٔ ' + M(q.tex) + ' را این‌طور حل کرده و جواب را به بازه نوشته‌اند:<ol class="e3-final-lines"><li>' + M(mid) + '</li><li>' + M(L2) + '</li><li>' + M(L3) + '</li></ol>کدام گزینه درست است؟', opts: [{ h: 'خط ۱ نادرست است', ok: false }, { h: 'خط ۲ نادرست است', ok: bad === 1 }, { h: 'خط ۳ نادرست است', ok: bad === 2 }, { h: 'هر سه خط درست است', ok: bad < 0 }], why: txt };
-    }
-    function mkF6() { var q = iqS(choose(['C', 'D', 'B'])), iv = interval(q.rel2, q.x0); return { type: 'mc', ask: 'جواب نامعادلهٔ ' + M(q.tex) + ' را به‌صورت بازه بنویس.', opts: mc({ t: iv }, wrongIntervals({ v: q.x0, rel: q.rel2 }).concat([{ t: interval(q.rel, q.x0), m: q.a < 0 ? 'تقسیم بر عددِ منفی جهت را برعکس می‌کند؛ این‌جا برعکس نشده است.' : 'جهتِ علامت اشتباه شده است.' }])), why: 'اول نامعادله را حل کن: ' + M('x' + REL[q.rel2] + q.x0) + '؛ بعد آن را با پرانتز یا کروشهٔ درست به‌صورت بازه بنویس: ' + M(iv) + '.' }; }
+    function mkF1() { var q = C.mkF1(); q.fig = ray(q.fig); return q; }
+    function mkF2() { var q = C.mkF2(); q.opts = q.opts.map(function (o) { return { h: ray(o.fig), ok: o.ok }; }); return q; }
+    var mkF3 = C.mkF3, mkF4 = C.mkF4, mkF5 = C.mkF5, mkF6 = C.mkF6;
     /* ---------- تصویرهای ثابت درس: سه اطلاعاتِ یک جواب (عدد مرزی، جزو جواب بودن، جهت) ---------- */
     var HEADS = ['عدد مرزی', 'خودِ عدد هم جواب است؟', 'ناحیه به کدام سمت می‌رود؟'];
     function hl(x) { return '<span class="e4-hl">' + x + '</span>'; }

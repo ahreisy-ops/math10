@@ -1,23 +1,15 @@
 /* درس مهارت E03 — حل نامعادلهٔ خطی و تغییر جهت علامت (فصل ۳) */
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.E03 = { css: true,
+  calc: true,   /* منطق محاسبه در E03.calc.js (window.CALC.E03) */
   needs: ['utils', 'exsteps', 'kit'],
   setup: function (K0) {
-    var ML = window.MathLite, F = ML.fa, rr = ML.renderRich, abs = Math.abs, _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
+    var ML = window.MathLite, F = ML.fa, rr = ML.renderRich, abs = Math.abs, _u = K0._u, M = _u.M;
     var K = Object.create(K0), H = K0.lk(K), T = String.raw;
+    var C = window.CALC.E03(_u);   /* فقط نمایش اینجا؛ محاسبه در E03.calc.js */
     var REFRESH = H.REFRESH, intro = H.intro, head = H.head, mark = H.mark, activity = H.activity;   /* قالب مشترک: lessonkit.js */
     var ltr = function (h) { return '<bdi style="direction:ltr;unicode-bidi:isolate">' + h + '</bdi>'; };
-    var choose = function (a) { return a[R(0, a.length - 1)]; };
-    var nz = function (a, b) { var v = 0; while (v === 0) { v = R(a, b); } return v; };
-    var sgn = function (n) { return n < 0 ? '-' + (-n) : '+' + n; };
-    var coef = function (a) { return a === 1 ? '' : a === -1 ? '-' : String(a); };
-    var ax = function (a) { return coef(a) + 'x'; };
-    var lin = function (a, b) { var s = ax(a); if (b > 0) { s += '+' + b; } else if (b < 0) { s += '-' + (-b); } return s; };
-    var fm = function (n) { return n < 0 ? '(' + n + ')' : String(n); };
-    var REL = { lt: '\\lt ', gt: '\\gt ', le: '\\leq ', ge: '\\geq ' }, RELT = { lt: '<', gt: '>', le: '≤', ge: '≥' };
-    var flipRel = function (r) { return { lt: 'gt', gt: 'lt', le: 'ge', ge: 'le' }[r]; };
-    var RELS = ['lt', 'gt', 'le', 'ge'];
-    var uniqBy = _u.uniqBy, mc = _u.mc;
+    var lin = C.lin, fm = C.fm, REL = C.REL;
     
     
     
@@ -55,21 +47,10 @@ window.LESSONS.E03 = { css: true,
 
 
     /* ================= ابزارهای نامعادله ================= */
-    function ba(b, a) { var s = String(b); if (a < 0) { s += '-' + (a === -1 ? '' : -a) + 'x'; } else { s += '+' + (a === 1 ? '' : a) + 'x'; } return s; }   // b + ax (مثل ‎7-3x‎)
-    function iq(kind) {
-      var a, b, x0 = nz(-6, 7), rel = choose(RELS), c, L;
-      if (kind === 'A') { a = 1; b = nz(-8, 8); L = 'x' + sgn(b); }
-      else if (kind === 'B') { a = nz(-5, 5); while (a === 1 || a === -1) { a = nz(-5, 5); } if (a > 0) { a = -a; } b = 0; L = ax(a); }
-      else if (kind === 'C') { a = -R(2, 5); b = nz(-9, 9); L = ba(b, a); }
-      else { a = choose([2, 3, 4, 5]); b = nz(-9, 9); L = lin(a, b); }
-      c = a * x0 + b;
-      return { kind: kind, a: a, b: b, x0: x0, rel: rel, c: c, L: L, tex: L + REL[rel] + c, rel2: a < 0 ? flipRel(rel) : rel };
-    }
-    var sol = function (q) { return 'x' + REL[q.rel2] + q.x0; };
-    var inSol = function (q, x) { var v = q.a * x + q.b; return q.rel === 'lt' ? v < q.c : q.rel === 'gt' ? v > q.c : q.rel === 'le' ? v <= q.c : v >= q.c; };
+    var sol = C.sol, inSol = C.inSol;   /* منطق نامعادله و تولید سؤال‌ها: E03.calc.js */
 
     /* ---------- کارگاه ۱: ترازوی کج ---------- */
-    var OPS = [{ l: '+3', f: function (v) { return v + 3; }, neg: 0 }, { l: '-4', f: function (v) { return v - 4; }, neg: 0 }, { l: '\\times 2', f: function (v) { return v * 2; }, neg: 0 }, { l: '\\times 3', f: function (v) { return v * 3; }, neg: 0 }, { l: '\\div 2', f: function (v) { return v / 2; }, neg: 0, d: 2 }, { l: '\\div 3', f: function (v) { return v / 3; }, neg: 0, d: 3 }, { l: '\\times(-1)', f: function (v) { return -v; }, neg: 1 }, { l: '\\times(-2)', f: function (v) { return -2 * v; }, neg: 1 }, { l: '\\div(-2)', f: function (v) { return -v / 2; }, neg: 1, d: 2 }, { l: '\\div(-3)', f: function (v) { return -v / 3; }, neg: 1, d: 3 }];
+    var OPS = C.OPS;   /* فقط برچسب و نوع عملیات؛ محاسبه در C.tiltMove */
     function beam(a, b) {
       var cx = 170, cy = 76, th = (b > a ? 1 : -1) * 11, c = Math.cos(th * Math.PI / 180), s = Math.sin(th * Math.PI / 180), L = [cx - 112 * c, cy - 112 * s], Rr = [cx + 112 * c, cy + 112 * s], o = '<svg class="e3-svg tilt" viewBox="0 0 340 170" role="img" aria-hidden="true">';
       o += '<path d="M170 ' + cy + ' L150 150 L190 150 Z" fill="#dfe6f2" stroke="#14213d" stroke-width="2.4" stroke-linejoin="round"/><line x1="' + L[0] + '" y1="' + L[1] + '" x2="' + Rr[0] + '" y2="' + Rr[1] + '" stroke="#14213d" stroke-width="5" stroke-linecap="round"/><circle cx="170" cy="' + cy + '" r="7" fill="#ffc233" stroke="#14213d" stroke-width="2.4"/>';
@@ -79,7 +60,7 @@ window.LESSONS.E03 = { css: true,
     var OPG = [{ c: 'جمع و تفریق', ix: [0, 1] }, { c: 'ضرب و تقسیم در عدد مثبت', ix: [2, 3, 4, 5] }, { c: 'ضرب و تقسیم در عدد منفی', ix: [6, 7, 8, 9] }];
     function tiltLab(root) {
       var st = root.querySelector('[data-stage]'), a, b, hist, note, NOTE0 = 'ترازو را کج کرده‌ایم: عددِ سنگین‌تر، کفهٔ پایین‌تر را می‌گیرد. یک عملیات انتخاب کن.';
-      function nw() { var p = shuffle([-18, -12, -6, 6, 12, 18]).slice(0, 2).sort(function (x, y) { return x - y; }); a = p[0]; b = p[1]; hist = [{ a: a, b: b, op: null }]; note = NOTE0; }
+      function nw() { var p = C.tiltPair(); a = p[0]; b = p[1]; hist = [{ a: a, b: b, op: null }]; note = NOTE0; }
       function paint() {
         var cur = hist[hist.length - 1], rel = cur.a < cur.b ? '\\lt ' : '\\gt ', last = hist.length > 1 ? cur.op : -1, tail = hist.slice(1), from = Math.max(0, tail.length - 2), show = tail.slice(from);
         st.innerHTML = rr('<div class="e3-eq">' + M(fm(cur.a) + rel + fm(cur.b)) + '</div>' + beam(cur.a, cur.b) + '<p class="e3-note">' + note + '</p>' +
@@ -92,8 +73,8 @@ window.LESSONS.E03 = { css: true,
         if (bt.hasAttribute('data-fresh')) { nw(); paint(); return; }
         if (bt.hasAttribute('data-back')) { hist.pop(); note = hist.length > 1 ? 'یک گام برگشتیم.' : NOTE0; paint(); return; }
         if (bt.hasAttribute('data-op')) {
-          var oi = +bt.dataset.op, o = OPS[oi], cur = hist[hist.length - 1], na = o.f(cur.a), nb = o.f(cur.b), flip = (cur.a < cur.b) !== (na < nb);
-          hist.push({ a: na, b: nb, flip: flip, op: oi });
+          var oi = +bt.dataset.op, o = OPS[oi], cur = hist[hist.length - 1], mv = C.tiltMove(cur.a, cur.b, oi);
+          hist.push({ a: mv.a, b: mv.b, flip: mv.flip, op: oi });
           note = o.neg ? 'ضرب یا تقسیم در عددِ <b>منفی</b>، ترتیب را برعکس می‌کند: عددِ کوچک‌تر بزرگ‌تر می‌شود و کفه‌ها جایشان را عوض می‌کنند.' : (o.l.indexOf('times') > -1 || o.l.indexOf('div') > -1 ? 'ضرب یا تقسیم در عددِ <b>مثبت</b> اندازه‌ها را کم‌وزیاد می‌کند ولی ترتیب را نگه می‌دارد.' : 'جمع‌کردن یا کم‌کردن یک عدد از <b>هر دو طرف</b>، کفهٔ سنگین‌تر را سنگین‌تر نگه می‌دارد.');
           paint();
         }
@@ -103,7 +84,7 @@ window.LESSONS.E03 = { css: true,
     /* ---------- کارگاه ۲: آیینهٔ صفر ---------- */
     function mirrorLab(root) {
       var st = root.querySelector('[data-stage]'), a, b, k = 1, KS = [-3, -2, -1, 1, 2, 3];
-      function nw() { var p = shuffle([-4, -3, -2, -1, 1, 2, 3, 4]).slice(0, 2).sort(function (x, y) { return x - y; }); if (p[1] - p[0] < 2) { p = [-3, 2]; } a = p[0]; b = p[1]; }
+      function nw() { var p = C.mirrorPair(); a = p[0]; b = p[1]; }
       function X(v) { return 20 + (v + 12) * 12.5; }
       function pt(v, y, col, lab) { return '<circle cx="' + X(v) + '" cy="' + y + '" r="8" fill="' + col + '" stroke="#14213d" stroke-width="2.2"/><text x="' + X(v) + '" y="' + (y + (y < 100 ? -16 : 28)) + '" text-anchor="middle" font-size="14" font-weight="bold" fill="#14213d" font-family="Tahoma,sans-serif">' + lab + '</text>'; }
       function axis(y) { var o = '<line x1="14" y1="' + y + '" x2="326" y2="' + y + '" stroke="#14213d" stroke-width="2.4"/>', v; for (v = -12; v <= 12; v++) { o += '<line x1="' + X(v) + '" y1="' + (y - (v % 4 === 0 ? 7 : 4)) + '" x2="' + X(v) + '" y2="' + (y + (v % 4 === 0 ? 7 : 4)) + '" stroke="#14213d" stroke-width="1.4"/>'; if (v % 4 === 0) { o += '<text x="' + X(v) + '" y="' + (y + 21) + '" text-anchor="middle" font-size="13" fill="#5a6a85" font-family="Tahoma,sans-serif">' + (v < 0 ? '−' : '') + F(abs(v)) + '</text>'; } } return o; }
@@ -118,26 +99,10 @@ window.LESSONS.E03 = { css: true,
       nw(); paint();
     }
     /* ---------- کارگاه ۳: گام‌های حل ---------- */
-    function lineOpts(correct, wrongs) { return mc({ t: correct }, wrongs); }
-    function genSolve() {
-      var kind = choose(['A', 'B', 'C', 'D', 'C', 'B']), q = iq(kind), r = q.rel, r2 = q.rel2, steps = [], n;
-      if (kind === 'A') {
-        steps.push({ ask: 'برای تنها‌کردن ' + M('x') + ' ، عدد ' + M(String(q.b)) + ' را از هر دو طرف حذف می‌کنیم. خط بعدی کدام است؟', opts: lineOpts('x' + REL[r] + q.x0, [{ t: 'x' + REL[r] + (q.c + q.b), m: 'جمع یا کم‌کردن را درست انتخاب نکرده‌ای؛ برای حذف ' + M(sgn(q.b)) + ' باید ' + (q.b > 0 ? 'کم' : 'اضافه') + ' کنی.' }, { t: 'x' + REL[flipRel(r)] + q.x0, m: 'جمع و تفریق جهت را برعکس نمی‌کنند.' }, { t: 'x' + REL[r] + (-q.x0), m: 'علامت عدد طرف راست را اشتباه کرده‌ای.' }]), line: 'x' + REL[r] + q.x0, why: 'جمع و تفریق در دو طرف، جهت علامت را نگه می‌دارد.' });
-      } else if (kind === 'D') {
-        steps.push({ ask: 'ابتدا عدد ثابت را حذف می‌کنیم. خط بعدی کدام است؟', opts: lineOpts(ax(q.a) + REL[r] + (q.c - q.b), [{ t: ax(q.a) + REL[r] + (q.c + q.b), m: 'برای حذف ' + M(sgn(q.b)) + ' باید ' + (q.b > 0 ? 'کم' : 'اضافه') + ' کنی.' }, { t: ax(q.a) + REL[flipRel(r)] + (q.c - q.b), m: 'جمع و تفریق جهت را برعکس نمی‌کنند.' }, { t: 'x' + REL[r] + (q.c - q.b), m: 'ضریب ' + M(String(q.a)) + ' را هم باید در نظر بگیری؛ هنوز بر آن تقسیم نکرده‌ایم.' }]), line: ax(q.a) + REL[r] + (q.c - q.b), why: 'جملهٔ ثابت حذف شد و جهت ماند.' });
-        steps.push({ ask: 'حالا دو طرف را بر ' + M(String(q.a)) + ' (عددی مثبت) تقسیم می‌کنیم. جهت علامت چه می‌شود؟', opts: lineOpts('x' + REL[r] + q.x0, [{ t: 'x' + REL[flipRel(r)] + q.x0, m: 'تقسیم بر عددِ مثبت جهت را برعکس نمی‌کند.' }, { t: 'x' + REL[r] + (q.c - q.b), m: 'باید طرف راست را هم بر ' + M(String(q.a)) + ' تقسیم کنی.' }, { t: 'x' + REL[flipRel(r)] + (q.c - q.b), m: 'هم تقسیم را فراموش کرده‌ای و هم جهت را بی‌دلیل برعکس کرده‌ای.' }]), line: 'x' + REL[r] + q.x0, why: 'تقسیم بر عددِ مثبت، جهت را نگه می‌دارد.' });
-      } else if (kind === 'B') {
-        steps.push({ ask: 'دو طرف را بر ' + M(String(q.a)) + ' (عددی منفی) تقسیم می‌کنیم. خط بعدی کدام است؟', opts: lineOpts('x' + REL[r2] + q.x0, [{ t: 'x' + REL[r] + q.x0, m: 'تقسیم بر عددِ منفی جهت را برعکس می‌کند؛ این‌جا جهت را همان نگه داشته‌ای.' }, { t: 'x' + REL[r2] + (-q.x0), m: 'علامت جواب را اشتباه کرده‌ای: ' + M(fm(q.c) + '\\div' + fm(q.a) + '=' + q.x0) + ' است.' }, { t: 'x' + REL[r] + (-q.x0), m: 'هم علامت عدد و هم جهت را اشتباه کرده‌ای.' }]), line: 'x' + REL[r2] + q.x0, why: 'تقسیم بر عددِ منفی، جهت را برعکس می‌کند.' });
-      } else {
-        steps.push({ ask: 'ابتدا عدد ' + M(String(q.b)) + ' را از طرف چپ حذف می‌کنیم. خط بعدی کدام است؟', opts: lineOpts(ax(q.a) + REL[r] + (q.c - q.b), [{ t: ax(q.a) + REL[r] + (q.c + q.b), m: 'برای حذف ' + M(sgn(q.b)) + ' باید ' + (q.b > 0 ? 'کم' : 'اضافه') + ' کنی.' }, { t: ax(-q.a) + REL[r] + (q.c - q.b), m: 'علامت جملهٔ x را بی‌دلیل عوض کرده‌ای.' }, { t: ax(q.a) + REL[flipRel(r)] + (q.c - q.b), m: 'جمع و تفریق جهت را برعکس نمی‌کنند.' }]), line: ax(q.a) + REL[r] + (q.c - q.b), why: 'جملهٔ ثابت حذف شد و جهت ماند.' });
-        steps.push({ ask: 'دو طرف را بر ' + M(String(q.a)) + ' (عددی منفی) تقسیم می‌کنیم. خط بعدی کدام است؟', opts: lineOpts('x' + REL[r2] + q.x0, [{ t: 'x' + REL[r] + q.x0, m: 'تقسیم بر عددِ منفی جهت را برعکس می‌کند.' }, { t: 'x' + REL[r2] + (-q.x0), m: 'علامت عدد طرف راست را اشتباه کرده‌ای.' }, { t: 'x' + REL[r] + (-q.x0), m: 'هم جهت و هم علامت اشتباه است.' }]), line: 'x' + REL[r2] + q.x0, why: 'تقسیم بر عددِ منفی، جهت را برعکس می‌کند.' });
-      }
-      return { tex: q.tex, steps: steps, end: 'جواب: ' + M(sol(q)) };
-    }
     /* ---------- کارگاه ۴: سنجشگر عدد ---------- */
     function testLab(root) {
       var st = root.querySelector('[data-stage]'), q, tested, reveal;
-      function nw() { q = iq(choose(['D', 'C', 'D'])); tested = []; reveal = false; draw(); }
+      function nw() { q = C.newTestQ(); tested = []; reveal = false; draw(); }
       function X(v) { return 20 + (v + 10) * 15; }
       function svg(cur) {
         var o = '<svg class="e3-svg axs" viewBox="0 0 340 100" role="img" aria-hidden="true">', v, bnd = q.x0;
@@ -168,15 +133,8 @@ window.LESSONS.E03 = { css: true,
     /* ---------- کارگاه ۵: کارآگاه علامت ---------- */
     function detectLab(root) {
       var st = root.querySelector('[data-stage]'), p, picked, reason;
-      function gen() {
-        var kind = choose(['flip', 'const', 'over', 'flip']), q, l1, l2, l3, bad, why;
-        if (kind === 'flip') { q = iq('C'); l1 = q.tex; l2 = ax(q.a) + REL[q.rel] + (q.c - q.b); l3 = 'x' + REL[q.rel] + q.x0; bad = 2; why = 'f'; }
-        else if (kind === 'const') { q = iq('D'); l1 = q.tex; l2 = ax(q.a) + REL[q.rel] + (q.c + q.b); l3 = 'x' + REL[q.rel] + ((q.c + q.b) / q.a); bad = 1; why = 'c'; if ((q.c + q.b) % q.a !== 0) { return gen(); } }
-        else if (kind === 'over') { q = iq('D'); l1 = q.tex; l2 = ax(q.a) + REL[q.rel] + (q.c - q.b); l3 = 'x' + REL[flipRel(q.rel)] + q.x0; bad = 2; why = 'o'; }
-        return { lines: [l1, l2, l3], bad: bad, why: why };
-      }
       var REASONS = { f: 'هنگام تقسیم بر عددِ منفی، جهت را برعکس نکرده است.', c: 'هنگام حذف عدد ثابت، جمع و تفریق را اشتباه انتخاب کرده است.', o: 'هنگام تقسیم بر عددِ مثبت، جهت را بی‌دلیل برعکس کرده است.', n: 'نمی‌دانم؛ علت اشتباه را متوجه نشدم.' };
-      function nw() { p = gen(); picked = null; reason = null; }
+      function nw() { p = C.genDetect(); picked = null; reason = null; }
       function paint() {
         var locked = reason !== null, ok = picked === p.bad, h = head(p.lines[0]);
         h += '<div class="e02-detect-folder"><div class="e02-detect-spine">مراحل نوشته‌شدهٔ حل</div>' + p.lines.slice(1).map(function (l, j) { var i = j + 1; return '<button type="button" class="e02-detect-row' + (picked === i ? ' is-selected' : '') + (locked ? ' locked' : '') + '" data-line="' + i + '"' + (locked ? ' aria-disabled="true"' : '') + '><span class="e02-detect-num">' + F(i + 1) + '</span><span dir="ltr">' + M(l) + '</span></button>'; }).join('') + '</div>';
@@ -192,29 +150,8 @@ window.LESSONS.E03 = { css: true,
       nw(); paint();
     }
     /* ================= آزمون پایانی ================= */
-    function mkE1() { var q = iq('A'); return { type: 'mc', ask: 'جواب نامعادلهٔ ' + M(q.tex) + ' کدام است؟', opts: mc({ t: sol(q) }, [{ t: 'x' + REL[flipRel(q.rel)] + q.x0, m: 'جمع و تفریق جهت را برعکس نمی‌کنند.' }, { t: 'x' + REL[q.rel] + (q.c + q.b), m: 'برای حذف عدد ثابت باید عمل وارون را انجام دهی.' }, { t: 'x' + REL[flipRel(q.rel)] + (q.c + q.b), m: 'هم جمع‌وتفریق و هم جهت اشتباه است.' }]), why: 'جمع یا تفریق یک عدد از دو طرف، جهت علامت را عوض نمی‌کند: ' + M(sol(q)) + '.' }; }
-    function mkE2() { var q = iq('B'); return { type: 'mc', ask: 'جواب نامعادلهٔ ' + M(q.tex) + ' کدام است؟', opts: mc({ t: sol(q) }, [{ t: 'x' + REL[q.rel] + q.x0, m: 'تقسیم بر عددِ منفی جهت را برعکس می‌کند.' }, { t: 'x' + REL[q.rel2] + (-q.x0), m: 'علامت عدد را اشتباه کرده‌ای.' }, { t: 'x' + REL[q.rel] + (-q.x0), m: 'هم جهت و هم علامت اشتباه است.' }]), why: 'تقسیم دو طرف بر ' + M(String(q.a)) + ' (منفی) جهت را برعکس می‌کند: ' + M(sol(q)) + '.' }; }
-    function mkE3() {
-      var k = R(2, 5), good = choose([{ h: 'ضرب دو طرف در ' + M('-' + k) }, { h: 'تقسیم دو طرف بر ' + M('-' + k) }]),
-        bads = shuffle([{ h: 'کم‌کردن عددی مثبت از دو طرف' }, { h: 'افزودن عددی منفی به دو طرف' }, { h: 'ضرب دو طرف در ' + M(String(k)) }, { h: 'تقسیم دو طرف بر ' + M(String(k)) }]).slice(0, 3);
-      return { type: 'mc', ask: 'کدام کار، جهتِ علامتِ نامعادله را برعکس می‌کند؟', opts: shuffle([{ h: good.h, ok: true }].concat(bads.map(function (w) { return { h: w.h, ok: false }; }))), why: 'فقط ضرب یا تقسیم دو طرف در عددِ منفی جهت را برعکس می‌کند. جمع، تفریق و ضرب یا تقسیم در عددِ مثبت جهت را نگه می‌دارند.' };
-    }
-    function mkE4() { var q = iq('C'); return { type: 'mc', ask: 'جواب نامعادلهٔ ' + M(q.tex) + ' کدام است؟', opts: mc({ t: sol(q) }, [{ t: 'x' + REL[q.rel] + q.x0, m: 'در تقسیم بر ' + M(String(q.a)) + ' (منفی) جهت باید برعکس شود.' }, { t: 'x' + REL[q.rel2] + (-q.x0), m: 'علامت عدد را اشتباه کرده‌ای.' }, { t: 'x' + REL[q.rel] + (-q.x0), m: 'جهت و علامت هر دو اشتباه‌اند.' }]), why: 'اول ' + M(String(q.b)) + ' را به طرف دیگر ببر: ' + M(ax(q.a) + REL[q.rel] + (q.c - q.b)) + '؛ بعد تقسیم بر عددِ منفی جهت را برعکس می‌کند: ' + M(sol(q)) + '.' }; }
-    function mkE5() {
-      var q = iq(choose(['D', 'C'])), vals = [], good = [], bad = [], b = q.x0, i;
-      for (i = -3; i <= 3; i++) { var v = b + i; if (inSol(q, v)) { good.push(v); } else { bad.push(v); } }
-      var t = choose(good), ws = shuffle(bad).slice(0, 3); if (good.length === 0 || ws.length < 3) { return mkE5(); }
-      return { type: 'mc', ask: 'کدام عدد جوابِ نامعادلهٔ ' + M(q.tex) + ' است؟ (با جایگذاری بسنج)', opts: shuffle([t].concat(ws)).map(function (v) { return { h: M(String(v)), ok: v === t }; }), why: 'جواب نامعادله ' + M(sol(q)) + ' است' + (q.rel2 === 'ge' || q.rel2 === 'le' ? ' (عددِ مرزی هم جزو جواب است)' : ' (عددِ مرزی جزو جواب نیست)') + '؛ عدد ' + M(String(t)) + ' در آن می‌گنجد.' };
-    }
-    function mkE6() {
-      var kind = R(0, 3), q = iq(kind === 0 ? 'C' : 'D'), lines, bad;
-      if (kind === 0) { lines = [q.tex, ax(q.a) + REL[q.rel] + (q.c - q.b), 'x' + REL[q.rel] + q.x0]; bad = 2; }
-      else if (kind === 1) { lines = [q.tex, ax(q.a) + REL[q.rel] + (q.c + q.b), 'x' + REL[q.rel] + ((q.c + q.b) / q.a)]; bad = 1; if ((q.c + q.b) % q.a !== 0) { return mkE6(); } }
-      else if (kind === 2) { lines = [q.tex, ax(q.a) + REL[q.rel] + (q.c - q.b), 'x' + REL[flipRel(q.rel)] + q.x0]; bad = 2; }
-      else { lines = [q.tex, ax(q.a) + REL[q.rel] + (q.c - q.b), 'x' + REL[q.rel2] + q.x0]; bad = -1; }
-      var txt = bad < 0 ? 'همهٔ سطرها درست‌اند؛ هیچ خطایی وجود ندارد.' : 'نخستین خطا در سطر ' + M(String(bad + 1)) + ' است: ' + (kind === 1 ? 'جمع و تفریق برای حذف عدد ثابت اشتباه انتخاب شده.' : kind === 0 ? 'تقسیم بر عددِ منفی جهت را برعکس نکرده.' : 'تقسیم بر عددِ مثبت جهت را نباید برعکس کند.');
-      return { type: 'mc', ask: 'نامعادلهٔ ' + M(lines[0]) + ' به این صورت حل شده است. کدام گزینه درست است؟', fig: '<ol class="e03-steps" aria-label="سطرهای راه‌حل">' + lines.map(function (l) { return '<li>' + M(l) + '</li>'; }).join('') + '</ol>', opts: [{ h: 'سطر ' + M('2') + ' نادرست است', ok: bad === 1 }, { h: 'سطر ' + M('3') + ' نادرست است', ok: bad === 2 }, { h: 'همهٔ سطرها درست‌اند', ok: bad < 0 }, { h: 'هر دو سطر ' + M('2') + ' و ' + M('3') + ' نادرست‌اند', ok: false }], why: txt };
-    }
+    var mkE1 = C.mkE1, mkE2 = C.mkE2, mkE3 = C.mkE3, mkE4 = C.mkE4, mkE5 = C.mkE5;
+    function mkE6() { var q = C.mkE6(); q.fig = '<ol class="e03-steps" aria-label="سطرهای راه‌حل">' + q.lines.map(function (l) { return '<li>' + M(l) + '</li>'; }).join('') + '</ol>'; return q; }
 
     return {
       html: function () {
@@ -263,7 +200,7 @@ window.LESSONS.E03 = { css: true,
       },
       init: function () {
         var $ = function (id) { return document.getElementById(id); }, ck = '\\ {\\color{teal}\\checkmark}', cx = '\\ {\\color{crimson}\\times}';
-        tiltLab($('e03-tilt')); mirrorLab($('e03-mirror')); K.guide($('e03-solve'), genSolve); testLab($('e03-test')); detectLab($('e03-detect'));
+        tiltLab($('e03-tilt')); mirrorLab($('e03-mirror')); K.guide($('e03-solve'), C.genSolve); testLab($('e03-test')); detectLab($('e03-detect'));
         K.exampleSteps.bind('e03-example-steps', [
           { title: 'حذف عدد ثابت', lines: ['7-3x\\leq 13', '7-3x-7\\leq 13-7', '-3x\\leq 6'], note: 'از هر دو طرف ' + M('7') + ' کم می‌کنیم؛ کم‌کردن جهت را عوض نمی‌کند.' },
           { title: 'تقسیم بر ضریب منفی', lines: ['-3x\\leq 6', '\\dfrac{-3x}{-3}\\geq \\dfrac{6}{-3}', 'x\\geq -2'], note: 'دو طرف را بر ' + M('-3') + ' تقسیم می‌کنیم. چون عدد منفی است، جهت ' + M('\\leq') + ' به ' + M('\\geq') + ' برمی‌گردد.' },

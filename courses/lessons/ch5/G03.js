@@ -3,12 +3,15 @@ window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.G03 = {
   needs: ['utils', 'kit', 'tri', 'exsteps'],
+  calc: true,   /* منطق محاسبه در G03.calc.js (window.CALC.G03) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
     var K = Object.create(K0);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
     var H = K0.lk(K);
     var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, f2 = H.f2, mkO = H.mkO, numO = H.numO, fig1 = H.fig1, fan = H.fan;  /* ابزارهای مشترک: lessonkit.js */
+    var CA = window.CALC.G03({ R: R, pick: pick });   /* منطق محاسبه: G03.calc.js */
+    var WM = function (w, msgs) { return w.map(function (z) { return { v: z.v, m: msgs[z.why] }; }); };   /* جواب‌های غلط (از calc) + پیام هر کدام (نمایش) */
     var T = String.raw;
     var INK = '#14213d', TEAL = '#0e8f7e', PINK = '#d6457a', BLUE = '#4c5fd5', AMB = '#e08a00', YEL = '#ffc233', MINT = '#7fd0c3', RED = '#c62f2f', GREY = '#5a6a85';
     var D2R = Math.PI / 180;
@@ -36,8 +39,6 @@ window.LESSONS.G03 = {
 
     K.numLab = H.numLab;
 
-    var TRP = [[3, 4, 5], [6, 8, 10], [9, 12, 15], [12, 16, 20], [5, 12, 13], [10, 24, 26], [8, 15, 17], [7, 24, 25], [15, 20, 25]];
-    var NAMES = [['A', 'B', 'C'], ['K', 'L', 'M'], ['P', 'Q', 'R'], ['D', 'E', 'F']];
     var X = function (s) { return M(s); };
     /* ---------- آزمایشگاه ۱: مربع روی ضلع‌ها ---------- */
     K.sqLab = function (host) {
@@ -199,35 +200,35 @@ window.LESSONS.G03 = {
     }
     /* ---------- تمرین عددی: ضلع گمشده ---------- */
     function genFD() {
-      var t = pick(TRP), a = t[0], b = t[1], c = t[2], r = R(0, 2), rot = R(0, 359), nm = pick(NAMES), hyp = R(0, 1);
-      if (R(0, 1)) { var z = a; a = b; b = z; }
+      var q = CA.newMissingQ(), a = q.a, b = q.b, c = q.c, r = q.r, rot = q.rot, nm = q.nm, hyp = q.hyp;
       return {
         ask: hyp ? 'در مثلث قائم‌الزاویهٔ زیر، طول وتر (x) چند واحد است؟' : 'در مثلث قائم‌الزاویهٔ زیر، طول ضلع قائمِ x چند واحد است؟',
-        fig: rtFig(a, b, c, r, rot, nm, hyp ? 'c' : 'a'), ans: hyp ? c : a, unit: 'واحد',
+        fig: rtFig(a, b, c, r, rot, nm, hyp ? 'c' : 'a'), ans: q.ans, unit: 'واحد',
         hint: hyp ? 'یادآوری: مربعِ وتر برابر است با مجموعِ مربع‌های دو ضلع قائم. بعد از جمع، جذر هم بگیر.' : 'ضلع قائم را از «مربعِ وتر منهای مربعِ ضلع قائمِ دیگر» پیدا کن؛ جمع نمی‌کنیم. آخرش جذر بگیر.',
         expl: function () { return hyp ? '<p>مربعِ وتر برابر مجموعِ مربع‌های دو ضلع قائم است:</p>' + K.dm('x^2=' + a + '^2+' + b + '^2=' + a * a + '+' + b * b + '=' + c * c) + K.dm('x=\\sqrt{' + c * c + '}=' + c) : '<p>مربعِ ضلع قائم برابر است با مربعِ وتر منهای مربعِ ضلع قائمِ دیگر:</p>' + K.dm('x^2=' + c + '^2-' + b + '^2=' + c * c + '-' + b * b + '=' + a * a) + K.dm('x=\\sqrt{' + a * a + '}=' + a); }
       };
     }
     /* ================= تولید سؤال ================= */
     function genC1() {
-      var t = pick(TRP), a = t[0], b = t[1], c = t[2], r = R(0, 2), rot = R(0, 359), nm = pick(NAMES);
+      var q = CA.newHypQ(), a = q.a, b = q.b, c = q.c, r = q.r, rot = q.rot, nm = q.nm;
       return {
         ask: 'در مثلث قائم‌الزاویهٔ زیر، طول وتر (' + X('x') + ') را پیدا کن.', fig: rtFig(a, b, c, r, rot, nm, 'c'), cq: '', cls: 'm2',
-        opts: numO(c, [{ v: a + b, m: 'این مجموعِ دو ضلع قائم است. باید مربع‌ها را جمع کنی و بعد جذر بگیری.' }, { v: c * c, m: 'این ' + X('x^2') + ' است؛ برای ' + X('x') + ' باید جذر هم بگیری.' }, { v: abs(a - b), m: 'اختلاف دو ضلع، وتر نیست.' }, { v: a * a + b, m: 'مربع را روی هر دو ضلع بگیر و بعد جذر.' }]),
+        opts: numO(q.ans, WM(q.wrong, { sum: 'این مجموعِ دو ضلع قائم است. باید مربع‌ها را جمع کنی و بعد جذر بگیری.' , sq: 'این ' + X('x^2') + ' است؛ برای ' + X('x') + ' باید جذر هم بگیری.' , diff: 'اختلاف دو ضلع، وتر نیست.' , mix: 'مربع را روی هر دو ضلع بگیر و بعد جذر.' })),
         expl: function () { return '<p>' + X('x^2=' + a + '^2+' + b + '^2=' + (a * a) + '+' + (b * b) + '=' + (c * c)) + '، پس ' + X('x=\\sqrt{' + c * c + '}=' + c) + '.</p>'; }
       };
     }
     function genC2() {
-      var t = pick(TRP), a = t[0], b = t[1], c = t[2], r = R(0, 2), rot = R(0, 359), nm = pick(NAMES);
+      var q = CA.newLegQ(), a = q.a, b = q.b, c = q.c, r = q.r, rot = q.rot, nm = q.nm;
       return {
         ask: 'در مثلث قائم‌الزاویهٔ زیر، طول ضلع قائمِ ' + X('x') + ' را پیدا کن.', fig: rtFig(a, b, c, r, rot, nm, 'a'), cq: '', cls: 'm2',
-        opts: numO(a, [{ v: c - b, m: 'اختلافِ طول‌ها جواب نیست؛ باید مربع‌ها را از هم کم کنی.' }, { v: a * a, m: 'این ' + X('x^2') + ' است؛ جذر را فراموش کرده‌ای.' }, { v: c + b, m: 'ضلع قائم از وتر کوتاه‌تر است؛ جمع نمی‌کنیم.' }, { v: Math.round(Math.sqrt(c * c + b * b)), m: 'وتر را با ضلع قائم قاطی کرده‌ای: مربعِ وتر را از مربعِ ضلع دیگر کم کن.' }]),
+        opts: numO(q.ans, WM(q.wrong, { diff: 'اختلافِ طول‌ها جواب نیست؛ باید مربع‌ها را از هم کم کنی.' , sq: 'این ' + X('x^2') + ' است؛ جذر را فراموش کرده‌ای.' , sum: 'ضلع قائم از وتر کوتاه‌تر است؛ جمع نمی‌کنیم.' , mix: 'وتر را با ضلع قائم قاطی کرده‌ای: مربعِ وتر را از مربعِ ضلع دیگر کم کن.' })),
         expl: function () { return '<p>' + X('x^2=' + c + '^2-' + b + '^2=' + (c * c) + '-' + (b * b) + '=' + (a * a)) + '، پس ' + X('x=' + a) + '.</p>'; }
       };
     }
     function genC3() {
-      if (R(0, 1)) {
-        var t = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15]]), nm = ['A', 'B', 'C'], a = t[0], b = t[1], c = t[2], r = R(0, 2), hyp = R(0, 1), rot = R(0, 359);
+      var q = CA.newRuleQ();
+      if (q.kind === 'rule') {
+        var nm = ['A', 'B', 'C'], a = q.a, b = q.b, c = q.c, r = q.r, hyp = q.hyp, rot = q.rot;
         var fig = rtFig(hyp ? a : c, hyp ? b : b, hyp ? c : c, r, rot, nm, hyp ? 'c' : 'a'), ok = hyp ? 'x^2=' + a + '^2+' + b + '^2' : 'x^2=' + c + '^2-' + b + '^2';
         var wr = hyp ? [{ t: 'x=' + a + '+' + b, m: 'مربع‌ها را جمع می‌کنیم، نه خودِ طول‌ها را.' }, { t: a + '^2=x^2+' + b + '^2', m: 'وتر باید تنها در یک سمت و با مربعش باشد: وتر در سمت دیگر مجموع مربع‌هاست.' }, { t: 'x^2=' + b + '^2-' + a + '^2', m: 'مربع وتر برابر مجموع مربع‌های دو ضلع قائم است، نه تفاضل.' }] : [{ t: 'x^2=' + c + '^2+' + b + '^2', m: 'x ضلع قائم است؛ پس باید مربع ضلع دیگر را از مربع وتر کم کنی.' }, { t: 'x=' + c + '-' + b, m: 'مربع‌ها را از هم کم می‌کنیم، نه طول‌ها را.' }, { t: c + '^2=x^2-' + b + '^2', m: 'مربع وتر برابر مجموع مربع‌های دو ضلع قائم است: ' + c + '^2=x^2+' + b + '^2.' }];
         return {
@@ -236,7 +237,7 @@ window.LESSONS.G03 = {
           expl: function () { return '<p>' + (hyp ? 'x وتر است؛ پس مربعش برابر مجموع مربع‌های دو ضلع قائم است.' : 'x ضلع قائم است؛ پس مربعش برابر مربع وتر منهای مربع ضلع قائم دیگر است.') + '</p>' + K.dm(ok); }
         };
       }
-      var u = pick([[5, 7], [6, 9], [4, 7], [5, 8]]), A = pick([55, 60, 70, 75]), B = pick([60, 65, 50]), pts = triFromAng(A, 180 - A - B, 120);
+      var u = q.u, A = q.A, B = q.B, pts = triFromAng(A, 180 - A - B, 120);
       return {
         ask: 'در مثلث زیر، زاویهٔ ' + M('A') + ' برابر ' + M(A + '^\\circ') + ' است. دربارهٔ پیداکردن ' + X('x') + ' کدام نتیجه‌گیری درست است؟', fig: '<div class="figs one"><figure>' + triSVG({ pts: pts, names: ['A', 'B', 'C'], al: [fa(A) + '°', '', ''], arcs: true, sl: [fa(u[0]), 'x', fa(u[1])], slc: BLUE, W: 300, H: 200 }) + '</figure></div>', cq: '', cls: 'm1',
         opts: mkO({ t: 'نمی‌توان از رابطهٔ فیثاغورس استفاده کرد؛ چون مثلث قائم‌الزاویه نیست' }, [{ t: M('x^2=' + u[0] + '^2+' + u[1] + '^2') + '، چون هر مثلثی این رابطه را دارد', m: 'رابطهٔ فیثاغورس فقط برای مثلث قائم‌الزاویه است.' }, { t: M('x=' + u[0] + '+' + u[1]), m: 'جمع طول‌ها، رابطهٔ فیثاغورس نیست و برای این مثلث جواب نمی‌دهد.' }, { t: M('x^2=' + u[1] + '^2-' + u[0] + '^2'), m: 'حتی با تفاضل مربع‌ها هم نمی‌شود؛ مثلث قائم‌الزاویه نیست.' }], true),

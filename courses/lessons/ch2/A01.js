@@ -1,6 +1,7 @@
 /* درس A01 — شناخت جملهٔ جبری و جایگذاری؛ بارگذاری درخواستی */
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.A01 = { css: true,
+  calc: true,
   needs: ['utils', 'a01lab', 'kit'],
   setup: function (K0) {
     var K = Object.create(K0), ML = window.MathLite;
@@ -49,7 +50,7 @@ window.LESSONS.A01 = { css: true,
         return h;
       },
       init: function (panel) {
-        window.A01Lab.start(panel.querySelector('#A01-lab'), panel.querySelector('#A01-quiz'));
+        window.A01Lab.start(panel.querySelector('#A01-lab'), panel.querySelector('#A01-quiz'), window.CALC.A01(Object.assign({}, K0._u, { fa: window.MathLite.fa, LV: window.LinearValues })));
       }
     };
   }

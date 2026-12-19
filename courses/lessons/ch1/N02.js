@@ -3,11 +3,13 @@ window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.N02 = {
   needs: ['utils', 'inputs', 'frac', 'kit'],
+  calc: true,   /* منطق محاسبه در N02.calc.js (window.CALC.N02) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, esc = ML.esc, rr = ML.renderRich, abs = Math.abs, df = K0.df, NS = 'http://www.w3.org/2000/svg', $ = function (id) { return document.getElementById(id); };
-    var _u = K0._u, R = _u.R, NZ = _u.NZ, M = _u.M, shuffle = _u.shuffle;
+    var _u = K0._u, M = _u.M;
     var _i = K0._i, fb = _i.fb;
-    var _f = K0._f, F = _f.F, feq = _f.feq, fr = _f.fr, ft = _f.ft, fp = _f.fp, fh = _f.fh, OPS = _f.OPS, xplain = _f.xplain, gen2 = _f.gen2, FIN = _f.FIN, readF = _f.readF, wireF = _f.wireF, judge = _f.judge;
+    var _f = K0._f, fr = _f.fr, ft = _f.ft, fp = _f.fp, fh = _f.fh, OPS = _f.OPS, FIN = _f.FIN, readF = _f.readF, wireF = _f.wireF;
+    var Calc = window.CALC.N02({ R: _u.R, NZ: _u.NZ, M: M, shuffle: _u.shuffle, f: _f });   /* فقط نمایش اینجا؛ محاسبه در N02.calc.js */
     var K = Object.create(K0), H = K0.lk(K);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
 
     /* ---- مدل بصری: دو نوار کسری و مقایسهٔ مقدار ---- */
@@ -21,7 +23,7 @@ window.LESSONS.N02 = {
           h += '<div class="fbrow"><div class="fctl" style="--c:' + s.c + '"><span><button type="button" class="st" data-i="' + i + '" data-a="n-" aria-label="کم‌کردن صورت">−</button><b>' + fa(s.n) + '</b><button type="button" class="st" data-i="' + i + '" data-a="n+" aria-label="زیاد‌کردن صورت">+</button></span><i></i><span><button type="button" class="st" data-i="' + i + '" data-a="d-" aria-label="کم‌کردن مخرج">−</button><b>' + fa(s.d) + '</b><button type="button" class="st" data-i="' + i + '" data-a="d+" aria-label="زیادکردن مخرج">+</button></span></div>' + svg + '</svg></div>';
         }
         var rows = h;
-        var a = F(S[0].n, S[0].d), b = F(S[1].n, S[1].d), eq = feq(a, b), hi = S[1].d >= S[0].d ? [S[0], S[1]] : [S[1], S[0]], f = hi[1].d % hi[0].d === 0 ? hi[1].d / hi[0].d : 0;
+        var cmp = Calc.compareBars(S[0], S[1]), a = cmp.a, b = cmp.b, eq = cmp.eq, f = cmp.factor;
         h = '<div class="fbv ' + (eq ? 'eq' : 'ne') + '">' + M('{\\color{teal}' + fr(S[0].n, S[0].d) + '}' + (eq ? '=' : '\\neq') + '{\\color{royalblue}' + fr(S[1].n, S[1].d) + '}') + '<p>' + (eq ? 'هر دو نوار یک مقدار را نشان می‌دهند' + (f > 1 && S[0].d !== S[1].d ? '؛ صورت و مخرجِ کسرِ کوچک‌مخرج در ' + fa(f) + ' ضرب شده است.' : '.') + (S[0].n !== a.n || S[1].n !== b.n ? ' ساده‌شدهٔ هر دو: ' + M(ft(a)) : '') : 'قسمت‌های رنگی دو نوار برابر نیستند؛ این دو کسر مقدار متفاوتی دارند.') + '</p></div>';
         host.innerHTML = rows + rr(h) + '</div>';
       }
@@ -49,9 +51,9 @@ window.LESSONS.N02 = {
         host.innerHTML = rr(h); if (!zero && !res) { wireF(host, check, !touched); }
       }
       function check() {
-        var u = readF(host), A = val(X[0]), B = val(X[1]), x, j;
-        if (!host.querySelector('.nn').value.trim() || !host.querySelector('.dd').value.trim() || !u) { var old = host.querySelector('.n02-input-warning'); if (old) { old.remove(); } var msg = document.createElement('div'); msg.className = 'fb bad n02-input-warning'; msg.textContent = 'لطفاً صورت و مخرج پاسخ را هر دو وارد کن؛ مخرج نباید صفر باشد.'; var row = host.querySelector('.opts'); if (row) { row.parentNode.insertBefore(msg, row); } else { host.appendChild(msg); } return; } x = xplain(op, A, B); j = judge({ ans: x.ans, errs: [] }, u);
-        res = { ok: j === 'ok', t: x.t, msg: j === 'ok' ? 'درست است! مراحل را ببین و با راه خودت مقایسه کن.' : j === 'unsimple' ? 'مقدارش درست است، ولی کسر ساده نشده. جواب ساده‌شده: ' + M(ft(x.ans)) : 'جواب تو با مراحل درست یکی نیست. مراحل زیر را بررسی کن؛ جواب درست: ' + M(ft(x.ans)) }; paint();
+        var u = readF(host), A = val(X[0]), B = val(X[1]), r;
+        if (!host.querySelector('.nn').value.trim() || !host.querySelector('.dd').value.trim() || !u) { var old = host.querySelector('.n02-input-warning'); if (old) { old.remove(); } var msg = document.createElement('div'); msg.className = 'fb bad n02-input-warning'; msg.textContent = 'لطفاً صورت و مخرج پاسخ را هر دو وارد کن؛ مخرج نباید صفر باشد.'; var row = host.querySelector('.opts'); if (row) { row.parentNode.insertBefore(msg, row); } else { host.appendChild(msg); } return; } r = Calc.labCheck(op, A, B, u);
+        res = { ok: r.verdict === 'ok', t: r.t, msg: r.verdict === 'ok' ? 'درست است! مراحل را ببین و با راه خودت مقایسه کن.' : r.verdict === 'unsimple' ? 'مقدارش درست است، ولی کسر ساده نشده. جواب ساده‌شده: ' + M(ft(r.ans)) : 'جواب تو با مراحل درست یکی نیست. مراحل زیر را بررسی کن؛ جواب درست: ' + M(ft(r.ans)) }; paint();
       }
       host.addEventListener('click', function (e) {
         var b = e.target.closest('button'), z, a; if (!b) { return; } touched = true;
@@ -70,14 +72,14 @@ window.LESSONS.N02 = {
       H.stages(host, {
         names: ST.map(function (s) { return s[0]; }),
         make: function (si) {
-          var s = ST[si], q = gen2(s[1][R(0, s[1].length - 1)], s[2], s[3]);
+          var s = ST[si], q = Calc.stepQ(s[1], s[2], s[3]);
           return {
             ask: 'حاصل را به‌صورت کسرِ ساده بنویس:', fig: '<div class="dm k">' + M(q.tex) + '</div>', expl: q.expl,
             input: {
               html: FIN, wire: wireF, read: readF,
               bad: 'صورت و مخرج را با عدد صحیح بنویس؛ مخرج نباید صفر باشد.',
               raw: function (r) { return [r.querySelector('.nn').value, r.querySelector('.dd').value]; },
-              judge: function (u) { var j = judge(q, u); if (j === 'ok') { return { ok: true }; } if (j === 'unsimple') { return { retry: true, m: 'مقدارش درست است، ولی کسر ساده نشده؛ ساده‌ترش کن. (این بار اشتباه حساب نمی‌شود.)' }; } return { ok: false, m: j.m || 'جواب درست نیست؛ دوباره محاسبه کن.' }; },
+              judge: function (u) { return Calc.judgeStep(q, u); },
               fill: function (r, v, lock) { r.querySelector('.nn').value = v[0]; r.querySelector('.dd').value = v[1]; if (lock) { [].forEach.call(r.querySelectorAll('.nn,.dd,.ngpm'), function (e) { e.disabled = true; }); } },
               correct: 'جواب درست: ' + M(ft(q.ans))
             }
@@ -90,10 +92,8 @@ window.LESSONS.N02 = {
     K.fracFinal = function (host) {
       H.final(host, ['add', 'sub', 'mul', 'div', 'ord'].map(function (k) {
         return function () {
-          var q = gen2(k, false, true), opts = [{ f: q.ans, ok: true }], t, tt = 0;
-          q.errs.forEach(function (e) { if (opts.length < 4 && !opts.some(function (o) { return feq(o.f, e.f); })) { opts.push({ f: e.f, m: e.m }); } });
-          while (opts.length < 4 && tt++ < 60) { t = Math.random() < 0.5 ? F(q.ans.n + NZ(-3, 3), q.ans.d) : F(q.ans.n, q.ans.d + R(1, 3)); if (!opts.some(function (o) { return feq(o.f, t); })) { opts.push({ f: t }); } }
-          return { ask: 'حاصل کدام است؟', fig: K.dm(q.tex, 1), raw: true, expl: function () { return q.expl; }, opts: shuffle(opts).map(function (o) { return { h: fh(o.f), ok: o.ok, m: o.m }; }) };
+          var f = Calc.finalQ(k), q = f.q;
+          return { ask: 'حاصل کدام است؟', fig: K.dm(q.tex, 1), raw: true, expl: function () { return q.expl; }, opts: f.options.map(function (o) { return { h: fh(o.f), ok: o.ok, m: o.m }; }) };
         };
       }));
     };

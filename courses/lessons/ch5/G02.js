@@ -3,12 +3,15 @@ window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.G02 = {
   needs: ['utils', 'exsteps', 'kit', 'tri'],
+  calc: true,   /* منطق محاسبه در G02.calc.js (window.CALC.G02) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
     var K = Object.create(K0);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
     var H = K0.lk(K);
     var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, f2 = H.f2, mkO = H.mkO, numO = H.numO, fig1 = H.fig1, gslider = H.gradSlider;  /* ابزارهای مشترک: lessonkit.js */
+    var CA = window.CALC.G02({ R: R, pick: pick });   /* منطق محاسبه: G02.calc.js */
+    var WM = function (w, msgs) { return w.map(function (z) { return { v: z.v, m: msgs[z.why] }; }); };   /* جواب‌های غلط (از calc) + پیام هر کدام (نمایش) */
     var T = String.raw;
     var INK = '#14213d', TEAL = '#0e8f7e', PINK = '#d6457a', BLUE = '#4c5fd5', AMB = '#e08a00', YEL = '#ffc233', MINT = '#7fd0c3', RED = '#c62f2f', GREY = '#5a6a85';
     var D2R = Math.PI / 180;
@@ -42,11 +45,8 @@ window.LESSONS.G02 = {
     /* گزینه‌های عددی: ans عدد درست؛ wrongs: [{v, m}]؛ suf پسوند TeX مثل ^\circ */
     
 
-    var NAMES = [['A', 'B', 'C'], ['K', 'L', 'M'], ['P', 'Q', 'R'], ['D', 'E', 'F'], ['X', 'Y', 'Z']];
     var sideNm = function (nm, i) { return nm[i] + nm[(i + 1) % 3]; };
-    var oppIdx = function (v) { return (v + 1) % 3; };       // ضلعِ روبه‌رو به رأس v
-    function randTri() { var rot = R(0, 359); return rotPts([[0, 0], [R(70, 105), 0], [R(15, 85), R(48, 90)]], rot); }
-    function randRight() { var t = pick([[3, 4], [4, 3], [5, 3], [3, 5], [6, 4], [4, 6]]), k = R(18, 24); return { a: t[0] * k / 3, b: t[1] * k / 3, r: R(0, 2), rot: R(0, 359) }; }
+    var oppIdx = CA.opp;       // ضلعِ روبه‌رو به رأس v
 
     /* ---------- آزمایشگاه ۱: رأس و ضلعِ روبه‌رو ---------- */
     K.vertLab = function (host) {
@@ -113,14 +113,14 @@ window.LESSONS.G02 = {
       host.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) { return; }
         if (b.dataset.sn) { var M0 = [150, 168], u = unit(M0, C); if (u[1] > -0.2) { u = [u[0] < 0 ? -0.98 : 0.98, -0.2]; } C = [M0[0] + 110 * u[0], M0[1] + 110 * u[1]]; paint(); }
-        else if (b.dataset.nw) { C = [R(60, 240), R(48, 110)]; paint(); }
+        else if (b.dataset.nw) { C = CA.randApex(); paint(); }
       });
       paint();
     };
     /* ---------- آزمایشگاه ۳: وترشناس ---------- */
     K.hypLab = function (host) {
       var q, picked;
-      function nw() { var t = randRight(); q = { P: rightPts(t.a, t.b, t.r, t.rot), r: t.r, nm: pick(NAMES) }; picked = null; }
+      function nw() { var g = CA.newRightQ(), t = g.t; q = { P: rightPts(t.a, t.b, t.r, t.rot), r: t.r, nm: g.nm }; picked = null; }
       function paint() {
         var hy = oppIdx(q.r), col = [INK, INK, INK], ok = picked === hy, h = '<p class="ask">روی ضلعِ «وتر» بزن:</p>';
         if (picked !== null) { col[hy] = TEAL; if (!ok) { col[picked] = RED; } }
@@ -150,7 +150,7 @@ window.LESSONS.G02 = {
 
     /* ================= تولید سؤال ================= */
     function genB1() {
-      var nm = pick(NAMES), P = randTri(), v = R(0, 2), a = nm[v], b = nm[(v + 1) % 3], c = nm[(v + 2) % 3];
+      var q = CA.newSideQ(), nm = q.nm, t = q.tri, P = rotPts([[0, 0], [t.w, 0], [t.x, t.y]], t.rot), v = q.v, a = nm[v], b = nm[(v + 1) % 3], c = nm[(v + 2) % 3];
       return {
         ask: 'در مثلث زیر، ضلع روبه‌رو به رأس ' + M(a) + ' کدام است؟', fig: '<div class="figs one"><figure>' + triSVG({ pts: P, names: nm }) + '</figure></div>', cq: '', cls: 'm2',
         opts: mkO({ t: M(b + c) }, [{ t: M(a + b), m: 'ضلع ' + a + b + ' به رأس ' + a + ' می‌رسد؛ پس کنار آن است، نه روبه‌رویش.' }, { t: M(a + c), m: 'ضلع ' + a + c + ' به رأس ' + a + ' می‌رسد؛ پس کنار آن است، نه روبه‌رویش.' }, { t: M(a + b) + ' و ' + M(a + c), m: 'این دو ضلع، ضلع‌های کنار رأس ' + a + ' هستند.' }], true),
@@ -158,7 +158,7 @@ window.LESSONS.G02 = {
       };
     }
     function genB2() {
-      var t = randRight(), nm = pick(NAMES), P = rightPts(t.a, t.b, t.r, t.rot), hy = oppIdx(t.r), s = [0, 1, 2].map(function (i) { return sideNm(nm, i); });
+      var q = CA.newRightQ(), t = q.t, nm = q.nm, P = rightPts(t.a, t.b, t.r, t.rot), hy = q.hy, s = [0, 1, 2].map(function (i) { return sideNm(nm, i); });
       var wr = [0, 1, 2].filter(function (i) { return i !== hy; }).map(function (i) { return { t: M(s[i]), m: 'این ضلع کنار زاویهٔ قائمه است (ضلع قائم)؛ وتر روبه‌روی زاویهٔ قائمه است.' }; });
       wr.push({ t: 'نمی‌توان تعیین کرد', m: 'می‌توان: علامت قائمه در رأس ' + nm[t.r] + ' است و وتر روبه‌روی آن قرار دارد.' });
       return {
@@ -168,7 +168,7 @@ window.LESSONS.G02 = {
       };
     }
     function genB3() {
-      var isR = R(0, 1), numv = R(0, 1), pr = pick([[40, 50], [35, 55], [30, 60], [25, 65], [20, 70], [45, 45]]), pn = pick([[40, 60], [50, 60], [30, 50], [35, 45], [40, 65], [55, 55], [25, 50]]), pp = (isR && !numv) ? pr : pn, a = pp[0], b = pp[1], c = 180 - a - b, nm = ['A', 'B', 'C'];
+      var q = CA.newThirdQ(), isR = q.isR, numv = q.numv, a = q.a, b = q.b, c = q.c, nm = ['A', 'B', 'C'];
       var fig = '<div class="figs one"><figure>' + triSVG({ pts: triFromAng(a, b, 100), names: nm, al: [fa(a) + '°', fa(b) + '°', ''], arcs: true, W: 300, H: 200 }) + '</figure></div>';
       if (!numv) {
         var wr = isR ? [{ t: 'خیر؛ چون علامت زاویهٔ قائمه روی شکل نیست', m: 'نبودنِ علامت دلیل نمی‌شود؛ زاویهٔ سوم را حساب کن.' }, { t: 'خیر؛ چون هیچ‌کدام از این دو زاویه ' + fa(90) + ' نیست', m: 'ممکن است زاویهٔ سوم قائمه باشد؛ باید آن را حساب کنی.' }, { t: 'نمی‌توان تعیین کرد؛ زاویهٔ سوم معلوم نیست', m: 'معلوم است: مجموع زاویه‌های مثلث ۱۸۰ درجه است.' }] : [{ t: 'بله؛ چون مجموع دو زاویه از ۱۸۰ کمتر است', m: 'این برای هر مثلثی درست است و دلیلِ قائمه بودن نیست.' }, { t: 'بله؛ چون هر مثلثی یک زاویهٔ قائمه دارد', m: 'همهٔ مثلث‌ها قائمه ندارند.' }, { t: 'نمی‌توان تعیین کرد؛ زاویهٔ سوم معلوم نیست', m: 'معلوم است: مجموع زاویه‌های مثلث ۱۸۰ درجه است.' }];
@@ -180,7 +180,7 @@ window.LESSONS.G02 = {
       }
       return {
         ask: 'در مثلث زیر، دو زاویهٔ ' + M(a + '^\\circ') + ' و ' + M(b + '^\\circ') + ' داده شده‌اند. زاویهٔ سوم چند درجه است؟', fig: fig, cq: '', cls: 'm2',
-        opts: numO(c, [{ v: a + b, m: 'این مجموع دو زاویه است؛ باید آن را از ۱۸۰ کم کنی.' }, { v: 360 - a - b, m: 'مجموع زاویه‌های مثلث ۱۸۰ است، نه ۳۶۰.' }, { v: 90, m: 'مثلث لزوماً قائم‌الزاویه نیست؛ زاویهٔ سوم را حساب کن.' }, { v: 90 - a, m: 'مجموع را ۱۸۰ بگیر، نه ۹۰.' }], '^\\circ'),
+        opts: numO(q.ans, WM(q.wrong, { sum: 'این مجموع دو زاویه است؛ باید آن را از ۱۸۰ کم کنی.' , full: 'مجموع زاویه‌های مثلث ۱۸۰ است، نه ۳۶۰.' , right: 'مثلث لزوماً قائم‌الزاویه نیست؛ زاویهٔ سوم را حساب کن.' , half: 'مجموع را ۱۸۰ بگیر، نه ۹۰.' }), '^\\circ'),
         expl: function () { return '<p>مجموع زاویه‌های هر مثلث ' + M('180^\\circ') + ' است:</p>' + K.dm('180-' + a + '-' + b + '=' + c); }
       };
     }

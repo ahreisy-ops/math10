@@ -3,12 +3,15 @@ window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.G01 = {
   needs: ['utils', 'exsteps', 'kit', 'tri'],
+  calc: true,   /* منطق محاسبه در G01.calc.js (window.CALC.G01) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
     var K = Object.create(K0);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
     var H = K0.lk(K);
     var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, f2 = H.f2, mkO = H.mkO, numO = H.numO, fig1 = H.fig1, fan = H.fan, gslider = H.gradSlider;  /* ابزارهای مشترک: lessonkit.js */
+    var CA = window.CALC.G01({ R: R, pick: pick });   /* منطق محاسبه: G01.calc.js */
+    var WM = function (w, msgs) { return w.map(function (z) { return { v: z.v, m: msgs[z.why] }; }); };   /* جواب‌های غلط (از calc) + پیام هر کدام (نمایش) */
     var T = String.raw;
     var INK = '#14213d', TEAL = '#0e8f7e', PINK = '#d6457a', BLUE = '#4c5fd5', AMB = '#e08a00', YEL = '#ffc233', MINT = '#7fd0c3', RED = '#c62f2f', GREY = '#5a6a85';
     var D2R = Math.PI / 180;
@@ -77,7 +80,7 @@ window.LESSONS.G01 = {
     /* ---------- آزمایشگاه ۱: زاویه‌ساز ---------- */
     var TYN = ['تند', 'قائمه', 'باز', 'مستقیم'];
     var TYI = ['از ۹۰ درجه کوچک‌تر است', 'دقیقاً ۹۰ درجه است (گوشهٔ کاغذ)', 'از ۹۰ درجه بزرگ‌تر و از ۱۸۰ درجه کوچک‌تر است', 'دقیقاً ۱۸۰ درجه است (دو ضلع در یک راستا)'];
-    function tyOf(d) { return d < 90 ? 0 : d === 90 ? 1 : d < 180 ? 2 : 3; }
+    var tyOf = CA.tyOf;
     K.angLab = function (host) {
       host.innerHTML = rr('<p class="ask">نوار را حرکت بده و نوع زاویه را ببین:</p><div id="amf"></div><div class="gval" id="amt"></div><p class="legend" id="aml"></p>' + gslider('amr', 10, 180, 40, 5, [30, 60, 90, 120, 150, 180].map(function (v) { return { v: v }; }), 'اندازهٔ زاویه'));
       var inp = host.querySelector('#amr');
@@ -94,7 +97,7 @@ window.LESSONS.G01 = {
       host.innerHTML = rr('<p class="ask">عقربهٔ ساعت‌شمار را روی ساعت‌های تمام بچرخان:</p><div id="ckf"></div><div class="gval" id="ckt"></div>' + gslider('ckr', 1, 12, 3, 1, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (v) { return { v: v }; }), 'ساعت'));
       var inp = host.querySelector('#ckr');
       function paint() {
-        var h = +inp.value, ang = h === 12 ? 0 : Math.min(30 * h, 360 - 30 * h), cx = 105, cy = 105, i, s = sv(210, 210), th = 30 * h * D2R, tip = [cx + 62 * Math.sin(th), cy - 62 * Math.cos(th)], mt = [cx, cy - 86];
+        var h = +inp.value, ang = CA.clockAngle(h), cx = 105, cy = 105, i, s = sv(210, 210), th = 30 * h * D2R, tip = [cx + 62 * Math.sin(th), cy - 62 * Math.cos(th)], mt = [cx, cy - 86];
         s += '<circle cx="' + cx + '" cy="' + cy + '" r="96" fill="#fff" stroke="' + INK + '" stroke-width="3"/>';
         for (i = 1; i <= 12; i++) { var a = i * 30 * D2R; s += sln([cx + 88 * Math.sin(a), cy - 88 * Math.cos(a)], [cx + 94 * Math.sin(a), cy - 94 * Math.cos(a)], INK, 2) + stx(fa(i), cx + 76 * Math.sin(a), cy - 76 * Math.cos(a), { fs: 12, c: i === h ? RED : INK, b: i === h }); }
         if (ang > 0) { s += arcP([cx, cy], mt, tip, 26, PINK, 'rgba(214,69,122,.18)'); }
@@ -122,7 +125,7 @@ window.LESSONS.G01 = {
     /* ---------- آزمایشگاه ۴: روی هم بگذار ---------- */
     K.overLab = function (host) {
       var a, b, la, lb, over, H = 140;
-      function nw() { var sm, ls, ll; a = pick([35, 40, 45, 50, 55]); b = a + pick([20, 25, 30]); if (R(0, 1)) { var t = a; a = b; b = t; } sm = Math.min(a, b); ls = Math.round(100 / Math.sin(sm * D2R)); ll = R(60, 80); la = a < b ? ls : ll; lb = a < b ? ll : ls; over = false; }
+      function nw() { var p = CA.newOverPair(); a = p.a; b = p.b; la = p.la; lb = p.lb; over = false; }
       function inner(s) { return s.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, ''); }
       function half(deg, l, lab, x) { return '<g transform="translate(' + x + ',0)">' + inner(angSVG({ deg: deg, rot: 0, l1: l, l2: l, lab: lab, W: 200, H: H, fill: '#fde7ef' })) + '</g>'; }
       function sepAll() { return sv(400, H) + half(b, lb, 'ب', 0) + half(a, la, 'الف', 200) + '<line x1="200" y1="14" x2="200" y2="126" stroke="#d5dde8" stroke-width="2" stroke-dasharray="5 5"/></svg>'; }
@@ -146,37 +149,38 @@ window.LESSONS.G01 = {
 
     /* ================= تولید سؤال ================= */
     function genA1() {
-      var c = R(0, 3), d = c === 0 ? pick([20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75]) : c === 1 ? 90 : c === 2 ? pick([105, 110, 120, 125, 135, 140, 150, 160]) : 180;
-      var rot = c === 3 ? pick([0, 30, 150, 210]) : R(0, 359), wr = [0, 1, 2, 3].filter(function (j) { return j !== c; }).map(function (j) { return { t: TYN[j], m: 'زاویهٔ «' + TYN[j] + '» یعنی ' + TYI[j] + '؛ اما این زاویه ' + TYI[c] + '.' }; });
+      var q = CA.newTypeQ(), c = q.c, d = q.d;
+      var rot = q.rot, wr = q.wrong.map(function (j) { return { t: TYN[j], m: 'زاویهٔ «' + TYN[j] + '» یعنی ' + TYI[j] + '؛ اما این زاویه ' + TYI[c] + '.' }; });
       return {
-        ask: 'نوع زاویهٔ زیر چیست؟', fig: '<div class="figs one"><figure>' + angSVG({ deg: d, rot: rot, l1: R(75, 120), l2: R(75, 120), mark: true }) + '</figure></div>', cq: '', cls: 'm2',
+        ask: 'نوع زاویهٔ زیر چیست؟', fig: '<div class="figs one"><figure>' + angSVG({ deg: d, rot: rot, l1: q.l1, l2: q.l2, mark: true }) + '</figure></div>', cq: '', cls: 'm2',
         opts: mkO({ t: TYN[c] }, wr, true),
         expl: function () { return '<p>اندازهٔ این زاویه ' + M(d + '^\\circ') + ' است؛ یعنی ' + TYI[c] + '. پس نوعش «' + TYN[c] + '» است.</p>'; }
       };
     }
     function genA2() {
-      var base = R(0, 1) ? 'R' : 'L', d = pick([15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 110, 115, 120, 125, 130, 135, 140, 145, 150, 155, 160]);
-      var w = [{ v: 180 - d, m: 'از مقیاس اشتباه خوانده‌ای؛ باید از مقیاسی بخوانی که صفرش روی ضلع پایه است. این زاویه ' + (d < 90 ? 'تند است، پس عدد باید کوچک‌تر از ۹۰ باشد.' : 'باز است، پس عدد باید بزرگ‌تر از ۹۰ باشد.') }, { v: d + 5, m: 'یک خط کوچک اضافه شمرده‌ای؛ هر خط کوچک ۵ درجه است.' }, { v: d - 5, m: 'یک خط کوچک کم شمرده‌ای؛ هر خط کوچک ۵ درجه است.' }, { v: d + 10, m: 'دو خط کوچک اضافه شمرده‌ای.' }, { v: d - 10, m: 'دو خط کوچک کم شمرده‌ای.' }];
+      var q = CA.newReadQ(), base = q.base, d = q.d;
+      var w = { scale: 'از مقیاس اشتباه خوانده‌ای؛ باید از مقیاسی بخوانی که صفرش روی ضلع پایه است. این زاویه ' + (d < 90 ? 'تند است، پس عدد باید کوچک‌تر از ۹۰ باشد.' : 'باز است، پس عدد باید بزرگ‌تر از ۹۰ باشد.') , plus1: 'یک خط کوچک اضافه شمرده‌ای؛ هر خط کوچک ۵ درجه است.' , minus1: 'یک خط کوچک کم شمرده‌ای؛ هر خط کوچک ۵ درجه است.' , plus2: 'دو خط کوچک اضافه شمرده‌ای.' , minus2: 'دو خط کوچک کم شمرده‌ای.' };
       return {
         ask: 'اندازهٔ زاویه‌ای که با دو ضلع قرمز ساخته شده چند درجه است؟ <small>(هر خط کوچک روی نقاله ۵ درجه است.)</small>', fig: '<div class="figs one"><figure>' + protSVG({ deg: d, base: base }) + '</figure></div>', cq: '', cls: 'm2',
-        opts: numO(d, w, '^\\circ'),
+        opts: numO(q.ans, WM(q.wrong, w), '^\\circ'),
         expl: function () { return '<p>ضلع پایه روی صفرِ ' + (base === 'R' ? '<b>سمت راست</b> است، پس از <b>مقیاس بیرونی</b>' : '<b>سمت چپ</b> است، پس از <b>مقیاس درونی</b>') + ' می‌خوانیم.</p><p>جواب: ' + M(d + '^\\circ') + '. اگر از مقیاس دیگر بخوانی، ' + M((180 - d) + '^\\circ') + ' می‌شود که با نوع زاویه نمی‌خواند.</p>'; }
       };
     }
     function genA3() {
-      if (R(0, 1)) {
-        var a = pick([35, 40, 45, 50, 55]), b = a + pick([20, 25, 30]), sw = R(0, 1), da = sw ? b : a, db = sw ? a : b, la = da < db ? R(110, 135) : R(60, 80), lb = da < db ? R(60, 80) : R(110, 135), big = da > db ? 0 : 1;
+      var q = CA.newCompareQ();
+      if (q.kind === 'cmp') {
+        var da = q.da, db = q.db, la = q.la, lb = q.lb, big = q.big;
         return {
           ask: 'کدام زاویه بزرگ‌تر است؟', fig: figs2(angSVG({ deg: da, rot: 0, l1: la, l2: la, lab: 'الف', W: 200, H: 150 }), 'زاویهٔ الف', angSVG({ deg: db, rot: 0, l1: lb, l2: lb, lab: 'ب', W: 200, H: 150 }), 'زاویهٔ ب'), cq: '', cls: 'm2',
           opts: mkO({ t: big ? 'زاویهٔ ب' : 'زاویهٔ الف' }, [{ t: big ? 'زاویهٔ الف' : 'زاویهٔ ب', m: 'به طول ضلع‌ها نگاه کرده‌ای؛ اندازهٔ زاویه به میزان باز بودن دو ضلع بستگی دارد.' }, { t: 'هر دو هم‌اندازه‌اند', m: 'دهانهٔ این دو زاویه فرق دارد.' }, { t: 'نمی‌شود فهمید', m: 'می‌شود: دهانهٔ دو ضلع را مقایسه کن (یا یکی را روی دیگری بگذار).' }], true),
           expl: function () { return '<p>زاویهٔ الف حدود ' + M(da + '^\\circ') + ' و زاویهٔ ب حدود ' + M(db + '^\\circ') + ' است. طول ضلع‌ها در اندازهٔ زاویه اثری ندارد.</p>'; }
         };
       }
-      var x = pick([30, 40, 50, 55, 65, 70, 110, 120, 125, 130, 140]), V = [150, 130], s = sv(300, 160), E = function (d, l) { return [V[0] + l * Math.cos(d * D2R), V[1] - l * Math.sin(d * D2R)]; };
+      var x = q.x, V = [150, 130], s = sv(300, 160), E = function (d, l) { return [V[0] + l * Math.cos(d * D2R), V[1] - l * Math.sin(d * D2R)]; };
       s += sln([20, 130], [280, 130], INK, 3) + sln(V, E(x, 105), INK, 3) + arcP(V, E(0, 10), E(x, 10), 30, PINK) + arcP(V, E(x, 10), E(180, 10), 40, BLUE) + '<circle cx="150" cy="130" r="4" fill="' + INK + '"/>' + stx(fa(x) + '°', E(x / 2, 52)[0], E(x / 2, 52)[1], { fs: 13, b: 1, c: PINK }) + stx('؟', E((x + 180) / 2, 62)[0], E((x + 180) / 2, 62)[1], { fs: 15, b: 1, c: BLUE });
       return {
         ask: 'دو زاویهٔ کنار هم روی یک خط راست قرار دارند. یکی ' + M(x + '^\\circ') + ' است؛ دیگری چند درجه است؟', fig: '<div class="figs one"><figure>' + s + '</svg></figure></div>', cq: '', cls: 'm2',
-        opts: numO(180 - x, [{ v: 90 - x, m: 'این‌ها مکمل ۹۰ درجه بودند؛ روی خط راست مجموع ۱۸۰ درجه است.' }, { v: x, m: 'دو زاویه لزوماً هم‌اندازه نیستند.' }, { v: 360 - x, m: 'مجموع روی خط راست ۱۸۰ است، نه ۳۶۰.' }, { v: 180 + x, m: 'باید از ۱۸۰ کم کنی، نه اینکه اضافه کنی.' }], '^\\circ'),
+        opts: numO(q.ans, WM(q.wrong, { comp: 'این‌ها مکمل ۹۰ درجه بودند؛ روی خط راست مجموع ۱۸۰ درجه است.' , same: 'دو زاویه لزوماً هم‌اندازه نیستند.' , full: 'مجموع روی خط راست ۱۸۰ است، نه ۳۶۰.' , plus: 'باید از ۱۸۰ کم کنی، نه اینکه اضافه کنی.' }), '^\\circ'),
         expl: function () { return '<p>دو زاویه کنار هم روی خط راست، با هم یک زاویهٔ مستقیم (' + M('180^\\circ') + ') می‌سازند:</p>' + K.dm('180-' + x + '=' + (180 - x)); }
       };
     }

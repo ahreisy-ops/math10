@@ -1,7 +1,7 @@
 /* درس مهارت P03 — شناخت، سازمان‌دهی و نمایش داده‌ها (فصل ۷) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.P03 = { css: true,
+window.LESSONS.P03 = { css: true, calc: true,   /* منطق محاسبه در P03.calc.js (window.CALC.P03) */
   needs: ['utils', 'kit', 'binsort'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -14,6 +14,7 @@ window.LESSONS.P03 = { css: true,
     var cards2 = H.cards2;
     var cards3 = H.cards3;
     var nf = H.numFmt(4);
+    var CA = window.CALC.P03({ R: R, pick: pick, shuffle: shuffle, uniqBy: uniqBy, fa: fa, M: M });
     /* جدول فراوانی/داده جمع‌وجور؛ rows: آرایهٔ ردیف‌ها (ردیف اول سرستون) — hl: اندیس ستون برجسته */
     function ftab(rows, o) {
       o = o || {}; var h = '<div class="tw"><table class="ftt">';
@@ -57,20 +58,11 @@ window.LESSONS.P03 = { css: true,
     var COLS5 = ['#7fd0c3', '#f2a6c0', '#9fb0ff', '#ffd27a', '#bfe8e0'];
 
     /* ---- دسته‌بند داده‌ها ---- */
-    var DT = [
-      { t: 'قد دانش‌آموزان', n: 1, w: 'با قد می‌شود جمع و میانگین گرفت؛ پس عددی است.' }, { t: 'رنگ چشم', n: 0, w: 'رنگ را نمی‌شود جمع زد یا میانگین گرفت؛ پس دسته‌ای است.' },
-      { t: 'تعداد خواهر و برادر', n: 1, w: 'شمارش است و میانگین‌اش معنی دارد؛ پس عددی است.' }, { t: 'شهر محل تولد', n: 0, w: 'نام شهر یک دسته است، نه مقدار.' },
-      { t: 'نمرهٔ درس ریاضی', n: 1, w: 'نمره عدد است و میانگین‌اش معنی دارد.' }, { t: 'گروه خونی', n: 0, w: 'گروه خونی دسته است؛ میانگین ' + M('A') + ' و ' + M('B') + ' معنی ندارد.' },
-      { t: 'شمارهٔ دانش‌آموزی', n: 0, w: 'عدد است، اما فقط «برچسب» است؛ میانگین شماره‌ها معنی ندارد؛ پس دسته‌ای است.' }, { t: 'دمای هوا', n: 1, w: 'اندازه‌گیری است و میانگین دما معنی دارد.' },
-      { t: 'ورزش مورد علاقه', n: 0, w: 'نام ورزش یک دسته است.' }, { t: 'وزن دانش‌آموزان', n: 1, w: 'اندازه‌گیری است؛ پس عددی است.' },
-      { t: 'کد پستی', n: 0, w: 'کد پستی برچسب است؛ میانگین کدها معنی ندارد.' }, { t: 'تعداد گل‌های یک بازی', n: 1, w: 'شمارش است؛ پس عددی است.' },
-      { t: 'مارک گوشی', n: 0, w: 'نام مارک یک دسته است.' }, { t: 'مدت زمان رفتن تا مدرسه', n: 1, w: 'زمان اندازه‌گیری می‌شود؛ پس عددی است.' }
-    ];
     K.dataSort = function (host) {
       K.binSort(host, {
         ask: 'کارت را بکش و در سبدِ درستش رها کن؛ یا آن را انتخاب کن و روی سبد بزن:', again: 'دست جدید',
         bins: [{ id: 'n', t: 'عددی', s: 'جمع و میانگینش معنی دارد' }, { id: 'c', t: 'دسته‌ای', s: 'نام یا برچسب' }],
-        items: function () { return shuffle(DT.slice()).slice(0, 8).map(function (x) { return { t: x.t, b: x.n ? 'n' : 'c', w: x.w }; }); },
+        items: function () { return CA.dtItems(); },
         wrong: function (it) { return 'این‌جا نیست. ' + it.w; },
         tail: '<p class="legend">قاعدهٔ ساده: بپرس «جمع‌کردن یا میانگین‌گرفتنِ این داده معنی دارد؟» اگر بله، عددی؛ اگر نه، دسته‌ای.</p>'
       });
@@ -79,7 +71,7 @@ window.LESSONS.P03 = { css: true,
     /* ---- شمردن و ساختن جدول فراوانی ---- */
     K.tallyLab = function (host) {
       var CATS = ['فوتبال', 'والیبال', 'شنا', 'پینگ‌پنگ'], raw, i, cnt, msg, flash;
-      function nw() { var n = 18, k; raw = []; for (k = 0; k < n; k++) { raw.push(CATS[[0, 0, 0, 1, 1, 2, 2, 3, 0, 1][R(0, 9)]]); } i = 0; cnt = [0, 0, 0, 0]; msg = ''; flash = -1; }
+      function nw() { raw = CA.tallyRaw().map(function (c) { return CATS[c]; }); i = 0; cnt = [0, 0, 0, 0]; msg = ''; flash = -1; }
       function paint() {
         var done = i >= raw.length, h = '<p class="ask">ورزش مورد علاقهٔ ' + fa(raw.length) + ' دانش‌آموز پرسیده شده. داده‌ها را یکی‌یکی بشمار: روی ردیفِ درستِ جدول بزن.</p><div class="rawrow">' + raw.map(function (r, k) { return '<span class="dpill' + (k === i ? ' cur' : k < i ? ' dn' : '') + '">' + r + '</span>'; }).join('') + '</div>';
         h += '<div class="tw"><table class="ftt"><tr><th>ورزش</th><th>شمارش</th><th>فراوانی</th></tr>' + CATS.map(function (c, k) { return '<tr class="' + (done ? '' : 'pickr') + (flash === k ? ' flash' : '') + '" data-c="' + k + '"><td>' + c + '</td><td class="tt">' + tallyHTML(cnt[k]) + '</td><td>' + fa(cnt[k]) + '</td></tr>'; }).join('') + '<tr class="tot"><td colspan="2">جمع</td><td>' + fa(cnt.reduce(function (a, b) { return a + b; })) + '</td></tr></table></div>';
@@ -95,46 +87,31 @@ window.LESSONS.P03 = { css: true,
     };
 
     /* ---- کدام نمودار؟ ---- */
-    var SC = [
-      { t: 'تعداد دانش‌آموزان هر پایهٔ یک مدرسه', a: 0, w: 'دسته‌ها (پایه‌ها) را با هم مقایسه می‌کنیم؛ نمودار ستونی مناسب است.' },
-      { t: 'سهم هر ورزش از کل ' + fa(40) + ' دانش‌آموز', a: 1, w: 'می‌خواهیم «سهم از کل» را ببینیم؛ نمودار دایره‌ای مناسب است.' },
-      { t: 'دمای یک شهر در هفت روزِ هفته', a: 2, w: 'مقدار با گذشت زمان تغییر می‌کند؛ نمودار خطی مناسب است.' },
-      { t: 'مقایسهٔ فروش پنج فروشگاه در یک ماه', a: 0, w: 'پنج دستهٔ جدا را مقایسه می‌کنیم؛ نمودار ستونی.' },
-      { t: 'تغییر وزن یک نوزاد در شش ماه اول', a: 2, w: 'روندِ تغییر در زمان؛ نمودار خطی.' },
-      { t: 'درصد رأی هر نامزد از کل رأی‌ها', a: 1, w: 'سهم هر نامزد از کل؛ نمودار دایره‌ای.' },
-      { t: 'تعداد کتاب‌هایی که چهار دوست خوانده‌اند', a: 0, w: 'چند دستهٔ جدا (چهار نفر) را مقایسه می‌کنیم؛ نمودار ستونی.' },
-      { t: 'قیمت یک کالا در طول ' + fa(8) + ' ماه', a: 2, w: 'تغییر در زمان؛ نمودار خطی.' }
-    ];
-    var CNAME = ['نمودار ستونی', 'نمودار دایره‌ای', 'نمودار خطی'];
     K.chartPick = function (host) {
       K.binSort(host, {
         ask: 'کارت را بکش و در سبدِ نمودارِ مناسبش رها کن؛ یا آن را انتخاب کن و روی سبد بزن:', again: 'دست جدید',
         bins: [{ id: '0', t: 'ستونی', s: 'مقایسهٔ چند دسته' }, { id: '1', t: 'دایره‌ای', s: 'سهم هر بخش از کل' }, { id: '2', t: 'خطی', s: 'تغییر در طول زمان' }],
-        items: function () { return shuffle(SC.slice()).slice(0, 5).map(function (x) { return { t: x.t, b: String(x.a), w: x.w }; }); },
+        items: function () { return CA.scItems(); },
         wrong: function (it) { return 'این‌جا نیست. ' + it.w; }
       });
     };
 
     /* ================= تولید سؤال ================= */
+    /* گزینه‌های محاسبه‌شده ({t: TeX} یا {x: متن}) ← گزینه‌های نمایشی */
+    function showOpts(a) { return a.map(function (o) { var z = { h: o.x !== undefined ? o.x : M(o.t), ok: o.ok, m: o.m }; return z; }); }
     function genD1() {
-      var q = pick(DT);
-      return { ask: 'داده‌ای مثل «' + q.t + '» از چه نوعی است؟', fig: '', cq: '', cls: 'm2', opts: shuffle([{ h: 'عددی', ok: q.n === 1, m: 'جمع یا میانگین این داده معنی ندارد؛ پس دسته‌ای است.' }, { h: 'دسته‌ای', ok: q.n === 0, m: 'با این داده می‌شود جمع و میانگین گرفت؛ پس عددی است.' }]), expl: function () { return '<p>' + q.w + '</p>'; } };
+      var q = CA.qD1();
+      return { ask: 'داده‌ای مثل «' + q.t + '» از چه نوعی است؟', fig: '', cq: '', cls: 'm2', opts: showOpts(q.opts), expl: function () { return '<p>' + q.w + '</p>'; } };
     }
     function genD2() {
-      var cats = pick([['قرمز', 'آبی', 'سبز', 'زرد'], ['فوتبال', 'والیبال', 'شنا', 'دو'], ['الف', 'ب', 'ج', 'د']]), n = R(12, 16), raw = [], k, cnt = [0, 0, 0, 0], ti, t = R(0, 1);
-      for (k = 0; k < n; k++) { var c = [0, 0, 1, 1, 1, 2, 3][R(0, 6)]; raw.push(cats[c]); cnt[c]++; }
-      ti = R(0, 3); var mx = Math.max.apply(null, cnt), mxi = cnt.indexOf(mx), tie = cnt.filter(function (x) { return x === mx; }).length > 1;
-      if (t === 1 && tie) { t = 0; }
+      var d = CA.qD2(), cats = d.cats, raw = d.raw, cnt = d.cnt, n = d.n, t = d.t, ti = d.ti, mxi = d.mxi;
       var ask = t === 0 ? 'در دادهٔ زیر، فراوانی «' + cats[ti] + '» چند است؟' : 'در دادهٔ زیر، کدام مقدار بیشترین فراوانی را دارد؟';
       var fig = '<div class="rawrow">' + raw.map(function (r) { return '<span class="dpill">' + r + '</span>'; }).join('') + '</div>';
-      var opts;
-      if (t === 0) { var f = cnt[ti]; opts = (function (l) { return shuffle([l[0]].concat(shuffle(l.slice(1)).slice(0, 3))); })(uniqBy([{ h: M(String(f)), ok: true }, { h: M(String(f + 1)), ok: false, m: 'یکی بیشتر شمرده‌ای؛ دوباره بشمار.' }, { h: M(String(f - 1)), ok: false, m: 'یکی را جا انداخته‌ای؛ دوباره بشمار.' }, { h: M(String(n)), ok: false, m: 'این تعداد کلِ داده‌هاست، نه فراوانی یک مقدار.' }, { h: M(String(f + 2)), ok: false, m: 'بیشتر از مقدار واقعی شمرده‌ای؛ دوباره بشمار.' }, { h: M(String(f + 3)), ok: false, m: 'بیشتر از مقدار واقعی شمرده‌ای؛ دوباره بشمار.' }].filter(function (x) { return +x.h.replace(/\D/g, '') >= 0 && x.h.indexOf('-') < 0; }), function (x) { return x.h; })); }
-      else { opts = cats.map(function (c, i) { return { h: c, ok: i === mxi, m: 'فراوانیِ «' + c + '» برابر ' + fa(cnt[i]) + ' است؛ فراوانی‌ها را مقایسه کن.' }; }); }
-      return { ask: ask, fig: fig, cq: '', cls: 'm2', opts: opts, expl: function () { return ftab([['مقدار'].concat(cats), ['فراوانی'].concat(cnt.map(fa))], { hl: t === 0 ? ti + 1 : mxi + 1 }) + '<p>جمع فراوانی‌ها ' + fa(n) + ' است، برابر تعداد کلِ داده‌ها.</p>'; } };
+      return { ask: ask, fig: fig, cq: '', cls: 'm2', opts: showOpts(d.opts), expl: function () { return ftab([['مقدار'].concat(cats), ['فراوانی'].concat(cnt.map(fa))], { hl: t === 0 ? ti + 1 : mxi + 1 }) + '<p>جمع فراوانی‌ها ' + fa(n) + ' است، برابر تعداد کلِ داده‌ها.</p>'; } };
     }
     function genD3() {
-      var q = pick(SC);
-      return { ask: 'برای نمایش «' + q.t + '» کدام نمودار مناسب‌تر است؟', fig: '', cq: '', cls: 'm1', opts: CNAME.concat(['نمودار ساقه و برگ']).map(function (n, k) { return { h: n, ok: q.a === k, m: 'این نمودار برای این‌جور داده مناسب نیست.' }; }), expl: function () { return '<p>' + q.w + '</p>'; } };
+      var q = CA.qD3();
+      return { ask: 'برای نمایش «' + q.t + '» کدام نمودار مناسب‌تر است؟', fig: '', cq: '', cls: 'm1', opts: showOpts(q.opts), expl: function () { return '<p>' + q.w + '</p>'; } };
     }
     var TFP = [
       { h: 'شمارهٔ دانش‌آموزی داده‌ای عددی است، چون با رقم نوشته می‌شود.', ok: 0, e: '<p>شماره فقط برچسب است و میانگین‌گرفتن از آن معنی ندارد؛ پس داده‌ای دسته‌ای است.</p>' },

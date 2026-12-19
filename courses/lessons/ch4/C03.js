@@ -1,23 +1,13 @@
 /* درس C03 — خواندن و تفسیر جدول و نمودار مختصاتی (فصل ۴)
    تمام تمرین‌ها تصادفی‌اند و پاسخ را با محاسبهٔ دقیق می‌سنجند. ابزار صفحهٔ مختصات: shared/ui/coord.js */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.C03 = {
+window.LESSONS.C03 = { calc: true,   /* منطق محاسبه در C03.calc.js (window.CALC.C03) */
   needs: ['utils', 'inputs', 'kit', 'coord'],
   setup: function (K0) {
     var K = Object.create(K0), C = K0.cd(K), H = C.H;
     var fa = H.fa, R = H.R, shuffle = H.shuffle, fb = H.fb, T = H.T, M = H.M, rr = H.rr, fix = H.fix, pick = H.pick, abs = Math.abs;
     var sg = C.sg;
-    /* زمینه‌های داده: xn نام ستون x، yn نام ستون y */
-    var CTX = [
-      { t: 'دمای هوا در شب', xn: 'ساعت', yn: 'دما', yu: 'دما (درجه)', lo: -3, hi: 4 },
-      { t: 'صفحه‌هایی که علی خوانده است', xn: 'روز', yn: 'تعداد صفحه', yu: 'تعداد صفحه', lo: 0, hi: 6 },
-      { t: 'رشد یک نهال', xn: 'هفته', yn: 'ارتفاع', yu: 'ارتفاع (سانتی‌متر)', lo: 0, hi: 6 }
-    ];
-    function mkData(ctx, n) {                                                       /* مقدارهای y متمایز و دو‌به‌دو نابرابر */
-      var vals = [], v; for (v = ctx.lo; v <= ctx.hi; v++) { vals.push(v); }
-      return { ctx: ctx, xs: Array.apply(null, Array(n)).map(function (_, i) { return i + 1; }), ys: shuffle(vals).slice(0, n) };
-    }
-    var rctx = function () { return pick(CTX); };
+    var CA = window.CALC.C03({ R: R, pick: pick, shuffle: shuffle }), CTX = CA.CTX;
     function dp(d, o) { return C.plane(Object.assign({ x0: 0, x1: 6, y0: Math.min(0, d.ctx.lo), y1: d.ctx.hi, cell: 32, xt: d.ctx.xn, yt: d.ctx.yu }, o || {})); }
     function pts(d, cl) { return d.xs.map(function (x, i) { return { x: x, y: d.ys[i], c: cl || C.PINK, r: 6 }; }); }
     var tab = function (d, o) { return C.table(d.xs, d.ys, Object.assign({ xh: d.ctx.xn, yh: d.ctx.yn }, o || {})); };
@@ -45,7 +35,7 @@ window.LESSONS.C03 = {
     K.linked = function (host) {
       var LC = CTX.map(function (c) { return Object.assign({}, c, { hi: 6 }); });
       var ci = 0, d, col = -1, line = false;
-      function gen() { d = mkData(LC[ci], 5); col = -1; }
+      function gen() { d = CA.mkData(LC[ci], 5); col = -1; }
       colHover(host);
       function paint() {
         var h = '<div class="opseg">' + LC.map(function (c, k) { return '<button type="button" class="btn' + (k === ci ? ' sel on' : '') + '" data-c="' + k + '" aria-pressed="' + (k === ci) + '">' + c.t + '</button>'; }).join('') + '</div>';
@@ -71,13 +61,13 @@ window.LESSONS.C03 = {
       });
       host.addEventListener('mouseover', function (e) { var td = e.target.closest('td[data-col]'); hv(td ? td.dataset.col : null); });
       host.addEventListener('mouseleave', function () { hv(null); });
-      d = mkData({ lo: 0, hi: 6 }, 5); d.ctx = LC[0]; paint();
+      d = CA.mkData({ lo: 0, hi: 6 }, 5); d.ctx = LC[0]; paint();
     };
 
     /* ============ ۲) خانه‌یاب جدول ============ */
     K.cellTap = function (host) {
       C.hunt(host, {
-        make: function () { var l = [], k, d; for (k = 0; k < 5; k++) { d = mkData(rctx(), pick([4, 5])); l.push({ d: d, kind: Math.random() < 0.65 ? 'y' : 'x', tx: R(0, d.xs.length - 1) }); } return l; },
+        make: function () { return CA.cellItems(); },
         ask: function (it) { var d = it.d; return it.kind === 'y' ? 'روی خانه‌ای بزن که نشان می‌دهد ' + d.ctx.xn + ' ' + C.num(d.xs[it.tx]) + ' چه مقدار ' + d.ctx.yn + ' دارد.' : 'روی خانه‌ای بزن که نشان می‌دهد ' + d.ctx.yn + ' چه وقت برابر ' + C.num(d.ys[it.tx]) + ' بود: کدام ' + d.ctx.xn + '؟'; },
         fig: function (it, s) { var m = {}; if (s.done) { m[it.tx] = 'ok'; } return tab(it.d, { cells: !s.done, mark: s.done ? m : null }); },
         act: function (e, it) {
@@ -93,10 +83,10 @@ window.LESSONS.C03 = {
     /* ============ ۳) اسکنر نمودار ============ */
     K.scanner = function (host) {
       function yi(s) { return s + (/ه$/.test(s) ? '\u200cای' : 'ی'); }
-      function target(it) { return it.t === 'max' ? it.d.ys.indexOf(Math.max.apply(null, it.d.ys)) + 1 : it.t === 'min' ? it.d.ys.indexOf(Math.min.apply(null, it.d.ys)) + 1 : it.d.ys.indexOf(it.v) + 1; }
+      var target = CA.scanTarget;
       function figH(it) { var c = it.d.ctx; return dp(it.d, { pts: pts(it.d), seg: [{ a: [it.x, Math.min(0, c.lo)], b: [it.x, c.hi], c: C.YEL, w: 4 }], guides: [{ x: it.x, y: it.d.ys[it.x - 1], vc: 'transparent' }] }); }
       C.hunt(host, {
-        make: function () { return shuffle(['eq', 'max', 'min', 'eq']).map(function (t) { var d = mkData(rctx(), 5); return { d: d, t: t, v: d.ys[R(0, 4)], x: 1 }; }); },
+        make: function () { return CA.scanItems(); },
         ask: function (it) { var c = it.d.ctx; return it.t === 'eq' ? 'اسکنر را روی ' + yi(c.xn) + ' ببر که ' + c.yn + ' در آن برابر ' + C.num(it.v) + ' است.' : 'اسکنر را روی ' + yi(c.xn) + ' ببر که ' + c.yn + ' در آن <b>' + (it.t === 'max' ? 'بیشترین' : 'کمترین') + '</b> مقدار را دارد.'; },
         fig: function (it) { return '<div id="c3sc">' + figH(it) + '</div>'; },
         ctl: function (it, s) { var c = it.d.ctx; return '<div class="cd-sl"><b>' + c.xn + '</b><span class="c3-rg"><input type="range" min="1" max="5" step="1" value="' + it.x + '"' + (s.done ? ' disabled' : '') + ' aria-label="' + c.xn + '"><span class="c3-tk">' + [1, 2, 3, 4, 5].map(function (k) { return '<i>' + fa(k) + '</i>'; }).join('') + '</span></span></div>'; },
@@ -112,7 +102,7 @@ window.LESSONS.C03 = {
     /* ============ ۴) از نمودار به جدول ============ */
     K.fillTab = function (host) {
       var d, vals, marks, msg;
-      function newSet() { d = mkData(rctx(), 4); vals = {}; marks = {}; msg = ''; paint(); }
+      function newSet() { d = CA.newData(4); vals = {}; marks = {}; msg = ''; paint(); }
       function keep() { host.querySelectorAll('input[data-k]').forEach(function (inp) { vals[inp.dataset.k] = inp.value; }); }
       function paint() {
         var h = '<p class="ask">نمودار را بخوان و ردیفِ ' + d.ctx.yn + ' جدول را کامل کن:</p>' + dp(d, { pts: pts(d) });
@@ -125,8 +115,7 @@ window.LESSONS.C03 = {
         var b = e.target.closest('button'); if (!b || b.classList.contains('ngpm')) { return; }
         if (b.dataset.n) { newSet(); return; }
         if (b.dataset.ck) {
-          keep(); var bad = 0, sw = 0, empty = 0; marks = {};
-          d.xs.forEach(function (x, k) { var v = C.parseInt0(vals['c' + k]); if (v === null) { empty++; marks[k] = 'no'; } else if (v === d.ys[k]) { marks[k] = 'ok'; } else { marks[k] = 'no'; bad++; if (v === x) { sw++; } } });
+          keep(); var r = CA.checkFill(d, d.xs.map(function (x, k) { return C.parseInt0(vals['c' + k]); })), bad = r.bad, sw = r.sw, empty = r.empty; marks = r.marks;
           msg = empty ? fb(false, 'همهٔ خانه‌ها را پر کن (برای منفی از ± استفاده کن).') : bad === 0 ? fb(true, 'درست است! ✓ همهٔ ستون‌ها با نمودار می‌خوانند.') : fb(false, (bad === 1 ? 'یک خانه' : fa(bad) + ' خانه') + ' درست نیست.' + (sw ? ' دقت کن عددِ ' + d.ctx.xn + ' را به جای ' + d.ctx.yn + ' ننویسی.' : ' از نقطه تا محور ' + M('y') + ' خط راهنما بکش و ارتفاع را بخوان.'));
           keep(); paint();
         }
@@ -137,7 +126,7 @@ window.LESSONS.C03 = {
     /* ============ ۵) از جدول به نمودار ============ */
     K.plotTab = function (host) {
       var d, placed, marks, msg;
-      function newSet() { d = mkData(rctx(), 4); placed = {}; marks = {}; msg = ''; paint(); }
+      function newSet() { d = CA.newData(4); placed = {}; marks = {}; msg = ''; paint(); }
       function paint() {
         var h = '<p class="ask">برای هر ستونِ جدول، نقطه‌اش را روی نمودار بگذار (لمس کن). اگر جای یک ستون را عوض کنی، نقطهٔ قبلی همان ستون جابه‌جا می‌شود.</p>' + tab(d);
         var p = d.xs.filter(function (x) { return placed[x] !== undefined; }).map(function (x) { return { x: x, y: placed[x], c: marks[x] === 'ok' ? C.GREEN : marks[x] === 'no' ? C.RED : C.PINK, r: 6.5 }; });
@@ -150,8 +139,7 @@ window.LESSONS.C03 = {
         if (!b) { return; }
         if (b.dataset.n) { newSet(); } else if (b.dataset.cl) { placed = {}; marks = {}; msg = ''; paint(); }
         else if (b.dataset.ck) {
-          var miss = 0, bad = 0, sw = 0; marks = {};
-          d.xs.forEach(function (x, k) { if (placed[x] === undefined) { miss++; } else if (placed[x] === d.ys[k]) { marks[x] = 'ok'; } else { marks[x] = 'no'; bad++; if (placed[x] === x && d.ys[k] !== x) { sw++; } } });
+          var r = CA.checkPlot(d, placed), miss = r.miss, bad = r.bad, sw = r.sw; marks = r.marks;
           msg = miss ? fb(false, 'برای ' + fa(miss) + ' ستون هنوز نقطه‌ای نگذاشته‌ای.') : bad ? fb(false, fa(bad) + ' نقطه درست نیست (قرمز). برای هر نقطه اول ' + d.ctx.xn + ' را روی محور افقی پیدا کن و بعد به اندازهٔ ' + d.ctx.yn + ' بالا یا پایین برو.') : fb(true, 'درست است! ✓ نمودار با جدول می‌خواند.');
           paint();
         }
@@ -164,10 +152,8 @@ window.LESSONS.C03 = {
       var rows, labels, sel, done, msg;
       var NM = ['الف', 'ب', 'ج', 'د'], RN = ['اول', 'دوم', 'سوم'];
       function newGame() {
-        var seen = {}, ps = [], a;
-        while (ps.length < 3) { a = [R(-3, 3), R(-3, 3)]; if (a[0] && a[1] && a[0] !== a[1] && a[0] !== -a[1] && !seen[a.join()] && !seen[[a[1], a[0]].join()]) { seen[a.join()] = 1; ps.push(a); } }
-        var dec = [ps[0][1], ps[0][0]], all = ps.map(function (p, k) { return { p: p, row: k }; }).concat([{ p: dec, row: -1 }]);
-        labels = shuffle(all).map(function (q, k) { q.l = NM[k]; return q; }); rows = ps; sel = -1; done = {}; msg = ''; paint();
+        var ms = CA.matchSet();
+        labels = ms.all.map(function (q, k) { q.l = NM[k]; return q; }); rows = ms.ps; sel = -1; done = {}; msg = ''; paint();
       }
       function paint() {
         var h = '<p class="ask">هر ردیف جدول را انتخاب کن و بعد روی نقطهٔ متناظرش در شکل بزن:</p><div class="cd-tray c3m">', n = Object.keys(done).length;
@@ -196,7 +182,7 @@ window.LESSONS.C03 = {
     K.mismatch = function (host) {
       colHover(host);
       C.hunt(host, {
-        make: function () { var l = [], k, d, w, ty, v; for (k = 0; k < 4; k++) { d = mkData(rctx(), 4); w = R(0, 3); ty = d.ys.slice(); do { v = R(d.ctx.lo, d.ctx.hi); } while (v === d.ys[w]); ty[w] = v; l.push({ d: d, w: w, ty: ty, tried: {} }); } return l; },
+        make: function () { return CA.mismatchItems().map(function (e) { e.tried = {}; return e; }); },
         ask: function () { return 'این جدول و نمودار دادهٔ یک آزمایش‌اند، ولی یک ستونِ جدول با نمودار نمی‌خواند. آن را پیدا کن:'; },
         fig: function (it, s) { var mk = {}; Object.keys(it.tried).forEach(function (k) { mk[k] = 'no'; }); if (s.done) { mk = {}; mk[it.w] = 'ok'; } return dp(it.d, { pts: pts(it.d) }) + C.table(it.d.xs, it.ty, { xh: it.d.ctx.xn, yh: it.d.ctx.yn, cells: !s.done, mark: mk }); },
         act: function (e, it) { var td = e.target.closest('td[data-col]'); if (!td) { return null; } var c = +td.dataset.col; if (c === it.w) { return true; } it.tried[c] = 1; return 'این ستون با نمودار می‌خواند: نقطهٔ ' + C.pt(it.d.xs[c], it.d.ys[c]) + ' را روی نمودار پیدا کن.'; },
@@ -211,39 +197,37 @@ window.LESSONS.C03 = {
       var nv = function (v) { return M(String(v)); };
       function distinctNums(list) { return C.distinct(list, function (z) { return z; }); }
       function qTab() {
-        var d = mkData(rctx(), 4), k = R(0, 3), c = d.ctx, x = d.xs[k], y = d.ys[k], other = d.ys[(k + 1) % 4], third = d.ys[(k + 2) % 4];
+        var qd = CA.qTab(), d = qd.d, k = qd.k, c = d.ctx, x = d.xs[k], y = d.ys[k], other = d.ys[(k + 1) % 4], third = d.ys[(k + 2) % 4];
         return { kind: 'mcq', ask: 'در جدول زیر، ' + c.xn + ' ' + nv(x) + ' چه مقدار ' + c.yn + ' دارد؟', fig: tab(d), opts: [o(nv(y), true), o(nv(x), false, 'این عدد خودِ ' + c.xn + ' است؛ مقدار ' + c.yn + ' را در ردیف پایین بخوان.'), o(nv(other), false, 'این مقدار مربوط به ستون دیگری است.'), o(nv(third), false, 'این مقدار مربوط به ستون دیگری است.')], expl: '<p>ستونِ ' + c.xn + ' ' + nv(x) + ' را پیدا کن و عدد زیرش را بخوان: ' + nv(y) + '.</p>' };
       }
       function qTabRev() {
-        var d = mkData(rctx(), 4), k = R(0, 3), c = d.ctx;
+        var qd = CA.qTabRev(), d = qd.d, k = qd.k, c = d.ctx;
         return { kind: 'mcq', keep: true, ask: 'در کدام ' + c.xn + '، ' + c.yn + ' برابر ' + nv(d.ys[k]) + ' بوده است؟', fig: tab(d), opts: d.xs.map(function (x, j) { return o(nv(x), j === k, 'در ' + c.xn + ' ' + nv(x) + '، ' + c.yn + ' برابر ' + nv(d.ys[j]) + ' است.'); }), expl: '<p>این بار مقدار ' + c.yn + ' را می‌دانیم و ' + c.xn + ' را می‌خواهیم: ' + nv(d.ys[k]) + ' را در ردیف پایین پیدا کن و عدد بالای آن را بخوان.</p>' };
       }
       function qGraph() {
-        var d = mkData(rctx(), 4), k = R(0, 3), c = d.ctx, x = d.xs[k], y = d.ys[k], vs = distinctNums([y, x, d.ys[(k + 1) % 4], d.ys[(k + 2) % 4]]);
+        var qd = CA.qGraph(), d = qd.d, k = qd.k, c = d.ctx, x = d.xs[k], y = d.ys[k], vs = distinctNums([y, x, d.ys[(k + 1) % 4], d.ys[(k + 2) % 4]]);
         return { kind: 'mcq', ask: 'نمودار زیر را ببین. ' + c.xn + ' ' + nv(x) + ' چه مقدار ' + c.yn + ' دارد؟', fig: dp(d, { pts: pts(d) }), opts: vs.map(function (v) { return o(nv(v), v === y, v === x ? 'این عدد خودِ ' + c.xn + ' است، نه ارتفاع نقطه.' : 'این ارتفاع نقطهٔ دیگری است.'); }), expl: '<p>روی محور افقی ' + nv(x) + ' را پیدا کن، تا نقطه بالا یا پایین برو و عددِ روبه‌روی آن روی محور عمودی را بخوان: ' + nv(y) + '.</p>' };
       }
       function qTrend() {
-        var d = mkData(rctx(), 4), c = d.ctx, t = pick(['max', 'min', 'inc']);
+        var qd = CA.qTrend(), d = qd.d, c = d.ctx, t = qd.t;
         if (t === 'inc') {
-          var k = R(0, 2), up = d.ys[k + 1] > d.ys[k];
+          var k = qd.k, up = qd.up;
           return { kind: 'mcq', keep: true, ask: 'از ' + c.xn + ' ' + nv(d.xs[k]) + ' تا ' + c.xn + ' ' + nv(d.xs[k + 1]) + '، ' + c.yn + ' چه تغییری کرده است؟', fig: dp(d, { pts: pts(d) }), opts: [o('افزایش یافته', up, 'نقطهٔ دوم پایین‌تر از اولی است؛ مقدار کم شده است.'), o('کاهش یافته', !up, 'نقطهٔ دوم بالاتر از اولی است؛ مقدار زیاد شده است.'), o('تغییری نکرده', false, 'دو نقطه ارتفاع یکسان ندارند.'), , o('از روی این دو نقطه نمی‌توان فهمید', false, 'هر نقطه ارتفاعش را نشان می‌دهد؛ با مقایسهٔ ارتفاع دو نقطه می‌توان فهمید.')], expl: '<p>نقطهٔ ' + C.pt(d.xs[k], d.ys[k]) + ' و نقطهٔ ' + C.pt(d.xs[k + 1], d.ys[k + 1]) + ' را مقایسه کن؛ نقطهٔ بالاتر مقدار بیشتری دارد.</p>' };
         }
-        var tg = t === 'max' ? Math.max.apply(null, d.ys) : Math.min.apply(null, d.ys), ti = d.ys.indexOf(tg);
+        var ti = qd.ti;
         return { kind: 'mcq', keep: true, ask: c.yn + ' در کدام ' + c.xn + ' <b>' + (t === 'max' ? 'بیشترین' : 'کمترین') + '</b> مقدار را دارد؟', fig: dp(d, { pts: pts(d) }), opts: d.xs.map(function (x, j) { return o(nv(x), j === ti, 'در ' + c.xn + ' ' + nv(x) + '، ' + c.yn + ' برابر ' + nv(d.ys[j]) + ' است.'); }), expl: '<p>' + (t === 'max' ? 'بالاترین' : 'پایین‌ترین') + ' نقطه را پیدا کن؛ ' + c.xn + ' آن ' + nv(d.xs[ti]) + ' است.</p>' };
       }
       function qMatch() {
-        var NM = ['الف', 'ب', 'ج', 'د'], seen = {}, ps = [], a;
-        while (ps.length < 3) { a = [R(-3, 3), R(-3, 3)]; if (a[0] && a[1] && a[0] !== a[1] && a[0] !== -a[1] && !seen[a.join()] && !seen[[a[1], a[0]].join()]) { seen[a.join()] = 1; ps.push(a); } }
-        var dec = [ps[0][1], ps[0][0]], all = shuffle(ps.map(function (p, k) { return { p: p, row: k }; }).concat([{ p: dec, row: -1 }])).map(function (q, k) { q.l = NM[k]; return q; });
+        var NM = ['الف', 'ب', 'ج', 'د'], ms = CA.matchSet(), ps = ms.ps, all = ms.all.map(function (q, k) { q.l = NM[k]; return q; });
         var tgt = all.filter(function (q) { return q.row === 0; })[0], p = ps[0];
         return { kind: 'mcq', keep: true, ask: 'ردیفی از جدول دارای ' + M('x=' + p[0]) + ' و ' + M('y=' + p[1]) + ' است. این ردیف کدام نقطهٔ شکل است؟', fig: C.plane({ x0: -4, x1: 4, y0: -4, y1: 4, pts: all.map(function (q) { return { x: q.p[0], y: q.p[1], l: q.l, c: C.PINK, r: 6.5 }; }) }), opts: all.slice().sort(function (u, v) { return NM.indexOf(u.l) - NM.indexOf(v.l); }).map(function (q) { return o('نقطهٔ ' + q.l, q === tgt, q.row < 0 ? 'این نقطه ' + C.pt(q.p[0], q.p[1]) + ' است؛ مؤلفه‌ها جابه‌جا شده‌اند.' : 'این نقطه ' + C.pt(q.p[0], q.p[1]) + ' است.'); }), expl: '<p>نقطه‌ای را بیاب که ' + M('x=' + p[0]) + ' و ' + M('y=' + p[1]) + ' باشد: ' + C.pt(p[0], p[1]) + '. ' + C.pt(p[1], p[0]) + ' نقطهٔ دیگری است.</p>' };
       }
       function qMis() {
-        var d = mkData(rctx(), 4), w = R(0, 3), ty = d.ys.slice(), v, c = d.ctx; do { v = R(c.lo, c.hi); } while (v === d.ys[w]); ty[w] = v;
+        var md = CA.mismatchOne(), d = md.d, w = md.w, ty = md.ty, c = d.ctx;
         return { kind: 'mcq', keep: true, ask: 'یکی از ستون‌های جدول با نمودار نمی‌خواند. کدام ستون؟', fig: dp(d, { pts: pts(d) }) + C.table(d.xs, ty, { xh: c.xn, yh: c.yn }), opts: d.xs.map(function (x, j) { return o('ستونی که ' + c.xn + ' ' + nv(x) + ' دارد', j === w, 'نقطهٔ ' + C.pt(x, d.ys[j]) + ' روی نمودار با این ستون جور است.'); }), expl: '<p>هر ستون را با نقطه‌ای که ' + c.xn + ' برابر دارد مقایسه کن. برای ' + c.xn + ' ' + nv(d.xs[w]) + ' نمودار ' + nv(d.ys[w]) + ' را نشان می‌دهد ولی جدول ' + nv(ty[w]) + ' نوشته است.</p>' };
       }
       function qPick() {
-        var d = mkData(rctx(), 4), k = R(0, 3), c = d.ctx;
+        var qd = CA.qPick(), d = qd.d, k = qd.k, c = d.ctx;
         return {
           kind: 'pick', ask: 'نقطهٔ مربوط به ستونِ ' + c.xn + ' ' + nv(d.xs[k]) + ' از جدول را روی نمودار مشخص کن.', fig: tab(d), plane: { x0: 0, x1: 6, y0: Math.min(0, c.lo), y1: c.hi, cell: 32, xt: c.xn, yt: c.yu }, ans: [d.xs[k], d.ys[k]],
           bad: function (a) { return a.x === d.ys[k] && a.y === d.xs[k] ? 'مؤلفه‌ها جابه‌جا شده‌اند: ' + c.xn + ' روی محور افقی است.' : 'نقطه باید ' + c.xn + ' ' + nv(d.xs[k]) + ' و ' + c.yn + ' ' + nv(d.ys[k]) + ' داشته باشد.'; }, expl: '<p>ستون یعنی نقطهٔ ' + C.pt(d.xs[k], d.ys[k]) + ': روی محور افقی ' + nv(d.xs[k]) + ' و روی محور عمودی ' + nv(d.ys[k]) + '.</p>'

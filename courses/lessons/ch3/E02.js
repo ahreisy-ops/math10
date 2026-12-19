@@ -3,20 +3,14 @@
   'use strict';
   window.LESSONS = window.LESSONS || {};
   window.LESSONS.E02 = { css: true,
+    calc: true,   /* منطق محاسبه در E02.calc.js (window.CALC.E02) */
     needs: ['exsteps', 'kit', 'slotfill'], setup: function (K) {
       var ML = window.MathLite, H = window.CourseKit.lk(K);
       function M(s) { return ML.renderRich('$' + s + '$'); }
       function R(s) { return ML.renderRich(s); }
       function F(n) { return ML.fa(n); }
-      function rand(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)); }
-      function choose(a) { return a[rand(0, a.length - 1)]; }
-      function nz(lo, hi) { var n; do { n = rand(lo, hi); } while (n === 0); return n; }
-      function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rand(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-      function signed(n) { return n < 0 ? String(n) : '+' + n; }
-      function coef(a) { return a === 1 ? '' : a === -1 ? '-' : String(a); }
-      function ax(a) { return a === 0 ? '0' : coef(a) + 'x'; }
-      function lin(a, b) { return (a === 0 ? String(b) : ax(a) + (b ? signed(b) : '')); }
-      function equation(a, b, c, d) { return lin(a, b) + '=' + lin(c, d); }
+      var C = window.CALC.E02();   /* فقط نمایش اینجا؛ محاسبه در E02.calc.js */
+      var signed = C.signed, ax = C.ax, lin = C.lin, equation = C.equation;
       function mathpanel(s) { return '<div class="e02-formula" dir="ltr">' + M(s) + '</div>'; }
       function mark(ok, s) { return '<div class="fb ' + (ok ? 'ok' : 'bad') + '" role="status">' + s + '</div>'; }
       var refreshSvg = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg>';
@@ -62,7 +56,7 @@
         }
         fresh(); return root;
       }
-      function rangeState() { var a = choose([-4, -3, -2, 2, 3, 4]), x = rand(-6, 6), b = nz(-8, 8); return { a: a, b: b, c: a * x + b, x: x, op: null, amount: 1, history: [], note: null }; }
+      function rangeState() { return Object.assign(C.newRoute(), { op: null, amount: 1, history: [], note: null }); }
       function routeText(s) { return lin(s.a, s.b) + '=' + s.c; }
       function routeRender(s) {
         var solved = s.a === 1 && s.b === 0, locked = solved, nonnegative = s.op === 'add' || s.op === 'sub', kind = [['add', '+'], ['sub', '-'], ['div', '\\div']];
@@ -114,17 +108,7 @@
         var note = (s.a === 1 && s.b === 0) ? 'جواب به دست آمد.' : 'برابری حفظ شد. گام بعدی را انتخاب کن.';
         s.note = { ok: true, text: note }; paint();
       }
-      function machineValue(s, ops) { var v = s.end; ops.forEach(function (op) { if (op === 'recoverD') v /= s.d; else if (op === 'recoverB') v -= s.b; else v /= s.a; }); return v; }
-      function machineProblem() {
-        var s, valid = false, attempt = 0;
-        do {
-          var x = nz(-6, 6), a = choose([-4, -3, -2, 2, 3, 4]), b = nz(-7, 7), d = choose([-3, -2, 2, 3]), end = (a * x + b) * d;
-          s = { x: x, a: a, b: b, d: d, end: end, placed: [null, null, null], order: shuffle(['recoverD', 'recoverB', 'recoverA']), selected: null, checked: false, trace: null, pick: null };
-          var permutations = [['recoverD', 'recoverB', 'recoverA'], ['recoverD', 'recoverA', 'recoverB'], ['recoverB', 'recoverD', 'recoverA'], ['recoverB', 'recoverA', 'recoverD'], ['recoverA', 'recoverD', 'recoverB'], ['recoverA', 'recoverB', 'recoverD']];
-          valid = permutations.filter(function (a) { return Math.abs(machineValue(s, a) - x) < 1e-8; }).length === 1; attempt++;
-        } while (!valid && attempt < 100);
-        return s;
-      }
+      function machineProblem() { return Object.assign(C.newMachine(), { placed: [null, null, null], selected: null, checked: false, trace: null, pick: null }); }
       function machineRender(s) {
         var labels = { recoverD: M('\\div (' + s.d + ')'), recoverB: M(-s.b >= 0 ? '+' + (-s.b) : String(-s.b)), recoverA: M('\\div (' + s.a + ')') };
         // Fixed visible connectors keep arrows outside the station boxes in both layouts.
@@ -170,7 +154,7 @@
         if (Math.abs(v - s.x) < 1e-8) { s.checked = true; s.selected = null; }
         else { s.checked = false; s.selected = 'این ترتیب به ' + M(String(Math.round(v * 1000) / 1000)) + ' رسید، نه مقدار ورودی. جای کاشی‌ها را عوض کن و مسیر دیگری بساز.'; } paint();
       }
-      function tileProblem() { var x = rand(-7, 7), a = nz(-5, 5), c = nz(-5, 5); while (a === c) c = nz(-5, 5); var b = rand(-9, 9), d = (a - c) * x + b; return { x: x, a: a, b: b, c: c, d: d, history: [], last: null, finished: false, attempt: null }; }
+      function tileProblem() { return Object.assign(C.newTiles(), { history: [], last: null, finished: false, attempt: null }); }
       function tileRender(s) {
         var ready = (s.c === 0 && s.b === 0 && s.a !== 0) || (s.a === 0 && s.d === 0 && s.c !== 0); var alreadySolved = ready && ((s.c === 0 && s.a === 1) || (s.a === 0 && s.c === 1)); function column(side) {
           var left = side === 'L', a = left ? s.a : s.c, b = left ? s.b : s.d;
@@ -207,18 +191,10 @@
           move.onfinish = function () { ghost.remove(); root.classList.remove('e02-transfer-in-flight'); paint(); }; move.oncancel = function () { ghost.remove(); root.classList.remove('e02-transfer-in-flight'); paint(); };
         } else { ghost.remove(); root.classList.remove('e02-transfer-in-flight'); paint(); }
       }
-      function errorProblem() {
-        var x = nz(-6, 6), a = choose([-4, -3, -2, 2, 3, 4]), b = nz(-5, 5), rhs = a * (x + b), bad = rand(1, 2), correct = [coef(a) + '(x' + signed(b) + ')=' + rhs, lin(a, a * b) + '=' + rhs, ax(a) + '=' + (rhs - a * b), 'x=' + x];
-        function quotient(num, den) { return num % den === 0 ? String(num / den) : '\\frac{' + num + '}{' + den + '}'; }
-        var lines = correct.slice();
-        if (bad === 1) { lines[1] = lin(a, b) + '=' + rhs; lines[2] = ax(a) + '=' + (rhs - b); lines[3] = 'x=' + quotient(rhs - b, a); }
-        if (bad === 2) { lines[2] = ax(a) + '=' + (rhs + b); lines[3] = 'x=' + quotient(rhs + b, a); }
-        if (bad === 3) lines[3] = 'x=' + (-x);
-        return { x: x, a: a, b: b, rhs: rhs, correct: correct, lines: lines, bad: bad, selected: null, fix: null, done: false, note: null, attempt: null };
-      }
+      function errorProblem() { return Object.assign(C.newError(), { selected: null, fix: null, done: false, note: null, attempt: null }); }
       function detectRender(s) {
         var outcome = (s.selected !== null);
-        var target = s.bad === 1 ? s.a * s.b : s.bad === 2 ? s.rhs - s.a * s.b : s.x;
+        var target = C.repairTarget(s);
         var blank = s.bad === 1 ? ax(s.a) + '+\\square=' + s.rhs : s.bad === 2 ? ax(s.a) + '=\\square' : 'x=\\square';
         var note = s.bad === 1 ? 'در بازکردن پرانتز، ضریب باید در هر دو جمله ضرب شود.' : s.bad === 2 ? 'جملهٔ ثابت با همان عملیات از هر دو طرف حذف می‌شود.' : 'در تقسیم بر ضریب، علامت حاصل باید رعایت شود.';
         var before = s.bad === 1 ? M(ax(s.a) + '+') : (s.bad === 2 ? M(ax(s.a) + '=') : M('x='));
@@ -232,51 +208,20 @@
         if (b.hasAttribute('data-row')) { if (s.done) return; s.selected = Number(b.dataset.row); s.note = null; s.attempt = null; s.done = false; paint(); return; }
         if (b.hasAttribute('data-repair-check')) {
           var input = root.querySelector('#e02-repair-number'); if (!input || input.value.trim() === '') return;
-          var v = Number(input.value); s.attempt = v; var target = s.bad === 1 ? s.a * s.b : s.bad === 2 ? s.rhs - s.a * s.b : s.x;
+          var v = Number(input.value); s.attempt = v; var target = C.repairTarget(s);
           if (Number.isInteger(v) && v === target) { s.done = true; s.note = null; } else { s.note = 'این مقدار سطر نادرست را اصلاح نمی‌کند. محاسبهٔ همان گام را دوباره بررسی کن.'; }
           paint();
         }
       }
       /* Six kinds of fully generated questions; four options each, one correct.
          The same selection and feedback contract as E01 is used throughout. */
-      function numericOptions(answer) {
-        var candidates = [answer, answer + 1, answer - 1, answer + 2, answer - 2, -answer, answer + 3, answer - 3, answer * 2, answer + 5, answer - 5];
-        var unique = [answer];
-        shuffle(candidates.slice(1)).forEach(function (n) { if (unique.length < 4 && Number.isInteger(n) && unique.indexOf(n) < 0) unique.push(n); });
-        return shuffle(unique.map(function (n) { return { tex: 'x=' + n, ok: n === answer }; }));
-      }
-      function makeFinal(kind) {
-        var x = rand(-8, 8), a = nz(-6, 6), b = rand(-9, 9), c, d, p, q, t, tex, why, options;
-        if (kind === 0) { b = nz(-9, 9); tex = 'x' + signed(b) + '=' + (x + b); why = 'با انجام عملیات وارون، جملهٔ ثابت حذف می‌شود.'; options = numericOptions(x); }
-        if (kind === 1) { var n = choose([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6]); x = rand(-7, 7) * n; tex = '\\frac{x}{' + (n < 0 ? '(' + n + ')' : n) + '}=' + (x / n); why = 'ضرب هر دو طرف در مخرج غیرصفر، مقدار مجهول را مشخص می‌کند.'; options = numericOptions(x); }
-        if (kind === 2) {
-          b = nz(-8, 8); tex = lin(a, b) + '=' + (a * x + b); var r = a * x + b;
-          options = shuffle([{ tex: ax(a) + '=' + (r - b), ok: true }, { tex: ax(a) + '=' + (r + b), ok: false }, { tex: ax(a) + '=' + r, ok: false }, { tex: lin(a, b) + '=' + (r - b), ok: false }]);
-          why = 'برای حذف جملهٔ ثابت باید عمل وارون را روی هر دو طرف انجام داد.';
-        }
-        if (kind === 3) {
-          c = nz(-6, 6); while (c === a) c = nz(-6, 6); d = (a - c) * x + b; tex = equation(a, b, c, d); options = numericOptions(x);
-          why = 'با جمع‌کردن جمله‌های مجهول‌دار در یک طرف، مقدار مجهول مشخص می‌شود.';
-        }
-        if (kind === 4) {
-          p = choose([-4, -3, -2, 2, 3, 4]); q = nz(-4, 4); while (p + q === 0) q = nz(-4, 4); t = nz(-5, 5); tex = coef(p) + '(x' + signed(t) + ')' + signed(q) + 'x=' + ((p + q) * x + p * t); var rhs = (p + q) * x + p * t;
-          options = shuffle([{ tex: lin(p + q, p * t) + '=' + rhs, ok: true }, { tex: lin(p + q, t) + '=' + rhs, ok: false }, { tex: lin(p, p * t + q) + '=' + rhs, ok: false }, { tex: lin(p - q, p * t) + '=' + rhs, ok: false }]);
-          if (new Set(options.map(function (o) { return o.tex; })).size !== 4) return makeFinal(kind);
-          why = 'با خاصیت توزیعی و جمع جمله‌های هم‌نوع می‌توان عبارت سمت چپ را ساده کرد.';
-        }
-        if (kind === 5) {
-          var trace = errorProblem(); tex = trace.lines[0]; options = trace.lines.map(function (line, i) { return { tex: line, ok: i === trace.bad, index: i + 1 }; });
-          why = 'نخستین گام نادرست باید با مقایسهٔ هر سطر و سطر قبل پیدا شود.';
-        }
-        return { kind: kind, x: options.findIndex(function (o) { return o.ok; }), tex: tex, options: options, why: why, solution: kind === 5 ? trace.lines : null };
-      }
       function finalBind() {
         var root = document.getElementById('e02-final'), order = []; if (!root) return;
         H.final(root, [0, 1, 2, 3, 4, 5].map(function (i) {
           return function () {
             var item, instruction, trace;
-            if (i === 0) { order = shuffle([0, 1, 2, 3, 4, 5]); }
-            item = makeFinal(order[i]);
+            if (i === 0) { order = C.finalOrder(); }
+            item = C.makeFinal(order[i]);
             instruction = item.kind === 5 ? 'دانش‌آموزی معادلهٔ ' + H.M(item.solution[0]) + ' را مرحله‌به‌مرحله حل کرده است. نخستین مرحلهٔ نادرست کدام است؟' :
               item.kind === 2 ? 'در معادلهٔ ' + H.M(item.tex) + '، کدام گام جملهٔ ثابت را درست حذف می‌کند؟' :
                 item.kind === 4 ? 'ساده‌سازی درستِ طرف چپ معادلهٔ ' + H.M(item.tex) + ' کدام است؟' :
@@ -288,30 +233,7 @@
       }
       /* Fraction Workshop — independent, three-stage exploration; all problems generated. */
       var fractionLevelNames = ['کسر ساده', 'ضریب کسری', 'صورتِ چندجمله‌ای'];
-      var frFlip = 0; // در سطح نخست، علامت مخرج یکی‌درمیان مثبت و منفی می‌شود
-      function gcd(p, q) { p = Math.abs(p); q = Math.abs(q); while (q) { var r = p % q; p = q; q = r; } return p || 1; }
-      var frLastLevel = 1;
-      function fractionState(level) {
-        level = frLastLevel = level || frLastLevel;
-        level = level || 1;
-        var n, a, b, x, q, t = 0;
-        if (level === 1) {
-          n = (frFlip++ % 2 ? -1 : 1) * choose([2, 3, 4, 5, 6, 7]); a = 1; b = 0; q = rand(-7, 7); x = n * q;
-        } else if (level === 2) {
-          // (a/n)x + b0 = q با ثابت صحیح؛ پس از ضرب در n: ax + n·b0 = n·q
-          do { n = choose([2, 3, 4, 5, 6]); a = choose([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]); } while (gcd(a, n) !== 1);
-          var k2 = nz(-5, 5), b0 = nz(-6, 6); x = n * k2; q = a * k2 + b0; b = n * b0;
-        } else {
-          var ok = false;
-          for (var k = 0; k < 2000 && !ok; k++) {
-            a = choose([-4, -3, -2, 2, 3, 4]); n = choose([-5, -4, -3, 3, 4, 5]);
-            x = rand(-8, 8); q = rand(-6, 6); b = n * q - a * x;
-            ok = b !== 0 && Math.abs(b) <= 10 && Math.abs(q) <= 6 && x !== 0;
-          }
-          if (!ok) { a = 2; n = 3; b = 1; q = 5; x = 7; }
-        }
-        return { level: level, n: n, a: a, b: b, q: q, x: x, stage: 0, attempt: null, preview: null, note: null };
-      }
+      function fractionState(level) { return Object.assign(C.newFraction(level), { stage: 0, attempt: null, preview: null, note: null }); }
       function fractionLeft(s) { return s.level === 2 ? '\\dfrac{' + ax(s.a) + '}{' + s.n + '}' + signed(s.b / s.n) : '\\frac{' + lin(s.a, s.b) + '}{' + (s.n < 0 ? '(' + s.n + ')' : s.n) + '}'; }
       function fractionTex(s) { return fractionLeft(s) + '=' + s.q; }
       function fractionResult(s) { return lin(s.a, s.b) + '=' + (s.n * s.q); }

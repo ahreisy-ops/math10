@@ -1,6 +1,6 @@
 /* A06 — تجزیه با عامل مشترک؛ درس مستقل و کارگاه اختصاصی */
 window.LESSONS=window.LESSONS||{};
-window.LESSONS.A06={needs:['utils', 'a06lab','kit'],setup:function(K0){
+window.LESSONS.A06={calc:true,needs:['utils', 'a06lab','kit'],setup:function(K0){
  var K=Object.create(K0);
  return {html:function(){var h='';
  h+=K.sn('۱','تجزیه؛ حرکت در خلاف جهت توزیع');
@@ -33,5 +33,5 @@ window.LESSONS.A06={needs:['utils', 'a06lab','kit'],setup:function(K0){
  h+=K.sn('۴','آزمون پایانی');
  h+='<p>هشت سؤال متنوع دربارهٔ عامل عددی، عامل حرفی، علامت منفی، پرانتز مشترک و تشخیص تجزیهٔ درست. پس از هر پاسخ، راه‌حل را می‌بینی.</p><div id="A06-practice" class="a06-lab cover a2-final"></div>';
  h+=K.box('sum','بعد از این درس باید بتوانی','<ul><li>رابطهٔ تجزیه و خاصیت توزیع را توضیح بدهی.</li><li>بزرگ‌ترین عامل مشترک عددی و حرفی را در همهٔ جمله‌ها پیدا کنی.</li><li>عاملِ پرانتزی یا عامل منفی را بیرون بکشی.</li><li>درستی و کامل‌بودن تجزیه را با بسط دوباره بررسی کنی.</li></ul>');
- return h;},init:function(panel){window.A06Lab.init(panel);}};
+ return h;},init:function(panel){window.A06Lab.init(panel,window.CALC.A06(K0._u));}};
 }};

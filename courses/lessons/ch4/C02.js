@@ -1,7 +1,7 @@
 /* درس C02 — خواندن، نوشتن و رسم نقطه با زوج مرتب (فصل ۴)
    تمام تمرین‌ها تصادفی‌اند و پاسخ را با محاسبهٔ دقیق می‌سنجند. ابزار صفحهٔ مختصات: shared/ui/coord.js */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.C02 = { css: true,
+window.LESSONS.C02 = { css: true, calc: true,   /* منطق محاسبه در C02.calc.js (window.CALC.C02) */
   needs: ['utils', 'inputs', 'kit', 'coord', 'binsort'],
   setup: function (K0) {
     var K = Object.create(K0), C = K0.cd(K), H = C.H;
@@ -10,13 +10,7 @@ window.LESSONS.C02 = { css: true,
     var RE = function (k) { return 'ناحیهٔ ' + QN[k]; };
     var hz = function (v) { return (v < 0 ? 'به چپ' : 'به راست'); }, vt = function (v) { return (v < 0 ? 'پایین' : 'بالا'); };
     var num = function (v) { return M(String(abs(v))); };
-    /* نقطهٔ تصادفی: مؤلفه‌ها برابر نباشند تا جابه‌جایی قابل تشخیص باشد */
-    function rpt(axis) { var p, t = 0; do { p = axis ? C.rp(4, { axis: true, not: [[0, 0]] }) : C.rp(4); } while (!axis && (p[0] === p[1] || p[0] === -p[1]) && t++ < 60); return p; }
-    function errKind(sx, sy, p) {                                                      /* نوع خطای نقطهٔ انتخابی */
-      if (sx === p[1] && sy === p[0] && p[0] !== p[1]) { return 'swap'; }
-      if ((sx === -p[0] && sy === p[1]) || (sx === p[0] && sy === -p[1]) || (sx === -p[0] && sy === -p[1])) { return 'sign'; }
-      return 'other';
-    }
+    var CA = window.CALC.C02({ R: R, pick: pick, quad: C.quad, rp: C.rp });
     var MSG = {
       swap: 'مؤلفه‌ها را جابه‌جا گرفته‌ای. مؤلفهٔ <b>اول</b> جای افقی و مؤلفهٔ <b>دوم</b> جای عمودی است.',
       sign: 'قدر عددها درست است، ولی علامتِ یکی از آن‌ها نه. چپ و پایین منفی‌اند، راست و بالا مثبت.',
@@ -88,7 +82,7 @@ window.LESSONS.C02 = { css: true,
       function keep(it) { var a = host.querySelector('input[data-k="x"]'), b = host.querySelector('input[data-k="y"]'); if (a && b) { it.vx = a.value; it.vy = b.value; } }
       C.hunt(host, {
         once: true,
-        make: function () { var l = []; while (l.length < 5) { l.push({ p: rpt(Math.random() < 0.2), g: false, vx: '', vy: '' }); } return l; },
+        make: function () { return CA.readItems().map(function (e) { return { p: e.p, g: false, vx: '', vy: '' }; }); },
         ask: function () { return 'مختصات نقطهٔ ' + M('P') + ' را بنویس (مؤلفهٔ اول، سپس مؤلفهٔ دوم):'; },
         fig: function (it, s) { var p = pairOf(it); return C.plane({ pts: [{ x: p[0], y: p[1], l: 'P', c: C.PINK, r: 7 }], guides: it.g || s.done ? [{ x: p[0], y: p[1] }] : [] }); },
         ctl: function (it, s) { return (s.done ? '' : '<div class="lk-line"><button type="button" class="btn" data-g="1">' + (it.g ? 'پنهان‌کردن راهنما' : 'نمایش خط‌های راهنما') + '</button></div>') + '<div style="text-align:center">' + C.pairIn('x', 'y') + '</div>'; },
@@ -102,7 +96,7 @@ window.LESSONS.C02 = { css: true,
         check: function (it) {
           keep(it); var x = C.parseInt0(it.vx), y = C.parseInt0(it.vy), p = pairOf(it);
           if (x === null || y === null) { return { hint: 'هر دو عدد را بنویس (برای منفی از دکمهٔ ± استفاده کن).' }; }
-          return x === p[0] && y === p[1] ? true : MSG[errKind(x, y, p)];
+          var rc = CA.readCheck(p, x, y); return rc.ok ? true : MSG[rc.kind];
         },
         ex: function (it) { var p = pairOf(it); return '<p>از مبدأ ' + (p[0] === 0 ? 'در راستای افقی حرکتی نمی‌کنی' : num(p[0]) + ' واحد ' + hz(p[0])) + ' و ' + (p[1] === 0 ? 'در راستای عمودی حرکتی نمی‌کنی' : num(p[1]) + ' واحد ' + vt(p[1])) + ' می‌روی؛ پس ' + C.pt(p[0], p[1]) + '.</p>'; },
         act: function (e, it) { var b = e.target.closest('button'); if (b && b.dataset.g) { keep(it); it.g = !it.g; return 1; } return null; }
@@ -115,7 +109,7 @@ window.LESSONS.C02 = { css: true,
     K.plot = function (host) {
       C.hunt(host, {
         once: true,
-        make: function () { var l = [], k; for (k = 0; k < 5; k++) { l.push({ p: rpt(k === 1 || k === 3), sel: null, ans: null }); } return l; },
+        make: function () { return CA.plotItems().map(function (e) { return { p: e.p, sel: null, ans: null }; }); },
         ask: function (it) { return 'نقطهٔ ' + C.pt(it.p[0], it.p[1]) + ' را روی صفحه مشخص کن (لمس کن، بعد «بررسی» را بزن):'; },
         fig: function (it, s) {
           var tg = it.p, po = { pts: [] };
@@ -127,7 +121,7 @@ window.LESSONS.C02 = { css: true,
         ready: function (it) { return !!it.sel; },
         check: function (it) {
           var ok = it.sel[0] === it.p[0] && it.sel[1] === it.p[1]; it.ans = { x: it.sel[0], y: it.sel[1], ok: ok };
-          return ok ? true : MSG[errKind(it.sel[0], it.sel[1], it.p)];
+          return ok ? true : MSG[CA.errKind(it.sel[0], it.sel[1], it.p)];
         },
         ex: function (it) { var tg = it.p; return '<p>' + (tg[0] === 0 ? 'مؤلفهٔ اول صفر است؛ پس به چپ و راست نمی‌روی.' : num(tg[0]) + ' واحد ' + hz(tg[0]) + ' می‌روی') + ' ' + (tg[1] === 0 ? 'مؤلفهٔ دوم صفر است؛ پس بالا و پایین نمی‌روی.' : 'و ' + num(tg[1]) + ' واحد ' + vt(tg[1]) + '.') + '</p>'; },
         act: function (e, it) { var t = C.hit(e); if (!t) { return null; } it.sel = [t.x, t.y]; return 1; }
@@ -137,19 +131,11 @@ window.LESSONS.C02 = { css: true,
     /* ============ ۴) دسته‌بندی: کدام نقطه کجاست؟ ============ */
     K.bins = function (host) {
       var BINS = [['x', 'روی محور ' + M('x')], ['y', 'روی محور ' + M('y')], ['o', 'مبدأ مختصات'], ['r', 'داخل یک ناحیه']];
-      function cl(p) { return p[0] === 0 && p[1] === 0 ? 'o' : p[1] === 0 ? 'x' : p[0] === 0 ? 'y' : 'r'; }
+      var cl = CA.classify;
       function why(p) {
         var c = cl(p); return c === 'o' ? 'هر دو مؤلفه صفرند: مبدأ.' : c === 'x' ? 'مؤلفهٔ دوم صفر است: نقطه بالا و پایین نمی‌رود و روی محور ' + M('x') + ' می‌ماند.' : c === 'y' ? 'مؤلفهٔ اول صفر است: نقطه چپ و راست نمی‌رود و روی محور ' + M('y') + ' می‌ماند.' : 'هیچ مؤلفه‌ای صفر نیست: نقطه در ' + RE(C.quad(p[0], p[1])) + ' است.';
       }
-      function pts() {
-        var list = [], seen = {}, add = function (p) { var k = p.join(); if (!seen[k]) { seen[k] = 1; list.push(p); } };
-        add([0, 0]); while (list.length < 3) { add(C.rp(4, { axis: true, not: [[0, 0]] })); }
-        while (list.length < 5) { var a = C.rp(4, { axis: true, not: [[0, 0]] }); add(a); }
-        while (list.length < 8) { add(C.rp(4)); }
-        if (!list.some(function (p) { return cl(p) === 'x'; })) { list[1] = [R(1, 4) * pick([-1, 1]), 0]; }
-        if (!list.some(function (p) { return cl(p) === 'y'; })) { list[2] = [0, R(1, 4) * pick([-1, 1])]; }
-        return list.map(function (p) { return { t: C.pt(p[0], p[1]), b: cl(p), w: why(p) }; });
-      }
+      function pts() { return CA.binPoints().map(function (e) { return { t: C.pt(e.p[0], e.p[1]), b: e.b, w: why(e.p) }; }); }
       K.binSort(host, {
         ask: 'زوج مرتب را بکش و در جای درستش رها کن؛ یا آن را انتخاب کن و روی جای درست بزن:', cols: 2, ltr: true, again: 'بازی جدید',
         bins: BINS.map(function (b) { return { id: b[0], t: b[1] }; }), items: pts,
@@ -170,9 +156,7 @@ window.LESSONS.C02 = { css: true,
       var tr, shots, found, msg, over;
       var MAX = 12;
       function newGame() {
-        var seen = {}, list = [];
-        while (list.length < 3) { var p = [R(-5, 5), R(-4, 4)]; if (!seen[p.join()] && (p[0] || p[1])) { seen[p.join()] = 1; list.push(p); } }
-        tr = list.map(function (p) { return { p: p, got: false }; }); shots = []; found = 0; msg = 'سه گنج روی نقشه پنهان است. هر لمس یک تیر است؛ فقط ' + fa(MAX) + ' تیر داری.'; over = false; paint();
+        tr = CA.treasureMap().map(function (p) { return { p: p, got: false }; }); shots = []; found = 0; msg = 'سه گنج روی نقشه پنهان است. هر لمس یک تیر است؛ فقط ' + fa(MAX) + ' تیر داری.'; over = false; paint();
       }
       function paint() {
         var pts = [], h;
@@ -190,8 +174,8 @@ window.LESSONS.C02 = { css: true,
         var hit = tr.filter(function (g) { return !g.got && g.p[0] === t.x && g.p[1] === t.y; })[0];
         if (hit) { hit.got = true; found++; msg = '<b>🎉 گنج!</b> در ' + C.pt(t.x, t.y) + ' بود.'; }
         else {
-          var d = Math.min.apply(null, tr.filter(function (g) { return !g.got; }).map(function (g) { return abs(g.p[0] - t.x) + abs(g.p[1] - t.y); }));
-          msg = 'تیر ' + fa(shots.length + 1) + ' در ' + C.pt(t.x, t.y) + ': ' + (d <= 1 ? '<b style="color:#c62f2f">داغ 🔥</b> (خیلی نزدیک)' : d <= 3 ? '<b style="color:#e08a00">گرم</b>' : '<b style="color:#4c5fd5">سرد ❄</b>');
+          var hh = CA.treasureHeat(tr.filter(function (g) { return !g.got; }).map(function (g) { return g.p; }), t);
+          msg = 'تیر ' + fa(shots.length + 1) + ' در ' + C.pt(t.x, t.y) + ': ' + (hh.heat === 'hot' ? '<b style="color:#c62f2f">داغ 🔥</b> (خیلی نزدیک)' : hh.heat === 'warm' ? '<b style="color:#e08a00">گرم</b>' : '<b style="color:#4c5fd5">سرد ❄</b>');
         }
         shots.push({ p: [t.x, t.y], hit: !!hit });
         if (found === 3) { over = true; msg += '<br><b>همهٔ گنج‌ها را با ' + fa(shots.length) + ' تیر پیدا کردی!</b>'; }
@@ -205,7 +189,7 @@ window.LESSONS.C02 = { css: true,
     K.finalC02 = function (host) {
       var o = function (h, ok, m) { return { h: h, ok: ok, m: m }; };
       function qRead() {
-        var p = rpt(false), L = pick(['الف', 'ب', 'ج', 'د', 'ه']);
+        var rd = CA.qRead(), p = rd.p, L = ['الف', 'ب', 'ج', 'د', 'ه'][rd.li];
         return {
           kind: 'mcq', ask: 'مختصات نقطهٔ «' + L + '» کدام است؟', fig: C.plane({ pts: [{ x: p[0], y: p[1], l: L, c: C.PINK, r: 7 }] }),
           opts: [o(C.pt(p[0], p[1]), true), o(C.pt(p[1], p[0]), false, 'مؤلفه‌ها جابه‌جا شده‌اند؛ اول جای افقی را بنویس.'), o(C.pt(-p[0], p[1]), false, 'علامت مؤلفهٔ اول درست نیست.'), o(C.pt(p[0], -p[1]), false, 'علامت مؤلفهٔ دوم درست نیست.')],
@@ -213,11 +197,11 @@ window.LESSONS.C02 = { css: true,
         };
       }
       function qPlot() {
-        var p = rpt(Math.random() < 0.3);
-        return { kind: 'pick', ask: 'نقطهٔ ' + C.pt(p[0], p[1]) + ' را روی صفحه مشخص کن.', plane: { notip: true }, ans: p, bad: function (a) { return MSG[errKind(a.x, a.y, p)]; }, expl: '<p>' + (p[0] === 0 ? 'مؤلفهٔ اول صفر است.' : num(p[0]) + ' واحد ' + hz(p[0])) + ' ' + (p[1] === 0 ? 'مؤلفهٔ دوم صفر است.' : 'و ' + num(p[1]) + ' واحد ' + vt(p[1]) + '.') + '</p>' };
+        var p = CA.qPlot().p;
+        return { kind: 'pick', ask: 'نقطهٔ ' + C.pt(p[0], p[1]) + ' را روی صفحه مشخص کن.', plane: { notip: true }, ans: p, bad: function (a) { return MSG[CA.errKind(a.x, a.y, p)]; }, expl: '<p>' + (p[0] === 0 ? 'مؤلفهٔ اول صفر است.' : num(p[0]) + ' واحد ' + hz(p[0])) + ' ' + (p[1] === 0 ? 'مؤلفهٔ دوم صفر است.' : 'و ' + num(p[1]) + ' واحد ' + vt(p[1]) + '.') + '</p>' };
       }
       function qAxis() {
-        var p = rpt(true), n = abs(p[0] || p[1]), onX = p[1] === 0, v = onX ? (p[0] < 0 ? 'چپ' : 'راست') : (p[1] < 0 ? 'پایین' : 'بالای');
+        var p = CA.qAxis().p, n = abs(p[0] || p[1]), onX = p[1] === 0, v = onX ? (p[0] < 0 ? 'چپ' : 'راست') : (p[1] < 0 ? 'پایین' : 'بالای');
         var mk = function (ax, dir) { return 'روی محور ' + M(ax) + '، ' + M(String(n)) + ' واحد ' + (dir === 'چپ' ? 'سمت چپ' : dir === 'راست' ? 'سمت راست' : dir === 'بالای' ? 'بالای' : 'پایین') + ' مبدأ'; };
         var key = (onX ? 'x' : 'y') + v;
         return {
@@ -226,7 +210,7 @@ window.LESSONS.C02 = { css: true,
         };
       }
       function qOrder() {
-        var p = rpt(false), A = abs(p[0]), B = abs(p[1]);
+        var p = CA.qOrder().p, A = abs(p[0]), B = abs(p[1]);
         var txt = function (a, b, sx, sy) { return num(a) + ' واحد ' + (sx < 0 ? 'به چپ' : 'به راست') + ' و ' + num(b) + ' واحد ' + (sy < 0 ? 'پایین' : 'بالا'); };
         var sx = p[0] < 0 ? -1 : 1, sy = p[1] < 0 ? -1 : 1;
         return {
@@ -235,7 +219,7 @@ window.LESSONS.C02 = { css: true,
         };
       }
       function qDist() {
-        var p = rpt(false), toY = Math.random() < 0.5, d1 = toY ? abs(p[0]) : abs(p[1]), d2 = toY ? abs(p[1]) : abs(p[0]);
+        var dd = CA.qDist(), p = dd.p, toY = dd.toY, d1 = dd.d1, d2 = dd.d2;
         var vals = [[d1, true, ''], [d2, false, 'فاصله از محور ' + M(toY ? 'y' : 'x') + ' را با فاصله از محور دیگر اشتباه گرفته‌ای.'], [-d1, false, 'فاصله منفی نمی‌شود؛ علامت فقط می‌گوید نقطه در کدام طرف است.'], [d1 + d2, false, 'فاصله از یک محور فقط به همان یک مؤلفه بستگی دارد.']];
         return {
           kind: 'mcq', ask: 'فاصلهٔ نقطهٔ ' + C.pt(p[0], p[1]) + ' تا محور ' + M(toY ? 'y' : 'x') + ' چند واحد است؟', opts: vals.map(function (v) { return o(M(String(v[0])), v[1], v[2]); }),
@@ -243,7 +227,7 @@ window.LESSONS.C02 = { css: true,
         };
       }
       function qFind() {
-        var k = pick([1, 2, 3, 4]), sx = k === 1 || k === 4 ? 1 : -1, sy = k <= 2 ? 1 : -1, a = R(1, 4), b = R(1, 4), ans = [sx * a, sy * b];
+        var fd = CA.qFind(), k = fd.k, sx = fd.sx, sy = fd.sy, a = fd.a, b = fd.b, ans = fd.ans;
         return {
           kind: 'pick', ask: 'نقطه‌ای را مشخص کن که در ' + RE(k) + ' باشد، فاصله‌اش تا محور ' + M('y') + ' برابر ' + M(String(a)) + ' و تا محور ' + M('x') + ' برابر ' + M(String(b)) + ' باشد.', plane: { qn: false, notip: true }, ans: ans,
           bad: function (s) { return s.x === sy * b && s.y === sx * a ? 'فاصله تا محور ' + M('y') + ' اندازهٔ مؤلفهٔ اول است، نه دوم.' : C.quad(s.x, s.y) !== k ? 'آن نقطه در ' + (C.quad(s.x, s.y) ? RE(C.quad(s.x, s.y)) : 'هیچ ناحیه‌ای') + ' است.' : 'فاصله‌ها را از روی شبکه بشمار.'; },

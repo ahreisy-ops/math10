@@ -3,12 +3,15 @@ window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.G05 = {
   needs: ['utils', 'exsteps', 'kit', 'tri'],
+  calc: true,   /* منطق محاسبه در G05.calc.js (window.CALC.G05) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
     var K = Object.create(K0);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
     var H = K0.lk(K);
     var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, f2 = H.f2, mkO = H.mkO, numO = H.numO, fig1 = H.fig1, fan = H.fan, gslider = H.gradSlider;  /* ابزارهای مشترک: lessonkit.js */
+    var CA = window.CALC.G05({ R: R, pick: pick });   /* منطق محاسبه: G05.calc.js */
+    var WM = function (w, msgs) { return w.map(function (z) { return { v: z.v, m: msgs[z.why] }; }); };   /* جواب‌های غلط (از calc) + پیام هر کدام (نمایش) */
     var T = String.raw;
     var INK = '#14213d', TEAL = '#0e8f7e', PINK = '#d6457a', BLUE = '#4c5fd5', AMB = '#e08a00', YEL = '#ffc233', MINT = '#7fd0c3', RED = '#c62f2f', GREY = '#5a6a85';
     var nf = H.numFmt(2);
@@ -107,30 +110,21 @@ window.LESSONS.G05 = {
       else { pts = [[d.px, d.h], [0, 0], [d.b, 0]]; o.sl = [d.slant ? fa(d.slant) : '', fa(d.b), '']; o.alt = { from: 0, base: 1, c: PINK, l: fa(d.h) }; }
       o.pts = pts; return '<div class="figs one"><figure>' + triSVG(o) + '</figure></div>';
     }
-    function areaData() {
-      var k = R(0, 2), d = {}, t;
-      if (k === 0) { d.b = pick([6, 8, 10, 12]); d.h = pick([3, 4, 5, 6]); d.px = R(1, d.b - 1); if (R(0, 1)) { d.px = 3; d.h = 4; d.slant = 5; d.b = pick([8, 10, 12]); } d.area = d.b * d.h / 2; d.kind = 'acute'; }
-      else if (k === 1) { t = pick([[6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [3, 4, 5], [6, 8, 10]]); d.a = t[0]; d.b = t[1]; d.c = t[2]; if (R(0, 1)) { var z = d.a; d.a = d.b; d.b = z; } d.area = d.a * d.b / 2; d.kind = 'right'; }
-      else { d.b = pick([4, 6, 8]); d.h = pick([3, 4, 5]); d.t = pick([2, 3]); d.area = d.b * d.h / 2; d.kind = 'obt'; }
-      return d;
-    }
     function areaExpl(d) {
       if (d.kind === 'right') { return '<p>در مثلث قائم‌الزاویه، دو ضلع قائم بر هم عمودند؛ یکی قاعده و دیگری ارتفاع است. وتر نقشی ندارد:</p>' + K.dm('S=\\dfrac{1}{2}\\times' + d.a + '\\times' + d.b + '=' + d.area); }
       return '<p>مساحت = نصفِ قاعده ضرب در ارتفاع. قاعده ' + M(String(d.b)) + ' و ارتفاعِ عمود بر آن ' + M(String(d.h)) + ' است' + (d.kind === 'obt' ? ' (ارتفاع روی امتداد قاعده فرود آمده)' : '') + (d.slant ? '؛ ضلع کج ' + M(String(d.slant)) + ' ارتفاع نیست' : '') + ':</p>' + K.dm('S=\\dfrac{1}{2}\\times' + d.b + '\\times' + d.h + '=' + d.area);
     }
     function genAR() {
-      var d = areaData();
+      var d = CA.areaData();
       return { ask: d.kind === 'right' ? 'مساحت مثلث قائم‌الزاویهٔ زیر را بر حسب سانتی‌متر مربع بنویس (فقط عدد).' : 'مساحت مثلث ABC را با قاعدهٔ BC بر حسب سانتی‌متر مربع بنویس (فقط عدد). اندازه‌ها بر حسب سانتی‌متر است.', fig: areaFig(d.kind === 'right' ? 'right' : d.kind === 'obt' ? 'obt' : 'acute', d), ans: d.area, unit: 'سانتی‌متر مربع', hint: 'مساحت مثلث = نصفِ قاعده ضرب در ارتفاع. ارتفاع بر قاعده عمود است؛ ضلع کج را به‌جای آن نگذار و «نصف» را فراموش نکن.', expl: function () { return areaExpl(d); } };
     }
     /* ================= تولید سؤال ================= */
     function genE1() {
-      var d = areaData(), w = [{ v: d.kind === 'right' ? d.a * d.b : d.b * d.h, m: 'این حاصل‌ضرب قاعده و ارتفاع است؛ مساحت مثلث نصفِ آن است.' }];
-      if (d.kind === 'right') { w.push({ v: d.a + d.b, m: 'مساحت جمع نیست؛ نصفِ حاصل‌ضرب دو ضلع قائم است.' }, { v: d.a * d.c / 2, m: 'وتر قاعده و ارتفاع نیست؛ دو ضلع قائم قاعده و ارتفاع‌اند.' }, { v: d.a * d.b / 4, m: 'یک بار نصف کن، نه دو بار.' }); }
-      else { w.push({ v: d.b + d.h, m: 'مساحت جمع نیست؛ نصفِ حاصل‌ضرب قاعده و ارتفاع است.' }, { v: d.b * d.h / 4, m: 'یک بار نصف کن، نه دو بار.' }); if (d.slant) { w.push({ v: d.b * d.slant / 2, m: 'ضلع کج ارتفاع نیست؛ ارتفاع بر قاعده عمود است.' }); } else { w.push({ v: d.b * d.h / 2 + d.h, m: 'فرمول فقط نصفِ قاعده ضرب در ارتفاع است.' }); } }
-      return { ask: d.kind === 'right' ? 'مساحت مثلث قائم‌الزاویهٔ زیر چند سانتی‌متر مربع است؟' : 'مساحت مثلث ABC را با قاعدهٔ BC بر حسب سانتی‌متر مربع بنویس. ' + (d.kind === 'obt' ? '<small>(ارتفاع از رأس A بر امتداد BC فرود آمده است.)</small>' : ''), fig: areaFig(d.kind, d), cq: '', cls: 'm2', opts: numO(d.area, w), expl: function () { return areaExpl(d); } };
+      var q = CA.newAreaQ1(), d = q.d, MSG = d.kind === 'right' ? { full: 'این حاصل‌ضرب قاعده و ارتفاع است؛ مساحت مثلث نصفِ آن است.', sum: 'مساحت جمع نیست؛ نصفِ حاصل‌ضرب دو ضلع قائم است.', hyp: 'وتر قاعده و ارتفاع نیست؛ دو ضلع قائم قاعده و ارتفاع‌اند.', quarter: 'یک بار نصف کن، نه دو بار.' } : { full: 'این حاصل‌ضرب قاعده و ارتفاع است؛ مساحت مثلث نصفِ آن است.', sum: 'مساحت جمع نیست؛ نصفِ حاصل‌ضرب قاعده و ارتفاع است.', quarter: 'یک بار نصف کن، نه دو بار.', slant: 'ضلع کج ارتفاع نیست؛ ارتفاع بر قاعده عمود است.', plusH: 'فرمول فقط نصفِ قاعده ضرب در ارتفاع است.' };
+      return { ask: d.kind === 'right' ? 'مساحت مثلث قائم‌الزاویهٔ زیر چند سانتی‌متر مربع است؟' : 'مساحت مثلث ABC را با قاعدهٔ BC بر حسب سانتی‌متر مربع بنویس. ' + (d.kind === 'obt' ? '<small>(ارتفاع از رأس A بر امتداد BC فرود آمده است.)</small>' : ''), fig: areaFig(d.kind, d), cq: '', cls: 'm2', opts: numO(q.ans, WM(q.wrong, MSG)), expl: function () { return areaExpl(d); } };
     }
     function genE2() {
-      var obt = R(0, 1), b = pick([6, 8, 10]), h = pick([4, 5, 6]), px = obt ? -pick([2, 3]) : pick([2, 3, 4]), ex = obt ? pick([2, 3]) : (px >= b / 2 ? 1 : b - 1), pts = [[px, h], [0, 0], [b, 0]];
+      var q = CA.newHeightQ(), obt = q.obt, b = q.b, h = q.h, px = q.px, ex = q.ex, pts = [[px, h], [0, 0], [b, 0]];
       var extra = [{ a: [px, h], b: [px, 0], c: PINK, d: 1, w: 2.2 }, { a: [px, h], b: [ex, 0], c: BLUE, d: 1, w: 2.2 }];
       if (obt) { extra.push({ a: [0, 0], b: [px, 0], c: INK, d: 1, w: 1.8 }); }
       var D = { p: [px, 0], n: 'D', dx: 0, dy: 17, rm: [[px, h], [obt ? 0 : b, 0]] }, E = { p: [ex, 0], n: 'E', dx: 0, dy: 17 };
@@ -141,9 +135,8 @@ window.LESSONS.G05 = {
       };
     }
     function genE3() {
-      var d = areaData(); if (d.kind === 'acute') { d.kind = 'obt'; d.t = pick([2, 3]); d.slant = 0; }
-      var ok = d.area, w = d.kind === 'right' ? [{ v: d.a * d.b, m: 'نصف را فراموش کرده‌ای.' }, { v: d.a + d.b, m: 'مساحت، جمع دو ضلع نیست.' }, { v: d.a * d.c / 2, m: 'وتر نباید در فرمول بیاید؛ قاعده و ارتفاع دو ضلع قائم‌اند.' }] : [{ v: d.b * d.h, m: 'نصف را فراموش کرده‌ای.' }, { v: d.b + d.h, m: 'مساحت، جمع نیست.' }, { v: d.b * d.h / 2 + d.t, m: 'فاصلهٔ پای ارتفاع تا قاعده در فرمول نمی‌آید.' }];
-      return { ask: d.kind === 'right' ? 'مساحت مثلث قائم‌الزاویهٔ زیر چند سانتی‌متر مربع است؟' : 'مساحت مثلث ABC را با قاعدهٔ BC بر حسب سانتی‌متر مربع بنویس. <small>(ارتفاع از رأس A بر امتداد BC فرود آمده است.)</small>', fig: areaFig(d.kind, d), cq: '', cls: 'm2', opts: numO(ok, w), expl: function () { return areaExpl(d); } };
+      var q = CA.newAreaQ3(), d = q.d, MSG = d.kind === 'right' ? { half: 'نصف را فراموش کرده‌ای.', sum: 'مساحت، جمع دو ضلع نیست.', hyp: 'وتر نباید در فرمول بیاید؛ قاعده و ارتفاع دو ضلع قائم‌اند.' } : { half: 'نصف را فراموش کرده‌ای.', sum: 'مساحت، جمع نیست.', plusT: 'فاصلهٔ پای ارتفاع تا قاعده در فرمول نمی‌آید.' };
+      return { ask: d.kind === 'right' ? 'مساحت مثلث قائم‌الزاویهٔ زیر چند سانتی‌متر مربع است؟' : 'مساحت مثلث ABC را با قاعدهٔ BC بر حسب سانتی‌متر مربع بنویس. <small>(ارتفاع از رأس A بر امتداد BC فرود آمده است.)</small>', fig: areaFig(d.kind, d), cq: '', cls: 'm2', opts: numO(q.ans, WM(q.wrong, MSG)), expl: function () { return areaExpl(d); } };
     }
     var TFP = [
       { h: 'مساحت مثلث برابر است با نصفِ حاصل‌ضربِ قاعده در ارتفاع.', ok: 1, e: '<p>' + M('S=\\dfrac{1}{2}\\times a\\times h') + ' که ' + M('a') + ' قاعده و ' + M('h') + ' ارتفاع است.</p>' },

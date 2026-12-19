@@ -1,7 +1,7 @@
 /* درس مهارت P05 — خواندن جدول و نمودار آماری (فصل ۷) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.P05 = { css: true,
+window.LESSONS.P05 = { css: true, calc: true,   /* منطق محاسبه در P05.calc.js (window.CALC.P05) */
   needs: ['utils', 'exsteps', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -13,6 +13,7 @@ window.LESSONS.P05 = { css: true,
     var AL = H.AL;
     var tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
     var nf = H.numFmt(4);
+    var CA = window.CALC.P05({ R: R, pick: pick, shuffle: shuffle, uniqBy: uniqBy, fa: fa });
     /* جدول فراوانی/داده جمع‌وجور؛ rows: آرایهٔ ردیف‌ها (ردیف اول سرستون) — hl: اندیس ستون برجسته */
     function ftab(rows, o) {
       o = o || {}; var h = '<div class="tw"><table class="ftt">';
@@ -43,13 +44,7 @@ window.LESSONS.P05 = { css: true,
       { title: 'مثال دوم: ادعای «چند برابر»', q: 'جمله: «بازدیدکنندگان سه‌شنبه دو برابر دوشنبه است.»', lines: ['@ادعا یک نسبت است؛ مقدارِ سه‌شنبه و دوشنبه را بخوان:', '20,\\ 10', '@دوشنبه را دو برابر کن:', '2\\times10=20', '@با سه‌شنبه مقایسه کن:', '20=20'], note: 'درست است؛ ' + M('20') + ' دقیقاً دو برابرِ ' + M('10') + ' است.' },
       { title: 'مثال سوم: ادعای سهم از کل', q: 'جمله: «بازدیدکنندگان یکشنبه بیشتر از نصفِ کل است.»', lines: ['@ادعا دربارهٔ سهم از کل است؛ اول کل را حساب کن:', '15+25+10+20=70', '@نصفِ کل:', '\\dfrac{70}{2}=35', '@با مقدارِ یکشنبه مقایسه کن:', '25\\ \\lt\\ 35'], note: 'نادرست است؛ یکشنبه ' + M('25') + ' است و از نصفِ کل، یعنی ' + M('35') + '، کمتر است.' }
     ];
-    var SETS = [{ n: ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه'], t: 'تعداد بازدیدکنندگان یک موزه' }, { n: ['فوتبال', 'والیبال', 'شنا', 'دو', 'پینگ‌پنگ'], t: 'ورزش مورد علاقهٔ دانش‌آموزان' }, { n: ['الف', 'ب', 'ج', 'د', 'ه'], t: 'فروش پنج فروشگاه (عدد)' }, { n: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد'], t: 'کتاب‌های امانت‌داده‌شده در کتابخانه' }, { n: ['کلاس ۱', 'کلاس ۲', 'کلاس ۳', 'کلاس ۴'], t: 'تعداد دانش‌آموزان هر کلاس' }];
-    function mkDS(opt) {
-      opt = opt || {}; var S = pick(SETS), n = S.n.length, s = pick([2, 5, 10, 20]), vals = [], i, max, ks;
-      do { vals = []; for (i = 0; i < n; i++) { vals.push(s * R(1, 5)); } } while (vals.every(function (v) { return v === vals[0]; }) || (!opt.dupOk && uniqBy(vals.map(function (v) { return { v: v }; }), function (x) { return x.v; }).length < n));
-      max = s * 6;
-      return { labels: S.n, vals: vals, step: s, max: max, title: S.t, n: n, labEvery: (s !== 5 && Math.random() < 0.5) ? 2 : 1 };
-    }
+    var mkDS = CA.mkDS;
     function dsChart(d, o) { o = o || {}; return fig1(barSVG({ labels: d.labels, vals: d.vals, max: d.max, step: d.step, w: 340, h: 215, title: d.title, ylab: 'تعداد', hi: o.hi, showVals: o.showVals, showAt: o.showAt, guide: o.guide, labEvery: d.labEvery, colors: ['#0e8f7e', '#d6457a', '#4c5fd5', '#e08a00', '#ffc233'].slice(0, 5), interactive: o.interactive })); }
 
     /* ---- جدول را بخوان ---- */
@@ -67,7 +62,7 @@ window.LESSONS.P05 = { css: true,
       });
       host.addEventListener('mouseleave', clearHv);
       var ROWS = ['فروشگاه الف', 'فروشگاه ب', 'فروشگاه ج'], COLS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر'], T, tr, tc, done, sel;
-      function nw() { var i, j; T = []; for (i = 0; i < 3; i++) { T.push([]); for (j = 0; j < 4; j++) { T[i].push(R(2, 19) * 5); } } tr = R(0, 2); tc = R(0, 3); done = false; sel = null; }
+      function nw() { var t = CA.newTable(); T = t.T; tr = t.tr; tc = t.tc; done = false; sel = null; }
       function paint() {
         var h = '<p class="ask">ردیفِ «' + ROWS[tr] + '» را با ستونِ «' + COLS[tc] + '» ببین: فروش چقدر بوده؟ (روی خانهٔ درست بزن)</p><div class="tw"><table class="ftt"><tr><th></th>' + COLS.map(function (c, j) { return '<th class="' + (done && j === tc ? 'hl' : '') + '">' + c + '</th>'; }).join('') + '</tr>' + ROWS.map(function (r, i) { return '<tr><td class="rh ' + (done && i === tr ? 'hl' : '') + '">' + r + '</td>' + T[i].map(function (v, j) { var c = 'pk'; if (done) { if (i === tr && j === tc) { c = 'ok'; } else if (sel && sel[0] === i && sel[1] === j) { c = 'bad'; } else if ((i === tr && j < tc) || (j === tc && i < tr)) { c = 'row'; } else { c = ''; } } return '<td class="' + c + '" data-i="' + i + '" data-j="' + j + '">' + fa(v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
         if (done) { h += '<div class="fb ' + (sel[0] === tr && sel[1] === tc ? 'ok' : 'bad') + '">' + (sel[0] === tr && sel[1] === tc ? 'درست است! ✓' : 'این خانه ردیفِ «' + ROWS[sel[0]] + '» و ستونِ «' + COLS[sel[1]] + '» است.') + '</div><p class="legend" style="font-size:.92rem;color:var(--ink)">جواب در تقاطعِ ردیف و ستون است: ' + fa(T[tr][tc]) + '.</p>'; }
@@ -95,42 +90,57 @@ window.LESSONS.P05 = { css: true,
     };
 
     /* ================= تولید سؤال ================= */
-    function mkO(correct, wrongs, fmt) { var list = uniqBy([{ v: correct, ok: 1, m: '' }].concat(wrongs.filter(function (w) { return w.v >= 0 && w.v !== correct; })), function (x) { return x.v; }), w = shuffle(list.slice(1)).slice(0, 3); return shuffle([list[0]].concat(w).map(function (z) { return { h: fmt ? fmt(z.v) : M(String(z.v)), ok: !!z.ok, m: z.m || 'این گزینه درست نیست.' }; })); }
-    function cut4(o) { var keep, ok; if (o.length <= 4) { return o; } ok = o.filter(function (x) { return x.ok; })[0]; keep = [ok].concat(shuffle(o.filter(function (x) { return !x.ok; })).slice(0, 3)); return o.filter(function (x) { return keep.indexOf(x) > -1; }); }
+    /* گزینه‌های محاسبه‌شده ({t: TeX} یا {x: متن}) ← گزینه‌های نمایشی */
+    function showOpts(a) { return a.map(function (o) { return { h: o.x !== undefined ? o.x : M(o.t), ok: o.ok, m: o.m }; }); }
     function genF1() {
-      var d = mkDS(), i = R(0, d.n - 1), v = d.vals[i], s = d.step;
-      return { ask: 'ارتفاع ستون زردرنگ («' + d.labels[i] + '») چقدر است؟', fig: dsChart(d, { hi: i }), cq: '', cls: 'm2', opts: mkO(v, [{ v: v + s, m: 'یک خط بالاتر خوانده‌ای؛ ستون به این خط نمی‌رسد.' }, { v: v - s, m: 'یک خط پایین‌تر خوانده‌ای؛ ستون از این خط بالاتر است.' }, { v: i + 1, m: 'شمارهٔ ستون را به‌جای مقدار خوانده‌ای.' }, { v: v / 2 === Math.round(v / 2) ? v / 2 : v + 2 * s, m: 'قدم محور را درست نگرفته‌ای؛ هر خط ' + fa(s) + ' واحد است.' }, { v: v + 2 * s, m: 'دو خط بالاتر خوانده‌ای.' }]), expl: function () { return '<p>ستون به خطِ ' + M(String(v)) + ' می‌رسد (هر خطِ محور ' + M(String(s)) + ' واحد است):</p>' + K.dm(v / s + '\\times' + s + '=' + v); } };
+      var q = CA.qF1(), d = q.d, i = q.i, v = q.v, s = q.s;
+      return { ask: 'ارتفاع ستون زردرنگ («' + d.labels[i] + '») چقدر است؟', fig: dsChart(d, { hi: i }), cq: '', cls: 'm2', opts: showOpts(q.opts), expl: function () { return '<p>ستون به خطِ ' + M(String(v)) + ' می‌رسد (هر خطِ محور ' + M(String(s)) + ' واحد است):</p>' + K.dm(v / s + '\\times' + s + '=' + v); } };
     }
     function genF2() {
-      var d = mkDS(), t = R(0, 3), mx = Math.max.apply(null, d.vals), mn = Math.min.apply(null, d.vals), i, j, ask, opts, ex;
-      if (t === 0) { i = d.vals.indexOf(mx); ask = 'کدام ستون بیشترین مقدار را دارد؟'; opts = d.labels.map(function (l, k) { return { h: l, ok: k === i, m: 'مقدار «' + l + '» برابر ' + fa(d.vals[k]) + ' است؛ ارتفاع ستون‌ها را مقایسه کن.' }; }); ex = '<p>بلندترین ستون «' + d.labels[i] + '» است: ' + M(String(mx)) + '.</p>'; }
-      else if (t === 1) { i = d.vals.indexOf(mn); ask = 'کدام ستون کمترین مقدار را دارد؟'; opts = d.labels.map(function (l, k) { return { h: l, ok: k === i, m: 'مقدار «' + l + '» برابر ' + fa(d.vals[k]) + ' است؛ ارتفاع ستون‌ها را مقایسه کن.' }; }); ex = '<p>کوتاه‌ترین ستون «' + d.labels[i] + '» است: ' + M(String(mn)) + '.</p>'; }
-      else if (t === 2) { do { i = R(0, d.n - 1); j = R(0, d.n - 1); } while (i === j); var df = abs(d.vals[i] - d.vals[j]); ask = 'اختلاف مقدارِ «' + d.labels[i] + '» و «' + d.labels[j] + '» چقدر است؟'; opts = mkO(df, [{ v: d.vals[i] + d.vals[j], m: 'این جمع است؛ اختلاف یعنی تفریق.' }, { v: df + d.step, m: 'یک خط را بیشتر یا کمتر خوانده‌ای.' }, { v: Math.max(0, df - d.step), m: 'یک خط را بیشتر یا کمتر خوانده‌ای.' }, { v: d.vals[i], m: 'این خودِ مقدارِ یکی از ستون‌هاست.' }]); ex = '<p>مقدارها ' + M(d.vals[i] + ',\\ ' + d.vals[j]) + ' هستند:</p>' + K.dm('|' + d.vals[i] + '-' + d.vals[j] + '|=' + df); }
-      else { var sm = d.vals.reduce(function (a, b) { return a + b; }); ask = 'مجموع مقدارِ همهٔ ستون‌ها چقدر است؟'; opts = mkO(sm, [{ v: sm - d.step, m: 'یکی از مقدارها را کم‌تر خوانده‌ای.' }, { v: sm + d.step, m: 'یکی از مقدارها را بیشتر خوانده‌ای.' }, { v: mx, m: 'این بزرگ‌ترین مقدار است، نه مجموع.' }, { v: sm - d.vals[0], m: 'یک ستون را جا انداخته‌ای.' }]); ex = '<p>همهٔ مقدارها را جمع می‌کنیم:</p>' + K.dm(d.vals.join('+') + '=' + sm); }
-      return { ask: ask, fig: dsChart(d, {}), cq: '', cls: t < 2 ? 'm2' : 'm2', opts: cut4(opts), expl: function () { return ex; } };
+      var q = CA.qF2(), d = q.d, t = q.t, i = q.i, j = q.j, ask, ex;
+      if (t === 0) { ask = 'کدام ستون بیشترین مقدار را دارد؟'; ex = '<p>بلندترین ستون «' + d.labels[i] + '» است: ' + M(String(q.mx)) + '.</p>'; }
+      else if (t === 1) { ask = 'کدام ستون کمترین مقدار را دارد؟'; ex = '<p>کوتاه‌ترین ستون «' + d.labels[i] + '» است: ' + M(String(q.mn)) + '.</p>'; }
+      else if (t === 2) { ask = 'اختلاف مقدارِ «' + d.labels[i] + '» و «' + d.labels[j] + '» چقدر است؟'; ex = '<p>مقدارها ' + M(d.vals[i] + ',\\ ' + d.vals[j]) + ' هستند:</p>' + K.dm('|' + d.vals[i] + '-' + d.vals[j] + '|=' + q.df); }
+      else { ask = 'مجموع مقدارِ همهٔ ستون‌ها چقدر است؟'; ex = '<p>همهٔ مقدارها را جمع می‌کنیم:</p>' + K.dm(d.vals.join('+') + '=' + q.sm); }
+      return { ask: ask, fig: dsChart(d, {}), cq: '', cls: 'm2', opts: showOpts(q.opts), expl: function () { return ex; } };
     }
-    function stmts(d) {   // جمله‌های درست و نادرست دربارهٔ یک نمودار
-      var mx = Math.max.apply(null, d.vals), mn = Math.min.apply(null, d.vals), mi = d.vals.indexOf(mx), ni = d.vals.indexOf(mn), tot = d.vals.reduce(function (a, b) { return a + b; }), i, j, T = [], F = [], other;
-      do { i = R(0, d.n - 1); j = R(0, d.n - 1); } while (i === j);
-      T.push({ h: 'بیشترین مقدار مربوط به «' + d.labels[mi] + '» است.', e: '<p>بلندترین ستون «' + d.labels[mi] + '» با مقدار ' + M(String(mx)) + ' است.</p>' });
-      T.push({ h: 'کمترین مقدار مربوط به «' + d.labels[ni] + '» است.', e: '<p>کوتاه‌ترین ستون «' + d.labels[ni] + '» با مقدار ' + M(String(mn)) + ' است.</p>' });
-      T.push({ h: 'مجموع مقدارِ «' + d.labels[i] + '» و «' + d.labels[j] + '» برابر ' + fa(d.vals[i] + d.vals[j]) + ' است.', e: '<p>' + M(d.vals[i] + '+' + d.vals[j] + '=' + (d.vals[i] + d.vals[j])) + '.</p>' });
-      T.push({ h: 'مقدارِ «' + d.labels[i] + '» ' + (d.vals[i] > d.vals[j] ? 'بیشتر' : 'کمتر') + ' از مقدارِ «' + d.labels[j] + '» است.', e: '<p>' + M(d.vals[i] + (d.vals[i] > d.vals[j] ? '\\gt' : '\\lt') + d.vals[j]) + '.</p>' });
-      other = d.labels.filter(function (l, k) { return k !== mi; }); var wi = d.labels.indexOf(pick(other));
-      F.push({ h: 'بیشترین مقدار مربوط به «' + d.labels[wi] + '» است.', e: '<p>بیشترین مقدار مربوط به «' + d.labels[mi] + '» (' + M(String(mx)) + ') است، نه «' + d.labels[wi] + '» (' + M(String(d.vals[wi])) + ').</p>' });
-      F.push({ h: 'مجموع مقدارِ «' + d.labels[i] + '» و «' + d.labels[j] + '» برابر ' + fa(d.vals[i] + d.vals[j] + d.step) + ' است.', e: '<p>جمع درست ' + M(d.vals[i] + '+' + d.vals[j] + '=' + (d.vals[i] + d.vals[j])) + ' است.</p>' });
-      F.push({ h: 'مقدارِ «' + d.labels[i] + '» ' + (d.vals[i] > d.vals[j] ? 'کمتر' : 'بیشتر') + ' از مقدارِ «' + d.labels[j] + '» است.', e: '<p>' + M(d.vals[i] + (d.vals[i] > d.vals[j] ? '\\gt' : '\\lt') + d.vals[j]) + '؛ برعکس.</p>' });
-      F.push({ h: 'مجموع مقدارِ همهٔ ستون‌ها برابر ' + fa(tot + d.step) + ' است.', e: '<p>جمع درست ' + M(d.vals.join('+') + '=' + tot) + ' است.</p>' });
-      if (d.vals[i] === d.vals[j] * 2 || d.vals[j] === d.vals[i] * 2) { T.push({ h: 'یکی از «' + d.labels[i] + '» و «' + d.labels[j] + '» دقیقاً دو برابر دیگری است.', e: '<p>' + M(d.vals[i] + ',\\ ' + d.vals[j]) + '.</p>' }); }
-      else { F.push({ h: 'مقدارِ «' + d.labels[i] + '» دقیقاً دو برابر «' + d.labels[j] + '» است.', e: '<p>' + M(d.vals[i] + ',\\ ' + d.vals[j]) + '؛ دو برابر نیست.</p>' }); }
-      return { T: T, F: F };
+    /* متن و توضیحِ هر جمله از روی رکوردی که calc داده */
+    function stmtText(d, s) {
+      var L = d.labels, V = d.vals, a = s.i !== undefined ? L[s.i] : '', b = s.j !== undefined ? L[s.j] : '';
+      switch (s.k) {
+        case 'max': return 'بیشترین مقدار مربوط به «' + L[s.mi] + '» است.';
+        case 'min': return 'کمترین مقدار مربوط به «' + L[s.ni] + '» است.';
+        case 'sum': return 'مجموع مقدارِ «' + a + '» و «' + b + '» برابر ' + fa(V[s.i] + V[s.j]) + ' است.';
+        case 'cmp': return 'مقدارِ «' + a + '» ' + (s.gt ? 'بیشتر' : 'کمتر') + ' از مقدارِ «' + b + '» است.';
+        case 'dbl': return 'یکی از «' + a + '» و «' + b + '» دقیقاً دو برابر دیگری است.';
+        case 'maxW': return 'بیشترین مقدار مربوط به «' + L[s.wi] + '» است.';
+        case 'sumW': return 'مجموع مقدارِ «' + a + '» و «' + b + '» برابر ' + fa(V[s.i] + V[s.j] + d.step) + ' است.';
+        case 'cmpW': return 'مقدارِ «' + a + '» ' + (s.gt ? 'کمتر' : 'بیشتر') + ' از مقدارِ «' + b + '» است.';
+        case 'totW': return 'مجموع مقدارِ همهٔ ستون‌ها برابر ' + fa(V.reduce(function (x, y) { return x + y; }) + d.step) + ' است.';
+        default: return 'مقدارِ «' + a + '» دقیقاً دو برابر «' + b + '» است.';
+      }
+    }
+    function stmtExpl(d, s) {
+      var L = d.labels, V = d.vals, mx = Math.max.apply(null, V), mn = Math.min.apply(null, V), tot = V.reduce(function (x, y) { return x + y; });
+      switch (s.k) {
+        case 'max': return '<p>بلندترین ستون «' + L[s.mi] + '» با مقدار ' + M(String(mx)) + ' است.</p>';
+        case 'min': return '<p>کوتاه‌ترین ستون «' + L[s.ni] + '» با مقدار ' + M(String(mn)) + ' است.</p>';
+        case 'sum': return '<p>' + M(V[s.i] + '+' + V[s.j] + '=' + (V[s.i] + V[s.j])) + '.</p>';
+        case 'cmp': return '<p>' + M(V[s.i] + (s.gt ? '\\gt' : '\\lt') + V[s.j]) + '.</p>';
+        case 'dbl': return '<p>' + M(V[s.i] + ',\\ ' + V[s.j]) + '.</p>';
+        case 'maxW': return '<p>بیشترین مقدار مربوط به «' + L[s.mi] + '» (' + M(String(mx)) + ') است، نه «' + L[s.wi] + '» (' + M(String(V[s.wi])) + ').</p>';
+        case 'sumW': return '<p>جمع درست ' + M(V[s.i] + '+' + V[s.j] + '=' + (V[s.i] + V[s.j])) + ' است.</p>';
+        case 'cmpW': return '<p>' + M(V[s.i] + (s.gt ? '\\gt' : '\\lt') + V[s.j]) + '؛ برعکس.</p>';
+        case 'totW': return '<p>جمع درست ' + M(V.join('+') + '=' + tot) + ' است.</p>';
+        default: return '<p>' + M(V[s.i] + ',\\ ' + V[s.j]) + '؛ دو برابر نیست.</p>';
+      }
     }
     function genF3() {
-      var d = mkDS(), S = stmts(d), t = pick(S.T), f = shuffle(S.F.slice()).slice(0, 3), all = shuffle([t].concat(f));
-      return { ask: 'کدام جمله دربارهٔ این نمودار درست است؟', fig: dsChart(d, {}), cq: '', cls: 'm1', opts: all.map(function (x) { return { h: '<span class="snt">' + x.h + '</span>', ok: x === t, m: 'این جمله با نمودار جور درنمی‌آید.' }; }), expl: function () { return all.map(function (x) { return '<div class="trow"><span class="tm ' + (x === t ? 'oky' : 'nox') + '">' + (x === t ? '✓' : '✗') + '</span><span class="snt">' + x.h + '</span></div>'; }).join('') + t.e; } };
+      var q = CA.qF3(), d = q.d, t = q.t, all = q.all;
+      return { ask: 'کدام جمله دربارهٔ این نمودار درست است؟', fig: dsChart(d, {}), cq: '', cls: 'm1', opts: all.map(function (x) { return { h: '<span class="snt">' + stmtText(d, x) + '</span>', ok: x === t, m: 'این جمله با نمودار جور درنمی‌آید.' }; }), expl: function () { return all.map(function (x) { return '<div class="trow"><span class="tm ' + (x === t ? 'oky' : 'nox') + '">' + (x === t ? '✓' : '✗') + '</span><span class="snt">' + stmtText(d, x) + '</span></div>'; }).join('') + stmtExpl(d, t); } };
     }
     var TFP = [];
-    (function () { var k; for (k = 0; k < 14; k++) { var d = mkDS(), S = stmts(d), ok = k % 2 === 0, st = pick(ok ? S.T : S.F); TFP.push({ h: st.h, ok: ok ? 1 : 0, e: st.e + '<p class="legend">مقدارها: ' + d.labels.map(function (l, q) { return l + ' = ' + fa(d.vals[q]); }).join('، ') + '</p>', fig: dsChart(d, {}) }); } })();
+    (function () { var k; for (k = 0; k < 14; k++) { var it = CA.tfItem(k % 2 === 0), d = it.d, ok = k % 2 === 0, st = it.st; TFP.push({ h: stmtText(d, st), ok: ok ? 1 : 0, e: stmtExpl(d, st) + '<p class="legend">مقدارها: ' + d.labels.map(function (l, q) { return l + ' = ' + fa(d.vals[q]); }).join('، ') + '</p>', fig: dsChart(d, {}) }); } })();
     return {
       html: function () {
         var d = { labels: ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه'], vals: [15, 25, 10, 20], step: 5, max: 30, title: 'تعداد بازدیدکنندگان موزه', labEvery: 1 };

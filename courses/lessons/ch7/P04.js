@@ -1,7 +1,7 @@
 /* درس مهارت P04 — محاسبه و تفسیر درصد (فصل ۷) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.P04 = { css: true,
+window.LESSONS.P04 = { css: true, calc: true,   /* منطق محاسبه در P04.calc.js (window.CALC.P04) */
   needs: ['utils', 'exsteps', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -16,6 +16,7 @@ window.LESSONS.P04 = { css: true,
     var tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
     var fr = function (n, d) { var g = gcd(n, d) || 1; n /= g; d /= g; return d === 1 ? String(n) : '\\dfrac{' + n + '}{' + d + '}'; };
     var nf = H.numFmt(4);
+    var CA = window.CALC.P04({ R: R, pick: pick, shuffle: shuffle, uniqBy: uniqBy, fa: fa, M: M });
     /* جدول فراوانی/داده جمع‌وجور؛ rows: آرایهٔ ردیف‌ها (ردیف اول سرستون) — hl: اندیس ستون برجسته */
     /* نمودار ستونی SVG: o={labels,vals,max,step,w,h,hi(اندیس برجسته),showVals,ylab,title,interactive} */
 
@@ -56,31 +57,29 @@ window.LESSONS.P04 = { css: true,
     };
 
     /* ================= تولید سؤال ================= */
-    function pctOpts(correct, wrongs) { var list = uniqBy([{ v: correct, ok: 1, m: '', t: null }].concat(wrongs), function (x) { return String(x.v); }), w = shuffle(list.slice(1)).slice(0, 3); return shuffle([list[0]].concat(w).map(function (z) { return { h: z.t || M(String(z.v)), ok: !!z.ok, m: z.m || 'این گزینه درست نیست.' }; })); }
+    /* گزینه‌های محاسبه‌شده ({t: TeX} یا {x: متن}) ← گزینه‌های نمایشی */
+    function showOpts(a) { return a.map(function (o) { return { h: o.x !== undefined ? o.x : M(o.t), ok: o.ok, m: o.m }; }); }
     function genE1() {   // چند درصد؟ (بخش از کل)
-      var tot = pick([20, 25, 40, 50, 80, 200, 250]), p = pick([10, 20, 25, 30, 40, 50, 60, 75, 80]), part = tot * p / 100;
-      if (part !== Math.round(part)) { return genE1(); }
+      var q = CA.qE1(), tot = q.tot, p = q.p, part = q.part;
       return {
         ask: 'در یک کلاس ' + fa(tot) + ' نفره، ' + fa(part) + ' نفر عینکی‌اند. عینکی‌ها چند درصد کلاس‌اند؟', fig: '', cq: '', cls: 'm2',
-        opts: pctOpts(p, [{ v: part, t: M(String(part) + '\\%'), m: 'این تعداد است، نه درصد؛ باید «بخش ÷ کل» را در ۱۰۰ ضرب کنی.' }, { v: 100 - p, t: M(String(100 - p) + '\\%'), m: 'این درصد افرادِ غیرعینکی است.' }, { v: p / 2, t: M(String(p / 2) + '\\%'), m: 'حساب را دوباره بررسی کن.' }, { v: p + 10, t: M(String(p + 10) + '\\%'), m: 'حساب را دوباره بررسی کن.' }, { v: p - 5, t: M(String(p - 5) + '\\%'), m: 'حساب را دوباره بررسی کن.' }]).map(function (o) { return o; }),
+        opts: showOpts(q.opts),
         expl: function () { return '<p>درصد = (بخش ÷ کل) × ۱۰۰:</p>' + K.dm('\\dfrac{' + part + '}{' + tot + '}\\times100=' + p + '\\%'); }
       };
     }
     function genE2() {   // درصدِ یک مقدار
-      var tot = pick([40, 60, 80, 120, 150, 200, 250, 500]), p = pick([10, 20, 25, 30, 50, 75]), r = tot * p / 100;
-      if (r !== Math.round(r * 10) / 10) { return genE2(); }
+      var q = CA.qE2(), tot = q.tot, p = q.p, r = q.r;
       return {
         ask: M(p + '\\%') + ' از ' + fa(tot) + ' چقدر است؟', fig: '', cq: '', cls: 'm2',
-        opts: pctOpts(r, [{ v: p, m: 'این خودِ درصد است؛ باید آن را از ' + fa(tot) + ' بگیری.' }, { v: tot - r, m: 'این مقدارِ باقی‌مانده (۱۰۰٪ منهای ' + fa(p) + '٪) است.' }, { v: r * 10, m: 'اعشار را اشتباه جابه‌جا کرده‌ای؛ ' + fa(p) + '٪ یعنی ' + M('\\dfrac{' + p + '}{100}') + '.' }, { v: tot + r, m: 'درصد از یک مقدار، از خودِ آن مقدار بیشتر نمی‌شود (تا ۱۰۰٪).' }]),
+        opts: showOpts(q.opts),
         expl: function () { return '<p>' + M(p + '\\%') + ' یعنی ' + M('\\dfrac{' + p + '}{100}') + ':</p>' + K.dm('\\dfrac{' + p + '}{100}\\times' + tot + '=' + nf(r)); }
       };
     }
     function genE3() {   // تخفیف و مقایسه
-      var t = R(0, 1);
-      if (t === 0) { var pr = pick([200, 400, 500, 800, 1000]), d = pick([10, 20, 25, 30, 50]), pay = pr * (100 - d) / 100; return { ask: 'قیمت یک کتاب ' + fa(pr) + ' هزار تومان است و ' + fa(d) + ' درصد تخفیف دارد. قیمت بعد از تخفیف چند هزار تومان است؟', fig: '', cq: '', cls: 'm2', opts: pctOpts(pay, [{ v: pr * d / 100, m: 'این مقدار خودِ تخفیف است، نه قیمت بعد از تخفیف.' }, { v: pr - d, m: 'تخفیف درصدی است، نه مقداری؛ ' + fa(d) + ' را مستقیم از قیمت کم نکن.' }, { v: pr + pr * d / 100, m: 'تخفیف قیمت را کم می‌کند، نه زیاد.' }, { v: pay + pr / 10, m: 'حساب را دوباره بررسی کن.' }]), expl: function () { return '<p>تخفیف: ' + M('\\dfrac{' + d + '}{100}\\times' + pr + '=' + nf(pr * d / 100)) + '. قیمت جدید:</p>' + K.dm(pr + '-' + nf(pr * d / 100) + '=' + nf(pay)) + '<p>یا مستقیم ' + M(String(100 - d) + '\\%') + ' از قیمت اصلی را حساب کن.</p>'; } }; }
-      var a = pick([10, 20, 25, 50]), A = pick([40, 80, 200]), b = pick([5, 10, 20, 30]), B = pick([400, 500, 1000]), va = A * a / 100, vb = B * b / 100;
-      if (va === vb) { return genE3(); }
-      return { ask: 'کدام بزرگ‌تر است: ' + M(a + '\\%') + ' از ' + fa(A) + ' یا ' + M(b + '\\%') + ' از ' + fa(B) + '؟', fig: '', cq: '', cls: 'm3', opts: [{ h: 'اولی', ok: va > vb, m: 'درصد بزرگ‌تر لزوماً مقدار بزرگ‌تر نیست؛ کل‌ها فرق دارند. هر دو را حساب کن.' }, { h: 'دومی', ok: vb > va, m: 'هر دو را حساب کن و مقایسه کن.' }, { h: 'برابرند', ok: false, m: 'این دو مقدار برابر نیستند.' }], expl: function () { return AL([a + '\\%\\times' + A + '&=' + nf(va), b + '\\%\\times' + B + '&=' + nf(vb)]) + '<p>پس ' + (va > vb ? 'اولی' : 'دومی') + ' بزرگ‌تر است؛ درصدها فقط وقتی قابل مقایسه‌اند که «کل» یکی باشد.</p>'; } };
+      var q = CA.qE3();
+      if (q.t === 0) { var pr = q.pr, d = q.d, pay = q.pay; return { ask: 'قیمت یک کتاب ' + fa(pr) + ' هزار تومان است و ' + fa(d) + ' درصد تخفیف دارد. قیمت بعد از تخفیف چند هزار تومان است؟', fig: '', cq: '', cls: 'm2', opts: showOpts(q.opts), expl: function () { return '<p>تخفیف: ' + M('\\dfrac{' + d + '}{100}\\times' + pr + '=' + nf(pr * d / 100)) + '. قیمت جدید:</p>' + K.dm(pr + '-' + nf(pr * d / 100) + '=' + nf(pay)) + '<p>یا مستقیم ' + M(String(100 - d) + '\\%') + ' از قیمت اصلی را حساب کن.</p>'; } }; }
+      var a = q.a, A = q.A, b = q.b, B = q.B, va = q.va, vb = q.vb;
+      return { ask: 'کدام بزرگ‌تر است: ' + M(a + '\\%') + ' از ' + fa(A) + ' یا ' + M(b + '\\%') + ' از ' + fa(B) + '؟', fig: '', cq: '', cls: 'm3', opts: showOpts(q.opts), expl: function () { return AL([a + '\\%\\times' + A + '&=' + nf(va), b + '\\%\\times' + B + '&=' + nf(vb)]) + '<p>پس ' + (va > vb ? 'اولی' : 'دومی') + ' بزرگ‌تر است؛ درصدها فقط وقتی قابل مقایسه‌اند که «کل» یکی باشد.</p>'; } };
     }
     var EX = [
       { title: 'مثال اول: قیمت بعد از تخفیف', q: 'یک کتاب ' + fa(800) + ' هزار تومانی ' + fa(25) + ' درصد تخفیف دارد. قیمت جدید چقدر است؟', lines: ['@مقدار تخفیف:', '25\\%\\times800=200', '@قیمت جدید:', '800-200=600'], note: 'راه کوتاه‌تر: بعد از ' + fa(25) + ' درصد تخفیف، ' + M('75\\%') + ' قیمت می‌ماند؛ ' + M('75\\%\\times800=600') + '.' },

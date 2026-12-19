@@ -3,9 +3,11 @@ window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.N01 = {
   needs: ['utils', 'inputs', 'numberline', 'kit'],
+  calc: true,   /* منطق محاسبه در N01.calc.js (window.CALC.N01) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, esc = ML.esc, rr = ML.renderRich, abs = Math.abs, df = K0.df, NS = 'http://www.w3.org/2000/svg', $ = function (id) { return document.getElementById(id); };
-    var _u = K0._u, R = _u.R, NZ = _u.NZ, P = _u.P, SG = _u.SG, M = _u.M, shuffle = _u.shuffle, parse = _u.parse;
+    var _u = K0._u, SG = _u.SG, M = _u.M, parse = _u.parse;
+    var Calc = window.CALC.N01(_u);   /* فقط نمایش اینجا؛ محاسبه در N01.calc.js */
     var _i = K0._i, NUMIN = _i.NUMIN, wireInput = _i.wireInput, fb = _i.fb;
     var K = Object.create(K0), H = K0.lk(K);   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
 
@@ -31,86 +33,13 @@ window.LESSONS.N01 = {
       return h + '</table></div>';
     };;
 
-    /* تولید سؤال: {tex, ans, errs:[{v,m}], expl} — kind: add | sub | mul | div | ord */
-    function gen(kind, easy, undef) {
-      var m = easy ? 5 : 12, m2 = easy ? 4 : 9, a, b, c, d, o;
-      if (kind === 'add') {
-        do { a = NZ(-m, m); b = NZ(-m, m); } while (a + b === 0);
-        d = abs(a) > abs(b) ? a : b;
-        o = {
-          tex: P(a) + '+' + P(b), ans: a + b, errs: [{ v: -(a + b), m: 'علامت جواب را برعکس کردی.' }, { v: abs(a) + abs(b), m: 'علامت‌ها را نادیده گرفتی و اندازه‌ها را جمع کردی.' }, { v: a - b, m: 'به‌جای جمع، تفریق کردی.' }],
-          expl: a * b > 0 ? 'هر دو ' + (a > 0 ? 'مثبت' : 'منفی') + '‌اند؛ اندازه‌ها را جمع می‌کنیم: ' + M(abs(a) + '+' + abs(b) + '=' + (abs(a) + abs(b))) + ' و علامت مشترک را می‌گذاریم: ' + M(a + b) + '.'
-            : 'علامت‌ها مخالف‌اند؛ اندازهٔ کوچک‌تر را از بزرگ‌تر کم می‌کنیم: ' + M(Math.max(abs(a), abs(b)) + '-' + Math.min(abs(a), abs(b)) + '=' + abs(a + b)) + '. اندازهٔ ' + M(d) + ' بزرگ‌تر است، پس جواب ' + (a + b > 0 ? 'مثبت' : 'منفی') + ' می‌شود: ' + M(a + b) + '.'
-        };
-      } else if (kind === 'sub') {
-        a = NZ(-m, m); b = Math.random() < 0.65 ? NZ(-m, -1) : NZ(1, m);
-        o = {
-          tex: a + '-' + P(b), ans: a - b, errs: [b < 0 ? { v: a - abs(b), m: 'علامت منفیِ عدد دوم را نادیده گرفتی؛ کم‌کردن عدد منفی یعنی جمع‌کردن اندازه‌اش.' } : { v: a + b, m: 'به‌جای تفریق، جمع کردی.' }, { v: -(a - b), m: 'علامت جواب را برعکس کردی.' }, { v: b - a, m: 'جای دو عدد را عوض کردی؛ باید عدد دوم را از عدد اول کم کنی.' }],
-          expl: 'تفریق را به جمعِ قرینه تبدیل می‌کنیم: ' + M(a + '-' + P(b) + '=' + a + '+' + P(-b) + '=' + (a - b)) + '.'
-        };
-      } else if (kind === 'mul') {
-        do { a = NZ(-m2, m2); b = NZ(-m2, m2); } while (abs(a) === 1 && abs(b) === 1);
-        o = {
-          tex: P(a) + '\\times' + P(b), ans: a * b, errs: [{ v: -(a * b), m: 'قاعدهٔ علامت را برعکس به کار بردی.' }, a * b < 0 ? { v: abs(a * b), m: 'علامت منفی را فراموش کردی؛ علامت‌های متفاوت، حاصل منفی می‌دهند.' } : { v: a + b, m: 'به‌جای ضرب، جمع کردی.' }, { v: a + b, m: 'به‌جای ضرب، جمع کردی.' }],
-          expl: 'اندازه‌ها را ضرب می‌کنیم: ' + M(abs(a) + '\\times' + abs(b) + '=' + abs(a * b)) + '؛ علامت‌ها ' + (a * b > 0 ? 'یکسان‌اند، پس حاصل مثبت' : 'متفاوت‌اند، پس حاصل منفی') + ' است: ' + M(a * b) + '.'
-        };
-      } else if (kind === 'div') {
-        b = NZ(-m2, m2);
-        if (undef) { a = NZ(-m2, m2); return { tex: P(a) + '\\div0', ans: 'U', errs: [{ v: 0, m: 'تقسیم بر صفر برابر صفر نیست؛ تعریف‌نشده است.' }, { v: a, m: 'تقسیم بر صفر تعریف‌نشده است، نه خودِ عدد.' }], expl: 'تقسیم بر صفر تعریف‌نشده است؛ هیچ عددی نیست که ضربش در صفر برابر ' + M(a) + ' شود.' }; }
-        c = NZ(-m2, m2); a = c * b;
-        o = {
-          tex: P(a) + '\\div' + P(b), ans: c, errs: [{ v: -c, m: 'قاعدهٔ علامت را برعکس به کار بردی.' }, c < 0 ? { v: abs(c), m: 'علامت منفی را فراموش کردی؛ علامت‌های متفاوت، حاصل منفی می‌دهند.' } : { v: a - b, m: 'به‌جای تقسیم، تفریق کردی.' }],
-          expl: 'تقسیم وارون ضرب است: چون ' + M(c + '\\times' + P(b) + '=' + a) + '، پس ' + M(P(a) + '\\div' + P(b) + '=' + c) + '.'
-        };
-      } else {
-        var f = R(1, 4), x, y, z, w, t, s = easy ? 4 : 5;
-        if (f === 1) {
-          y = NZ(-4, 4); c = NZ(-s, s); x = c * y; z = NZ(-s, s); w = NZ(-4, 4); t = z * w;
-          o = {
-            tex: x + '\\div' + P(y) + '+' + z + '\\times' + P(w), ans: c + t, errs: [{ v: (c + z) * w, m: 'جمع را زودتر از ضرب انجام دادی؛ ضرب و تقسیم مقدم‌اند.' }, { v: c - t, m: 'در مرحلهٔ آخر، جمع را تفریق کردی.' }],
-            expl: 'اول تقسیم: ' + M(x + '\\div' + P(y) + '=' + c) + '، بعد ضرب: ' + M(z + '\\times' + P(w) + '=' + t) + '، در آخر جمع: ' + M(c + '+' + P(t) + '=' + (c + t)) + '.'
-          };
-        }
-        else if (f === 2) {
-          a = NZ(-9, 9); b = NZ(-s, s); c = NZ(-s, s); t = b * c;
-          o = {
-            tex: a + '+' + P(b) + '\\times' + P(c), ans: a + t, errs: [{ v: (a + b) * c, m: 'جمع را زودتر از ضرب انجام دادی؛ ضرب مقدم است.' }, { v: a - t, m: 'علامت حاصل‌ضرب را هنگام جمع برعکس کردی.' }],
-            expl: 'اول ضرب: ' + M(P(b) + '\\times' + P(c) + '=' + t) + '، بعد جمع: ' + M(a + '+' + P(t) + '=' + (a + t)) + '.'
-          };
-        }
-        else if (f === 3) {
-          a = NZ(-s, s); b = NZ(-9, 9); do { c = NZ(-9, 9); } while (c === b); d = b - c;
-          o = {
-            tex: P(a) + '\\times(' + b + '-' + P(c) + ')', ans: a * d, errs: [{ v: a * b - c, m: 'اول داخل پرانتز را حساب نکردی؛ پرانتز مقدم است.' }, { v: -(a * d), m: 'علامت حاصل‌ضرب را برعکس کردی.' }],
-            expl: 'اول داخل پرانتز: ' + M(b + '-' + P(c) + '=' + d) + '، بعد ضرب: ' + M(P(a) + '\\times' + P(d) + '=' + (a * d)) + '.'
-          };
-        }
-        else {
-          a = NZ(-9, 9); b = NZ(-s, s); c = NZ(-s, s); t = b * c;
-          o = {
-            tex: a + '-' + P(b) + '\\times' + P(c), ans: a - t, errs: [{ v: (a - b) * c, m: 'تفریق را زودتر از ضرب انجام دادی؛ ضرب مقدم است.' }, { v: a + t, m: 'هنگام کم‌کردن حاصل‌ضرب، علامتش را عوض نکردی.' }],
-            expl: 'اول ضرب: ' + M(P(b) + '\\times' + P(c) + '=' + t) + '، بعد تفریق: ' + M(a + '-' + P(t) + '=' + a + '+' + P(-t) + '=' + (a - t)) + '.'
-          };
-        }
-      }
-      o.errs = o.errs.filter(function (e) { return e.v !== o.ans; }); o.kind = kind; return o;
-    }
-
     /* ---- کارت‌های چهار عمل: پیش‌بینی علامت، بعد مقدار ---- */
     K.cards = function (host) {
       var KS = [['add', 'جمع', '+'], ['sub', 'تفریق', '\u2212'], ['mul', 'ضرب', '\u00d7'], ['div', 'تقسیم', '\u00f7']], cur, q, step, pick, wrap, grid, cover;
       host.innerHTML = '<div class="cards"><div class="cgrid">' + KS.map(function (k) { return '<button type="button" class="cd" data-scroll=".cards" data-k="' + k[0] + '"><span class="cs">' + k[2] + '</span><b>' + k[1] + '</b><small>یک مثال بیاور و پیش‌بینی کن</small></button>'; }).join('') + '</div><div class="cover" hidden></div></div>';
       wrap = host.querySelector('.cards'); grid = wrap.querySelector('.cgrid'); cover = wrap.querySelector('.cover');
-      function zeroExample(easy) {
-        var m = easy ? 4 : 9, a, b, tex;
-        if (cur === 'add') { a = NZ(1, m); b = -a; tex = P(a) + '+' + P(b); }
-        else if (cur === 'sub') { a = NZ(-m, m); b = a; tex = P(a) + '-' + P(b); }
-        else if (cur === 'mul') { a = NZ(-m, m); tex = P(a) + '\\times0'; }
-        else { b = NZ(-m, m); tex = '0\\div' + P(b); }
-        return { tex: tex, ans: 0, errs: [], expl: 'حاصل این عبارت صفر است. صفر نه مثبت است و نه منفی؛ بنابراین علامت مثبت یا منفی برای جواب انتخاب نمی‌کنیم.' };
-      }
       function fresh(easy) {
-        q = Math.random() < 0.22 ? zeroExample(easy) : gen(cur, easy, cur === 'div' && Math.random() < 0.25);
+        q = Calc.cardQ(cur, easy);
         step = 'sign'; pick = null; paint();
       }
       function paint(res) {
@@ -121,16 +50,11 @@ window.LESSONS.N01 = {
         cover.innerHTML = rr(h); if (step === 'val') { wireInput(cover, check); }
       }
       function done(sOk, vOk, v) {
-        var tr = q.ans === 'U' ? 'U' : (q.ans > 0 ? 'p' : 'n'), msg = '', e;
-        if (q.ans === 'U') { msg = sOk ? 'درست پیش‌بینی کردی: تقسیم بر صفر تعریف‌نشده است.' : 'این تقسیم بر صفر است و جواب ندارد.'; }
-        else if (q.ans === 0) { msg = 'حاصل این عبارت صفر است. صفر نه مثبت است و نه منفی؛ پس هیچ‌یک از دو علامت انتخاب‌شده درست نیست.'; }
-        else if (!sOk) { msg = 'علامت جواب را درست پیش‌بینی نکردی.'; }
-        else if (!vOk) { e = q.errs.filter(function (x) { return x.v === v; })[0]; msg = 'علامت درست بود، ولی مقدار نه. ' + (e ? e.m : 'اندازهٔ جواب را دوباره بررسی کن.'); }
-        else { msg = 'آفرین! هم علامت و هم مقدار درست بود.'; }
-        var correct = q.ans === 'U' ? sOk : sOk && vOk;
+        var r = Calc.cardVerdict(q, sOk, vOk, v);
+        step = 'done';
         // Zero has no positive/negative sign: show a single green explanatory message.
-        if (q.ans === 0) { step = 'done'; paint({ ok: true, html: fb(true, msg) }); return; }
-        step = 'done'; paint({ ok: correct, html: fb(correct, msg) + '<p class="ex">' + q.expl + '</p>' });
+        if (q.ans === 0) { paint({ ok: true, html: fb(true, r.msg) }); return; }
+        paint({ ok: r.ok, html: fb(r.ok, r.msg) + '<p class="ex">' + q.expl + '</p>' });
       }
       function check() {
         var v = parse(cover.querySelector('.numin').value);
@@ -154,14 +78,14 @@ window.LESSONS.N01 = {
       H.stages(host, {
         names: ST.map(function (s) { return s[0]; }),
         make: function (si) {
-          var ks = ST[si][1], q = gen(ks[R(0, ks.length - 1)], si === 0, false);
+          var q = Calc.stepQ(ST[si][1], si === 0);
           return {
             ask: 'حاصل را حساب کن:', fig: '<div class="dm k">' + M(q.tex) + '</div>', expl: q.expl,
             input: {
               html: NUMIN, wire: wireInput, bad: 'یک عدد صحیح بنویس؛ مثلاً ' + SG(-4) + ' یا ' + SG(12) + '.',
               raw: function (r) { return r.querySelector('.numin').value; },
               read: function (r) { return parse(r.querySelector('.numin').value); },
-              judge: function (v) { var e = q.errs.filter(function (x) { return x.v === v; })[0]; return v === q.ans ? { ok: true } : { ok: false, m: e ? e.m : 'جواب درست نیست؛ دوباره محاسبه کن.' }; },
+              judge: function (v) { return Calc.judgeValue(q, v); },
               fill: function (r, v, lock) { r.querySelector('.numin').value = v; if (lock) { [].forEach.call(r.querySelectorAll('.numin,.ngpm'), function (e) { e.disabled = true; }); } },
               correct: 'جواب درست: <b>' + SG(q.ans) + '</b>'
             }
@@ -175,10 +99,8 @@ window.LESSONS.N01 = {
     K.final = function (host) {
       H.final(host, ['add', 'sub', 'mul', 'div', 'ord'].map(function (k) {
         return function () {
-          var q = gen(k, false, k === 'div' && Math.random() < 0.3), opts = [{ v: q.ans, ok: true }], seen = {}, t;
-          seen[q.ans] = 1; q.errs.forEach(function (e) { if (!seen[e.v] && opts.length < 4) { seen[e.v] = 1; opts.push({ v: e.v, m: e.m }); } });
-          while (opts.length < 4) { t = q.ans === 'U' ? R(-9, 9) : q.ans + NZ(-4, 4); if (!seen[t]) { seen[t] = 1; opts.push({ v: t }); } }
-          return { ask: 'حاصل کدام است؟', fig: K.dm(q.tex, 1), expl: function () { return q.expl; }, opts: shuffle(opts).map(function (o) { return { h: '<bdi dir="ltr">' + SG(o.v) + '</bdi>', ok: o.ok, m: o.m }; }) };
+          var f = Calc.finalQ(k), q = f.q;
+          return { ask: 'حاصل کدام است؟', fig: K.dm(q.tex, 1), expl: function () { return q.expl; }, opts: f.options.map(function (o) { return { h: '<bdi dir="ltr">' + SG(o.v) + '</bdi>', ok: o.ok, m: o.m }; }) };
         };
       }));
     };

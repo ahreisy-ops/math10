@@ -2,6 +2,7 @@
    تمام تمرین‌ها اعداد تصادفی می‌سازند و پاسخ را با محاسبهٔ دقیق (کسری) می‌سنجند. */
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.N09 = { css: true,
+  calc: true,   /* منطق محاسبه در N09.calc.js (window.CALC.N09) */
   needs: ['utils', 'inputs', 'frac', 'kit'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
@@ -11,6 +12,7 @@ window.LESSONS.N09 = { css: true,
     var gcd = K0._f.gcd, simp = K0._f.F, divisors = K0._f.divisors, lcm2 = K0._f.lcm;
     var K = Object.create(K0), H = K0.lk(K);
     var pick = H.pick;  /* ابزارهای مشترک: lessonkit.js */
+    var C = window.CALC.N09({ R: R, pick: pick, gcd: gcd, divisors: divisors, lcm2: lcm2 });   /* فقط نمایش اینجا؛ محاسبه در N09.calc.js */
     var T = String.raw, NL = '\\\\', tm = '\\times', dv = '\\div', CL = '\\mathbin{:}';
 
     var fix = H.fix, rr = H.rr, M = H.M, AL = H.AL;
@@ -34,7 +36,7 @@ window.LESSONS.N09 = { css: true,
     K.mixer = function (host) {
       var p, q, k, fixB, fixedN, adj, msg;
       var counts = function () { return fixB ? [fixedN, adj] : [adj, fixedN]; };
-      function newQ() { var t = 0; do { p = R(1, 5); q = R(1, 5); } while ((gcd(p, q) !== 1 || p === q) && t++ < 200); k = R(2, 4); fixB = Math.random() < 0.5; fixedN = (fixB ? p : q) * k; adj = 0; paint(); }
+      function newQ() { var z = C.newMix(); p = z.p; q = z.q; k = z.k; fixB = z.fixB; fixedN = z.fixedN; adj = 0; paint(); }
       function paint() {
         var c = counts(), b = c[0], y = c[1], solved = b > 0 && y > 0 && b * q === y * p, h, hint = '';
         if (!solved && b + y > 0 && b > 0 && y > 0) { hint = b * q > y * p ? 'رنگ تو از رنگ هدف آبی‌تر است.' : 'رنگ تو از رنگ هدف زردتر است.'; }
@@ -75,14 +77,10 @@ window.LESSONS.N09 = { css: true,
         '<span class="n9-bal-val N04-Ex01-P02" style="left:' + (100 * lx / 500) + '%;top:' + (100 * (ly + 76) / 250) + '%">' + M(String(L)) + '</span>' +
         '<span class="n9-bal-val N04-Ex01-P02" style="left:' + (100 * rx / 500) + '%;top:' + (100 * (ry + 76) / 250) + '%">' + M(String(Rr)) + '</span></div>';
     }
-    function genProp() {                                                           /* A:B = C:D با یک مجهول */
-      var t = 0, a, b, m1, m2; do { a = R(1, 8); b = R(2, 9); } while ((gcd(a, b) !== 1 || a === b) && t++ < 200);
-      m1 = R(1, 3); m2 = R(2, 6); while (m2 === m1) { m2 = R(2, 6); }
-      return [a * m1, b * m1, a * m2, b * m2];
-    }
+    var genProp = C.genProp;   /* A:B = C:D با یک مجهول */
     K.balance = function (host) {
       var v, hid, x;
-      function newQ() { v = genProp(); hid = R(0, 3); x = R(1, 12); while (x === v[hid]) { x = R(1, 12); } paint(); }
+      function newQ() { var z = C.newBalance(); v = z.v; hid = z.hid; x = z.x; paint(); }
       function paint() {
         var c = v.slice(), xl, L, Rr, bal, other, P, X, h, labL, labR, xs = CR('x'), cell = function (i) { return i === hid ? xs : '' + v[i]; };
         c[hid] = x; L = c[0] * c[3]; Rr = c[1] * c[2]; bal = L === Rr; xl = hid === 0 || hid === 3;
@@ -135,7 +133,7 @@ window.LESSONS.N09 = { css: true,
         for (i = 0; i < w; i++) { for (j = 0; j < d; j++) { s += '<rect x="' + (j * cw) + '" y="' + (i * ch) + '" width="' + (cw - 1) + '" height="' + (ch - 1) + '" rx="2" style="fill:' + COLS[i % 3] + '"/>'; } }
         return s + '</svg>';
       }
-      function newQ() { T0 = pick([24, 36, 48, 60, 72]); ws = divisors(T0).filter(function (d) { return d <= 12; }); tgt = T0 / pick(ws.filter(function (d) { return d >= 2; })); w = 0; host.dataset.t = T0; host.dataset.tgt = tgt; paint(); }
+      function newQ() { var z = C.newCrew(); T0 = z.T0; ws = z.ws; tgt = z.tgt; w = 0; host.dataset.t = T0; host.dataset.tgt = tgt; paint(); }
       function paint() {
         var d = w ? T0 / w : 0, h = '<p class="ask">برای ساختن یک دیوار ' + fa(T0) + ' بخش کار لازم است و هر کارگر در هر روز ۱ بخش می‌سازد. دیوار باید در <b>' + fa(tgt) + ' روز</b> تمام شود. تعداد کارگرها را انتخاب کن؛ هر ردیفِ تقویم یک کارگر و هر ستون یک روز است:</p>';
         h += '<div class="n9-line">' + ws.map(function (x) { return '<button type="button" class="n9-chip' + (x === w ? ' sel' : '') + '" data-w="' + x + '">' + fa(x) + '</button>'; }).join('') + '</div>';
@@ -152,13 +150,7 @@ window.LESSONS.N09 = { css: true,
     };
 
     /* ============ ۴) آزمایشگاه ثابت‌ها: مستقیم، وارون یا هیچ‌کدام؟ ============ */
-    function genTable() {
-      var kind = pick(['d', 'i', 'n']), xs = pick([[1, 2, 3, 4], [2, 3, 4, 6], [1, 2, 4, 8]]), ys, k, KK, a, c;
-      if (kind === 'd') { k = R(2, 9); ys = xs.map(function (x) { return k * x; }); }
-      else if (kind === 'i') { KK = xs.reduce(lcm2, 1) * R(1, 4); ys = xs.map(function (x) { return KK / x; }); }
-      else { a = R(1, 3); c = R(1, 6); ys = xs.map(function (x) { return a * x + c; }); }
-      return { kind: kind, xs: xs, ys: ys };
-    }
+    var genTable = C.genTable;
     function tableHtml(g, showQ, showP) {
       var td = function (arr) { return arr.map(function (v) { return '<td>' + v + '</td>'; }).join(''); };
       return '<table class="n9-t"><tr><th>x</th>' + td(g.xs.map(fa)) + '</tr><tr><th>y</th>' + td(g.ys.map(fa)) + '</tr>' +
@@ -211,14 +203,14 @@ window.LESSONS.N09 = { css: true,
     }
     K.finalN09 = function (host) {
       function qSimp() {
-        var a, b, t = 0, g; do { a = R(1, 9); b = R(1, 9); } while ((gcd(a, b) !== 1 || a === b) && t++ < 200); g = R(2, 9);
+        var sd = C.simpQ(), a = sd.a, b = sd.b, g = sd.g;
         var A = a * g, B = b * g, f = 0, i; for (i = 2; i < g; i++) { if (g % i === 0) { f = i; break; } }
         var half = f ? RT(a * (g / f), b * (g / f)) : RT(A, B);
         var opts = [{ h: M(RT(a, b)), ok: true }, { h: M(RT(b, a)), m: 'ترتیب جمله‌ها را عوض کرده‌ای؛ ' + M(RT(A, B)) + ' با ' + M(RT(B, A)) + ' فرق دارد.' }, { h: M(half), m: 'این نسبت با نسبت اصلی برابر است، اما هنوز ساده‌ترین شکل نیست.' }, { h: M(RT(a, B)), m: 'فقط یک جمله را ساده کرده‌ای؛ باید هر دو جمله را بر یک عدد تقسیم کنی.' }];
         return { ask: 'ساده‌ترین شکل نسبت ' + M(RT(A, B)) + ' کدام است؟', expl: function () { return '<p>' + M(RC(A, B, dv, g) + '=' + RT(a, b)) + '</p>'; }, opts: opts };
       }
       function qProp() {
-        var v = genProp(), hid = R(0, 3), c = hid, correct = v[hid], add, cell = function (i) { return i === hid ? CR('x') : '' + v[i]; };
+        var pq = C.propQ(), v = pq.v, hid = pq.hid, c = hid, correct = v[hid], add, cell = function (i) { return i === hid ? CR('x') : '' + v[i]; };
         add = hid === 3 ? v[2] + (v[1] - v[0]) : hid === 2 ? v[3] - (v[1] - v[0]) : hid === 1 ? v[0] + (v[3] - v[2]) : v[1] - (v[3] - v[2]);
         var cands = [[add, 'نسبت‌ها را نمی‌شود با جمع و تفریق حفظ کرد؛ باید دو جملهٔ نسبت را در یک عدد ضرب کنیم.']];
         var other = hid === 0 ? v[1] * v[2] / v[3] : hid === 1 ? v[0] * v[3] / v[2] : hid === 2 ? v[0] * v[3] / v[1] : v[1] * v[2] / v[0];
@@ -227,16 +219,14 @@ window.LESSONS.N09 = { css: true,
         return { ask: 'در تناسب زیر، مقدار ' + M(CR('x')) + ' چند است؟', fig: K.dm('\\frac{' + cell(0) + '}{' + cell(1) + '}=\\frac{' + cell(2) + '}{' + cell(3) + '}'), expl: function () { return '<p>' + (hid === 0 || hid === 3 ? M(v[1] + tm + v[2] + '=' + f + tm + ' x') : M(v[0] + tm + v[3] + '=' + f + tm + ' x')) + '، پس ' + M('x=' + correct) + '.</p>'; }, opts: numOpts(correct, cands) };
       }
       function qDirect() {
-        var r = R(2, 9), x1 = R(2, 9), x2 = R(2, 12), y1, correct; while (x2 === x1) { x2 = R(2, 12); }
-        y1 = r * x1; correct = r * x2;
+        var dq = C.directQ(DIRECT.length), r = dq.r, x1 = dq.x1, x2 = dq.x2, y1 = dq.y1, correct = dq.correct;
         var cands = [[y1 * x1 / x2, 'این کمیت‌ها هم‌جهت‌اند (یکی زیاد شود، دیگری هم زیاد می‌شود)؛ پس تناسب مستقیم است، نه وارون.'], [y1 + (x2 - x1), 'با جمع نمی‌شود؛ باید نرخ را در تعداد جدید ضرب کنی.'], [r, 'این فقط نرخِ یک واحد است؛ باید آن را در تعداد جدید ضرب کنی.'], [y1 * x2, 'باید بر ' + fa(x1) + ' هم تقسیم کنی.']];
-        return { ask: pick(DIRECT)(x1, y1, x2), expl: function () { return '<p>' + M('\\frac{' + x1 + '}{' + y1 + '}=\\frac{' + x2 + '}{x}') + '</p><p>' + M(y1 + '\\div' + x1 + '=' + r + '\\Rightarrow ' + r + tm + x2 + '=' + correct) + '</p>'; }, opts: numOpts(correct, cands) };
+        return { ask: DIRECT[dq.ti](x1, y1, x2), expl: function () { return '<p>' + M('\\frac{' + x1 + '}{' + y1 + '}=\\frac{' + x2 + '}{x}') + '</p><p>' + M(y1 + '\\div' + x1 + '=' + r + '\\Rightarrow ' + r + tm + x2 + '=' + correct) + '</p>'; }, opts: numOpts(correct, cands) };
       }
       function qInverse() {
-        var T0 = pick([24, 30, 36, 40, 48, 60, 72]), ds = divisors(T0).filter(function (d) { return d >= 2 && d <= 20; }), x1 = pick(ds), x2 = pick(ds), y1, correct; while (x2 === x1) { x2 = pick(ds); }
-        y1 = T0 / x1; correct = T0 / x2;
+        var iq = C.inverseQ(INVERSE.length), T0 = iq.T0, x1 = iq.x1, x2 = iq.x2, y1 = iq.y1, correct = iq.correct;
         var cands = [[y1 * x2 / x1, 'این کمیت‌ها خلاف‌جهت‌اند (یکی زیاد شود، دیگری کم می‌شود)؛ پس تناسب وارون است، نه مستقیم.'], [y1 - (x2 - x1), 'با تفریق نمی‌شود؛ حاصل‌ضرب دو کمیت ثابت است.'], [T0, 'این همان حاصل‌ضرب (کار کل) است؛ باید آن را بر تعداد جدید تقسیم کنی.'], [y1 * x2, 'در تناسب وارون باید حاصل‌ضرب ثابت بماند و بر تعداد جدید تقسیم شود.']];
-        return { ask: pick(INVERSE)(x1, y1, x2), expl: function () { return '<p>' + M(x1 + tm + y1 + '=' + T0) + '، پس ' + M(T0 + dv + x2 + '=' + correct) + '.</p>'; }, opts: numOpts(correct, cands) };
+        return { ask: INVERSE[iq.ti](x1, y1, x2), expl: function () { return '<p>' + M(x1 + tm + y1 + '=' + T0) + '، پس ' + M(T0 + dv + x2 + '=' + correct) + '.</p>'; }, opts: numOpts(correct, cands) };
       }
       function qClass() {
         var g = genTable();

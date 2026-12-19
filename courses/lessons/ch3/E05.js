@@ -1,21 +1,15 @@
 /* درس مهارت E05 — معادله‌های دارای کسر و عبارت جبری (فصل ۳) */
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.E05 = { css: true,
+  calc: true,   /* منطق محاسبه در E05.calc.js (window.CALC.E05) */
   needs: ['utils', 'gslider', 'exsteps', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, F = ML.fa, rr = ML.renderRich, abs = Math.abs, _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
     var K = Object.create(K0), H = K0.lk(K), T = String.raw;
     var REFRESH = H.REFRESH, intro = H.intro, head = H.head, mark = H.mark, activity = H.activity;   /* قالب مشترک: lessonkit.js */
     var ltr = function (h) { return '<bdi style="direction:ltr;unicode-bidi:isolate">' + h + '</bdi>'; };
-    var choose = function (a) { return a[R(0, a.length - 1)]; };
-    var nz = function (a, b) { var v = 0; while (v === 0) { v = R(a, b); } return v; };
-    var sgn = function (n) { return n < 0 ? '-' + (-n) : '+' + n; };
-    var coef = function (a) { return a === 1 ? '' : a === -1 ? '-' : String(a); };
-    var ax = function (a) { return coef(a) + 'x'; };
-    var lin = function (a, b) { var s = ax(a); if (b > 0) { s += '+' + b; } else if (b < 0) { s += '-' + (-b); } return s; };
-    var fm = function (n) { return n < 0 ? '(' + n + ')' : String(n); };
-    var REL = { lt: '\\lt ', gt: '\\gt ', le: '\\leq ', ge: '\\geq ' }, RELT = { lt: '<', gt: '>', le: '≤', ge: '≥' };
-    var RELS = ['lt', 'gt', 'le', 'ge'];
+    var C = window.CALC.E05({ R: R, M: M, shuffle: shuffle, mc: _u.mc, gcd: H.gcd });   /* فقط نمایش اینجا؛ محاسبه در E05.calc.js */
+    var sgn = C.sgn, fm = C.fm, dfr = C.dfr, eqs = C.eqs, xs = C.xs, genFrac = C.genFrac, genMix = C.genMix, genMachine = C.genMachine, mkG1 = C.mkG1, mkG2 = C.mkG2, mkG3 = C.mkG3, mkG4 = C.mkG4, mkG5 = C.mkG5, mkG6 = C.mkG6;
     var uniqBy = _u.uniqBy, mc = _u.mc;
     
     
@@ -37,61 +31,13 @@ window.LESSONS.E05 = { css: true,
 
     /* ================= ابزارهای معادلهٔ کسری و پرانتزی ================= */
     var gcd = H.gcd;
-    var lcm = function (a, b) { return a * b / gcd(a, b); };
-    var dfr = function (n, d) { return '\\dfrac{' + n + '}{' + d + '}'; };
-    function rat(n, d) { var g = gcd(n, d) || 1, s = (n < 0) !== (d < 0) ? -1 : 1; n = abs(n) / g; d = abs(d) / g; return d === 1 ? String(s * n) : (s < 0 ? '-' : '') + dfr(n, d); }
-    function eqs(l, r) { return l + '=' + r; }
-    function xs(a) { return ax(a); }   // ضریب x
-    function pairOpts(correct, wrongs) { return mc({ t: correct }, wrongs); }
     /* گام‌ها برای کسر و پرانتز: خروجی همان قالب K.guide */
-    function genFrac() {
-      var kind = choose(['two', 'one', 'cross', 'two']), steps = [], tex, x0;
-      if (kind === 'one') {
-        var a = choose([2, 3, 4, 5]), b = nz(-6, 8), c;
-        x0 = a * nz(-5, 8); c = x0 / a + b; tex = dfr('x', a) + (b > 0 ? '+' : '-') + abs(b) + '=' + c;
-        steps.push({ ask: 'ابتدا عدد ' + M(String(b)) + ' را از دو طرف حذف می‌کنیم. خط بعدی کدام است؟', opts: pairOpts(eqs(dfr('x', a), c - b), [{ t: eqs(dfr('x', a), c + b), m: 'برای حذف ' + (b > 0 ? '+' : '-') + abs(b) + ' باید ' + (b > 0 ? 'کم' : 'اضافه') + ' کنی.' }, { t: eqs('x', c - b), m: 'x/' + a + ' با x فرق دارد؛ هنوز بر ' + a + ' تقسیم شده است.' }, { t: eqs(dfr('x', a), b - c), m: 'علامت طرف راست اشتباه شد.' }]), line: eqs(dfr('x', a), c - b), why: 'جملهٔ ثابت حذف شد.' });
-        steps.push({ ask: 'برای حذف مخرج ' + M(String(a)) + '، دو طرف را در ' + M(String(a)) + ' ضرب می‌کنیم. جواب کدام است؟', opts: pairOpts(eqs('x', a * (c - b)), [{ t: eqs('x', rat(c - b, a)), m: 'باید ضرب کنی، نه تقسیم.' }, { t: eqs('x', c - b), m: 'طرف راست را هم در ' + a + ' ضرب کن.' }, { t: eqs('x', a * c - b), m: 'عدد ' + b + ' قبلاً حذف شده؛ کل طرف راست را در ' + a + ' ضرب کن.' }]), line: eqs('x', a * (c - b)), why: 'ضرب در مخرج، کسر را حذف می‌کند.' });
-      } else if (kind === 'cross') {
-        var a2 = choose([2, 3, 4, 5]), p = nz(-6, 6), q2 = nz(-4, 5); x0 = a2 * q2 - p; tex = dfr('x' + sgn(p), a2) + '=' + q2;
-        steps.push({ ask: 'دو طرف را در ' + M(String(a2)) + ' ضرب می‌کنیم تا مخرج حذف شود. خط بعدی کدام است؟', opts: pairOpts(eqs('x' + sgn(p), a2 * q2), [{ t: eqs('x' + sgn(p), q2), m: 'طرف راست را هم باید در ' + a2 + ' ضرب کنی.' }, { t: eqs('x' + sgn(p), rat(q2, a2)), m: 'باید ضرب کنی، نه تقسیم.' }, { t: eqs('x', a2 * q2), m: 'عدد ' + p + ' داخل صورت را هنوز حذف نکرده‌ایم.' }]), line: eqs('x' + sgn(p), a2 * q2), why: 'مخرج حذف شد.' });
-        steps.push({ ask: 'حالا ' + M(String(p)) + ' را به طرف دیگر می‌بریم. جواب کدام است؟', opts: pairOpts(eqs('x', x0), [{ t: eqs('x', a2 * q2 + p), m: 'هنگام حذف ' + sgn(p) + ' باید عملِ وارون انجام شود.' }, { t: eqs('x', q2 - p), m: 'اول باید طرف راست را در ' + a2 + ' ضرب می‌کردی.' }, { t: eqs('x', -x0), m: 'علامت جواب اشتباه شد.' }]), line: eqs('x', x0), why: 'جواب به دست آمد.' });
-      } else {
-        var d1 = choose([2, 3, 4, 5, 6]), d2 = choose([2, 3, 4, 5, 6]); while (d2 === d1) { d2 = choose([2, 3, 4, 5, 6]); }
-        var L = lcm(d1, d2), k = R(1, 3), c3, pp = L / d1, qq = L / d2;
-        x0 = L * k; c3 = x0 / d1 + x0 / d2; tex = dfr('x', d1) + '+' + dfr('x', d2) + '=' + c3;
-        steps.push({ ask: 'برای حذف مخرج‌ها، دو طرف را در چه عددی ضرب کنیم؟ (کوچک‌ترین عدد ممکن)', opts: pairOpts('\\times ' + L, [{ t: '\\times ' + d1 * d2, m: d1 * d2 === L ? '' : 'با ضرب در ' + d1 * d2 + ' هم مخرج‌ها حذف می‌شوند، ولی عدد بزرگ‌تر از لازم است. کوچک‌ترین مضرب مشترک (ک.م.م) ' + L + ' است.' }, { t: '\\times ' + d1, m: 'مخرج ' + d2 + ' با این ضرب حذف نمی‌شود.' }, { t: '\\times ' + d2, m: 'مخرج ' + d1 + ' با این ضرب حذف نمی‌شود.' }, { t: '\\times ' + (d1 + d2), m: 'مجموع مخرج‌ها ربطی به مخرج مشترک ندارد.' }]), line: '\\times ' + L, why: 'ک.م.م مخرج‌ها ' + L + ' است.' });
-        steps.push({ ask: 'همهٔ جمله‌ها (حتی عدد طرف راست) را در ' + M(String(L)) + ' ضرب می‌کنیم. خط بعدی کدام است؟', opts: pairOpts(eqs(xs(pp) + '+' + xs(qq), L * c3), [{ t: eqs(xs(pp) + '+' + xs(qq), c3), m: 'عدد طرف راست را هم باید در ' + L + ' ضرب کنی.' }, { t: eqs(xs(pp) + '+' + xs(qq), L + c3), m: 'ضرب را با جمع قاطی کرده‌ای.' }, { t: eqs(xs(pp) + '+' + dfr('x', d2), L * c3), m: 'جملهٔ دوم را هم باید در ' + L + ' ضرب کنی.' }]), line: eqs(xs(pp) + '+' + xs(qq), L * c3), why: 'همهٔ جمله‌ها در ' + L + ' ضرب شدند.' });
-        steps.push({ ask: 'جمله‌های ' + M('x') + ' را جمع کن و ' + M('x') + ' را پیدا کن.', opts: pairOpts(eqs('x', x0), [{ t: eqs('x', L * c3), m: 'باید بر ضریب ' + (pp + qq) + ' تقسیم کنی.' }, { t: eqs('x', c3), m: 'طرف راست پس از ضرب ' + L * c3 + ' است، نه ' + c3 + '.' }, { t: eqs('x', x0 + L), m: 'محاسبه را دوباره بررسی کن: ' + L * c3 + '÷' + (pp + qq) + '.' }]), line: eqs('x', x0), why: M(xs(pp) + '+' + xs(qq) + '=' + (pp + qq) + 'x') + ' و ' + M(eqs(L * c3, (pp + qq) + '\\times ' + x0)) + '.' });
-      }
-      return { tex: tex, steps: steps, end: 'جواب: ' + M('x=' + x0), ov: { one: 'کسر تنهاست؛ پس اول عددِ کنارش را کنار می‌گذاریم تا کسر تنها بماند، و بعد ضرب در مخرج آن را از بین می‌برد.', cross: 'صورتِ کسر دو جمله دارد و مخرج فقط یک عدد است؛ ضرب در همان عدد مخرج را برمی‌دارد و یک معادلهٔ خطیِ ساده می‌ماند.', two: 'دو کسر با مخرج‌های متفاوت داریم؛ ک.م.م مخرج‌ها هر دو را یک‌جا از بین می‌برد.' }[kind] };
-    }
-    function genParen() {
-      var kind = choose(['p1', 'p1', 'neg']), steps = [], tex, x0;
-      if (kind === 'p1') {
-        var a = choose([2, 3, 4]), b = nz(-6, 6), c = choose([1, 2, 3, 5].filter(function (z) { return z !== a; })), d; x0 = nz(-6, 8); d = a * (x0 + b) - c * x0;
-        var m = a - c, ab = a * b;
-        tex = a + '(x' + sgn(b) + ')=' + lin(c, d);
-        steps.push({ ask: 'پرانتز را باز می‌کنیم: ' + M(String(a)) + ' را در هر دو جملهٔ داخل پرانتز ضرب کن. خط بعدی کدام است؟', opts: pairOpts(eqs(xs(a) + sgn(ab), lin(c, d)), [{ t: eqs(xs(a) + sgn(b), lin(c, d)), m: 'عدد ' + a + ' را فقط در x ضرب کرده‌ای؛ جملهٔ دوم هم باید ضرب شود.' }, { t: eqs(xs(a) + sgn(-ab), lin(c, d)), m: 'علامت جملهٔ دوم پس از ضرب را اشتباه کرده‌ای.' }, { t: eqs('x' + sgn(ab), lin(c, d)), m: 'ضریب x هم باید در ' + a + ' ضرب شود.' }]), line: eqs(xs(a) + sgn(ab), lin(c, d)), why: 'عدد بیرون پرانتز در همهٔ جمله‌های داخل پرانتز ضرب شد.' });
-        steps.push({ ask: 'جمله‌های ' + M('x') + ' را به یک طرف و عددها را به طرف دیگر ببر. خط بعدی کدام است؟', opts: pairOpts(eqs(xs(m), d - ab), [{ t: eqs(xs(m), d + ab), m: 'جملهٔ ' + sgn(ab) + ' با جابه‌جایی علامتش عوض می‌شود.' }, { t: eqs(xs(a + c), d - ab), m: 'x ها را باید کم کنی، نه جمع.' }, { t: eqs(xs(m), ab - d), m: 'علامت طرف راست اشتباه شد.' }]), line: eqs(xs(m), d - ab), why: 'جمله‌ها با تغییر علامت جابه‌جا شدند.' });
-        steps.push({ ask: 'دو طرف را بر ضریب ' + M('x') + ' تقسیم کن. جواب کدام است؟', opts: pairOpts(eqs('x', x0), [{ t: eqs('x', d - ab), m: 'باید بر ضریب ' + m + ' تقسیم کنی.' }, { t: eqs('x', -x0), m: 'علامت جواب اشتباه شد.' }, { t: eqs('x', rat(d - ab, a + c)), m: 'ضریب x برابر ' + m + ' است، نه ' + (a + c) + '.' }]), line: eqs('x', x0), why: 'جواب به دست آمد.' });
-      } else {
-        var a3 = nz(1, 9), p = nz(-6, 6); x0 = nz(-6, 8); var c3 = a3 - (x0 - p);
-        tex = a3 + '-(x' + sgn(-p) + ')=' + c3;
-        steps.push({ ask: 'پرانتز با علامتِ منفیِ پشتش باز می‌شود: علامتِ هر دو جملهٔ داخل را عوض کن. خط بعدی کدام است؟', opts: pairOpts(eqs(a3 + '-x' + sgn(p), c3), [{ t: eqs(a3 + '-x' + sgn(-p), c3), m: 'علامتِ منفی باید علامت جملهٔ دوم را هم عوض کند.' }, { t: eqs(a3 + '+x' + sgn(-p), c3), m: 'علامت جملهٔ اول داخل پرانتز را هم عوض کن (x به −x تبدیل می‌شود).' }, { t: eqs(a3 + '-x' + sgn(p) + '+' + '0', c3 + 1), m: 'خط را دوباره از اول بنویس.' }]), line: eqs(a3 + '-x' + sgn(p), c3), why: 'منفیِ بیرون پرانتز، علامتِ تک‌تکِ جمله‌ها را عوض کرد.' });
-        steps.push({ ask: 'اعداد را به طرف راست ببر. خط بعدی کدام است؟', opts: pairOpts(eqs('-x', c3 - a3 - p), [{ t: eqs('-x', c3 - a3 + p), m: 'علامت ' + sgn(p) + ' با جابه‌جایی عوض می‌شود.' }, { t: eqs('x', c3 - a3 - p), m: 'علامتِ منفیِ x را از دست داده‌ای.' }, { t: eqs('-x', c3 + a3 - p), m: 'علامت ' + a3 + ' با جابه‌جایی عوض می‌شود.' }]), line: eqs('-x', c3 - a3 - p), why: 'اعداد به طرف راست رفتند.' });
-        steps.push({ ask: 'دو طرف را در ' + M('-1') + ' ضرب کن (یا بر ' + M('-1') + ' تقسیم). جواب کدام است؟', opts: pairOpts(eqs('x', x0), [{ t: eqs('x', c3 - a3 - p), m: 'باید علامتِ عدد طرف راست هم عوض شود.' }, { t: eqs('x', -x0), m: 'علامت جواب اشتباه شد.' }, { t: eqs('x', a3 + p + c3), m: 'محاسبه را دوباره بررسی کن.' }]), line: eqs('x', x0), why: 'علامتِ دو طرف عوض شد.' });
-      }
-      return { tex: tex, steps: steps, end: 'جواب: ' + M('x=' + x0), ov: { p1: 'پرانتز جلوی جمله‌های x را گرفته است؛ پس اول باز می‌شود، و بعد x‌ها یک طرف و عددها طرف دیگر می‌روند.', neg: 'منفیِ جلوی پرانتز علامتِ هر دو جمله‌ی داخلش را برمی‌گرداند؛ بعد از بازشدن، معادله یک معادلهٔ خطیِ معمولی است.' }[kind] };
-    }
-    function genMix() { return R(0, 1) ? genFrac() : genParen(); }
     /* ---------- کارگاه: مخرج صفر ---------- */
     function zeroLab(root) {
       var st = root.querySelector('[data-stage]'), k = 3, x = 0, c = 1, a = 0, sw = false, den = 'x-3';
       var MIN = -4, MAX = 8, TOTAL = MAX - MIN;
       function nw() {
-        k = nz(-3, 5); c = choose([1, 1, 2, 3]); a = R(-3, 3); x = 0; sw = R(0, 1) === 1;
-        if (c * k + a === 0) { a = a === 3 ? 2 : a + 1; }
-        den = 'x' + (k > 0 ? '-' + k : '+' + (-k));
+        var z = C.zeroPick(); k = z.k; c = z.c; a = z.a; x = 0; sw = z.sw; den = z.den;
       }
       function pv(v) { return v < 0 ? '(' + v + ')' : String(v); }
       function sg(v) { return v === 0 ? '' : (v > 0 ? '+' : '-') + abs(v); }
@@ -142,7 +88,7 @@ window.LESSONS.E05 = { css: true,
     /* ---------- کارگاه: پرانتزبازکن ---------- */
     function distLab(root) {
       var st = root.querySelector('[data-stage]'), p, done;
-      function nw() { var a = choose([2, 3, 4, -1, -2, -3]), b = nz(-6, 6), c = nz(-5, 7); while (c === 0) { c = nz(-5, 7); } p = { a: a, b: b, c: c, done: [false, false] }; done = false; }
+      function nw() { var d = C.distPick(); p = { a: d.a, b: d.b, c: d.c, done: [false, false] }; done = false; }
       function paint() {
         var a = p.a, b = p.b, c = p.c, A = a * 1, B = a * b, ex = (a === -1 ? '-' : a) + '(x' + sgn(b) + ')', res = [xs(a), (B < 0 ? '' : '+') + B];
         var inner = '<span class="e3-pill ' + (p.done[0] ? 'ok' : '') + '">' + M(xs(a)) + '</span><span class="e3-pill ' + (p.done[1] ? 'ok' : '') + '">' + M((B < 0 ? '' : '+') + B) + '</span>';
@@ -152,46 +98,6 @@ window.LESSONS.E05 = { css: true,
       nw(); paint();
     }
     /* ================= آزمون پایانی ================= */
-    function mkG1() { var a = choose([2, 3, 4, 5]), b = nz(-6, 8), x0 = a * nz(-5, 8), c = x0 / a + b; return { type: 'num', ask: 'معادلهٔ ' + M(dfr('x', a) + (b > 0 ? '+' : '-') + abs(b) + '=' + c) + ' را حل کن و مقدارِ ' + M('x') + ' را بنویس.', lbl: 'x=', ans: x0, show: M(String(x0)), why: 'اول ' + M(String(b)) + ' را حذف کن: ' + M(eqs(dfr('x', a), c - b)) + '؛ بعد دو طرف را در ' + M(String(a)) + ' ضرب کن: ' + M('x=' + x0) + '.' }; }
-    function mkG2() {
-      var d1 = choose([2, 3, 4, 5]), d2 = choose([2, 3, 4, 5, 6]); while (d2 === d1) { d2 = choose([2, 3, 4, 5, 6]); }
-      var L = lcm(d1, d2), x0 = L * R(1, 3), c = x0 / d1 + x0 / d2, pp = L / d1, qq = L / d2;
-      return { type: 'mc', ask: 'جواب معادلهٔ ' + M(dfr('x', d1) + '+' + dfr('x', d2) + '=' + c) + ' کدام است؟', opts: mc({ t: 'x=' + x0 }, [{ t: 'x=' + L * c, m: 'پس از ضرب در ' + L + ' باید بر ' + (pp + qq) + ' تقسیم کنی.' }, { t: 'x=' + rat(c, 2), m: 'باید مخرج‌ها را حذف کنی، نه اینکه عدد را نصف کنی.' }, { t: 'x=' + (x0 + L), m: 'محاسبه را بررسی کن.' }, { t: 'x=' + c, m: 'طرف راست را هم در ' + L + ' ضرب کن.' }]), why: 'مخرج مشترک ' + M(String(L)) + ' است: ' + M(eqs(xs(pp) + '+' + xs(qq), L * c)) + '، پس ' + M('x=' + x0) + '.' };
-    }
-    function mkG3() {
-      var a = choose([2, 3, 4]), b = nz(-6, 6), c = choose([1, 2, 3, 5].filter(function (z) { return z !== a; })), x0 = nz(-6, 8), d = a * (x0 + b) - c * x0, ab = a * b, m = a - c;
-      return { type: 'mc', ask: 'جواب معادلهٔ ' + M(a + '(x' + sgn(b) + ')=' + lin(c, d)) + ' کدام است؟', opts: mc({ t: 'x=' + x0 }, [{ t: 'x=' + rat(d + b, a - c), m: 'عدد ' + a + ' را فقط در x ضرب کرده‌ای؛ باید در ' + b + ' هم ضرب شود.' }, { t: 'x=' + -x0, m: 'علامت جواب اشتباه شد.' }, { t: 'x=' + rat(d + ab, m), m: 'علامت ' + sgn(ab) + ' را هنگام جابه‌جایی عوض نکرده‌ای.' }, { t: 'x=' + (d - ab), m: 'باید بر ضریب ' + m + ' تقسیم کنی.' }]), why: 'پرانتز را باز کن: ' + M(eqs(xs(a) + sgn(ab), lin(c, d))) + '؛ جمله‌ها را جابه‌جا کن: ' + M(eqs(xs(m), d - ab)) + '؛ پس ' + M('x=' + x0) + '.' };
-    }
-    function mkG4() {
-      var k = R(2, 6), m, n;
-      if (R(0, 1)) {
-        return { type: 'mc', ask: 'جواب معادلهٔ زیر کدام است؟<div class="e3-eq" style="margin-top:6px">' + M(dfr('x', 'x-' + k) + '=' + dfr(k, 'x-' + k)) + '</div>', opts: shuffle([{ h: M('x=' + k), ok: false }, { h: 'هر عددی به‌جز ' + M(String(k)), ok: false }, { h: M('x=0'), ok: false }, { h: 'معادله جواب ندارد', ok: true }]), why: 'اگر دو طرف را در ' + M('x-' + k) + ' ضرب کنیم، به ' + M('x=' + k) + ' می‌رسیم؛ ولی ' + M('x=' + k) + ' مخرج را صفر می‌کند و قابل‌قبول نیست؛ پس معادله جواب ندارد.' };
-      }
-      m = choose([2, 3, 4]); n = choose([1, 2]);
-      return { type: 'mc', ask: 'جواب معادلهٔ زیر کدام است؟<div class="e3-eq" style="margin-top:6px">' + M(dfr(m * n, 'x-' + k) + '=' + m) + '</div>', opts: shuffle([{ h: M('x=' + (k + n)), ok: true }, { h: M('x=' + k), ok: false }, { h: M('x=' + n), ok: false }, { h: 'معادله جواب ندارد', ok: false }]), why: 'دو طرف را در ' + M('x-' + k) + ' ضرب کن: ' + M(m * n + '=' + m + '(x-' + k + ')') + '، پس ' + M('x-' + k + '=' + n) + ' و ' + M('x=' + (k + n)) + '. این عدد مخرج را صفر نمی‌کند (مخرج می‌شود ' + M(String(n)) + ')، پس قابل‌قبول است.' };
-    }
-    function mkG5() {
-      var a = choose([2, 3, 4]), b = nz(-6, 6), c = choose([1, 2, 3, 5].filter(function (z) { return z !== a; })), x0 = nz(-6, 8), d = a * (x0 + b) - c * x0;
-      var d1 = choose([2, 3, 4]), d2 = choose([5, 6]), L = lcm(d1, d2), x1 = L * R(1, 3), c2 = x1 / d1 + x1 / d2, k = R(2, 6);
-      var right = ['باز کردن پرانتز', 'ضرب در ک.م.م مخرج‌های عددی', 'ضرب در مخرجِ دارای x، و سنجش جواب در پایان'], order = shuffle([0, 1, 2]);
-      return { type: 'match', ask: 'هر معادله را به نخستین کاری که لازم دارد وصل کن.', left: [M(a + '(x' + sgn(b) + ')=' + lin(c, d)), M(dfr('x', d1) + '+' + dfr('x', d2) + '=' + c2), M(dfr('x', 'x-' + k) + '+1=' + dfr(k, 'x-' + k))], right: order.map(function (i) { return right[i]; }), key: [0, 1, 2].map(function (i) { return order.indexOf(i); }), show: 'معادلهٔ پرانتزی ← باز کردن پرانتز؛ کسرهای عددی ← ضرب در ک.م.م؛ مخرجِ دارای x ← ضرب در آن مخرج و سنجش در پایان', why: 'پرانتز جلوی جمع‌شدنِ x‌ها را می‌گیرد؛ مخرج‌های عددی با ک.م.م از بین می‌روند؛ و مخرجی که x دارد ممکن است صفر شود، پس جواب را باید در پایان سنجید.' };
-    }
-    function mkG6p() {
-      var a = choose([2, 3, 4]), b = nz(-6, 6), c = choose([1, 2, 3, 5].filter(function (z) { return z !== a; })), x0 = nz(-6, 8), d = a * (x0 + b) - c * x0, ab = a * b, m = a - c, kind = R(0, 2), L1 = a + '(x' + sgn(b) + ')=' + lin(c, d), L2, L3, bad, txt;
-      if (kind === 0) { L2 = eqs(xs(a) + sgn(b), lin(c, d)); L3 = eqs(xs(m), d - b); bad = 1; txt = 'سطر ۲ نادرست است: عدد ' + a + ' باید در جملهٔ دوم پرانتز هم ضرب شود (' + M(sgn(ab)) + ' نه ' + M(sgn(b)) + ').'; }
-      else if (kind === 1) { L2 = eqs(xs(a) + sgn(ab), lin(c, d)); L3 = eqs(xs(m), d + ab); bad = 2; txt = 'سطر ۳ نادرست است: ' + M(sgn(ab)) + ' با جابه‌جایی باید علامتش عوض شود و ' + M(String(d - ab)) + ' بشود.'; }
-      else { L2 = eqs(xs(a) + sgn(ab), lin(c, d)); L3 = eqs(xs(m), d - ab); bad = -1; txt = 'همهٔ سطرها درست‌اند: پرانتز کامل باز شده و جمله‌ها با تغییر علامت جابه‌جا شده‌اند.'; }
-      return { type: 'mc', ask: 'معادلهٔ ' + M(L1) + ' به این صورت حل شده است:<ol class="e3-final-lines"><li>' + M(L1) + '</li><li>' + M(L2) + '</li><li>' + M(L3) + '</li></ol>کدام گزینه درست است؟', opts: [{ h: 'سطر ۲ نادرست است', ok: bad === 1 }, { h: 'سطر ۳ نادرست است', ok: bad === 2 }, { h: 'همهٔ سطرها درست‌اند', ok: bad < 0 }, { h: 'سطر ۱ نادرست است', ok: false }], why: txt };
-    }
-    function mkG6f() {
-      var d1 = choose([2, 3, 4, 5]), d2 = choose([2, 3, 4, 5, 6]); while (d2 === d1) { d2 = choose([2, 3, 4, 5, 6]); }
-      var L = lcm(d1, d2), x0 = L * R(1, 3), c = x0 / d1 + x0 / d2, pp = L / d1, qq = L / d2, kind = R(0, 2), L1 = dfr('x', d1) + '+' + dfr('x', d2) + '=' + c, L2, L3, bad, txt;
-      if (kind === 0) { L2 = eqs(xs(pp) + '+' + xs(qq), c); L3 = eqs('x', rat(c, pp + qq)); bad = 1; txt = 'سطر ۲ نادرست است: ضرب در ' + L + ' باید به عدد طرف راست هم برسد؛ درستش ' + M(eqs(xs(pp) + '+' + xs(qq), L * c)) + ' است.'; }
-      else if (kind === 1) { L2 = eqs(xs(pp) + '+' + xs(qq), L * c); L3 = eqs('x', L * c); bad = 2; txt = 'سطر ۳ نادرست است: ' + M(xs(pp) + '+' + xs(qq) + '=' + xs(pp + qq)) + ' و باید بر ' + (pp + qq) + ' تقسیم کنی؛ درستش ' + M('x=' + x0) + ' است.'; }
-      else { L2 = eqs(xs(pp) + '+' + xs(qq), L * c); L3 = eqs('x', x0); bad = -1; txt = 'همهٔ سطرها درست‌اند: ضرب در ' + L + ' روی همهٔ جمله‌ها انجام شده و بعد بر ' + (pp + qq) + ' تقسیم شده است.'; }
-      return { type: 'mc', ask: 'معادلهٔ ' + M(L1) + ' به این صورت حل شده است:<ol class="e3-final-lines"><li>' + M(L1) + '</li><li>' + M(L2) + '</li><li>' + M(L3) + '</li></ol>کدام گزینه درست است؟', opts: [{ h: 'سطر ۲ نادرست است', ok: bad === 1 }, { h: 'سطر ۳ نادرست است', ok: bad === 2 }, { h: 'همهٔ سطرها درست‌اند', ok: bad < 0 }, { h: 'سطر ۱ نادرست است', ok: false }], why: txt };
-    }
-    function mkG6() { return R(0, 1) ? mkG6p() : mkG6f(); }
     /* ---------- جایگاه هر بخش در مسیر چهارمرحله‌ای حل ---------- */
     var STAGES = ['باز کردن پرانتز', 'حذف مخرج', 'حل معادلهٔ خطی', 'سنجش جواب'];
     function stageTag(i) { return '<div class="e5-tag" style="--sc:' + SC[i] + '" aria-label="جایگاه این بخش در مسیر حل">' + STAGES.map(function (s, k) { return '<span class="' + (k === i ? 'on' : '') + '">' + F(k + 1) + '. ' + s + '</span>'; }).join('<i aria-hidden="true">←</i>') + '</div>'; }
@@ -201,29 +107,6 @@ window.LESSONS.E05 = { css: true,
     function errPair(w, wt, r, rt) { function row(c, mk, t, q) { return '<div class="e5-er ' + c + '"><div class="what">' + t + '</div><div class="line"><span class="mk">' + mk + '</span><div class="eq" dir="ltr">' + M(q) + '</div></div></div>'; } return '<div class="e5-err">' + row('bad', '✗', w, wt) + row('ok', '✓', r, rt) + '</div>'; }
 
     /* ---------- ماشین مرحله‌ها: تشخیص بده معادله از کدام مرحله‌ها می‌گذرد ---------- */
-    var addc = function (n) { return n === 0 ? '' : n > 0 ? '+' + n : '-' + (-n); };
-    function genMachine() {
-      var kind = choose(['paren', 'frac', 'both', 'lin']), r = { need: [kind === 'paren' || kind === 'both', kind === 'frac' || kind === 'both'] }, x0, V, a, b, c, d, ab;
-      if (kind === 'paren') {
-        a = choose([2, 3, 4]); b = nz(-6, 6); c = choose([1, 2, 3, 5].filter(function (z) { return z !== a; })); x0 = nz(-6, 8); d = a * (x0 + b) - c * x0; ab = a * b; V = a * (x0 + b);
-        r.tex = a + '(x' + sgn(b) + ')=' + lin(c, d);
-        r.st = [[eqs(xs(a) + sgn(ab), lin(c, d))], null, [eqs(xs(a - c), d - ab), 'x=' + x0], [a + '(' + x0 + sgn(b) + ')=' + V, c + '\\times' + fm(x0) + addc(d) + '=' + V]];
-      } else if (kind === 'frac') {
-        var d1 = choose([2, 3, 4, 5]), d2 = choose([2, 3, 4, 5, 6]); while (d2 === d1) { d2 = choose([2, 3, 4, 5, 6]); }
-        var L = lcm(d1, d2), pp = L / d1, qq = L / d2; x0 = L * R(1, 3); c = x0 / d1 + x0 / d2;
-        r.tex = dfr('x', d1) + '+' + dfr('x', d2) + '=' + c;
-        r.st = [null, [eqs(xs(pp) + '+' + xs(qq), L * c)], [eqs(xs(pp + qq), L * c), 'x=' + x0], [dfr(x0, d1) + '+' + dfr(x0, d2) + '=' + c]];
-      } else if (kind === 'both') {
-        d = choose([2, 3, 4]); var k = nz(-3, 4); x0 = d * k; a = choose([2, 3]); b = nz(-4, 4); var e = a * (x0 + b) - k; ab = a * b; V = a * (x0 + b);
-        r.tex = a + '(x' + sgn(b) + ')=' + dfr('x', d) + addc(e);
-        r.st = [[eqs(xs(a) + sgn(ab), dfr('x', d) + addc(e))], [eqs(xs(d * a) + sgn(d * ab), 'x' + addc(d * e))], [eqs(xs(d * a - 1), d * e - d * ab), 'x=' + x0], [a + '(' + x0 + sgn(b) + ')=' + V, dfr(x0, d) + addc(e) + '=' + V]];
-      } else {
-        a = choose([3, 4, 5]); c = choose([1, 2]); b = nz(-6, 6); x0 = nz(-6, 8); d = a * x0 + b - c * x0; V = a * x0 + b;
-        r.tex = lin(a, b) + '=' + lin(c, d);
-        r.st = [null, null, [eqs(xs(a - c), d - b), 'x=' + x0], [a + '\\times' + fm(x0) + addc(b) + '=' + V, c + '\\times' + fm(x0) + addc(d) + '=' + V]];
-      }
-      return r;
-    }
     function machine(root) {
       var st = root.querySelector('[data-stage]'), p, ans, ran, msg;
       function nw() { p = genMachine(); ans = [null, null]; ran = false; msg = ''; }

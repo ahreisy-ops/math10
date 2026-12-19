@@ -1,6 +1,6 @@
 /* A08 — کسرهای جبری: عامل، مخرج مشترک و دامنهٔ تعریف */
 window.LESSONS=window.LESSONS||{};
-window.LESSONS.A08={needs:['utils', 'a78lab','kit'],setup:function(K0){
+window.LESSONS.A08={calc:true,needs:['utils', 'a78lab','kit'],setup:function(K0){
  const K=Object.create(K0);
  return {html:function(){let h='';
  h+='<div class="lesson-bridge"><span class="lesson-bridge-title">وقتی کسرها وارد دنیای جبر می‌شوند</span><p>در فصل اول ساده‌کردن کسر و مخرج مشترک را یاد گرفتی؛ در همین فصل هم تجزیهٔ عبارت‌ها به عامل را تمرین کردی. اکنون این مهارت‌ها به هم می‌رسند: در یک کسرِ دارای متغیر، <b>کدام عامل را می‌توان ساده کرد</b> و چه مقدارهایی برای متغیر مجاز نیستند؟</p><div class="lesson-bridge-route" aria-label="مسیر این درس"><span>یادآوری کسرها</span><i aria-hidden="true">←</i><span>تجزیهٔ عبارت</span><i aria-hidden="true">←</i><span>عامل مشترک</span><i aria-hidden="true">←</i><span>مقدارهای مجاز</span></div></div>';
@@ -62,5 +62,5 @@ window.LESSONS.A08={needs:['utils', 'a78lab','kit'],setup:function(K0){
  h+=K.sn('۷','آزمون پایانی');
  h+='<p>هشت سؤال از ساده‌کردن، اتحاد مزدوج، مخرج مشترک و مقدارهای ممنوع. پس از هر پاسخ، توضیح روش را بخوان و با جواب خودت مقایسه کن.</p><div id="A08-practice" class="alg2-slot cover a2-final"></div>';
  h+=K.box('sum','بعد از این درس باید بتوانی','<ul><li>تفاوت عامل مشترک و جملهٔ مشترک را تشخیص بدهی.</li><li>با کمک عامل مشترک و اتحاد مزدوج، کسر جبری را ساده کنی.</li><li>دو کسر جبری را با مخرج مشترک جمع و تفریق کنی.</li><li>مقدارهای ممنوعِ مخرج اولیه را حتی پس از ساده‌سازی حفظ کنی.</li><li>با جای‌گذاریِ مقدار مجاز، اشتباه‌های محاسباتی را بررسی کنی.</li></ul>');
- return h;},init:function(panel){window.A78Lab.init(panel,'A08');}};
+ return h;},init:function(panel){window.A78Lab.init(panel,'A08',window.CALC.A08(K0._u));}};
 }};

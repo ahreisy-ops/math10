@@ -2,6 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.N07 = { css: true,
+  calc: true,   /* منطق محاسبه در N07.calc.js (window.CALC.N07) */
   needs: ['utils', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -19,7 +20,8 @@ window.LESSONS.N07 = { css: true,
     var fr = function (n, d) { return '\\dfrac{' + n + '}{' + d + '}'; };
     /* قانون .opt svg در style.css اندازهٔ علامت ریشهٔ KaTeX را خراب می‌کند؛ اندازهٔ اصلی را برمی‌گردانیم */
     var fixK = function (root) { [].forEach.call(root.querySelectorAll('.opt .katex svg'), function (v) { v.style.height = 'inherit'; v.style.maxWidth = 'none'; v.style.width = '100%'; }); };
-    var isSq = function (n) { var r = Math.round(Math.sqrt(n)); return r * r === n; };
+    var C = window.CALC.N07({ R: R, shuffle: shuffle, gcd: gcd });   /* فقط نمایش اینجا؛ محاسبه در N07.calc.js */
+    var isSq = C.isSq;
 
     /* ---- محور افقی HTML ---- */
     
@@ -89,9 +91,7 @@ window.LESSONS.N07 = { css: true,
       }
       function complete(side) { var t = targets(); return side === 'low' ? low === t.low : high === t.high; }
       function nw() {
-        do { N = R(15, 90); } while (isSq(N));
-        var r = Math.sqrt(N), lo = Math.floor(r), hi = Math.ceil(r);
-        low = Math.max(0, lo - R(2, 4)); high = hi + R(2, 4);
+        var hh = C.newHunt(); N = hh.N; low = hh.low; high = hh.high;
         selected = 'high'; message = ''; touched = false;
       }
       function fmt(v) { return nf(v); }
@@ -145,32 +145,21 @@ window.LESSONS.N07 = { css: true,
     /* ================= تولید سؤال ================= */
     var wrongNote = function (v) { return 'با مربع‌کردن امتحان کن؛ حاصلِ این گزینه در خودش ضرب نمی‌شود و ' + M(String(v)) + ' نمی‌دهد.'; };
     function genS1() {   // جذر عدد صحیح کامل‌مربع
-      var n = Math.random() < 0.3 ? R(2, 9) * 10 : R(2, 20), v = n * n, c = [n, n + 1, n - 1], m = ['', 'نزدیک است، اما ' + 'مربعِ آن ' + 'با ' + '', ''], out;
-      var cand = [{ x: n, ok: 1 }, { x: n + 1 }, { x: n - 1 }, { x: v / 2, note: 'جذر یعنی نصف‌کردن نیست؛ جذر ' + fa(v) + ' عددی است که در خودش ضرب شود و ' + fa(v) + ' بشود.' }, { x: v / 10 > 1 && v % 10 === 0 ? v / 10 : n * 2 }];
-      var seen = {}; cand = cand.filter(function (c) { var k = c.x; if (seen[k] || c.x < 1) { return false; } seen[k] = 1; return true; });
-      for (var extra = n + 3; cand.length < 4; extra++) { if (!seen[extra]) { cand.push({ x: extra }); seen[extra] = 1; } }
-      var wr = shuffle(cand.slice(1)).slice(0, 3);
-      return { v: v, n: n, opts: shuffle([cand[0]].concat(wr).map(function (c) { return { h: M(String(c.x)), ok: !!c.ok, m: c.note || wrongNote(v) }; })) };
+      var d = C.genS1(), v = d.v;
+      return { v: v, n: d.n, opts: d.opts.map(function (c) { return { h: M(String(c.x)), ok: c.ok, m: c.half ? 'جذر یعنی نصف‌کردن نیست؛ جذر ' + fa(v) + ' عددی است که در خودش ضرب شود و ' + fa(v) + ' بشود.' : wrongNote(v) }; }) };
     }
     function genS2() {   // جذر کسر یا اعشاری
-      var t = R(0, 1), a, b, x, v, q, ok, d1, d2, d3;
-      if (!t) {
-        do { a = R(1, 9); b = R(2, 10); } while (gcd(a, b) !== 1);
-        q = '\\sqrt{' + fr(a * a, b * b) + '}'; ok = fr(a, b);
-        d1 = fr(a, b * b); d2 = fr(a * a, b); d3 = fr(a, 2 * b);
-        var dd = [d1, d2, d3], bump = 1; while (new Set([ok].concat(dd)).size !== 4) { dd = [fr(a, b * b + bump), fr(a * a + bump, b), fr(a + bump, b * b)]; bump++; }
-        return { q: q, ok: ok, d: dd, expl: '<p>جذر صورت و مخرج را جدا می‌گیریم:</p>' + K.dm('\\sqrt{' + fr(a * a, b * b) + '}=\\dfrac{\\sqrt{' + a * a + '}}{\\sqrt{' + b * b + '}}=' + fr(a, b)), notes: ['جذر را فقط برای مخرج یا فقط صورت نگیر؛ هر دو باید جذر گرفته شوند.', 'جذر را فقط برای مخرج یا فقط صورت نگیر؛ هر دو باید جذر گرفته شوند.', 'جذر یعنی نصف‌کردن نیست؛ با مربع‌کردن امتحان کن.'] };
+      var d = C.genS2(), a, b, x, v, dd;
+      if (!d.t) {
+        a = d.a; b = d.b; dd = d.dd.map(function (p) { return fr(p[0], p[1]); });
+        return { q: '\\sqrt{' + fr(a * a, b * b) + '}', ok: fr(a, b), d: dd, expl: '<p>جذر صورت و مخرج را جدا می‌گیریم:</p>' + K.dm('\\sqrt{' + fr(a * a, b * b) + '}=\\dfrac{\\sqrt{' + a * a + '}}{\\sqrt{' + b * b + '}}=' + fr(a, b)), notes: ['جذر را فقط برای مخرج یا فقط صورت نگیر؛ هر دو باید جذر گرفته شوند.', 'جذر را فقط برای مخرج یا فقط صورت نگیر؛ هر دو باید جذر گرفته شوند.', 'جذر یعنی نصف‌کردن نیست؛ با مربع‌کردن امتحان کن.'] };
       }
-      x = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.1, 1.2, 1.3, 1.5, 0.05, 0.02, 0.03][R(0, 15)]; v = +(x * x).toFixed(4);
-      return { q: '\\sqrt{' + nf(v) + '}', ok: nf(x), d: [nf(+(x / 10).toFixed(4)), nf(+(x * 10).toFixed(4)), nf(+(v / 2).toFixed(4))], expl: '<p>با مربع‌کردن امتحان می‌کنیم:</p>' + AL([nf(x) + '^2&=' + nf(v), '\\sqrt{' + nf(v) + '}&=' + nf(x)]), notes: ['اعشار را جابه‌جا کردی؛ ' + 'جذر عددهای اعشاری، نصفِ تعداد رقم‌های اعشار را دارد: ' + M(nf(x) + '^2') + ' دو برابرِ رقم‌های اعشار دارد.', 'جذر ' + 'عددی کوچک‌تر از ۱ هم عددی کوچک‌تر از ۱ است؛ با مربع‌کردن امتحان کن.', 'جذر یعنی نصف‌کردن نیست؛ با مربع‌کردن امتحان کن.'] };
+      x = d.x; v = d.v;
+      return { q: '\\sqrt{' + nf(v) + '}', ok: nf(x), d: d.d.map(nf), expl: '<p>با مربع‌کردن امتحان می‌کنیم:</p>' + AL([nf(x) + '^2&=' + nf(v), '\\sqrt{' + nf(v) + '}&=' + nf(x)]), notes: ['اعشار را جابه‌جا کردی؛ ' + 'جذر عددهای اعشاری، نصفِ تعداد رقم‌های اعشار را دارد: ' + M(nf(x) + '^2') + ' دو برابرِ رقم‌های اعشار دارد.', 'جذر ' + 'عددی کوچک‌تر از ۱ هم عددی کوچک‌تر از ۱ است؛ با مربع‌کردن امتحان کن.', 'جذر یعنی نصف‌کردن نیست؛ با مربع‌کردن امتحان کن.'] };
     }
     function genS3() {   // بین کدام دو عدد صحیح؟
-      var N, k, c;
-      do { N = R(2, 99); } while (isSq(N)); k = Math.floor(Math.sqrt(N));
-      c = [[k, k + 1, 1], [k + 1, k + 2], [Math.max(1, k - 1), k], [Math.floor(N / 2), Math.floor(N / 2) + 1]];
-      var seen = {}; c = c.filter(function (x) { var s = x[0] + ',' + x[1]; if (seen[s]) { return false; } seen[s] = 1; return true; });
-      for (var delta = 2; c.length < 4; delta++) { var left = k + delta; if (!seen[left + ',' + (left + 1)]) { c.push([left, left + 1]); seen[left + ',' + (left + 1)] = 1; } }
-      return { N: N, k: k, opts: shuffle(c.map(function (x) { return { h: fa(x[0]) + '، ' + fa(x[1]), ok: !!x[2], m: x[0] === Math.floor(N / 2) ? 'جذر نصف‌کردن نیست؛ ' + M(String(x[0]) + '^2') + ' و ' + M(String(x[1]) + '^2') + ' را با ' + M(String(N)) + ' بسنج.' : 'مربعِ این دو عدد را حساب کن و ببین ' + M(String(N)) + ' بینشان هست یا نه.' }; })) };
+      var d = C.genS3(), N = d.N;
+      return { N: N, k: d.k, opts: d.opts.map(function (x) { return { h: fa(x.lo) + '، ' + fa(x.hi), ok: x.ok, m: x.half ? 'جذر نصف‌کردن نیست؛ ' + M(String(x.lo) + '^2') + ' و ' + M(String(x.hi) + '^2') + ' را با ' + M(String(N)) + ' بسنج.' : 'مربعِ این دو عدد را حساب کن و ببین ' + M(String(N)) + ' بینشان هست یا نه.' }; }) };
     }
     function exS3(q) {
       var k = q.k, N = q.N;
@@ -211,11 +200,7 @@ window.LESSONS.N07 = { css: true,
 
     /* ---- آزمون پایانی ---- */
     function qCompare() {
-      var n, m, c, base, v;
-      do { n = R(5, 90); } while (isSq(n));
-      base = Math.sqrt(n); m = Math.random() < 0.5 ? Math.round(base) : +(Math.round(base * 10) / 10 + [-0.1, 0, 0.1][R(0, 2)]).toFixed(1);
-      if (m <= 0 || abs(m * m - n) < 1e-9) { m = Math.round(base) + 1; }
-      c = m * m < n ? 1 : -1;
+      var d = C.compareQ(), n = d.n, m = d.m, c = d.c;
       return {
         ask: 'کدام علامت درست است؟', cls: 'm2', cq: M(SQ(n) + '\\;\\square\\;' + nf(m)),
         opts: [-1, 1].map(function (s) { return { h: M(s < 0 ? '\\lt' : '\\gt'), ok: s === c, m: 'هر دو طرف مثبت‌اند؛ پس مربعشان را مقایسه کن: ' + M(String(n)) + ' با ' + M(nf(m) + '^2=' + nf(+(m * m).toFixed(4))) + '.' }; }),
@@ -223,7 +208,8 @@ window.LESSONS.N07 = { css: true,
       };
     }
     function qTrue() {
-      var T1 = TF.filter(function (x) { return x.ok; }), F = TF.filter(function (x) { return !x.ok; }), t = T1[R(0, T1.length - 1)], f = shuffle(F.slice()).slice(0, 3), all = shuffle([t].concat(f));
+      var T1 = TF.filter(function (x) { return x.ok; }), F = TF.filter(function (x) { return !x.ok; }), d = C.trueQ(T1.length, F.length), t, all;
+      all = d.all.map(function (x) { var e = x.ok ? T1[x.i] : F[x.i]; if (x.ok) { t = e; } return e; });
       return {
         ask: 'کدام تساوی (یا نامساوی) درست است؟', cls: 'm1', opts: all.map(function (x) { return { h: M(x.t), ok: x === t, m: 'این برابری درست نیست؛ توان‌ها و عمل را با قوانین جذر یا توان بررسی کن.' }; }),
         expl: function () { return all.map(function (x) { return '<p>' + M(x.t) + ': ' + (x === t ? '✓' : '✗') + '</p>'; }).join('') + t.e; }

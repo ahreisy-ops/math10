@@ -2,6 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.N08 = { css: true,
+  calc: true,   /* منطق محاسبه در N08.calc.js (window.CALC.N08) */
   needs: ['utils', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -13,6 +14,7 @@ window.LESSONS.N08 = { css: true,
     /* ================= ابزارهای مشترک ================= */
     var gcd = H.gcd;
     var nf = H.numFmt(6);
+    var C = window.CALC.N08({ R: R, shuffle: shuffle, nf: nf });   /* فقط نمایش اینجا؛ محاسبه در N08.calc.js */
     var tx = function (v) { return nf(v); };
     var AL = H.AL;
     var verdict = H.verdict;
@@ -100,7 +102,7 @@ window.LESSONS.N08 = { css: true,
     K.ringFind = function (host) {
       var c, d, sel, done, MIN = -10, MAX = 10, ticks = [], hits = [], v, none;
       for (v = MIN; v <= MAX; v++) { ticks.push({ v: v, t: v % 2 === 0 ? lab(v) : '', mn: v % 2 !== 0, z: v === 0 }); hits.push({ v: v }); }
-      function nw() { none = Math.random() < 0.2; c = R(-4, 4); d = none ? R(1, 4) * -1 : R(1, 5); sel = {}; done = false; }
+      function nw() { var z = C.newRing(); none = z.none; c = z.c; d = z.d; sel = {}; done = false; }
       function sol() { return none ? [] : [c - d, c + d]; }
       function paint() {
         var s = sol(), chosen = Object.keys(sel).filter(function (k) { return sel[k]; }).map(Number).sort(function (x, y) { return x - y; }), h, marks = [], arcs = [], ok, i, hx = [];
@@ -125,18 +127,12 @@ window.LESSONS.N08 = { css: true,
     };
     /* ================= تولید سؤال ================= */
     var fr = function (n, d) { var g = gcd(n, d); n /= g; d /= g; return d === 1 ? String(n) : (n < 0 ? '-' : '') + '\\dfrac{' + abs(n) + '}{' + d + '}'; };
-    var VAL = [{ t: '3', v: 3, n: 3, d: 1 }, { t: '7', v: 7, n: 7, d: 1 }, { t: '12', v: 12, n: 12, d: 1 }, { t: '5', v: 5, n: 5, d: 1 }, { t: '9', v: 9, n: 9, d: 1 }, { t: '2.5', v: 2.5, n: 5, d: 2 }, { t: '1.5', v: 1.5, n: 3, d: 2 }, { t: '3.2', v: 3.2, n: 16, d: 5 }, { t: '\\dfrac{2}{3}', v: 2 / 3, n: 2, d: 3 }, { t: '\\dfrac{3}{4}', v: 0.75, n: 3, d: 4 }, { t: '\\dfrac{5}{2}', v: 2.5, n: 5, d: 2 }];
     var sg = function (x, neg) { return neg ? '-' + x.t : x.t; };
-    function uniq(list) { var s = {}; return list.filter(function (x) { var k = nf(x.v); if (s[k]) { return false; } s[k] = 1; return true; }); }
     function valTex(v) { var f = [[1, 2], [3, 2], [5, 2], [2, 3], [3, 4], [16, 5]], i; for (i = 0; i < f.length; i++) { if (abs(abs(v) - f[i][0] / f[i][1]) < 1e-9 && Math.round(v * 10) / 10 !== v) { return (v < 0 ? '-' : '') + fr(f[i][0], f[i][1]); } } return tx(v); }
     function genA1() {   // قدرمطلق یک عدد
-      var x = VAL[R(0, VAL.length - 1)], ty = R(0, 3), neg = ty !== 0 && Math.random() < 0.8 || ty === 1, q, c, cand, notes = {}, v = x.v;
-      if (ty === 0) { neg = Math.random() < 0.3 ? false : true; }
-      var sgn = neg ? -1 : 1, a = sgn * v, outer = ty === 1 || ty === 3;   // ty 1,3: با منفی بیرون
-      q = (outer ? '-' : '') + AB(sg(x, neg)); c = (outer ? -1 : 1) * abs(a);
-      cand = uniq([{ v: c, ok: 1 }, { v: -c, m: outer ? 'منفی بیرونِ قدرمطلق می‌ماند؛ اول قدرمطلق را حساب کن و بعد منفی را بگذار.' : 'قدرمطلق هیچ‌وقت منفی نیست.' }, { v: a, m: 'قدرمطلق علامت منفیِ داخلش را برمی‌دارد.' }, { v: -a, m: 'این گزینه درست نیست.' }, { v: c + 1, m: 'این گزینه درست نیست.' }, { v: c - 1, m: 'این گزینه درست نیست.' }, { v: c + 2, m: 'این گزینه درست نیست.' }, { v: c - 2, m: 'این گزینه درست نیست.' }].filter(function (z) { return !(z.v === 0 && c !== 0); }));
-      var wr = shuffle(cand.slice(1)).slice(0, 3);
-      return { q: q, x: x, neg: neg, outer: outer, c: c, a: a, opts: shuffle([cand[0]].concat(wr).map(function (z) { return { h: M(valTex(z.v)), ok: !!z.ok, m: z.m || '' }; })) };
+      var d = C.genA1(), x = d.x, neg = d.neg, outer = d.outer;
+      var MSG = { negc: outer ? 'منفی بیرونِ قدرمطلق می‌ماند؛ اول قدرمطلق را حساب کن و بعد منفی را بگذار.' : 'قدرمطلق هیچ‌وقت منفی نیست.', a: 'قدرمطلق علامت منفیِ داخلش را برمی‌دارد.', '': 'این گزینه درست نیست.' };
+      return { q: (outer ? '-' : '') + AB(sg(x, neg)), x: x, neg: neg, outer: outer, c: d.c, a: d.a, opts: d.opts.map(function (z) { return { h: M(valTex(z.v)), ok: z.ok, m: z.ok ? '' : MSG[z.k] }; }) };
     }
     function exA1(g) {
       var a = g.a, lo = Math.min(0, Math.ceil(a) - 1), hi = Math.max(0, Math.floor(a) + 1), h;
@@ -144,15 +140,16 @@ window.LESSONS.N08 = { css: true,
       return h + verdict([['a', g.q], ['b', '='], ['m', valTex(g.c)]]);
     }
     function genA2() {   // محاسبهٔ عبارت
-      var f = R(0, 3), a, b, q, c, steps, wrong = [];
-      if (f === 0) { do { a = R(-9, 9); b = R(-9, 9); } while (a >= b || a - b > -3); q = AB(a + '-' + pn(b)); steps = [AB(a + '-' + pn(b)) + '&=' + AB(tx(a - b)) + '=' + abs(a - b)]; c = abs(a - b); wrong = [{ v: a - b, m: 'اول داخل قدرمطلق را حساب کردی، اما بعد قدرمطلق را نگرفتی.' }, { v: abs(a) + abs(b), m: 'قدرمطلق را روی هر عدد جدا نگیر؛ اول داخل را حساب کن.' }, { v: a + b, m: 'این گزینه درست نیست.' }]; }
-      else if (f === 1) { do { a = R(-9, -2); b = R(2, 9); } while (false); q = AB(tx(a)) + '+' + AB(tx(b)); steps = [q + '&=' + abs(a) + '+' + abs(b) + '=' + (abs(a) + abs(b))]; c = abs(a) + abs(b); wrong = [{ v: a + b, m: 'قدرمطلق هر عدد را جدا حساب کن، بعد جمع کن.' }, { v: -abs(a) + abs(b), m: 'قدرمطلقِ هر عدد نامنفی است.' }, { v: abs(a) - abs(b), m: 'این گزینه درست نیست.' }]; }
-      else if (f === 2) { do { a = R(-9, -1); b = R(-9, 9); } while (abs(a) === abs(b) || b === 0); q = AB(tx(a)) + '-' + AB(pn(b)); steps = [q + '&=' + abs(a) + '-' + abs(b) + '=' + (abs(a) - abs(b))]; c = abs(a) - abs(b); wrong = [{ v: a - b, m: 'قدرمطلق هر عدد را جدا حساب کن، بعد تفریق کن.' }, { v: abs(abs(a) - abs(b)), m: 'پس از تفریقِ قدرمطلق‌ها دیگر قدرمطلقی نمانده؛ جواب می‌تواند منفی باشد.' }, { v: abs(a) + abs(b), m: 'این گزینه درست نیست.' }]; }
-      else { do { a = R(-9, -1); b = R(1, 9); } while (abs(a) === b); q = AB(a + '+' + b); steps = [AB(a + '+' + b) + '&=' + AB(tx(a + b)) + '=' + abs(a + b)]; c = abs(a + b); wrong = [{ v: a + b, m: 'اول داخل را حساب کردی، اما قدرمطلق را نگرفتی.' }, { v: abs(a) + abs(b), m: 'قدرمطلق روی جمع پخش نمی‌شود؛ اول داخل را حساب کن.' }, { v: abs(a) - abs(b), m: 'این گزینه درست نیست.' }]; }
-      var cand = uniq([{ v: c, ok: 1 }].concat(wrong)), wr = cand.slice(1);
-      var extra = [c + 2, c - 2, c + 1].map(function (v) { return { v: v, m: 'این گزینه درست نیست.' }; });
-      cand = uniq(cand.concat(extra));
-      return { q: q, c: c, steps: steps, opts: shuffle([cand[0]].concat(shuffle(cand.slice(1)).slice(0, 3)).map(function (z) { return { h: M(tx(z.v)), ok: !!z.ok, m: z.m || '' }; })) };
+      var d = C.genA2(), f = d.f, a = d.a, b = d.b, c = d.c, q, steps, W = [
+        ['اول داخل قدرمطلق را حساب کردی، اما بعد قدرمطلق را نگرفتی.', 'قدرمطلق را روی هر عدد جدا نگیر؛ اول داخل را حساب کن.'],
+        ['قدرمطلق هر عدد را جدا حساب کن، بعد جمع کن.', 'قدرمطلقِ هر عدد نامنفی است.'],
+        ['قدرمطلق هر عدد را جدا حساب کن، بعد تفریق کن.', 'پس از تفریقِ قدرمطلق‌ها دیگر قدرمطلقی نمانده؛ جواب می‌تواند منفی باشد.'],
+        ['اول داخل را حساب کردی، اما قدرمطلق را نگرفتی.', 'قدرمطلق روی جمع پخش نمی‌شود؛ اول داخل را حساب کن.']][f];
+      if (f === 0) { q = AB(a + '-' + pn(b)); steps = [AB(a + '-' + pn(b)) + '&=' + AB(tx(a - b)) + '=' + abs(a - b)]; }
+      else if (f === 1) { q = AB(tx(a)) + '+' + AB(tx(b)); steps = [q + '&=' + abs(a) + '+' + abs(b) + '=' + (abs(a) + abs(b))]; }
+      else if (f === 2) { q = AB(tx(a)) + '-' + AB(pn(b)); steps = [q + '&=' + abs(a) + '-' + abs(b) + '=' + (abs(a) - abs(b))]; }
+      else { q = AB(a + '+' + b); steps = [AB(a + '+' + b) + '&=' + AB(tx(a + b)) + '=' + abs(a + b)]; }
+      return { q: q, c: c, steps: steps, opts: d.opts.map(function (z) { return { h: M(tx(z.v)), ok: z.ok, m: z.ok ? '' : z.k === 'w0' ? W[0] : z.k === 'w1' ? W[1] : 'این گزینه درست نیست.' }; }) };
     }
     function exA2(g) { return '<p>اول داخل را حساب می‌کنیم، بعد قدرمطلق می‌گیریم (یا قدرمطلق هر عدد را جدا می‌گیریم):</p>' + AL(g.steps) + verdict([['a', g.q], ['b', '='], ['m', tx(g.c)]]); }
     function figDist(a, b) {
@@ -160,11 +157,8 @@ window.LESSONS.N08 = { css: true,
       return ax({ lo: lo, step: 1, n: n, lab: labs, pts: [{ i: a - lo, c: CL[0], h: M(tx(a)), lv: 1 }, { i: b - lo, c: CL[1], h: M(tx(b)), lv: 1 }], arcs: [{ a: Math.min(a, b) - lo, b: Math.max(a, b) - lo, t: fa(abs(a - b)) + ' واحد', g: 1 }] });
     }
     function genA3() {   // فاصلهٔ دو نقطه
-      var a, b, c, cand;
-      do { a = R(-9, 9); b = R(-9, 9); } while (a === b || abs(a - b) < 2);
-      c = abs(a - b);
-      cand = uniq([{ v: c, ok: 1 }, { v: a - b, m: 'تفاضل می‌تواند منفی شود، اما فاصله نامنفی است.' }, { v: abs(a) + abs(b), m: 'این روش فقط وقتی درست است که دو نقطه دو طرف صفر باشند؛ قاعدهٔ کلی ' + M('|a-b|') + ' است.' }, { v: a + b, m: 'فاصله را با جمع حساب نمی‌کنیم؛ باید تفاضل را بگیری.' }, { v: abs(abs(a) - abs(b)), m: 'این روش فقط وقتی درست است که دو نقطه یک طرف صفر باشند؛ قاعدهٔ کلی ' + M('|a-b|') + ' است.' }, { v: c + 1, m: 'این گزینه درست نیست.' }, { v: c - 1, m: 'این گزینه درست نیست.' }, { v: c + 2, m: 'این گزینه درست نیست.' }, { v: c - 2, m: 'این گزینه درست نیست.' }].filter(function (z) { return z.v >= -30; }));
-      return { a: a, b: b, c: c, opts: shuffle([cand[0]].concat(shuffle(cand.slice(1)).slice(0, 3)).map(function (z) { return { h: M(tx(z.v)), ok: !!z.ok, m: z.m || '' }; })) };
+      var d = C.genA3(), MSG = { diff: 'تفاضل می‌تواند منفی شود، اما فاصله نامنفی است.', sumabs: 'این روش فقط وقتی درست است که دو نقطه دو طرف صفر باشند؛ قاعدهٔ کلی ' + M('|a-b|') + ' است.', sum: 'فاصله را با جمع حساب نمی‌کنیم؛ باید تفاضل را بگیری.', absabs: 'این روش فقط وقتی درست است که دو نقطه یک طرف صفر باشند؛ قاعدهٔ کلی ' + M('|a-b|') + ' است.', '': 'این گزینه درست نیست.' };
+      return { a: d.a, b: d.b, c: d.c, opts: d.opts.map(function (z) { return { h: M(tx(z.v)), ok: z.ok, m: z.ok ? '' : MSG[z.k] }; }) };
     }
     function exA3(g) { return '<p>فاصلهٔ دو نقطه برابر قدرمطلق تفاضل آن‌هاست:</p>' + AL(['|' + pn(g.a) + '-' + pn(g.b) + '|&=|' + tx(g.a - g.b) + '|=' + g.c]) + figDist(g.a, g.b); }
 
@@ -203,16 +197,16 @@ window.LESSONS.N08 = { css: true,
 
     /* ---- آزمون پایانی ---- */
     function qSet() {
-      var c = R(-4, 4), d = R(1, 5), s = [c - d, c + d].sort(function (x, y) { return x - y; }), cand = [{ s: s, ok: 1 }, { s: [c + d], m: 'فاصله به هر دو طرفِ مرکز اندازه می‌شود؛ یک نقطه کم است.' }, { s: [-d, d], m: 'مرکز ' + M(tx(c)) + ' است، نه صفر.' }, { s: [c - d], m: 'فاصله به هر دو طرفِ مرکز اندازه می‌شود؛ یک نقطه کم است.' }, { s: [c, c + d], m: 'خودِ مرکز فاصله‌اش از مرکز صفر است.' }], seen = {}, f = function (a) { return a.map(function (x) { return tx(x); }).join('\\ \\text{،}\\ ').replace(/\\ \\text\{،\}\\ /g, ',\\ '); };
-      cand = cand.filter(function (z) { var k = z.s.join(','); if (seen[k]) { return false; } seen[k] = 1; return true; });
+      var q0 = C.qSet(), c = q0.c, d = q0.d, MSG = { one: 'فاصله به هر دو طرفِ مرکز اندازه می‌شود؛ یک نقطه کم است.', zero: 'مرکز ' + M(tx(c)) + ' است، نه صفر.', center: 'خودِ مرکز فاصله‌اش از مرکز صفر است.', '': '' }, f = function (a) { return a.map(function (x) { return tx(x); }).join('\\ \\text{،}\\ ').replace(/\\ \\text\{،\}\\ /g, ',\\ '); };
       return {
         ask: 'همهٔ نقطه‌هایی را پیدا کن که فاصله‌شان از ' + M(tx(c)) + ' برابر ' + fa(d) + ' است:', cls: 'm2', cq: M('|x-' + pn(c) + '|=' + d),
-        opts: shuffle(cand.slice(0, 4).map(function (z) { return { h: M(f(z.s)), ok: !!z.ok, m: z.m || '' }; })),
+        opts: q0.opts.map(function (z) { return { h: M(f(z.s)), ok: z.ok, m: z.ok ? '' : MSG[z.k] }; }),
         expl: function () { return '<p>از ' + M(tx(c)) + ' به هر دو سمت ' + fa(d) + ' واحد می‌رویم:</p>' + AL([tx(c) + '-' + d + '&=' + tx(c - d), tx(c) + '+' + d + '&=' + tx(c + d)]); }
       };
     }
     function qTrue() {
-      var T1 = TF.filter(function (x) { return x.ok; }), F = TF.filter(function (x) { return !x.ok; }), t = T1[R(0, T1.length - 1)], f = shuffle(F.slice()).slice(0, 3), all = shuffle([t].concat(f));
+      var T1 = TF.filter(function (x) { return x.ok; }), F = TF.filter(function (x) { return !x.ok; }), d = C.trueQ(T1.length, F.length), t, all;
+      all = d.all.map(function (x) { var e = x.ok ? T1[x.i] : F[x.i]; if (x.ok) { t = e; } return e; });
       return { ask: 'کدام جمله درست است؟', cls: 'm1', opts: all.map(function (x) { return { h: '<span class="snt">' + x.h + '</span>', ok: x === t, m: 'این جمله درست نیست.' }; }), expl: function () { return all.map(function (x) { return '<div class="trow"><span class="tm ' + (x === t ? 'oky' : 'nox') + '">' + (x === t ? '✓' : '✗') + '</span><span class="snt">' + x.h + '</span></div>'; }).join('') + t.e; } };
     }
     K.absFinal = function (host) {

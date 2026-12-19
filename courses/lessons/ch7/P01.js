@@ -1,7 +1,7 @@
 /* درس مهارت P01 — احتمال ساده در حالت‌های هم‌شانس (فصل ۷) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.P01 = { css: true,
+window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P01.calc.js (window.CALC.P01) */
   needs: ['utils', 'exsteps', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -14,8 +14,8 @@ window.LESSONS.P01 = { css: true,
     var gcd = H.gcd;
     var tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
     var cards3 = H.cards3;
-    var fr = function (n, d) { var g = gcd(n, d) || 1; n /= g; d /= g; return d === 1 ? String(n) : '\\dfrac{' + n + '}{' + d + '}'; };
-    var frU = function (n, d) { return '\\dfrac{' + n + '}{' + d + '}'; };
+    var C = window.CALC.P01({ R: R, pick: pick, shuffle: shuffle, uniqBy: uniqBy, gcd: gcd, fa: fa });
+    var fr = C.fr, frU = C.frU;
     var nf = H.numFmt(4);
     /* جدول فراوانی/داده جمع‌وجور؛ rows: آرایهٔ ردیف‌ها (ردیف اول سرستون) — hl: اندیس ستون برجسته */
     /* نمودار ستونی SVG: o={labels,vals,max,step,w,h,hi(اندیس برجسته),showVals,ylab,title,interactive} */
@@ -55,9 +55,9 @@ window.LESSONS.P01 = { css: true,
       var phase = 0, rd = null, ri = 0, wins = 0, smart = 0, res = null, j;   // phase: 0 ساختن، 1 شرط‌بندی، 2 جمع‌بندی
       var bdone = false;
       for (j = 0; j < MAXN; j++) { sel.push(false); }
-      function cnt() { var c = 0, i; for (i = 0; i < n; i++) { if (sel[i]) { c++; } } return c; }
-      function flips() { var c = 0, i; for (i = 0; i < n; i++) { if (sel[i] !== sel[(i + 1) % n]) { c++; } } return c; }
-      function seenKeys() { return Object.keys(seen).map(Number).sort(function (a, b) { return a - b; }); }
+      function cnt() { return C.countSel(sel, n); }
+      function flips() { return C.edges(sel, n); }
+      function seenKeys() { return C.seenKeys(seen); }
       var HALF = M('\\dfrac{1}{2}');
       var MS = [
         {
@@ -91,12 +91,7 @@ window.LESSONS.P01 = { css: true,
         return s + '<circle cx="120" cy="120" r="9" fill="#fff" stroke="#14213d" stroke-width="3" pointer-events="none"/></svg>';
       }
       function wheelBox(arr, nn, inter) { return '<div class="wheelw"><i class="ptr"></i><div id="wh" style="transform:rotate(' + rot + 'deg)">' + segWheel(arr, nn, inter) + '</div></div>'; }
-      function newRound() {
-        var nn, kk, a = [], i;
-        do { nn = [4, 5, 6, 8][R(0, 3)]; kk = R(1, nn - 1); } while (rd && rd.n === nn && rd.k === kk);
-        for (i = 0; i < nn; i++) { a.push(i < kk); }
-        rd = { n: nn, k: kk, sel: shuffle(a) }; rot = 0; res = null;
-      }
+      function newRound() { rd = C.newRound(rd); rot = 0; res = null; }
       function paintBuild() {
         var k = cnt(), g = gcd(k, n) || 1, ps = k === 0 ? '0' : fr(k, n), ms = MS[m], ok, h;
         if (2 * k === n) { seen[n] = 1; }
@@ -119,7 +114,7 @@ window.LESSONS.P01 = { css: true,
         if (!res) {
           h += '<div class="opts ops-row"><button type="button" class="btn" data-bet="1"' + (busy ? ' disabled' : '') + '>شرط روی سبز</button><button type="button" class="btn" data-bet="0"' + (busy ? ' disabled' : '') + '>شرط روی غیرسبز</button></div>';
         } else {
-          c = res.bet ? rd.k : rd.n - rd.k; w = res.win; pc = c / rd.n;
+          c = C.stake(rd, res.bet); w = res.win; pc = c / rd.n;
           msg = pc === 0.5 ? 'هر دو انتخاب شانسِ برابر داشتند؛ نتیجه فقط تصادف بود.'
             : pc > 0.5 ? (w ? 'انتخابِ خوبی بود و نتیجه هم به نفعت شد.' : 'انتخابت درست بود، اما احتمالِ بالا یعنی «محتمل‌تر»، نه «قطعی». این‌بار تصادف به ضرر تو شد.')
               : (w ? 'این‌بار شانس آوردی؛ احتمالِ انتخابت کمتر از نصف بود و در دورهای زیاد بیشتر می‌بازی.' : 'انتخابت شانسِ کمی داشت؛ سمتِ دیگر محتمل‌تر بود.');
@@ -156,13 +151,13 @@ window.LESSONS.P01 = { css: true,
         else if (b.dataset.clr) { n = 6; for (i = 0; i < MAXN; i++) { sel[i] = false; } rot = 0; paint(); }
         else if (b.dataset.nx) { if (m < MS.length - 1) { m++; } else { bdone = true; startGame(); } paint(); }
         else if (b.dataset.bet) {
-          var bet = +b.dataset.bet, r = R(0, rd.n - 1), a = 360 / rd.n, tgt = -(r + 0.5) * a, d = (((tgt - rot) % 360) + 360) % 360, w = host.querySelector('#wh'), bs = host.querySelectorAll('[data-bet]'), q;
+          var bet = +b.dataset.bet, r = C.spin(rd.n), a = 360 / rd.n, tgt = -(r + 0.5) * a, d = (((tgt - rot) % 360) + 360) % 360, w = host.querySelector('#wh'), bs = host.querySelectorAll('[data-bet]'), q;
           rot = rot + 360 * 3 + d; busy = true;
           for (q = 0; q < bs.length; q++) { bs[q].disabled = true; }
           w.style.transition = 'transform 1.5s cubic-bezier(.15,.7,.2,1)'; w.style.transform = 'rotate(' + rot + 'deg)';
           setTimeout(function () {
-            var g = rd.sel[r], win = (g ? 1 : 0) === bet, c = bet ? rd.k : rd.n - rd.k;
-            busy = false; res = { bet: bet, g: g, win: win }; if (win) { wins++; } if (2 * c >= rd.n) { smart++; } paint();
+            var st = C.settle(rd, r, bet);
+            busy = false; res = { bet: bet, g: st.g, win: st.win }; if (st.win) { wins++; } if (st.smart) { smart++; } paint();
           }, 1600);
         }
         else if (b.dataset.next) { ri++; if (ri >= ROUNDS) { phase = 2; } else { newRound(); } paint(); }
@@ -178,7 +173,7 @@ window.LESSONS.P01 = { css: true,
     /* ---- پرتاب سکه: نسبت رو در درازمدت ---- */
     K.coinSim = function (host) {
       var flips = [], last = null;
-      function add(c) { var i; for (i = 0; i < c; i++) { last = Math.random() < 0.5 ? 1 : 0; flips.push(last); } }
+      function add(c) { C.coinFlips(c).forEach(function (f) { last = f; flips.push(f); }); }
       function paint() {
         var n = flips.length, up = flips.filter(function (x) { return x; }).length, W = 330, H = 150, L = 34, Rr = 10, Tp = 10, B = 24, N = Math.max(20, n), x = function (i) { return L + (i / N) * (W - L - Rr); }, y = function (p) { return Tp + (1 - p) * (H - Tp - B); }, s, pts = [], run = 0, i, h;
         s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:420px;display:block;margin:6px auto;direction:ltr" aria-hidden="true"><rect x="' + L + '" y="' + Tp + '" width="' + (W - L - Rr) + '" height="' + (H - Tp - B) + '" fill="#fff" stroke="#14213d" stroke-width="1.5"/>';
@@ -196,45 +191,38 @@ window.LESSONS.P01 = { css: true,
     };
 
     /* ================= تولید سؤال ================= */
-    var CN = ['قرمز', 'آبی', 'سبز', 'زرد'];
-    function mkOpts(correct, wrongs) {   // correct/wrongs: {t(tex), m}
-      var list = uniqBy([{ t: correct.t, ok: 1, m: '' }].concat(wrongs.map(function (w) { return { t: w.t, ok: 0, m: w.m }; })), function (x) { return x.t; }), w = shuffle(list.slice(1)).slice(0, 3);
-      return shuffle([list[0]].concat(w).map(function (z) { return { h: M(z.t), ok: !!z.ok, m: z.m || 'این گزینه درست نیست.' }; }));
-    }
+    /* گزینه‌های محاسبه‌شده ({t: TeX} یا {x: متن}) ← گزینه‌های نمایشی */
+    function showOpts(a) { return a.map(function (o) { return { h: o.x !== undefined ? o.x : M(o.t), ok: o.ok, m: o.m }; }); }
     function genB1() {   // مهره‌ها از روی شکل
-      var cs = shuffle(CN.slice()).slice(0, 3), cnt = cs.map(function () { return R(1, 6); }), tot = cnt.reduce(function (a, b) { return a + b; }), ti = R(0, 2), x = cnt[ti], list = cs.map(function (c, i) { return { c: c, n: cnt[i] }; });
+      var d = C.qB1(), cs = d.cs, cnt = d.cnt, tot = d.tot, ti = d.ti, x = d.x;
       return {
-        ask: 'در کیسه‌ای مهره‌های زیر هم‌اندازه و هم‌جنس‌اند. یک مهره را بدون نگاه‌کردن بیرون می‌آوریم. احتمال اینکه ' + cs[ti] + ' باشد چقدر است؟', fig: marbles(list), cq: '', cls: 'm2',
-        opts: mkOpts({ t: fr(x, tot) }, [{ t: fr(x, tot - x), m: 'مخرج باید تعداد کلِ مهره‌ها باشد، نه تعداد مهره‌های «غیر ' + cs[ti] + '».' }, { t: '\\dfrac{1}{3}', m: 'فقط به تعداد رنگ‌ها نگاه کرده‌ای؛ مهره‌ها هم‌تعداد نیستند.' }, { t: frU(1, tot), m: 'در صورت باید تعداد مهره‌های ' + cs[ti] + ' بیاید، نه ۱.' }, { t: fr(tot - x, tot), m: 'این احتمالِ «' + cs[ti] + ' نبودن» است.' }, { t: frU(x, tot + 1), m: 'تعداد کلِ مهره‌ها را درست نشمرده‌ای.' }]),
+        ask: 'در کیسه‌ای مهره‌های زیر هم‌اندازه و هم‌جنس‌اند. یک مهره را بدون نگاه‌کردن بیرون می‌آوریم. احتمال اینکه ' + cs[ti] + ' باشد چقدر است؟', fig: marbles(d.list), cq: '', cls: 'm2',
+        opts: showOpts(d.opts),
         expl: function () { return '<p>تعداد مهره‌های ' + cs[ti] + ': ' + M(String(x)) + '. تعداد کل مهره‌ها: ' + M(cnt.join('+') + '=' + tot) + '.</p>' + K.dm('P=\\dfrac{' + x + '}{' + tot + '}' + (gcd(x, tot) > 1 ? '=' + fr(x, tot) : '')); }
       };
     }
     function genB2() {   // تاس، سکه، بلیت
-      var t = R(0, 3), ev, fav, tot, ask, desc;
-      if (t === 0) { tot = 6; var T0 = [{ n: 'زوج', f: [2, 4, 6] }, { n: 'اول', f: [2, 3, 5] }, { n: 'مضرب ۳', f: [3, 6] }, { n: 'فرد', f: [1, 3, 5] }, { n: 'بزرگ‌تر از ۴', f: [5, 6] }, { n: 'کوچک‌تر از ۳', f: [1, 2] }]; ev = pick(T0); fav = ev.f; ask = 'یک تاس سالم پرتاب می‌شود. احتمال اینکه عددِ رو شده «' + ev.n + '» باشد چقدر است؟'; desc = 'حالت‌های مطلوب: ' + M(fav.join(',\\ ')) + ' (' + M(String(fav.length)) + ' حالت از ' + M('6') + ' حالت).'; }
-      else if (t === 1) { tot = 20; var T1 = [{ n: 'مضرب ۵', f: [5, 10, 15, 20] }, { n: 'مضرب ۴', f: [4, 8, 12, 16, 20] }, { n: 'عددی بزرگ‌تر از ۱۶', f: [17, 18, 19, 20] }, { n: 'مضرب ۱۰', f: [10, 20] }]; ev = pick(T1); fav = ev.f; ask = 'روی ' + fa(20) + ' بلیت عددهای ' + fa(1) + ' تا ' + fa(20) + ' نوشته شده است. یک بلیت را تصادفی برمی‌داریم. احتمال اینکه عدد آن «' + ev.n + '» باشد چقدر است؟'; desc = 'حالت‌های مطلوب: ' + M(fav.join(',\\ ')) + ' (' + M(String(fav.length)) + ' حالت از ' + M('20') + ' حالت).'; }
-      else if (t === 2) { tot = R(5, 12); var r = R(1, tot - 1); fav = new Array(r); ask = 'در یک جعبه ' + fa(r) + ' توپ سفید و ' + fa(tot - r) + ' توپ سیاه (هم‌اندازه) هست. یک توپ را تصادفی بیرون می‌آوریم. احتمال سفید بودنش چقدر است؟'; desc = 'تعداد توپ‌های سفید: ' + M(String(r)) + '، تعداد کل: ' + M(r + '+' + (tot - r) + '=' + tot) + '.'; }
-      else { tot = 52; ask = 'یک دسته کارت ' + fa(10) + 'تایی با شماره‌های ' + fa(1) + ' تا ' + fa(10) + ' داریم. یکی را تصادفی برمی‌داریم. احتمال اینکه شمارهٔ آن زوج باشد چقدر است؟'; tot = 10; fav = [2, 4, 6, 8, 10]; desc = 'حالت‌های مطلوب: ' + M('2,\\ 4,\\ 6,\\ 8,\\ 10') + ' (' + M('5') + ' حالت از ' + M('10') + ' حالت).'; }
-      var x = fav.length;
+      var d = C.qB2(), t = d.t, fav = d.fav, tot = d.tot, x = d.x, r = d.r, ask, desc;
+      if (t === 0) { ask = 'یک تاس سالم پرتاب می‌شود. احتمال اینکه عددِ رو شده «' + d.name + '» باشد چقدر است؟'; desc = 'حالت‌های مطلوب: ' + M(fav.join(',\\ ')) + ' (' + M(String(fav.length)) + ' حالت از ' + M('6') + ' حالت).'; }
+      else if (t === 1) { ask = 'روی ' + fa(20) + ' بلیت عددهای ' + fa(1) + ' تا ' + fa(20) + ' نوشته شده است. یک بلیت را تصادفی برمی‌داریم. احتمال اینکه عدد آن «' + d.name + '» باشد چقدر است؟'; desc = 'حالت‌های مطلوب: ' + M(fav.join(',\\ ')) + ' (' + M(String(fav.length)) + ' حالت از ' + M('20') + ' حالت).'; }
+      else if (t === 2) { ask = 'در یک جعبه ' + fa(r) + ' توپ سفید و ' + fa(tot - r) + ' توپ سیاه (هم‌اندازه) هست. یک توپ را تصادفی بیرون می‌آوریم. احتمال سفید بودنش چقدر است؟'; desc = 'تعداد توپ‌های سفید: ' + M(String(r)) + '، تعداد کل: ' + M(r + '+' + (tot - r) + '=' + tot) + '.'; }
+      else { ask = 'یک دسته کارت ' + fa(10) + 'تایی با شماره‌های ' + fa(1) + ' تا ' + fa(10) + ' داریم. یکی را تصادفی برمی‌داریم. احتمال اینکه شمارهٔ آن زوج باشد چقدر است؟'; desc = 'حالت‌های مطلوب: ' + M('2,\\ 4,\\ 6,\\ 8,\\ 10') + ' (' + M('5') + ' حالت از ' + M('10') + ' حالت).'; }
       return {
         ask: ask, fig: '', cq: '', cls: 'm2',
-        opts: mkOpts({ t: fr(x, tot) }, [{ t: fr(x, tot - x), m: 'مخرج باید تعداد همهٔ حالت‌ها باشد.' }, { t: frU(1, tot), m: 'صورت باید تعداد حالت‌های مطلوب باشد، نه ۱.' }, { t: fr(tot - x, tot), m: 'این احتمالِ پیشامدِ مخالف است.' }, { t: frU(x, tot + 1), m: 'تعداد کلِ حالت‌ها را درست نشمرده‌ای.' }]),
+        opts: showOpts(d.opts),
         expl: function () { return '<p>' + desc + '</p>' + K.dm('P=\\dfrac{' + x + '}{' + tot + '}' + (gcd(x, tot) > 1 ? '=' + fr(x, tot) : '')); }
       };
     }
     function genB3() {   // ناممکن / قطعی / محتمل‌تر
-      var t = R(0, 2);
-      if (t === 0) {
-        var A = [{ n: 'عددِ رو شده ۷ باشد', p: 0 }, { n: 'عددِ رو شده کمتر از ۷ باشد', p: 1 }, { n: 'عددِ رو شده بیشتر از ۶ باشد', p: 0 }, { n: 'عددِ رو شده از ۱ تا ۶ باشد', p: 1 }], a = pick(A);
-        return { ask: 'یک تاس سالم پرتاب می‌شود. احتمال اینکه «' + a.n + '» چقدر است؟', fig: '', cq: '', cls: 'm3', opts: [{ h: M('0'), ok: a.p === 0, m: 'این پیشامد در تاس همیشه رخ می‌دهد؛ پس احتمالش ۱ است.' }, { h: M('\\dfrac{1}{6}'), ok: false, m: 'یک حالتِ مطلوب نداریم؛ یا هیچ‌کدام یا همهٔ حالت‌ها مطلوب‌اند.' }, { h: M('\\dfrac{1}{2}'), ok: false, m: 'این پیشامد یا همیشه رخ می‌دهد یا هرگز؛ پس احتمالش نمی‌تواند بین ۰ و ۱ باشد.' }, { h: M('1'), ok: a.p === 1, m: 'این پیشامد هیچ‌وقت رخ نمی‌دهد؛ پس احتمالش ۰ است.' }], expl: function () { return '<p>' + (a.p ? 'هر شش وجه تاس این پیشامد را برآورده می‌کنند: ' : 'هیچ‌یک از شش وجه تاس این پیشامد را برآورده نمی‌کنند: ') + M(a.p ? '\\dfrac{6}{6}=1' : '\\dfrac{0}{6}=0') + '.</p>'; } };
+      var d = C.qB3();
+      if (d.t === 0) {
+        return { ask: 'یک تاس سالم پرتاب می‌شود. احتمال اینکه «' + d.n + '» چقدر است؟', fig: '', cq: '', cls: 'm3', opts: showOpts(d.opts), expl: function () { return '<p>' + (d.p ? 'هر شش وجه تاس این پیشامد را برآورده می‌کنند: ' : 'هیچ‌یک از شش وجه تاس این پیشامد را برآورده نمی‌کنند: ') + M(d.p ? '\\dfrac{6}{6}=1' : '\\dfrac{0}{6}=0') + '.</p>'; } };
       }
-      if (t === 1) {
-        var n1 = R(1, 4), d1 = R(n1 + 1, 8), n2, d2; do { n2 = R(1, 5); d2 = R(n2 + 1, 9); } while (n1 * d2 === n2 * d1);
-        var cmpv = n1 * d2 > n2 * d1 ? 0 : 1;
-        return { ask: 'احتمال پیشامد الف برابر ' + M(frU(n1, d1)) + ' و احتمال پیشامد ب برابر ' + M(frU(n2, d2)) + ' است. کدام پیشامد محتمل‌تر است؟', fig: '', cq: '', cls: 'm3', opts: [{ h: 'الف', ok: cmpv === 0, m: 'دو کسر را با تبدیل به اعشار یا مخرج مشترک مقایسه کن.' }, { h: 'ب', ok: cmpv === 1, m: 'دو کسر را با تبدیل به اعشار یا مخرج مشترک مقایسه کن.' }, { h: 'برابرند', ok: false, m: 'این دو کسر برابر نیستند.' }], expl: function () { return '<p>احتمال بزرگ‌تر یعنی پیشامد محتمل‌تر. دو کسر را مقایسه می‌کنیم:</p>' + K.dm(frU(n1, d1) + '=' + nf(n1 / d1) + '\\qquad' + frU(n2, d2) + '=' + nf(n2 / d2)) + '<p>پس پیشامد ' + (cmpv ? 'ب' : 'الف') + ' محتمل‌تر است.</p>'; } };
+      if (d.t === 1) {
+        var n1 = d.n1, d1 = d.d1, n2 = d.n2, d2 = d.d2, cmpv = d.cmpv;
+        return { ask: 'احتمال پیشامد الف برابر ' + M(frU(n1, d1)) + ' و احتمال پیشامد ب برابر ' + M(frU(n2, d2)) + ' است. کدام پیشامد محتمل‌تر است؟', fig: '', cq: '', cls: 'm3', opts: showOpts(d.opts), expl: function () { return '<p>احتمال بزرگ‌تر یعنی پیشامد محتمل‌تر. دو کسر را مقایسه می‌کنیم:</p>' + K.dm(frU(n1, d1) + '=' + nf(n1 / d1) + '\\qquad' + frU(n2, d2) + '=' + nf(n2 / d2)) + '<p>پس پیشامد ' + (cmpv ? 'ب' : 'الف') + ' محتمل‌تر است.</p>'; } };
       }
-      var B = [{ t: '\\dfrac{3}{4}', ok: 1 }, { t: '1.2', ok: 0, m: 'احتمال هیچ‌وقت از ۱ بیشتر نمی‌شود.' }, { t: '-0.3', ok: 0, m: 'احتمال هیچ‌وقت منفی نمی‌شود.' }, { t: '\\dfrac{7}{5}', ok: 0, m: 'این کسر از ۱ بزرگ‌تر است و احتمال نمی‌تواند باشد.' }];
-      return { ask: 'کدام عدد می‌تواند احتمالِ یک پیشامد باشد؟', fig: '', cq: '', cls: 'm2', opts: shuffle(B.map(function (z) { return { h: M(z.t), ok: !!z.ok, m: z.m || '' }; })), expl: function () { return '<p>احتمال همیشه بین ' + M('0') + ' و ' + M('1') + ' است (خودِ ' + M('0') + ' و ' + M('1') + ' هم ممکن‌اند).</p>' + pbar([{ p: 0.75, h: M('\\dfrac{3}{4}'), c: HX[0] }]); } };
+      return { ask: 'کدام عدد می‌تواند احتمالِ یک پیشامد باشد؟', fig: '', cq: '', cls: 'm2', opts: showOpts(d.opts), expl: function () { return '<p>احتمال همیشه بین ' + M('0') + ' و ' + M('1') + ' است (خودِ ' + M('0') + ' و ' + M('1') + ' هم ممکن‌اند).</p>' + pbar([{ p: 0.75, h: M('\\dfrac{3}{4}'), c: HX[0] }]); } };
     }
     var TFP = [
       { h: 'اگر یک تاس سالم را ' + M('6') + ' بار انداخته باشیم و ' + M('6') + ' نیامده باشد، بار هفتم حتماً ' + M('6') + ' می‌آید.', ok: 0, e: '<p>تاس «حافظه» ندارد؛ در هر پرتاب احتمال ' + M('\\dfrac{1}{6}') + ' است.</p>' },
