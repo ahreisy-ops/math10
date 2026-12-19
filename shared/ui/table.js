@@ -15,6 +15,7 @@
     ':where(.tb) th,:where(.tb) td{padding:8px 10px;text-align:center;border-bottom:1.5px solid var(--line,#c9d3e1)}' +
     ':where(.tb) tr:last-child>*{border-bottom:0}' +
     ':where(.tb) th{background:var(--ink,#14213d);color:var(--white,#fff);font-size:.9rem;font-weight:bold;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+    ':where(.tb) th[scope=col]:not(:last-child){border-inline-end:1px dashed var(--white,#fff)}' +
     ':where(.tb) td{border-inline-end:1px dashed var(--ink,#14213d)}' +
     ':where(.tb) td:last-child{border-inline-end:0}' +
     ':where(.tb) td:first-child{font-weight:bold}' +

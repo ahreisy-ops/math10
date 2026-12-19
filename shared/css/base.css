@@ -8,10 +8,22 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+@font-face {
+  font-family: "Vazirmatn";
+  font-weight: 400;
+  src: url("fonts/Vazirmatn-Regular.woff2") format("woff")
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  font-weight: 700;
+  src: url("fonts/Vazirmatn-Bold.woff2") format("woff")
+}
+
 body {
   margin: 0;
   color: var(--ink);
-  font-family: Tahoma, "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: "Vazirmatn", Tahoma, "Segoe UI", system-ui, -apple-system, sans-serif;
   font-size: 17px;
   line-height: 1.9;
   background-color: var(--paper);
