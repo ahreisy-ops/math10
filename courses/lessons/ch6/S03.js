@@ -79,7 +79,7 @@ window.LESSONS.S03 = { css: true, calc: true,   /* منطق محاسبه در S0
       function paint() {
         var h = '<p class="ask">یک ماشین به هر شمارهٔ جمله ' + M('n') + ' مقدار ' + M('t_n') + ' را می‌دهد. حداکثر ۴ عدد به آن بده، بعد قاعدهٔ ماشین را از بین گزینه‌ها پیدا کن:</p>';
         h += '<div class="lk-line"><input class="numin lk-in" data-nosign="1" id="mn" type="text" dir="ltr" autocomplete="off" placeholder="n = ؟"></div>';
-        if (probes.length) { h += '<table class="s3-tb"><tr><th>n</th>' + probes.map(function (n) { return '<td>' + fa(n) + '</td>'; }).join('') + '</tr><tr><th>t<sub>n</sub></th>' + probes.map(function (n) { return '<td>' + M(rt(term(s, n))) + '</td>'; }).join('') + '</tr></table>'; }
+        if (probes.length) { h += TableKit.build([['n'].concat(probes.map(fa)), ['t<sub>n</sub>'].concat(probes.map(function (n) { return M(rt(term(s, n))); }))], { head: 'row', cls: 'ltr', wrap: false }); }
         if (probes.length >= 2) { h += '<p class="ask">قاعدهٔ ماشین کدام است؟</p><div class="mc">' + options.map(function (o, i) { return '<button type="button" class="btn opt' + (solved && o.ok ? ' right' : '') + '" data-o="' + i + '"' + (solved ? ' disabled' : '') + '>' + M('t_n=' + fm(o.d, o.c)) + '</button>'; }).join('') + '</div>'; }
         h += solved ? fb(true, 'درست است! ✓') + K.dm('t_n=' + fm(s.d, s.c) + '\\;\\Rightarrow\\;t_{10}=' + rt(term(s, 10))) : '<div class="lk-cap">' + msg + '</div>';
         h += '<div class="opts"><button type="button" class="btn" data-pr="1"' + (probes.length >= 4 || solved ? ' disabled' : '') + '>بده به ماشین</button><button type="button" class="btn primary" data-nx="1" data-scroll>' + (solved ? 'ماشین بعدی' : 'ماشین دیگر') + '</button></div>';

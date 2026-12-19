@@ -1,14 +1,5 @@
 /* P05.css — استایل اختصاصی درس P05 (هنگام باز شدن همین درس لود می‌شود). */
 
-:where(#p-P05) .tbr th,:where(#p-P05) .tbr td{border:2px solid var(--ink);padding:6px 12px;text-align:center;background:#fff;min-width:56px}
-:where(#p-P05) .tbr th{background:#e6f6f3;color:var(--ink);font-weight:bold}
-:where(#p-P05) .tbr td.pk{cursor:pointer}
-:where(#p-P05) .tbr td.pk:hover{background:#fff6d6}
-:where(#p-P05) .tbr td.row{background:#fff6d6}
-:where(#p-P05) .tbr td.ok{background:#d2f0e9}
-:where(#p-P05) .tbr td.bad{background:#fbd5d5}
-:where(#p-P05) .tbr td.hint{background:#ffe8a3}
-:where(#p-P05) .tbr th.hl{background:var(--mark)}
 :where(#p-P05) .chw svg .bar{transition:opacity .15s}
 :where(#p-P05) .chw svg .bar:hover{opacity:.8}
 :where(#p-P05) .chw svg .bhv{opacity:0;pointer-events:none;transition:opacity .12s}

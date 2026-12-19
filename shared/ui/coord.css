@@ -98,31 +98,19 @@
 }
 
 .cd-tab {
-  border-collapse: separate;
-    border-spacing: 0;
-    margin: 8px auto;
-    direction: ltr;
-    font-size: 1rem;
+  font-size: 1rem;
     max-width: 100%
 }
 
 .cd-tab th,
 .cd-tab td {
-  border: 2px solid var(--ink);
-    margin: -1px;
-    padding: 3px 10px;
+  padding: 3px 10px;
     min-width: 42px;
-    height: 38px;
-    background: var(--white)
+    height: 38px
 }
 
-.cd-tab th {
-  background: var(--ink);
-    font-weight: 700
-}
-
-.cd-tab tr:first-child th:first-child {
-  border-bottom: 2px solid var(--card);
+.cd-tab td {
+  background: var(--white)
 }
 
 .cd-tab td.hl {

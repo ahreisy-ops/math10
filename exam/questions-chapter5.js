@@ -182,13 +182,7 @@ function PROT(deg) {
 
 /* جدول ساده (سطر اول سرستون) */
 function TABLE(rows) {
-  var h = '<table class="dt">', i, j;
-  for (i = 0; i < rows.length; i++) {
-    h += '<tr>';
-    for (j = 0; j < rows[i].length; j++) { h += (i === 0 || j === 0 ? '<th>' : '<td>') + rows[i][j] + (i === 0 || j === 0 ? '</th>' : '</td>'); }
-    h += '</tr>';
-  }
-  return h + '</table>';
+  return TableKit.build(rows, { head: 'both', cls: 'compact dt', wrap: false });
 }
 
 /* ---------- مشخصات هندسی شکل‌ها (جدا نگه‌داشته شده تا قابل بررسی باشند) ----------

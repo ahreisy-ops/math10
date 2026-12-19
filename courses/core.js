@@ -15,11 +15,7 @@
   K.sn = function (n, t) { return '<h3><span class="sn">' + n + '</span>' + t + '</h3>'; };;
   K.dm = function (t, k) { return '<div class="dm' + (k ? ' k' : '') + '">$' + df(t) + '$</div>'; };;
   K.box = function (cls, title, body) { return '<div class="box ' + cls + '"><b class="t">' + title + '</b>' + body + '</div>'; };;
-  K.tbl = function (head, rows, cls) {
-    var h = '<div class="tw"><table><tr>' + head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr>';
-    rows.forEach(function (r) { h += '<tr>' + r.map(function (x, i) { return '<td' + (cls && cls[i] ? ' class="' + cls[i] + '"' : '') + '>' + x + '</td>'; }).join('') + '</tr>'; });
-    return h + '</table></div>';
-  };;
+  K.tbl = function (head, rows, cls) { return TableKit.build([head].concat(rows), { colCls: cls }); };;
   /* مراحل رنگی حل عبارت: lines=[[ 'tex' | {t,l,c} ,...],...] — برچسب‌ها متن معمولی‌اند، نه داخل KaTeX */
   K.ord = function (lines) {
     return '<div class="ord">' + lines.map(function (l) {

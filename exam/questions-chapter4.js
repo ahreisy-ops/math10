@@ -115,15 +115,7 @@ function PLANE(o) {
 
 /* جدول افقی ساده: rows = [[سرستون، مقدارها...], ...] */
 function TABLE(rows) {
-  var h = '<table class="dt">', i, j;
-  for (i = 0; i < rows.length; i++) {
-    h += '<tr>';
-    for (j = 0; j < rows[i].length; j++) {
-      h += (j === 0 ? '<th>' : '<td>') + rows[i][j] + (j === 0 ? '</th>' : '</td>');
-    }
-    h += '</tr>';
-  }
-  return h + '</table>';
+  return TableKit.build(rows, { head: 'both', cls: 'compact dt', wrap: false });
 }
 
 /* ---------- داده‌های شکل‌ها (جدا نگه‌داشته شده تا قابل بررسی باشند) ---------- */

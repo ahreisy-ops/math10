@@ -17,9 +17,8 @@ window.LESSONS.P03 = { css: true, calc: true,   /* منطق محاسبه در P0
     var CA = window.CALC.P03({ R: R, pick: pick, shuffle: shuffle, uniqBy: uniqBy, fa: fa, M: M });
     /* جدول فراوانی/داده جمع‌وجور؛ rows: آرایهٔ ردیف‌ها (ردیف اول سرستون) — hl: اندیس ستون برجسته */
     function ftab(rows, o) {
-      o = o || {}; var h = '<div class="tw"><table class="ftt">';
-      rows.forEach(function (r, i) { h += '<tr>' + r.map(function (c, j) { var th = (i === 0 && !o.noHead); return '<' + (th ? 'th' : 'td') + (o.hl !== undefined && j === o.hl && !th ? ' class="hl"' : '') + '>' + c + '</' + (th ? 'th' : 'td') + '>'; }).join('') + '</tr>'; });
-      return h + '</table></div>';
+      o = o || {};
+      return TableKit.build(rows.map(function (r, i) { return r.map(function (c, j) { return o.hl !== undefined && j === o.hl && (i > 0 || o.noHead) ? { h: c, c: 'hl' } : c; }); }), { head: o.noHead ? 'none' : 'col', cls: 'ftt' });
     }
     /* نمودار ستونی SVG: o={labels,vals,max,step,w,h,hi(اندیس برجسته),showVals,ylab,title,interactive} */
     function barSVG(o) {
@@ -74,7 +73,7 @@ window.LESSONS.P03 = { css: true, calc: true,   /* منطق محاسبه در P0
       function nw() { raw = CA.tallyRaw().map(function (c) { return CATS[c]; }); i = 0; cnt = [0, 0, 0, 0]; msg = ''; flash = -1; }
       function paint() {
         var done = i >= raw.length, h = '<p class="ask">ورزش مورد علاقهٔ ' + fa(raw.length) + ' دانش‌آموز پرسیده شده. داده‌ها را یکی‌یکی بشمار: روی ردیفِ درستِ جدول بزن.</p><div class="rawrow">' + raw.map(function (r, k) { return '<span class="dpill' + (k === i ? ' cur' : k < i ? ' dn' : '') + '">' + r + '</span>'; }).join('') + '</div>';
-        h += '<div class="tw"><table class="ftt"><tr><th>ورزش</th><th>شمارش</th><th>فراوانی</th></tr>' + CATS.map(function (c, k) { return '<tr class="' + (done ? '' : 'pickr') + (flash === k ? ' flash' : '') + '" data-c="' + k + '"><td>' + c + '</td><td class="tt">' + tallyHTML(cnt[k]) + '</td><td>' + fa(cnt[k]) + '</td></tr>'; }).join('') + '<tr class="tot"><td colspan="2">جمع</td><td>' + fa(cnt.reduce(function (a, b) { return a + b; })) + '</td></tr></table></div>';
+        h += TableKit.build([['ورزش', 'شمارش', 'فراوانی']].concat(CATS.map(function (c, k) { return { c: (done ? '' : 'pickr') + (flash === k ? ' flash' : ''), a: 'data-c="' + k + '"', r: [c, { h: tallyHTML(cnt[k]), c: 'tt' }, fa(cnt[k])] }; })).concat([{ c: 'tot', r: [{ h: 'جمع', span: 2 }, fa(cnt.reduce(function (a, b) { return a + b; }))] }]), { cls: 'ftt' });
         if (!done) { h += '<p class="legend" style="font-size:.92rem;color:var(--ink)">' + (msg || 'داده‌ای که زرد شده «' + raw[i] + '» است.') + '</p>'; }
         else { h += '<div class="fb ok"><b>تمام شد!</b> جمع فراوانی‌ها ' + fa(raw.length) + ' شد؛ برابر با تعداد همهٔ داده‌ها. (اگر برابر نبود یعنی جایی غلط شمرده‌ای.)</div>' + barSVG({ labels: CATS, vals: cnt, max: Math.max(4, Math.ceil(Math.max.apply(null, cnt) / 2) * 2), step: 2, title: 'ورزش مورد علاقه', ylab: 'تعداد', showVals: true, colors: ['#0e8f7e', '#d6457a', '#4c5fd5', '#e08a00'] }) + '<p class="legend">از روی جدول، یک نمودار ساختیم؛ این شکل «نمودار ستونی» نام دارد. در بخش بعد با آن و دو نمودار دیگر آشنا می‌شویم.</p><div class="opts ops-row"><button type="button" class="btn primary" data-nw="1" data-scroll>داده‌های دیگر</button></div>'; }
         host.innerHTML = rr(h);

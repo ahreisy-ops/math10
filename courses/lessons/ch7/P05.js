@@ -16,9 +16,8 @@ window.LESSONS.P05 = { css: true, calc: true,   /* منطق محاسبه در P0
     var CA = window.CALC.P05({ R: R, pick: pick, shuffle: shuffle, uniqBy: uniqBy, fa: fa });
     /* جدول فراوانی/داده جمع‌وجور؛ rows: آرایهٔ ردیف‌ها (ردیف اول سرستون) — hl: اندیس ستون برجسته */
     function ftab(rows, o) {
-      o = o || {}; var h = '<div class="tw"><table class="ftt">';
-      rows.forEach(function (r, i) { h += '<tr>' + r.map(function (c, j) { var th = (i === 0 && !o.noHead); return '<' + (th ? 'th' : 'td') + (!th ? ' class="' + ((o.hl !== undefined && j === o.hl) || (o.cell && i === o.cell[0] && j === o.cell[1]) ? 'hl' : '') + (j === 0 && o.rowHead !== false ? ' rh' : '') + '"' : '') + '>' + c + '</' + (th ? 'th' : 'td') + '>'; }).join('') + '</tr>'; });
-      return h + '</table></div>';
+      o = o || {}; var rh = o.rowHead !== false;
+      return TableKit.build(rows.map(function (r, i) { return r.map(function (c, j) { return (i > 0 || o.noHead) && ((o.hl !== undefined && j === o.hl) || (o.cell && i === o.cell[0] && j === o.cell[1])) ? { h: c, c: 'hl' } : c; }); }), { head: o.noHead ? (rh ? 'row' : 'none') : (rh ? 'both' : 'col'), cls: 'ftt' });
     }
     /* نمودار ستونی SVG: o={labels,vals,max,step,w,h,hi(اندیس برجسته),showVals,ylab,title,interactive} */
     function barSVG(o) {
@@ -64,7 +63,7 @@ window.LESSONS.P05 = { css: true, calc: true,   /* منطق محاسبه در P0
       var ROWS = ['فروشگاه الف', 'فروشگاه ب', 'فروشگاه ج'], COLS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر'], T, tr, tc, done, sel;
       function nw() { var t = CA.newTable(); T = t.T; tr = t.tr; tc = t.tc; done = false; sel = null; }
       function paint() {
-        var h = '<p class="ask">ردیفِ «' + ROWS[tr] + '» را با ستونِ «' + COLS[tc] + '» ببین: فروش چقدر بوده؟ (روی خانهٔ درست بزن)</p><div class="tw"><table class="ftt"><tr><th></th>' + COLS.map(function (c, j) { return '<th class="' + (done && j === tc ? 'hl' : '') + '">' + c + '</th>'; }).join('') + '</tr>' + ROWS.map(function (r, i) { return '<tr><td class="rh ' + (done && i === tr ? 'hl' : '') + '">' + r + '</td>' + T[i].map(function (v, j) { var c = 'pk'; if (done) { if (i === tr && j === tc) { c = 'ok'; } else if (sel && sel[0] === i && sel[1] === j) { c = 'bad'; } else if ((i === tr && j < tc) || (j === tc && i < tr)) { c = 'row'; } else { c = ''; } } return '<td class="' + c + '" data-i="' + i + '" data-j="' + j + '">' + fa(v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+        var h = '<p class="ask">ردیفِ «' + ROWS[tr] + '» را با ستونِ «' + COLS[tc] + '» ببین: فروش چقدر بوده؟ (روی خانهٔ درست بزن)</p>' + TableKit.build([[''].concat(COLS.map(function (c, j) { return done && j === tc ? { h: c, c: 'hl' } : c; }))].concat(ROWS.map(function (r, i) { return [done && i === tr ? { h: r, c: 'hl' } : r].concat(T[i].map(function (v, j) { var c = 'pk'; if (done) { if (i === tr && j === tc) { c = 'ok'; } else if (sel && sel[0] === i && sel[1] === j) { c = 'bad'; } else if ((i === tr && j < tc) || (j === tc && i < tr)) { c = 'row'; } else { c = ''; } } return { h: fa(v), c: c, a: 'data-i="' + i + '" data-j="' + j + '"' }; })); })), { head: 'both', cls: 'ftt' });
         if (done) { h += '<div class="fb ' + (sel[0] === tr && sel[1] === tc ? 'ok' : 'bad') + '">' + (sel[0] === tr && sel[1] === tc ? 'درست است! ✓' : 'این خانه ردیفِ «' + ROWS[sel[0]] + '» و ستونِ «' + COLS[sel[1]] + '» است.') + '</div><p class="legend" style="font-size:.92rem;color:var(--ink)">جواب در تقاطعِ ردیف و ستون است: ' + fa(T[tr][tc]) + '.</p>'; }
         h += '<div class="opts ops-row"><button type="button" class="btn primary" data-nw="1" data-scroll>جدول دیگر</button></div>';
         host.innerHTML = rr(h);

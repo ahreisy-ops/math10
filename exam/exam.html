@@ -120,7 +120,7 @@
     /* همهٔ فایل‌ها هم‌زمان دانلود می‌شوند و به همین ترتیب اجرا می‌شوند */
     (function () {
       var n = parseInt(new URLSearchParams(location.search).get('ch'), 10) || 1;
-      Loader.ordered(['../shared/core/katex.min.js', '../shared/core/math.js', '../shared/ui/venn.js', '../shared/ui/heroes.js', '../shared/ui/slotfill.js', '../data/chapter-info.js', '../data/ch' + n + '.js', 'exam-setup.js',
+      Loader.ordered(['../shared/core/katex.min.js', '../shared/core/math.js', '../shared/ui/venn.js', '../shared/ui/heroes.js', '../shared/ui/slotfill.js', '../shared/ui/table.js', '../data/chapter-info.js', '../data/ch' + n + '.js', 'exam-setup.js',
         'questions-chapter' + n + '.js', 'app.js'])
         .catch(function () { document.querySelector('.page').innerHTML = '<p>این فصل پیدا نشد.</p>'; });
     })();

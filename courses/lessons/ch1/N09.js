@@ -152,10 +152,10 @@ window.LESSONS.N09 = { css: true,
     /* ============ ۴) آزمایشگاه ثابت‌ها: مستقیم، وارون یا هیچ‌کدام؟ ============ */
     var genTable = C.genTable;
     function tableHtml(g, showQ, showP) {
-      var td = function (arr) { return arr.map(function (v) { return '<td>' + v + '</td>'; }).join(''); };
-      return '<table class="n9-t"><tr><th>x</th>' + td(g.xs.map(fa)) + '</tr><tr><th>y</th>' + td(g.ys.map(fa)) + '</tr>' +
-        (showQ ? '<tr class="tool"><td>' + M('y\\div x') + '</td>' + td(g.xs.map(function (x, i) { return M(rt(simp(g.ys[i], x))); })) + '</tr>' : '') +
-        (showP ? '<tr class="tool"><td>' + M('x\\times y') + '</td>' + td(g.xs.map(function (x, i) { return M('' + x * g.ys[i]); })) + '</tr>' : '') + '</table>';
+      var rows = [['x'].concat(g.xs.map(fa)), ['y'].concat(g.ys.map(fa))];
+      if (showQ) { rows.push({ c: 'tool', r: [M('y\\div x')].concat(g.xs.map(function (x, i) { return M(rt(simp(g.ys[i], x))); })) }); }
+      if (showP) { rows.push({ c: 'tool', r: [M('x\\times y')].concat(g.xs.map(function (x, i) { return M('' + x * g.ys[i]); })) }); }
+      return TableKit.build(rows, { head: 'row', cls: 'ltr n9-t', wrap: false });
     }
     function tableExplain(g) {
       var q0 = simp(g.ys[0], g.xs[0]), p0 = g.xs[0] * g.ys[0];

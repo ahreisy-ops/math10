@@ -131,13 +131,13 @@
 
     /* ---------- جدول افقی داده: rows=[[x...],[y...]] — o: hl (ستون برجسته)، cells (ستون‌ها کلیک‌پذیر)، mark:{col:'ok'|'no'|'bad'}، blank:[ستون‌های خالی] ---------- */
     C.table = function (xs, ys, o) {
-      o = o || {}; var h = '<table class="cd-tab" dir="ltr" aria-label="جدول داده"><tr><th>' + (o.xh || M('x')) + '</th>', r2 = '<tr><th>' + (o.yh || M('y')) + '</th>', i;
+      o = o || {}; var r1 = [o.xh || M('x')], r2 = [o.yh || M('y')], i;
       for (i = 0; i < xs.length; i++) {
-        var cl = (o.hl === i ? ' hl' : '') + (o.mark && o.mark[i] ? ' ' + o.mark[i] : ''), at = function (row) { return o.cells ? ' class="pk' + cl + '" data-col="' + i + '" data-row="' + row + '"' : (cl ? ' class="' + cl.trim() + '"' : ''); };
-        h += '<td' + at('x') + '>' + C.num(xs[i]) + '</td>';
-        r2 += '<td' + at('y') + '>' + (o.blank && o.blank.indexOf(i) >= 0 ? (o.blankHtml ? o.blankHtml(i) : '؟') : C.num(ys[i])) + '</td>';
+        var cl = (o.hl === i ? ' hl' : '') + (o.mark && o.mark[i] ? ' ' + o.mark[i] : ''), at = function (row, v) { return o.cells ? { h: v, c: 'pk' + cl, a: 'data-col="' + i + '" data-row="' + row + '"' } : { h: v, c: cl.trim() }; };
+        r1.push(at('x', C.num(xs[i])));
+        r2.push(at('y', o.blank && o.blank.indexOf(i) >= 0 ? (o.blankHtml ? o.blankHtml(i) : '؟') : C.num(ys[i])));
       }
-      return h + '</tr>' + r2 + '</tr></table>';
+      return TableKit.build([r1, r2], { head: 'row', cls: 'cd-tab ltr', attr: 'dir="ltr" aria-label="جدول داده"', wrap: false });
     };
 
     /* ---------- ورودی زوج مرتب: ( [x] ، [y] ) با دکمهٔ ± ---------- */

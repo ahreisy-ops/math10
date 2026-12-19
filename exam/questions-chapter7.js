@@ -47,15 +47,7 @@ function LTR(s) { return '\u2066' + s + '\u2069'; }   // متن چپ‌به‌ر
 
 /* TABLE: جدول ساده؛ سطر اول و ستون اول سرستون‌اند */
 function TABLE(rows) {
-  var h = '<div class="tblwrap"><table class="dt">', i, j;
-  for (i = 0; i < rows.length; i++) {
-    h += '<tr>';
-    for (j = 0; j < rows[i].length; j++) {
-      h += (i === 0 || j === 0 ? '<th>' : '<td>') + rows[i][j] + (i === 0 || j === 0 ? '</th>' : '</td>');
-    }
-    h += '</tr>';
-  }
-  return h + '</table></div>';
+  return '<div class="tblwrap">' + TableKit.build(rows, { head: 'both', cls: 'compact dt', wrap: false }) + '</div>';
 }
 
 /* BAR: نمودار ستونی با عنوان، محور و مقیاس روشن (SVG با ویژگی‌های درون‌خطی)

@@ -72,9 +72,7 @@
     '.figrow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:8px 0}' +
     '.figrow svg{max-width:100%;height:auto}' +
     '.tblwrap{overflow-x:auto;max-width:100%;margin:.5em 0}' +
-    '.dt{border-collapse:collapse;margin:.3em auto;text-align:center}' +
-    '.dt th,.dt td{border:1.5px solid #14213d;padding:2px 9px;min-width:34px;white-space:nowrap}' +
-    '.dt th{background:#eef2f8}' +
+    TableKit.css +
     '.steps{list-style:none;margin:.6em 0 0;padding:0;counter-reset:st}' +
     '.steps li{counter-increment:st;display:flex;align-items:center;gap:10px;margin:6px 0;line-height:1.9}' +
     '.steps li::before{content:counter(st,persian);flex:none;width:28px;height:28px;border-radius:50%;background:#14213d;color:#fff;' +

@@ -18,10 +18,6 @@
 :where(#p-N09) .n9-stp{direction:ltr}
 :where(#p-N09) .n9-stp b{min-width:2.6em;text-align:center;font-size:1.15em}
 :where(#p-N09) .n9-cal{display:block;margin:6px auto;max-width:100%}
-:where(#p-N09) .n9-t{border-collapse:collapse;margin:8px auto;direction:ltr}
-:where(#p-N09) .n9-t td,:where(#p-N09) .n9-t th{border:2px solid var(--ink);}
-:where(#p-N09) .n9-t th{background:var(--ink);color:#fff}
-:where(#p-N09) .n9-t tr:first-child th:first-child{border-bottom: 2px solid var(--card);}
 :where(#p-N09) .n9-t tr.tool td{background:#eef7f2;font-size:.9rem}
 :where(#p-N09) .n9-chip{padding:2px 12px;border:2px solid var(--ink);border-radius:99px;background:#fff;font:inherit;font-size:.95rem;cursor:pointer}
 :where(#p-N09) .n9-mixer .n9-line{display:grid;grid-template-columns:110px 110px;gap:9px;align-items:start;direction:rtl}
