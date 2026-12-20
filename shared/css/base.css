@@ -999,6 +999,7 @@ a.btn {
 .katex .mord.text {
   font-family: Tahoma, "Segoe UI", system-ui, sans-serif;
   font-style: normal;
+  unicode-bidi: isolate;
 }
 
 .qtext .katex-display {

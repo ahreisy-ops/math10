@@ -1,7 +1,8 @@
 /* درس مهارت N10 — مضرب مشترک و مخرج مشترک کسرها (فصل ۱) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.N10 = { css: true,
+window.LESSONS.N10 = {
+  css: true,
   calc: true,   /* منطق محاسبه در N10.calc.js (window.CALC.N10) */
   needs: ['utils', 'frac', 'kit'],
   setup: function (K0) {
@@ -28,7 +29,7 @@ window.LESSONS.N10 = { css: true,
     function bars(a, b) {
       var L = lcm(a[1], b[1]), W = 288, w = W / L, n1 = a[0] * L / a[1], n2 = b[0] * L / b[1], s = '', rows = [[a, n1, '#7fd0c3', 14], [b, n2, '#f2a6c0', 78]], i;
       rows.forEach(function (rw) {
-        var x = rw[0], nn = rw[1], y = rw[3], step = L / x[1], label = '‫از ' + fa(L) + ' قسمت، ' + fa(nn) + ' قسمت‬';
+        var x = rw[0], nn = rw[1], y = rw[3], step = L / x[1], label = MathLite.rtl('از ' + fa(L) + ' قسمت، ' + fa(nn) + ' قسمت');
         s += '<text x="146" y="' + (y - 4) + '" text-anchor="middle" direction="rtl" unicode-bidi="bidi-override" font-size="13" font-weight="bold" font-family="Tahoma" fill="#14213d">' + label + '</text><rect x="2" y="' + y + '" width="' + (nn * w) + '" height="38" fill="' + rw[2] + '"/>';
         for (i = 0; i <= L; i++) { s += '<line x1="' + (2 + i * w) + '" y1="' + y + '" x2="' + (2 + i * w) + '" y2="' + (y + 38) + '" stroke="#14213d" stroke-width="' + (i % step === 0 ? 2.6 : 1) + '" ' + (i % step === 0 ? '' : 'stroke-opacity=".45"') + '/>'; }
         s += '<rect x="2" y="' + y + '" width="' + W + '" height="38" fill="none" stroke="#14213d" stroke-width="2.5"/>';

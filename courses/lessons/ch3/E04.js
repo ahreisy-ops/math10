@@ -1,6 +1,7 @@
 /* درس مهارت E04 — نمایش جواب روی محور و بازه (فصل ۳) */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.E04 = { css: true,
+window.LESSONS.E04 = {
+  css: true,
   calc: true,   /* منطق محاسبه در E04.calc.js (window.CALC.E04) */
   needs: ['utils', 'exsteps', 'kit'],
   setup: function (K0) {
@@ -11,11 +12,11 @@ window.LESSONS.E04 = { css: true,
     var C = window.CALC.E04({ R: R, M: M, shuffle: shuffle, mc: _u.mc, uniqBy: _u.uniqBy, fa: F });   /* فقط نمایش اینجا؛ محاسبه در E04.calc.js */
     var REL = C.REL, RELS = C.RELS, interval = C.interval, relTex = C.relTex, iq4 = C.iq4, genFull = C.genFull;
     var uniqBy = _u.uniqBy, mc = _u.mc;
-    
-    
-    
-    
-    
+
+
+
+
+
     function more(label, target) { return '<div class="opts g-ops"><button type="button" class="btn primary" data-fresh data-scroll="' + (target || '.e02-problem-head') + '" data-scroll-offset="100">' + label + '</button></div>'; }
 
 
@@ -157,7 +158,7 @@ window.LESSONS.E04 = { css: true,
       g += '<line x1="8" y1="' + y + '" x2="' + (W - 8) + '" y2="' + y + '" stroke="#14213d" stroke-width="2.2"/><path d="M' + (W - 8) + ' ' + y + ' l-8 -4.5 v9 z" fill="#14213d"/><path d="M8 ' + y + ' l8 -4.5 v9 z" fill="#14213d"/>';
       if (kind === 'num') { g += '<circle class="e4-pulse" cx="' + x + '" cy="' + y + '" r="7" fill="none" stroke="#0e8f7e" stroke-width="2"/>'; }
       g += '<circle cx="' + x + '" cy="' + y + '" r="7" fill="#0e8f7e" stroke="#0e8f7e" stroke-width="3"' + (kind === 'flip' ? ' class="e4-flipc"' : '') + '/>';
-      if (kind === 'num') { g += '<text x="' + x + '" y="48" text-anchor="middle" font-size="15" fill="#14213d" font-family="Tahoma,sans-serif">\u200E−' + F(3) + '</text>'; }
+      if (kind === 'num') { g += '<text x="' + x + '" y="48" text-anchor="middle" font-size="15" fill="#14213d" font-family="Tahoma,sans-serif">' + MathLite.ltr('−' + F(3)) + '</text>'; }
       return g + '</svg>';
     }
     function swap(a, b) { return '<span class="e4-sw"><span class="e4-sa">' + a + '</span><span class="e4-sb">' + b + '</span></span>'; }

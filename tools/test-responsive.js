@@ -36,8 +36,17 @@ function measure(id) {
       if (bad.some(b => b.el.contains(el))) continue;            /* فقط بیرونی‌ترین عنصر مشکل‌دار */
       bad.push({ el, sel: el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : ''), over: Math.round(Math.max(r.right - vw, -r.left)), text: (el.textContent || '').trim().slice(0, 40) });
     }
+    /* (۳) بیرون‌زدن از قابِ نزدیک‌ترین والد (بردر یا overflow غیر visible) — حتی اگر هنوز داخل صفحه باشد */
+    const lab = x => x.tagName.toLowerCase() + (x.className && typeof x.className === 'string' ? '.' + x.className.trim().split(/\s+/).slice(0, 2).join('.') : ''), txt = (el.textContent || '').trim().slice(0, 40);
+    if (!bad.some(b => b.el.contains(el)) && !scrolls(el) && !(el.closest('.katex') && !el.classList.contains('katex'))) {   /* داخلیات KaTeX (سرریز ۱–۲ پیکسلیِ حروف) نادیده؛ خودِ .katex بررسی می‌شود */
+      let fr = null;
+      for (let n = el.parentElement; n && n !== art.parentElement; n = n.parentElement) { const c = getComputedStyle(n); if (parseFloat(c.borderLeftWidth) > 0 || parseFloat(c.borderRightWidth) > 0 || c.overflowX !== 'visible') { fr = n; break; } }
+      if (fr) { const f = fr.getBoundingClientRect(), o = Math.round(Math.max(r.right - f.right, f.left - r.left)); if (o > 3) bad.push({ el, sel: '[از قاب] ' + lab(el), over: o, text: txt }); }
+    }
+    /* (۴) اسکرول افقیِ ناخواسته داخل یک جعبه (برای اسکرول عمدی، data-scroll-ok روی جعبه بگذار) */
+    if ((cs.overflowX === 'auto' || cs.overflowX === 'scroll') && el.scrollWidth > el.clientWidth + 1 && !el.closest('[data-scroll-ok]')) bad.push({ el, sel: '[اسکرول افقی] ' + lab(el), over: el.scrollWidth - el.clientWidth, text: txt });
   }
-  return { docOver, bad: bad.slice(0, 5).map(b => ({ sel: b.sel, over: b.over, text: b.text })) };
+  return { docOver, bad: bad.slice(0, 8).map(b => ({ sel: b.sel, over: b.over, text: b.text })) };
 }
 (async () => {
   await new Promise(r => srv.listen(0, r)); const port = srv.address().port, b = await launch();

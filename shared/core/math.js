@@ -9,10 +9,17 @@
     return String(s).replace(/\d/g, function (d) { return FA[d]; });
   }
   // تبدیل رقم‌ها به فارسی فقط در متن (نه داخل تگ‌ها)
+  /* عدد علامت‌دار/اعشاری/کسری در متن راست‌به‌چپ جابه‌جا نشود: ایزولهٔ چپ‌به‌راست (کاراکتر، نه تگ؛ پس در متن ساده هم کار می‌کند) */
+  function isoNum(txt) {
+    return txt.replace(/(^|[\s(\[])((?:[-−]|&minus;)?\d+(?:[.٫]\d+)*(?:\/\d+)?)/g, function (m, pre, num) {
+      if (!/^[-−&]|[.٫\/]/.test(num)) { return m; }
+      return pre + '\u2066' + num.replace(/^-/, '−') + '\u2069';
+    });
+  }
   function faHtml(s) {
     return String(s).replace(/(<[^>]*>)|([^<]+)/g, function (m, tag, txt) {
       if (tag) { return tag; }
-      return txt.replace(/\d/g, function (d) { return FA[d]; });
+      return isoNum(txt).replace(/\d/g, function (d) { return FA[d]; });
     });
   }
   /* ---------- ریاضی: LaTeX با KaTeX (نسخهٔ محلی کنار فایل‌های chapterN.html) ----------
@@ -117,7 +124,7 @@
   }
   /* همان نمایش، ولی به‌صورت متن ساده (برای گزینه‌های منوی کشویی که HTML نمی‌پذیرند) */
   function plainRich(str) {
-    return faHtml(String(str).replace(/\$([^$]*)\$/g, function (m, t) { return texToPlain(t); }));
+    return faHtml(String(str).replace(/\$([^$]*)\$/g, function (m, t) { return '\u2066' + texToPlain(t) + '\u2069'; }));
   }
 
   function esc(s) {
@@ -169,5 +176,8 @@
   document.addEventListener('DOMContentLoaded', function () { enhanceAll(document); });
   NUM.enhance = enhanceAll;
 
-  window.MathLite = { renderRich: renderRich, plainRich: plainRich, faHtml: faHtml, fa: fa, esc: esc, num: NUM };
+  window.MathLite = {
+    renderRich: renderRich, plainRich: plainRich, faHtml: faHtml, fa: fa, esc: esc, num: NUM,
+    ltr: function (s) { return '\u2066' + s + '\u2069'; }, rtl: function (s) { return '\u2067' + s + '\u2069'; }
+  };
 })();

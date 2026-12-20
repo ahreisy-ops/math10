@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>صفحه‌ی آزمایشی اعداد و فرمول</title>
+  <link rel="stylesheet" href="../shared/css/katex.min.css">
+  <link rel="stylesheet" href="../shared/css/tokens.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <style>
+    body { max-width: 960px; margin: 0 auto; padding: 16px; }
+    h1 { font-size: 1.3em; } h2 { font-size: 1.1em; margin-top: 28px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #8884; padding: 6px 8px; vertical-align: top; text-align: right; }
+    th { background: #8881; font-weight: 600; }
+    code { direction: ltr; unicode-bidi: isolate; display: inline-block; font-size: .85em; white-space: pre-wrap; word-break: break-all; }
+    .exp { font-size: .85em; opacity: .75; }
+    .note { font-size: .9em; opacity: .8; margin: 6px 0; }
+    .bad { color: #c0392b; }
+    select, input { font: inherit; padding: 4px 6px; max-width: 100%; }
+  </style>
+</head>
+<body>
+  <h1>صفحه‌ی آزمایشی اعداد و فرمول</h1>
+  <p class="note">هر ردیف: ورودی (همان چیزی که در کد می‌نویسی) ← خروجی واقعی ← انتظار. ردیفی که خروجی‌اش با «انتظار» نمی‌خواند یعنی مشکل دارد. این صفحه از همان <code>shared/core/math.js</code> پروژه استفاده می‌کند و هیچ چیز را تغییر نمی‌دهد.</p>
+
+  <h2>۱) بدنه‌ی صفحه — <code>MathLite.renderRich</code></h2>
+  <table id="t-rich"><thead><tr><th>ورودی</th><th>خروجی</th><th>انتظار</th></tr></thead><tbody></tbody></table>
+
+  <h2>۲) متن ساده — <code>MathLite.plainRich</code> (option / placeholder / title)</h2>
+  <table id="t-plain"><thead><tr><th>ورودی</th><th>option</th><th>placeholder</th><th>متن خروجی (textContent)</th></tr></thead><tbody></tbody></table>
+
+  <h2>۳) عدد از JS — <code>MathLite.fa</code> و <code>MathLite.ltr</code></h2>
+  <table id="t-fa"><thead><tr><th>ورودی</th><th>خروجی</th><th>انتظار</th></tr></thead><tbody></tbody></table>
+
+  <h2>۴) input عددی و متن راهنما</h2>
+  <p class="note">فقط <code>input.numin</code> توسط <code>math.js</code> بهبود داده می‌شود.</p>
+  <p><input class="numin" inputmode="decimal" placeholder="مثلاً 0.5 یا 3/4"></p>
+  <p id="hint"></p>
+
+  <h2>۵) نمادهای یونیکد (باید در فونت فعلی درست دیده شوند)</h2>
+  <p style="font-size:1.3em">≤ ≥ ≠ ≈ × ÷ − ± √ π ² ³ ½ ∞ ∈ ∪ ∩ ⇒ ⇔ °</p>
+
+  <script src="../shared/core/loader.js"></script>
+  <script src="../shared/core/katex.min.js"></script>
+  <script src="../shared/core/math.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var ML = window.MathLite, esc = ML.esc;
+    function tbody(id) { return document.querySelector('#' + id + ' tbody'); }
+    function safe(fn) { try { return fn(); } catch (e) { return '<span class="bad">خطا: ' + esc(e.message) + '</span>'; } }
+    function add(tb, cells) { var tr = document.createElement('tr'); tr.innerHTML = cells.map(function (c) { return '<td>' + c + '</td>'; }).join(''); tb.appendChild(tr); }
+    function src(s) { return '<code>' + esc(s) + '</code>'; }
+
+    /* [ورودی، انتظار] */
+    var RICH = [
+      ['سرعت 60 کیلومتر بر ساعت است', 'رقم‌ها فارسی: ۶۰'],
+      ['دمای هوا -5 درجه است.', 'علامت منفی کنار عدد، سمت چپِ آن: ‎−۵‎'],
+      ['دمای هوا −5 درجه است.', 'مثل ردیف قبل'],
+      ['عدد 0.5 و کسر 3/4 و (−2/5) را بنویس.', '۰.۵ و ۳/۴ و ‎(−۲/۵)‎ سالم و فارسی'],
+      ['بازه‌ی <span dir="ltr">3-5</span> و <span dir="ltr">1-2</span> ساعت', 'خط‌تیره‌ی بین رقم‌ها دست‌نخورده (بدون span، خودکار «تفریق» می‌شود)'],
+      ['$x = 3$ و $y = -5$', 'فرمول با رقم فارسی، بدون به‌هم‌ریختگی'],
+      ['$\\frac{3}{4} + \\frac{1}{2}$', 'دو کسر با رقم فارسی'],
+      ['$x = 3 \\text{ یا } x = -3$', 'کلمه‌ی «یا» سالم و درست‌جهت'],
+      ['$a = 4 \\text{ برابر است با } 12$', 'عبارت فارسیِ چندکلمه‌ای سالم'],
+      ['x^2 + 1 = 5', 'بدون $ هم خودکار فرمول شود'],
+      ['<span dir="ltr">&minus;2/5</span>', 'مثل متن راهنما: بدون KaTeX، رقم فارسی، علامت سمت چپ'],
+      ['$x < 5$ و $y \\le 3$', 'نمادهای مقایسه سالم']
+    ];
+    RICH.forEach(function (c) { add(tbody('t-rich'), [src(c[0]), safe(function () { return ML.renderRich(c[0]); }), '<span class="exp">' + esc(c[1]) + '</span>']); });
+
+    var PLAIN = ['x ≤ 3', '$x \\le 3$', '-5', '0.5', '3/4', '$\\frac{1}{2}$', '$x^2$', '5 × 3', '$5 \\times 3$'];
+    PLAIN.forEach(function (s) {
+      var t = safe(function () { return ML.plainRich(s); });
+      var div = document.createElement('div'); div.innerHTML = t;
+      add(tbody('t-plain'), [
+        src(s),
+        '<select><option></option></select>',
+        '<input>',
+        '<code>' + esc(div.textContent) + '</code>'
+      ]);
+      var tr = tbody('t-plain').lastElementChild;
+      tr.querySelector('option').textContent = div.textContent;
+      tr.querySelector('input').placeholder = div.textContent;
+    });
+
+    var FA = [['fa(12345)', function () { return ML.fa(12345); }, '۱۲۳۴۵'],
+              ['fa(-5)', function () { return ML.fa(-5); }, 'علامت منفی سمت چپ (در حالت فعلی ممکن است جابه‌جا شود)'],
+              ['fa("3.14")', function () { return ML.fa('3.14'); }, '۳.۱۴'],
+              ['ltr("x = −3")', function () { return ML.ltr ? ML.ltr('x = −3') : '<span class="bad">ltr هنوز اضافه نشده</span>'; }, 'پس از اعمال تغییر: عبارت سالم']];
+    FA.forEach(function (c) { add(tbody('t-fa'), [src(c[0]), safe(c[1]), '<span class="exp">' + esc(c[2]) + '</span>']); });
+
+    document.getElementById('hint').innerHTML = ML.renderRich(
+      'عدد صحیح، اعشاری (مثل <span dir="ltr">0.5</span>) یا کسر (مثل <span dir="ltr">3/4</span> و <span dir="ltr">&minus;2/5</span>) بنویس. ماشین‌حساب لازم نیست.');
+  })();
+  </script>
+</body>
+</html>

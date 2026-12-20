@@ -98,7 +98,9 @@
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-}.e01-station-refresh svg {
+}
+
+.e01-station-refresh svg {
   display: block;
   margin: auto
 }
@@ -161,7 +163,7 @@
 .e01-lesson .e01-answer.e01-right:disabled {
   background: var(--teal-line);
   color: #173d2e;
-  }
+}
 
 .e01-lesson .e01-option.e01-wrong,
 .e01-lesson .e01-answer.e01-wrong,
@@ -169,7 +171,7 @@
 .e01-lesson .e01-answer.e01-wrong:disabled {
   background: var(--bad-line);
   color: #632323;
-  }
+}
 
 .e01-navigation>.btn,
 .e01-main-action>.btn,
@@ -229,7 +231,7 @@
   display: flex;
   direction: ltr;
   align-items: center;
-  }
+}
 
 .e01-spinner>output {
   display: grid;
@@ -566,17 +568,21 @@
 }
 
 @media(max-width:680px) {
+
   .e01-lab-groups,
-    .e01-lab-readout {
+  .e01-lab-readout {
     grid-template-columns: 1fr
   }
+
   .e01-route {
     gap: 4px
   }
+
   .e01-route>span {
     font-size: .81rem;
-      padding: 3px 7px
+    padding: 3px 7px
   }
+
   .e01-route>i {
     font-size: .83rem
   }
@@ -586,44 +592,52 @@
   .e01-lesson .e01-intro {
     padding: 11px 12px
   }
+
   .e01-four,
-    .e01-answer-grid {
+  .e01-answer-grid {
     gap: 8px
   }
+
   .e01-four>.btn {
     min-height: 44px;
-      font-size: .89rem;
-      padding: 5px 7px
+    font-size: .89rem;
+    padding: 5px 7px
   }
+
   .e01-navigation>.btn {
     min-width: 100px;
-      padding-inline: 8px
+    padding-inline: 8px
   }
+
   .e01-station-head {
     gap: 7px
   }
+
   .e01-lab-groups .e01-choice {
     flex: 1 1 100px
   }
 }
 
 @media(max-width:380px) {
+
   .e01-answer-grid,
-    .e01-four {
+  .e01-four {
     grid-template-columns: 1fr
   }
 }
 
 @media(prefers-reduced-motion:reduce) {
+
   .e01-lesson *,
-    .e01-lesson *:before,
-    .e01-lesson *:after {
+  .e01-lesson *:before,
+  .e01-lesson *:after {
     transition: none !important;
-      animation: none !important;
-      scroll-behavior: auto !important
+    animation: none !important;
+    scroll-behavior: auto !important
   }
+
   .e01-lesson .e01-choice:active,
-    .e01-lesson .e01-spinner>.btn:active {
+  .e01-lesson .e01-spinner>.btn:active {
     transform: none !important
   }
 }
@@ -741,12 +755,14 @@
   .e01-lesson .e01-speed-start {
     padding: 10px 0;
   }
+
   .e01-lesson .e01-speed-rules {
     gap: 6px;
   }
+
   .e01-lesson .e01-speed-rules span {
     font-size: .79rem;
-      padding: 5px 8px;
+    padding: 5px 8px;
   }
 }
 
@@ -860,10 +876,12 @@
   .e01-lesson #e01-values .e01-values-sides {
     grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr);
   }
+
   .e01-lesson #e01-values .e01-values-side-line {
     flex-direction: column;
-      gap: 4px;
+    gap: 4px;
   }
+
   .e01-lesson #e01-values .e01-values-side-line>span {
     font-size: .76rem;
   }
@@ -957,15 +975,18 @@
   .e01-lesson #e01-values .e01-values-question {
     font-size: .94rem;
   }
+
   .e01-lesson #e01-values .e01-values-sides {
     gap: 4px;
   }
+
   .e01-lesson #e01-values .e01-values-side {
     padding: 8px 7px;
   }
+
   .e01-lesson #e01-values .e01-values-side-line {
     padding: 7px 3px;
-      min-height: 46px;
+    min-height: 46px;
   }
 }
 
@@ -1008,24 +1029,28 @@
   display: flex;
   align-items: center;
   justify-content: center;
-}.e01-lab-groups .e01-mode-choice {
+}
+
+.e01-lab-groups .e01-mode-choice {
   font-size: .8rem;
   padding-inline: 6px
 }
 
 @media(max-width:600px) {
   .e01-gauge-bubble {
-      min-width: 28px;
-      height: 28px;
-      font-size: .82rem
+    min-width: 28px;
+    height: 28px;
+    font-size: .82rem
   }
+
   .e01-lab-equation-line {
     font-size: 1.05rem
   }
+
   .e01-station-refresh,
-    .e01-chip {
+  .e01-chip {
     min-height: 40px;
-      height: 40px
+    height: 40px
   }
 }
 
@@ -1157,7 +1182,7 @@
   min-height: 42px;
   padding: 4px 5px;
   font: inherit;
-  }
+}
 
 .e02-fr-entry-fields .numin::placeholder {
   text-align: center;
@@ -1192,7 +1217,7 @@
 
 .e02-lesson .e02-route-scroll {
   padding: 5px 2px 10px;
-  }
+}
 
 .e02-lesson .e02-route-empty {
   display: flex;
@@ -1230,13 +1255,14 @@
 @media(max-width:660px) {
   .e02-lesson .e02-route-empty {
     min-height: 70px;
-      flex-direction: row;
-      gap: 12px
+    flex-direction: row;
+    gap: 12px
   }
+
   .e02-lesson .e02-route-empty svg {
     width: 26px;
-      height: 26px;
-      padding: 7px
+    height: 26px;
+    padding: 7px
   }
 }
 
@@ -1247,7 +1273,7 @@
   justify-content: center;
   border: 2px solid var(--ink);
   background: #e7f3fd;
-  }
+}
 
 .e02-lesson .e02-machine-node:last-child {
   background: var(--teal-bg)
@@ -1265,7 +1291,7 @@
   display: grid;
   place-items: center;
   position: relative;
-  }
+}
 
 .e02-lesson .e02-machine-pass:before {
   content: '→';
@@ -1436,11 +1462,12 @@
 @media(max-width:420px) {
   .e02-lesson .e02-tile-board {
     grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
-      gap: 4px
+    gap: 4px
   }
+
   .e02-lesson .e02-term {
     min-width: 48px;
-      padding: 7px 5px
+    padding: 7px 5px
   }
 }
 
@@ -1486,26 +1513,29 @@
   .e02-lesson .e02-worked {
     grid-template-columns: 1fr
   }
+
   .e02-lesson .e02-worked-step {
     min-height: 74px
   }
 }
 
 @media(max-width:520px) {
+
   .e02-lesson .e02-machine-flow>.e02-machine-node,
-    .e02-lesson .e02-machine-flow>.e02-machine-pass {
+  .e02-lesson .e02-machine-flow>.e02-machine-pass {
     width: min(100%, 260px);
-      position: relative
+    position: relative
   }
+
   .e02-lesson .e02-machine-pass:before,
-    .e02-lesson .e02-machine-node:last-child:before {
+  .e02-lesson .e02-machine-node:last-child:before {
     content: '↓';
-      position: absolute;
-      top: -19px;
-      right: calc(50% - 7px);
-      transform: none;
-      font-size: 16px;
-      color: var(--accent-dark)
+    position: absolute;
+    top: -19px;
+    right: calc(50% - 7px);
+    transform: none;
+    font-size: 16px;
+    color: var(--accent-dark)
   }
 }
 
@@ -1545,7 +1575,9 @@
 .e02-lesson .e02-problem-chip .katex {
   max-width: 100%;
   font-size: 1em
-}.e02-lesson .e02-machine-piece,
+}
+
+.e02-lesson .e02-machine-piece,
 .e02-lesson .e02-term {
   transition: background-color .12s, transform .08s, box-shadow .08s
 }
@@ -1602,13 +1634,16 @@
   .e02-lesson .e02-activity {
     padding: 11px 10px 15px
   }
+
   .e02-lesson .e02-problem-chip {
     padding: 6px 7px;
-      font-size: 1rem
+    font-size: 1rem
   }
+
   .e02-lesson .e02-inline-equation .katex {
     font-size: .87em
   }
+
   .e02-lesson .e02-route-actions .btn {
     min-width: 108px
   }
@@ -1621,8 +1656,9 @@
 }
 
 @media(prefers-reduced-motion:reduce) {
+
   .e02-lesson .e02-machine-piece,
-    .e02-lesson .e02-term {
+  .e02-lesson .e02-term {
     transition: none
   }
 }
@@ -1676,7 +1712,7 @@
 
 .e02-lesson .e02-route-field-label {
   font-weight: 600;
-  }
+}
 
 .e02-lesson .e02-route-control-row .e02-operation-picker {
   margin: 0;
@@ -1900,50 +1936,58 @@
 @media(max-width:660px) {
   .e02-lesson #e02-route .e02-route-layout {
     grid-template-areas: "workspace" "history";
-      grid-template-columns: minmax(0, 1fr);
-      height: 560px;
-      min-height: 560px;
-      grid-template-rows: minmax(0, 1fr) 175px;
-      gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    height: 560px;
+    min-height: 560px;
+    grid-template-rows: minmax(0, 1fr) 175px;
+    gap: 10px;
   }
+
   .e02-lesson #e02-route .e02-workspace {
     padding-top: 10px;
-      }
+  }
+
   .e02-lesson #e02-route .e02-route-control-row {
     grid-template-columns: 85px minmax(0, 1fr);
-      }
+  }
+
   .e02-lesson #e02-route .e02-route-ledger {
     height: 175px;
-      max-height: 175px;
-      }
+    max-height: 175px;
+  }
+
   .e02-lesson #e02-route .e02-route-message {
     height: 59px;
-      min-height: 59px;
-      max-height: 59px;
-      flex: 0 0 59px
+    min-height: 59px;
+    max-height: 59px;
+    flex: 0 0 59px
   }
 }
 
 @media(max-width:380px) {
   .e02-lesson #e02-route .e02-route-control-row {
     grid-template-columns: 1fr;
-      }
-  .e02-lesson #e02-route .e02-route-field-label {
-      font-size: .8rem
   }
+
+  .e02-lesson #e02-route .e02-route-field-label {
+    font-size: .8rem
+  }
+
   .e02-lesson #e02-route .e02-live-bars>span:not(.e02-bar-eq) {
     padding: 3px 5px;
-      font-size: .9rem
+    font-size: .9rem
   }
+
   .e02-lesson #e02-route .e02-route-actions .btn {
     min-width: 0;
-      flex: 1 1 0;
-      padding: 6px 4px;
-      font-size: .81rem
+    flex: 1 1 0;
+    padding: 6px 4px;
+    font-size: .81rem
   }
+
   .e02-lesson #e02-route .e02-route-ledger {
     height: 170px;
-      max-height: 170px
+    max-height: 170px
   }
 }
 
@@ -1972,8 +2016,8 @@
 @media(max-width:660px) {
   .e02-lesson #e02-route .e02-zero-caution {
     font-size: .74rem;
-      line-height: 1.32;
-      padding: 3px 5px
+    line-height: 1.32;
+    padding: 3px 5px
   }
 }
 
@@ -2051,9 +2095,10 @@
 @media(max-width:650px) {
   .e02-lesson .e02-machine-flow {
     flex-direction: row;
-      }
+  }
+
   .e02-lesson .e02-machine-arrow {
-      transform: none
+    transform: none
   }
 }
 
@@ -2314,41 +2359,49 @@
 @media(max-width:650px) {
   .e02-lesson .e02-machine-flow>.e02-machine-node {
     flex: 1 1 60px;
-      width: auto;
-      padding: 4px 1px
+    width: auto;
+    padding: 4px 1px
   }
+
   .e02-lesson .e02-machine-flow>.e02-machine-pass {
     flex: 1 1 42px;
-      min-height: 40px;
-      font-size: .85rem;
-      padding: 4px 0
+    min-height: 40px;
+    font-size: .85rem;
+    padding: 4px 0
   }
+
   .e02-lesson .e02-machine-arrow {
     flex: 0 0 14px;
-      font-size: .91rem
+    font-size: .91rem
   }
+
   .e02-lesson .e02-machine-tray {
     margin: 12px auto 19px;
-      gap: 6px
+    gap: 6px
   }
+
   .e02-lesson .e02-return-arrow {
     flex: 0 0 11px;
-      font-size: .87rem
+    font-size: .87rem
   }
+
   .e02-lesson .e02-return-line {
     gap: 1px;
-      padding: 14px 3px 4px
+    padding: 14px 3px 4px
   }
+
   .e02-lesson .e02-return-line .e02-return-slot {
     flex: 1 1 48px;
-      min-height: 44px;
-      padding: 3px 0;
-      font-size: .87rem
+    min-height: 44px;
+    padding: 3px 0;
+    font-size: .87rem
   }
+
   .e02-lesson .e02-return-value {
     min-width: 15px;
-      font-size: .87rem
+    font-size: .87rem
   }
+
   .e02-lesson .e02-final .e01-answer-grid {
     gap: 8px
   }
@@ -2357,11 +2410,13 @@
 @media(max-width:380px) {
   .e02-lesson .e02-machine-arrow {
     flex-basis: 10px;
-      font-size: .83rem
+    font-size: .83rem
   }
+
   .e02-lesson .e02-return-arrow {
     flex-basis: 9px
   }
+
   .e02-lesson .e02-final .e01-answer-grid {
     grid-template-columns: 1fr
   }
@@ -2542,7 +2597,7 @@
 
 .e02-lesson .e02-fr-side .katex {
   font-size: 1em;
-  }
+}
 
 .e02-lesson .e02-fr-equal {
   font-size: 1.35rem;
@@ -2577,7 +2632,7 @@
 .e02-lesson .e02-fr-entry-fields input {
   max-width: 105px;
   width: 88px;
-  }
+}
 
 .e02-lesson .e02-tile-step .katex span {
   border-radius: 0 !important;
@@ -2617,18 +2672,22 @@
 @media(max-width:450px) {
   .e02-lesson .e02-fr-side {
     padding: 10px 3px;
-      min-height: 87px;
-      gap: 7px
+    min-height: 87px;
+    gap: 7px
   }
+
   .e02-lesson .e02-fr-equation-row {
     gap: 5px
   }
+
   .e02-lesson .e02-fr-side>strong {
     font-size: clamp(.8rem, 3.3vw, .95rem)
   }
+
   .e02-lesson .e02-fr-phase-label {
     font-size: .78rem
   }
+
   .e02-lesson .e02-fr-entry-fields {
     gap: 8px
   }
@@ -2655,7 +2714,7 @@
 @media(max-width:450px) {
   .e02-lesson .e02-fr-level {
     font-size: .8rem;
-      padding: 5px 3px
+    padding: 5px 3px
   }
 }
 
@@ -2738,7 +2797,7 @@
   padding: 0;
   display: grid;
   gap: 10px;
-  }
+}
 
 .e02-lesson .e02-final ol.e02-final-worked-steps.steps li {
   counter-increment: st;
@@ -2780,24 +2839,29 @@
   .e01-lab-readout {
     direction: rtl
   }
+
   .e01-lab-groups {
     gap: 8px;
-      margin-block: 8px
+    margin-block: 8px
   }
+
   .e01-lab-groups .e01-choices {
     margin: 2px 0;
-      gap: 5px
+    gap: 5px
   }
+
   .e01-lab-caption {
     margin-top: 4px
   }
+
   .e02-lesson #e02-route .e02-route-layout {
     height: auto;
-      min-height: 0;
-      grid-template-rows: auto 175px
+    min-height: 0;
+    grid-template-rows: auto 175px
   }
+
   .e02-lesson #e02-route .e02-workspace {
-      padding-bottom: 10px
+    padding-bottom: 10px
   }
 }
 
@@ -2805,9 +2869,10 @@
   .e02-lesson #e02-route .e02-workspace {
     gap: 8px
   }
+
   .e02-lesson #e02-route .e02-route-actions {
     margin: 7px 0 0;
-      padding-top: 8px
+    padding-top: 8px
   }
 }
 
@@ -2815,6 +2880,7 @@
   .e01-lesson #e01-values .e01-values-sides {
     margin: 11px 0
   }
+
   .e01-lesson #e01-values .e01-values-question {
     margin-bottom: 8px
   }
@@ -2862,16 +2928,18 @@
 @media(max-width:400px) {
   .e02-lesson .e02-machine-flow>.e02-machine-node {
     flex: .85 1 56px;
-      padding: 4px 0
+    padding: 4px 0
   }
+
   .e02-lesson .e02-machine-flow>.e02-machine-pass {
     flex: 1.35 1 48px;
-      font-size: .76rem;
-      white-space: nowrap;
-      padding: 4px 0
+    font-size: .76rem;
+    white-space: nowrap;
+    padding: 4px 0
   }
+
   .e02-lesson .e02-machine-flow>.e02-machine-node small {
-      line-height: 1.35
+    line-height: 1.35
   }
 }
 
@@ -2900,7 +2968,7 @@
 
 .e3x .katex {
   unicode-bidi: isolate;
-  }
+}
 
 .e3-eq {
   direction: ltr;
@@ -3167,7 +3235,7 @@
 .e02-lesson .e3-numrow .numin {
   width: 88px;
   max-width: 105px;
-  }
+}
 
 @media (min-width:640px) {
   .e3x .e3-svgopts {
@@ -3178,8 +3246,8 @@
 @media (max-width:480px) {
   .e3-tri-row {
     grid-template-columns: minmax(0, 1fr);
-      gap: 4px;
-      padding: 8px
+    gap: 4px;
+    padding: 8px
   }
 }
 
@@ -3444,17 +3512,20 @@
   .e3-slider .mn .katex {
     display: none
   }
+
   .e3-groups {
     grid-template-columns: 1fr;
-      gap: 16px 0
+    gap: 16px 0
   }
+
   .e3-grp {
     display: flex;
-      }
+  }
+
   .e3-grp .e3-op {
     flex: 1 1 0;
-      min-height: 38px;
-      padding: 3px 4px
+    min-height: 38px;
+    padding: 3px 4px
   }
 }
 
@@ -3557,12 +3628,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .e3x .e4-sw>.e4-sa,
-    .e3x .e4-sw>.e4-sb,
-    .e3x .e4-ros-st>b,
-    .e3x .e4-flipc {
+  .e3x .e4-sw>.e4-sb,
+  .e3x .e4-ros-st>b,
+  .e3x .e4-flipc {
     animation-duration: 14s;
-      animation-timing-function: step-end
+    animation-timing-function: step-end
   }
 }
 
@@ -3633,7 +3705,7 @@
   border-radius: 50%;
   border: 3px solid var(--accent);
   background: var(--white);
-  }
+}
 
 .e3x .e4-dot.on {
   background: var(--accent)
@@ -3642,8 +3714,9 @@
 @media (max-width: 420px) {
   .e3x .e4-ros {
     gap: 4px;
-      grid-template-columns: 62px repeat(3, minmax(0, 1fr))
+    grid-template-columns: 62px repeat(3, minmax(0, 1fr))
   }
+
   .e3x .e4-ros-c {
     font-size: .9rem
   }
@@ -3694,8 +3767,9 @@
 @media (prefers-reduced-motion: reduce) {
   .e3x .e4-pulse {
     animation: none;
-      opacity: 0
+    opacity: 0
   }
+
   .e3x .e4-grow {
     animation: none
   }
@@ -3840,7 +3914,7 @@
 .e3x .e5-rule .eq {
   padding: 12px 10px;
   text-align: center;
-  font-size: 1.1rem;
+  font-size: clamp(.9rem, 4.2vw, 1.1rem);
   overflow-x: auto;
   overflow-y: hidden;
   background: color-mix(in srgb, var(--sc, var(--accent)) 9%, var(--white));
@@ -3915,9 +3989,13 @@
 
 .e3x .e5-er .eq {
   text-align: center;
-  font-size: 1.15rem;
+  font-size: clamp(.95rem, 4.4vw, 1.15rem);
   flex: none;
-  max-width: 100%
+  max-width: 100%;
+}
+
+.e3x .e5-er .eq .katex {
+  white-space: normal
 }
 
 .e3x .e5-always {
@@ -3991,6 +4069,7 @@
   .e3-svg {
     max-width: 100%;
   }
+
   .e3-v3 .e3-svg {
     max-width: 100%;
   }
@@ -4000,10 +4079,11 @@
   .e02-lesson .e3-numrow .numin {
     width: 60px
   }
+
   .e3-numrow {
     display: grid;
-      grid-template-columns: auto auto;
-      gap: 8px 10px;
+    grid-template-columns: auto auto;
+    gap: 8px 10px;
   }
 }
 
@@ -4200,6 +4280,7 @@
   .e3x .e4-ros-c .katex {
     font-size: 1.05em;
   }
+
   .e3x .e4-hl {
     padding: 0 2px 3px 1px;
   }
@@ -4208,11 +4289,15 @@
 @media (max-width: 360px) {
   .e3x .e4-ros {
     grid-template-columns: 52px repeat(3, minmax(0, 1fr));
-      gap: 3px;
+    gap: 3px;
   }
+
   .e3x .e4-ros-c {
     font-size: .8rem;
-      padding-inline: 0;
+    padding-inline: 0;
   }
 }
 
+.e3x .e5-rule .eq .katex {
+  white-space: normal
+}
