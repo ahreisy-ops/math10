@@ -1,7 +1,8 @@
 /* درس مهارت G04 — تشابه مثلث‌ها و تناسب ضلع‌های متناظر (فصل ۵) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.G04 = { css: true,
+window.LESSONS.G04 = {
+  css: true,
   needs: ['utils', 'kit', 'tri'],
   calc: true,   /* منطق محاسبه در G04.calc.js (window.CALC.G04) */
   setup: function (K0) {
@@ -33,7 +34,7 @@ window.LESSONS.G04 = { css: true,
     /* ---------- گزینه‌ساز مشترک ---------- */
     /* correct/wrongs: {t, m} — t: عبارت TeX (یا HTML وقتی raw=true) */
     /* گزینه‌های عددی: ans عدد درست؛ wrongs: [{v, m}]؛ suf پسوند TeX مثل ^\circ */
-    
+
 
     K.numLab = H.numLab;
 
@@ -103,7 +104,7 @@ window.LESSONS.G04 = { css: true,
     K.shadowLab = function (host) {
       host.innerHTML = rr('<p class="ask">ارتفاع خورشید را عوض کن؛ میله‌ای به ارتفاع ' + M('2') + ' متر و درختی به ارتفاع ' + M('8') + ' متر را ببین:</p><div id="shf"></div>' + gslider('shr', 35, 70, 50, 5, [35, 45, 55, 70].map(function (v) { return { v: v, t: M(v + '^\\circ') }; }), 'زاویهٔ تابش خورشید') + '<div class="gval" id="shv" style="margin-top:16px"></div><p class="legend" id="shl" style="margin-top:15px"></p>');
       var inp = host.querySelector('#shr');
-      function mt(v, x, y, c) { return '<text x="' + f2(x) + '" y="' + f2(y + 4) + '" text-anchor="middle" font-size="14" font-weight="bold" fill="' + c + '" font-family="Tahoma,sans-serif">\u202B' + v + ' متر\u202C</text>'; }
+      function mt(v, x, y, c) { return '<text x="' + f2(x) + '" y="' + f2(y + 4) + '" text-anchor="middle" font-size="14" font-weight="bold" fill="' + c + '" font-family="Tahoma,sans-serif">' + MathLite.rtl(v + ' متر') + '</text>'; }
       function scene(h, th, tree) {
         var px = 22, W = 330, H = h * px + 54, g = H - 40, x = 64, t = Math.tan(th * D2R), BRN = '#8a5a2b';
         var sh = h / t, top = [x, g - h * px], end = [x + sh * px, g], O = [x, g], r = Math.min(9, 0.4 * h * px, 0.4 * sh * px);
@@ -157,7 +158,7 @@ window.LESSONS.G04 = { css: true,
       var fr = function (x, y) { return '\\dfrac{' + x + '}{' + y + '}'; };
       return {
         ask: 'دو مثلث ' + M(n1.join('')) + ' و ' + M(n2.join('')) + ' متشابه‌اند (رأس‌ها به همین ترتیب متناظرند). کدام تناسب درست است؟', fig: figsP(tri({ pts: p1, names: n1 }), 'مثلث ' + n1.join(''), tri({ pts: p2, names: n2 }), 'مثلث ' + n2.join('')), cq: '', cls: 'm1',
-        opts: mkO({ t: M(fr(s[0], t[0]) + '=' + fr(s[1], t[1])) }, [{ t: M(fr(s[0], t[0]) + '=' + fr(t[1], s[1])), m: 'یک طرف تناسب را وارونه نوشته‌ای؛ باید در هر دو نسبت ضلعِ مثلثِ اول بالا باشد.' }, { t: M(fr(s[0], t[1]) + '=' + fr(s[1], t[0])), m: s[0] + ' با ' + t[0] + ' متناظر است، نه ' + t[1] + ' \u202B(ترتیب حرف‌ها)\u202C.' }, { t: M(fr(s[0], t[0]) + '=' + fr(s[2], t[1])), m: s[2] + ' با ' + t[2] + ' متناظر است، نه ' + t[1] + '.' }], true),
+        opts: mkO({ t: M(fr(s[0], t[0]) + '=' + fr(s[1], t[1])) }, [{ t: M(fr(s[0], t[0]) + '=' + fr(t[1], s[1])), m: 'یک طرف تناسب را وارونه نوشته‌ای؛ باید در هر دو نسبت ضلعِ مثلثِ اول بالا باشد.' }, { t: M(fr(s[0], t[1]) + '=' + fr(s[1], t[0])), m: s[0] + ' با ' + t[0] + ' متناظر است، نه ' + t[1] + ' <bdi dir="rtl">(ترتیب حرف‌ها)</bdi>.' }, { t: M(fr(s[0], t[0]) + '=' + fr(s[2], t[1])), m: s[2] + ' با ' + t[2] + ' متناظر است، نه ' + t[1] + '.' }], true),
         expl: function () { return '<p>چون رأس‌ها به ترتیب متناظرند، ' + M(s[0]) + ' با ' + M(t[0]) + ' و ' + M(s[1]) + ' با ' + M(t[1]) + ' متناظرند؛ نسبتِ این ضلع‌های متناظر با هم برابر است.</p>' + K.dm(fr(s[0], t[0]) + '=' + fr(s[1], t[1])); }
       };
     }
@@ -167,14 +168,14 @@ window.LESSONS.G04 = { css: true,
         var d = q.d, x = q.ans, i = d.i, j = d.j, a1 = d.T1[i], a2 = d.T2[i], b1 = d.T1[j];
         return {
           ask: 'دو مثلث ABC و DEF متشابه‌اند (رأس‌ها به همین ترتیب متناظرند). طول x را بنویس.', fig: simFig(d), cq: '', cls: 'm2',
-          opts: numO(q.ans, WM(q.wrong, { addDiff: 'اختلافِ طول‌ها را اضافه کرده‌ای؛ تشابه یعنی ضرب‌شدن ضلع‌ها در یک عدد، نه افزودن.' , inverse: 'نسبت را وارونه گذاشته‌ای (ضلع‌های متناظر باید روی هم قرار بگیرند).' , sumAll: 'ضلع‌ها را جمع نمی‌کنیم؛ تناسب می‌نویسیم.' , plusOne: 'تناسب بنویس و ضرب‌درضرب کن.' })),
+          opts: numO(q.ans, WM(q.wrong, { addDiff: 'اختلافِ طول‌ها را اضافه کرده‌ای؛ تشابه یعنی ضرب‌شدن ضلع‌ها در یک عدد، نه افزودن.', inverse: 'نسبت را وارونه گذاشته‌ای (ضلع‌های متناظر باید روی هم قرار بگیرند).', sumAll: 'ضلع‌ها را جمع نمی‌کنیم؛ تناسب می‌نویسیم.', plusOne: 'تناسب بنویس و ضرب‌درضرب کن.' })),
           expl: function () { return '<p>' + M(SN1[i]) + ' با ' + M(SN2[i]) + ' و ' + M(SN1[j]) + ' با ' + M(SN2[j]) + ' متناظرند:</p>' + K.dm('\\dfrac{' + a1 + '}{' + a2 + '}=\\dfrac{' + b1 + '}{x}\\ \\Rightarrow\\ x=\\dfrac{' + b1 + '\\times' + a2 + '}{' + a1 + '}=' + x); }
         };
       }
       var h1 = q.h1, s1 = q.s1, s2 = q.s2, h2 = q.h2;
       return {
         ask: 'سایهٔ میله‌ای به ارتفاع ' + M(h1) + ' متر روی زمین ' + M(s1) + ' متر است. در همان لحظه سایهٔ یک درخت ' + M(s2) + ' متر است. ارتفاع درخت چند متر است؟ <small>(پرتوهای خورشید در یک لحظه موازی‌اند.)</small>', fig: '', cq: '', cls: 'm2',
-        opts: numO(q.ans, WM(q.wrong, { addDiff: 'اختلاف سایه‌ها را به ارتفاع اضافه کرده‌ای؛ تشابه یعنی ضرب، نه جمع.' , inverse: 'نسبت را وارونه یا نادرست گذاشته‌ای؛ ارتفاع با ارتفاع و سایه با سایه متناظر است.' , sumAll: 'جمع‌کردن عددها تناسب نیست.' , shadowLen: 'این طول سایهٔ درخت است، نه ارتفاعش.' })),
+        opts: numO(q.ans, WM(q.wrong, { addDiff: 'اختلاف سایه‌ها را به ارتفاع اضافه کرده‌ای؛ تشابه یعنی ضرب، نه جمع.', inverse: 'نسبت را وارونه یا نادرست گذاشته‌ای؛ ارتفاع با ارتفاع و سایه با سایه متناظر است.', sumAll: 'جمع‌کردن عددها تناسب نیست.', shadowLen: 'این طول سایهٔ درخت است، نه ارتفاعش.' })),
         expl: function () { return '<p>میله و سایه‌اش با درخت و سایه‌اش دو مثلث قائم‌الزاویهٔ متشابه می‌سازند (زاویهٔ خورشید یکی است):</p>' + K.dm('\\dfrac{' + h1 + '}{' + s1 + '}=\\dfrac{h}{' + s2 + '}\\ \\Rightarrow\\ h=\\dfrac{' + h1 + '\\times' + s2 + '}{' + s1 + '}=' + h2); }
       };
     }

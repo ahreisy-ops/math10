@@ -43,7 +43,7 @@
         el('text', { 'class': 'al', x: m, y: AY - 34 }, arcs).textContent = s > 0 ? '+۱' : '\u2212۱';
       }
       var ds = d > 0 ? '+' + fa(d) : sg(d);
-      hint.textContent = d === 0 ? 'هر دو نقطه یکی‌اند؛ حرکتی نداریم.' : 'هر قوس یک واحد حرکت است؛ ' + (s > 0 ? 'قوس‌های «\u200E+۱\u200E» یعنی حرکت به راست.' : 'قوس‌های «\u200E\u2212۱\u200E» یعنی حرکت به چپ.');
+      hint.textContent = d === 0 ? 'هر دو نقطه یکی‌اند؛ حرکتی نداریم.' : 'هر قوس یک واحد حرکت است؛ ' + (s > 0 ? 'قوس‌های «' + MathLite.ltr('+۱') + '» یعنی حرکت به راست.' : 'قوس‌های «' + MathLite.ltr('\u2212۱') + '» یعنی حرکت به چپ.');
       info.innerHTML = '<div class="nlinfo"><div class="a">عدد اول<b>' + bd(sg(a)) + '</b></div><div class="m">عدد دوم (حرکت)<b>' + bd(ds) + '</b></div><div class="b">جواب<b>' + bd(sg(b)) + '</b></div></div>' +
         '<div class="nleq"><i class="dpill is-accent">' + sg(a) + '</i> + <i class="dpill is-pink">(' + ds + ')</i> = <i class="dpill is-mark">' + sg(b) + '</i></div>';
     }
