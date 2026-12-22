@@ -57,22 +57,22 @@ function BAR(o) {
   function py(val) { return T + ph - val / o.ymax * ph; }
   s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" ' +
     'style="direction:ltr;max-width:100%;height:auto;display:block;margin:6px auto" role="img">';
-  s += '<text x="' + (W / 2) + '" y="18" text-anchor="middle" font-size="14" font-weight="bold" fill="#14213d" font-family="Tahoma,sans-serif">' + o.title + '</text>';
+  s += '<text x="' + (W / 2) + '" y="18" text-anchor="middle" font-size="14" font-weight="bold" fill="#14213d" font-family="Vazirmatn,sans-serif">' + o.title + '</text>';
   if (o.yTitle) {
-    s += '<text x="' + L + '" y="34" text-anchor="end" font-size="11" fill="#14213d" font-family="Tahoma,sans-serif">' + o.yTitle + '</text>';
+    s += '<text x="' + L + '" y="34" text-anchor="end" font-size="11" fill="#14213d" font-family="Vazirmatn,sans-serif">' + o.yTitle + '</text>';
   }
   for (v = 0; v <= o.ymax + 1e-9; v += o.step) {
     s += '<line x1="' + L + '" y1="' + py(v) + '" x2="' + (W - R) + '" y2="' + py(v) + '" stroke="' + (v === 0 ? '#14213d' : '#d5dde8') + '" stroke-width="' + (v === 0 ? 2 : 1) + '"/>';
-    s += '<text x="' + (L - 6) + '" y="' + (py(v) + 4) + '" text-anchor="end" font-size="11" fill="#14213d" font-family="Tahoma,sans-serif">' + v + '</text>';
+    s += '<text x="' + (L - 6) + '" y="' + (py(v) + 4) + '" text-anchor="end" font-size="11" fill="#14213d" font-family="Vazirmatn,sans-serif">' + v + '</text>';
   }
   s += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + py(0) + '" stroke="#14213d" stroke-width="2"/>';
   slot = pw / n; bw = slot * 0.5;
   for (i = 0; i < n; i++) {
     x = L + i * slot + (slot - bw) / 2; h = o.vals[i] / o.ymax * ph; y = T + ph - h;
     s += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" fill="#0e8f7e" stroke="#14213d" stroke-width="1.5"/>';
-    s += '<text x="' + (x + bw / 2) + '" y="' + (py(0) + 18) + '" text-anchor="middle" font-size="12" fill="#14213d" font-family="Tahoma,sans-serif">' + o.cats[i] + '</text>';
+    s += '<text x="' + (x + bw / 2) + '" y="' + (py(0) + 18) + '" text-anchor="middle" font-size="12" fill="#14213d" font-family="Vazirmatn,sans-serif">' + o.cats[i] + '</text>';
     if (o.showVals) {
-      s += '<text x="' + (x + bw / 2) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="12" font-weight="bold" fill="#14213d" font-family="Tahoma,sans-serif">' + o.vals[i] + '</text>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="12" font-weight="bold" fill="#14213d" font-family="Vazirmatn,sans-serif">' + o.vals[i] + '</text>';
     }
   }
   return s + '</svg>';
@@ -241,7 +241,7 @@ window.QUESTIONS = [
   /* ============ P04: محاسبه و تفسیر درصد ============ */
   {
     id: 'Q13', skill: 'P04', secondary: [], difficulty: 'basic', type: 'numeric',
-    prompt: 'از ' + M('20') + ' دانش‌آموز یک کلاس، ' + M('5') + ' نفر عینک می‌زنند. چند درصد دانش‌آموزان کلاس عینکی‌اند؟ (فقط عدد را بنویس، بدون علامت ٪)',
+    prompt: 'از ' + M('20') + ' دانش‌آموز یک کلاس، ' + M('5') + ' نفر عینک می‌زنند. چند درصد دانش‌آموزان کلاس عینکی‌اند؟ (فقط عدد را بنویس، بدون علامت %)',
     answer: 25, answerHtml: M('25'),
     traps: [{ value: 4, err: 'method' }, { value: 15, err: 'concept' }],
     feedback: 'درصد یعنی چند قسمت از 100 قسمت. جزء 5 و کل 20 است: ' + '2/5 = 0.25 و ضرب در 100 یعنی 25 درصد. اگر جزء و کل را جابه‌جا کنی 20/5 به 4 می‌رسی که معنایی ندارد.'

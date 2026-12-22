@@ -11,7 +11,7 @@
   // تبدیل رقم‌ها به فارسی فقط در متن (نه داخل تگ‌ها)
   /* عدد علامت‌دار/اعشاری/کسری در متن راست‌به‌چپ جابه‌جا نشود: ایزولهٔ چپ‌به‌راست (کاراکتر، نه تگ؛ پس در متن ساده هم کار می‌کند) */
   function isoNum(txt) {
-    return txt.replace(/(^|[\s(\[])((?:[-−]|&minus;)?\d+(?:[.٫]\d+)*(?:\/\d+)?)/g, function (m, pre, num) {
+    return txt.replace(/(^|[\s(\[])((?:[-−]|&minus;)?\d+(?:[.٫]\d+)*(?:\/\d+)?%?)/g, function (m, pre, num) {
       if (!/^[-−&]|[.٫\/]/.test(num)) { return m; }
       return pre + '\u2066' + num.replace(/^-/, '−') + '\u2069';
     });
@@ -40,7 +40,7 @@
     return t.replace(/√\(([^()]*)\)/g, '\\sqrt{$1}').replace(/√\s*(\d+(?:\.\d+)?|[A-Za-z])/g, '\\sqrt{$1}');
   }
   function persianTex(t) {
-    return t.replace(/\d+(?:\.\d+)?/g, function (m) {
+    return t.replace(/\d+/g, function (m) {
       return '\\text{' + m.replace(/\d/g, function (d) { return FA[d]; }) + '}\\vphantom{A}';
     });
   }
@@ -87,6 +87,7 @@
       again = false;
       for (k = 0; k < pairs.length; k++) {
         if (core.slice(-1) === pairs[k][1] && countOf(core, pairs[k][1]) > countOf(core, pairs[k][0])) { trail = core.slice(-1) + trail; core = core.slice(0, -1); again = true; }
+        if (core.slice(-1) === pairs[k][0] && countOf(core, pairs[k][0]) > countOf(core, pairs[k][1])) { trail = core.slice(-1) + trail; core = core.slice(0, -1); again = true; }
         if (core.charAt(0) === pairs[k][0] && countOf(core, pairs[k][0]) > countOf(core, pairs[k][1])) { lead += core.charAt(0); core = core.slice(1); again = true; }
       }
       while (core && /[\s.,:;]$/.test(core)) { trail = core.slice(-1) + trail; core = core.slice(0, -1); again = true; }
@@ -95,6 +96,18 @@
     return lead + '$' + runToTex(core) + '$' + trail;
   }
   /* عبارت‌های ریاضی بدون $ را (فقط در متن، نه داخل تگ‌ها/SVG/فرمول‌های موجود) به $...$ تبدیل می‌کند */
+  /* عدد با نشانه‌هایش (منفی، اعشار، هزارگان، کسر، درصد، درجه) در متن ساده خودکار KaTeX می‌شود: رقم‌ها فارسی (Vazirmatn)، نشانه‌ها با فونت KaTeX */
+  var NUMSHAPE_RE = /(^|[^\w\u0600-\u06FF.])((?:[-−]|&minus;)?[0-9۰-۹]+(?:,[0-9۰-۹]{3})*(?:[.٫][0-9۰-۹]+)?(?:\/[0-9۰-۹]+)?(?:%|°)?)/g;
+  function numShapes(txt) {
+    return txt.replace(NUMSHAPE_RE, function (m, pre, num) {
+      var neg = /^(?:[-−]|&minus;)/.test(num), tex;
+      if (neg && pre && !/[\s(\[«]/.test(pre)) { return m; }
+      if (!neg && !/[,.٫\/%°]/.test(num)) { return m; }
+      tex = num.replace(/^(?:[-−]|&minus;)/, '-').replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 1776); })
+        .replace(/٫/g, '.').replace(/,/g, '{,}').replace(/%/g, '\\%').replace(/°/g, '^\\circ');
+      return pre + '$' + tex + '$';
+    });
+  }
   function autoMath(html) {
     var src = String(html).replace(/<sup>/g, '\uE000').replace(/<\/sup>/g, '\uE001').replace(/<sub>/g, '\uE002').replace(/<\/sub>/g, '\uE003');
     var parts = src.split(/(<[^>]*>)/), out = '', stack = [], skip = 0, svg = 0, i, p, isM, w;
@@ -110,7 +123,10 @@
         out += p;
       } else {
         out += p.split(/(\$[^$]*\$)/).map(function (q) {
-          return (q.length > 1 && q.charAt(0) === '$' && q.charAt(q.length - 1) === '$') ? q : q.replace(RUN_RE, wrapRun);
+          if (q.length > 1 && q.charAt(0) === '$' && q.charAt(q.length - 1) === '$') { return q; }
+          return q.replace(RUN_RE, wrapRun).split(/(\$[^$]*\$)/).map(function (r) {
+            return (r.length > 1 && r.charAt(0) === '$' && r.charAt(r.length - 1) === '$') ? r : numShapes(r);
+          }).join('');
         }).join('');
       }
     }

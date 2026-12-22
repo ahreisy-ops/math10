@@ -79,7 +79,7 @@ function TRI(o) {
     var it = /^[a-z]$/.test(text);
     return '<text x="' + f(x) + '" y="' + f(y + size * 0.33) + '" text-anchor="middle" font-size="' + size + '"' +
       (bold ? ' font-weight="bold"' : '') + (it ? ' font-style="italic"' : '') +
-      ' fill="#14213d" font-family="' + (it ? 'Times New Roman,serif' : 'Tahoma,sans-serif') + '">' + text + '</text>';
+      ' fill="#14213d" font-family="' + (it ? 'Times New Roman,serif' : 'Vazirmatn,sans-serif') + '">' + text + '</text>';
   }
   s += '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" ' +
     'style="direction:ltr;max-width:100%;height:auto" role="img">';
@@ -154,7 +154,7 @@ function ANGS(list) {
       f(vx + arc * Math.cos(r2)) + ' ' + f(vy - arc * Math.sin(r2)) + '" fill="none" stroke="#0e8f7e" stroke-width="2.5"/>';
     s += '<circle cx="' + vx + '" cy="' + vy + '" r="3.5" fill="#14213d"/>';
     if (a.label) {
-      s += '<text x="' + vx + '" y="' + (h - 4) + '" text-anchor="middle" font-size="14" font-weight="bold" fill="#14213d" font-family="Tahoma,sans-serif">' + a.label + '</text>';
+      s += '<text x="' + vx + '" y="' + (h - 4) + '" text-anchor="middle" font-size="14" font-weight="bold" fill="#14213d" font-family="Vazirmatn,sans-serif">' + a.label + '</text>';
     }
   }
   return s + '</svg>';
@@ -171,7 +171,7 @@ function PROT(deg) {
     s += '<line x1="' + f(cx + r0 * c) + '" y1="' + f(cy - r0 * sn) + '" x2="' + f(cx + R * c) + '" y2="' + f(cy - R * sn) + '" stroke="#14213d" stroke-width="' + (a % 10 === 0 ? 1.5 : 1) + '"/>';
     if (a % 10 === 0) {
       r1 = R - 26;
-      s += '<text x="' + f(cx + r1 * c) + '" y="' + f(cy - r1 * sn + 3) + '" text-anchor="middle" font-size="9" fill="#14213d" font-family="Tahoma,sans-serif">' + a + '</text>';
+      s += '<text x="' + f(cx + r1 * c) + '" y="' + f(cy - r1 * sn + 3) + '" text-anchor="middle" font-size="9" fill="#14213d" font-family="Vazirmatn,sans-serif">' + a + '</text>';
     }
   }
   s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + R + 14) + '" y2="' + cy + '" stroke="#c62828" stroke-width="3" stroke-linecap="round"/>';

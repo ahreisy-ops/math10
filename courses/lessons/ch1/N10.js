@@ -30,7 +30,7 @@ window.LESSONS.N10 = {
       var L = lcm(a[1], b[1]), W = 288, w = W / L, n1 = a[0] * L / a[1], n2 = b[0] * L / b[1], s = '', rows = [[a, n1, '#7fd0c3', 14], [b, n2, '#f2a6c0', 78]], i;
       rows.forEach(function (rw) {
         var x = rw[0], nn = rw[1], y = rw[3], step = L / x[1], label = MathLite.rtl('از ' + fa(L) + ' قسمت، ' + fa(nn) + ' قسمت');
-        s += '<text x="146" y="' + (y - 4) + '" text-anchor="middle" direction="rtl" unicode-bidi="bidi-override" font-size="13" font-weight="bold" font-family="Tahoma" fill="#14213d">' + label + '</text><rect x="2" y="' + y + '" width="' + (nn * w) + '" height="38" fill="' + rw[2] + '"/>';
+        s += '<text x="146" y="' + (y - 4) + '" text-anchor="middle" direction="rtl" unicode-bidi="bidi-override" font-size="13" font-weight="bold" font-family="Vazirmatn" fill="#14213d">' + label + '</text><rect x="2" y="' + y + '" width="' + (nn * w) + '" height="38" fill="' + rw[2] + '"/>';
         for (i = 0; i <= L; i++) { s += '<line x1="' + (2 + i * w) + '" y1="' + y + '" x2="' + (2 + i * w) + '" y2="' + (y + 38) + '" stroke="#14213d" stroke-width="' + (i % step === 0 ? 2.6 : 1) + '" ' + (i % step === 0 ? '' : 'stroke-opacity=".45"') + '/>'; }
         s += '<rect x="2" y="' + y + '" width="' + W + '" height="38" fill="none" stroke="#14213d" stroke-width="2.5"/>';
       });
@@ -95,7 +95,7 @@ window.LESSONS.N10 = {
       function paint() {
         var p = P[pi][0], q = P[pi][1], l = lcm(p, q), T = Math.max(36, l * 2), x = function (t) { return 18 + t / T * 324; }, svg, t, com = [], h;
         svg = '<svg viewBox="0 0 360 126" style="width:100%;max-width:400px" aria-hidden="true"><line x1="10" y1="92" x2="352" y2="92" stroke="#14213d" stroke-width="2.5"/>';
-        for (t = 0; t <= T; t++) { if (t % Math.max(1, Math.round(T / 12)) === 0) { svg += '<line x1="' + x(t) + '" y1="88" x2="' + x(t) + '" y2="96" stroke="#14213d" stroke-width="2"/><text x="' + x(t) + '" y="114" text-anchor="middle" font-size="19" font-family="Tahoma" fill="#14213d">' + fa(t) + '</text>'; } }
+        for (t = 0; t <= T; t++) { if (t % Math.max(1, Math.round(T / 12)) === 0) { svg += '<line x1="' + x(t) + '" y1="88" x2="' + x(t) + '" y2="96" stroke="#14213d" stroke-width="2"/><text x="' + x(t) + '" y="114" text-anchor="middle" font-size="19" font-family="Vazirmatn" fill="#14213d">' + fa(t) + '</text>'; } }
         for (t = p; t <= T; t += p) { svg += '<circle cx="' + x(t) + '" cy="32" r="6" fill="#0e8f7e" stroke="#14213d" stroke-width="2"/>'; }
         for (t = q; t <= T; t += q) { svg += '<circle cx="' + x(t) + '" cy="62" r="6" fill="#d6457a" stroke="#14213d" stroke-width="2"/>'; }
         for (t = l; t <= T; t += l) { com.push(t); svg += '<line x1="' + x(t) + '" y1="22" x2="' + x(t) + '" y2="92" stroke="#ffc233" stroke-width="5" stroke-opacity=".75"/><circle cx="' + x(t) + '" cy="32" r="6" fill="#0e8f7e" stroke="#14213d" stroke-width="2"/><circle cx="' + x(t) + '" cy="62" r="6" fill="#d6457a" stroke="#14213d" stroke-width="2"/>'; }

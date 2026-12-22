@@ -55,7 +55,7 @@ window.LESSONS.N03 = { css: true,
         var n = N[k];
         h += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + RAD + '" style="fill:' + COL[k] + ';fill-opacity:.13"/><text x="' + n.x + '" y="' + (n.y - 31) + '" text-anchor="middle" font-size="' + (C ? 14 : 12) + '" font-weight="700" style="fill:' + COL[k] + '">' + (C ? SH[k] : NAME[k]) + '</text>';
         if (k === 'f') { h += '<text x="' + n.x + '" y="' + (n.y - 6) + '" text-anchor="middle" font-size="22" fill="currentColor">۳</text><line x1="' + (n.x - 16) + '" y1="' + (n.y) + '" x2="' + (n.x + 16) + '" y2="' + n.y + '" stroke="currentColor" stroke-width="2"/><text x="' + n.x + '" y="' + (n.y + 23) + '" text-anchor="middle" font-size="22" fill="currentColor">۴</text>'; }
-        else { h += '<text x="' + n.x + '" y="' + (n.y + 9) + '" text-anchor="middle" font-size="26" fill="currentColor">' + (k === 'd' ? '۰٫۷۵' : '۷۵٪') + '</text>'; }
+        else { h += '<text x="' + n.x + '" y="' + (n.y + 9) + '" text-anchor="middle" font-size="26" fill="currentColor">' + (k === 'd' ? '۰<tspan font-family="KaTeX_Main">.</tspan>۷۵' : '۷۵<tspan font-family="KaTeX_Main">%</tspan>') + '</text>'; }
       });
       return h + '</svg>';
     }
@@ -73,7 +73,7 @@ window.LESSONS.N03 = { css: true,
 
     /* ============ ۱) سه زبان، یک مقدار ============ */
     K.triLab = function (host) {
-      var v, start, targets, PH = { f: 'مثلاً ۳/۴', d: 'مثلاً ۰٫۷۵', p: 'مثلاً ۷۵' };
+      var v, start, targets, PH = { f: 'مثلاً ۳/۴', d: 'مثلاً ۰.۷۵', p: 'مثلاً ۷۵' };
       function given() { return start === 'f' ? fracTex(v) : start === 'd' ? decTex(v.n, v.d) : pctTex(v.n, v.d); }
       function chain() { return fracTex(v) + '=' + decTex(v.n, v.d) + '=' + pctTex(v.n, v.d); }
       function path() {
@@ -181,7 +181,7 @@ window.LESSONS.N03 = { css: true,
     /* ============ ۳) درصدساز: بنویس، درصدش را از چهار گزینه انتخاب کن، بعد محاسبه را ببین ============ */
     K.percentMaker = function (host) {
       var cur = null, lastInput = null;
-      host.innerHTML = rr('<p class="ask">یک کسر (مثل ۷/۸) یا یک عدد اعشاری (مثل ۰٫۳۷۵) بنویس. بعد روی دکمهٔ «درصدش چند است؟» بزن و در نهایت از میان چهار گزینه انتخاب کن. (اگر عددی به ذهنت نمی‌رسد، با دکمهٔ چرخشِ کنار کادر، یک مثال تصادفی بساز.)</p><div class="n3-pm-controls"><div class="n3-pm-entry"><input class="numin n3-in" data-nosign="1" type="text" dir="ltr" autocomplete="off" placeholder="مثلاً ۷/۸ یا ۰٫۳۷۵"><button type="button" class="btn n3-pm-rnd" data-rnd="1" aria-label="مثال تصادفی" title="مثال تصادفی"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg></button></div><button type="button" class="btn primary" data-go="1">درصدش چند است؟</button></div><div class="pmo"></div>');
+      host.innerHTML = rr('<p class="ask">یک کسر (مثل ۷/۸) یا یک عدد اعشاری (مثل ۰.۳۷۵) بنویس. بعد روی دکمهٔ «درصدش چند است؟» بزن و در نهایت از میان چهار گزینه انتخاب کن. (اگر عددی به ذهنت نمی‌رسد، با دکمهٔ چرخشِ کنار کادر، یک مثال تصادفی بساز.)</p><div class="n3-pm-controls"><div class="n3-pm-entry"><input class="numin n3-in" data-nosign="1" type="text" dir="ltr" autocomplete="off" placeholder="مثلاً ۷/۸ یا ۰.۳۷۵"><button type="button" class="btn n3-pm-rnd" data-rnd="1" aria-label="مثال تصادفی" title="مثال تصادفی"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg></button></div><button type="button" class="btn primary" data-go="1">درصدش چند است؟</button></div><div class="pmo"></div>');
       var inp = host.querySelector('.n3-in'), out = host.querySelector('.pmo');
       function go() {
         var s = inp.value.trim(), r = Calc.readPercent(s);
@@ -335,14 +335,14 @@ window.LESSONS.N03 = { css: true,
           T`<h4>مثال‌ها</h4>`, K.dm(T`35\%=35\div100=0.35`), K.dm(T`8\%=8\div100=0.08`), K.dm(T`125\%=125\div100=1.25`),
           '<p>درصد می‌تواند از ۱۰۰ بیشتر باشد؛ در این حالت عدد اعشاریِ متناظر از ۱ بزرگ‌تر می‌شود.</p>',
           T`<h4>درصدهای اعشاری</h4>`, AL([T`4.5\%&=4.5\div100=0.045`, T`0.5\%&=0.5\div100=0.005`]),
-          K.box('err', '⚠ اشتباه رایج', T`<ul><li><b>۸٪ را ۰٫۸ نوشتن:</b> $8\%$ یعنی ۸ از هر ۱۰۰؛ یعنی ۸ صدم، یعنی $0.08$. اگر $0.8$ بنویسیم، مقدار ده برابر می‌شود، چون $0.8=80\%$.</li><li><b>نیم درصد و پنجاه درصد:</b> $0.5\%$ و $50\%$ یکی نیستند. $0.5\%$ یعنی نیم درصد، یعنی نیمِ یک صدم: $0.5\%=0.005$. اما $50\%$ یعنی نصفِ کل: $50\%=0.5$.</li></ul>`),
+          K.box('err', '⚠ اشتباه رایج', T`<ul><li><b>۸% را ۰.۸ نوشتن:</b> $8\%$ یعنی ۸ از هر ۱۰۰؛ یعنی ۸ صدم، یعنی $0.08$. اگر $0.8$ بنویسیم، مقدار ده برابر می‌شود، چون $0.8=80\%$.</li><li><b>نیم درصد و پنجاه درصد:</b> $0.5\%$ و $50\%$ یکی نیستند. $0.5\%$ یعنی نیم درصد، یعنی نیمِ یک صدم: $0.5\%=0.005$. اما $50\%$ یعنی نصفِ کل: $50\%=0.5$.</li></ul>`),
 
           /* ───────── ۷ ───────── */
           K.sn('۷', 'مسیر پنجم: از درصد به کسر'),
           '<p>برای تبدیل درصد به کسر، عدد درصد را روی ۱۰۰ می‌گذاریم و کسر را ساده می‌کنیم:</p>', K.dm(T`p\%=\frac{p}{100}`),
           T`<h4>مثال اول: $40\%$</h4>`, AL([T`40\%&=\frac{40}{100}`, T`&=${C(40, 100, dv, 20)}=\frac{2}{5}`]),
           T`<h4>مثال دوم: $75\%$</h4>`, AL([T`75\%&=\frac{75}{100}`, T`&=${C(75, 100, dv, 25)}=\frac{3}{4}`]),
-          T`<h4>مثال سوم: درصد اعشاری، $87.5\%$</h4><p>اگر ۸۷٫۵ را روی ۱۰۰ بگذاریم، صورت اعشاری می‌شود. بهتر است اول درصد را به عدد اعشاری تبدیل کنیم و بعد مثل مسیر دوم پیش برویم:</p>`,
+          T`<h4>مثال سوم: درصد اعشاری، $87.5\%$</h4><p>اگر ۸۷.۵ را روی ۱۰۰ بگذاریم، صورت اعشاری می‌شود. بهتر است اول درصد را به عدد اعشاری تبدیل کنیم و بعد مثل مسیر دوم پیش برویم:</p>`,
           AL([T`87.5\%&=0.875=\frac{875}{1000}`, T`&=${C(875, 1000, dv, 125)}=\frac{7}{8}`]),
 
           /* ───────── ۸ ───────── */
@@ -354,7 +354,7 @@ window.LESSONS.N03 = { css: true,
           '<h4>راه دوم: مخرج ۱۰۰</h4><p>اگر بتوانیم مخرج را با ضرب به ۱۰۰ برسانیم، صورتِ جدید همان درصد است:</p>',
           AL([T`\frac{3}{4}&=${C(3, 4, tm, 25)}=\frac{75}{100}=75\%`, T`\frac{1}{5}&=${C(1, 5, tm, 20)}=\frac{20}{100}=20\%`]),
           T`<p>این راه برای کسرهایی مثل $\frac{1}{2}$، $\frac{1}{4}$ و $\frac{1}{5}$ سریع است. اما برای $\frac{7}{8}$ ممکن نیست، چون ۱۰۰ بر ۸ بخش‌پذیر نیست؛ آنجا راه اول بهتر است.</p>`,
-          T`<h4>کسر بزرگ‌تر از ۱</h4><p>کسری که از ۱ بزرگ‌تر باشد، بیش از ۱۰۰٪ است:</p>`, K.dm(T`\frac{5}{4}=1.25=125\%`),
+          T`<h4>کسر بزرگ‌تر از ۱</h4><p>کسری که از ۱ بزرگ‌تر باشد، بیش از ۱۰۰% است:</p>`, K.dm(T`\frac{5}{4}=1.25=125\%`),
           T`<h4>وقتی اعشار تمام نمی‌شود</h4><p>برای $\frac{1}{3}=0.\overline{3}$ هم راه اول را می‌رویم؛ اما چون رقم‌ها تمام نمی‌شوند، درصد را تقریبی می‌نویسیم:</p>`, K.dm(T`0.\overline{3}\times100=33.\overline{3}\approx33.3\%`),
           '<h4>درصدساز</h4><p>هر کسر یا عدد اعشاری دلخواه را بنویس؛ درصدش را از میان چهار گزینه پیدا کن و بعد محاسبهٔ کامل را ببین:</p>', host('n3c'),
 

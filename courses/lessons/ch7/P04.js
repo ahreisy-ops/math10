@@ -23,7 +23,7 @@ window.LESSONS.P04 = { css: true, calc: true,   /* منطق محاسبه در P0
     /* ---- شبکهٔ صدتایی ---- */
     K.hundredGrid = function (host) {
       var p = 35, out;
-      host.innerHTML = '<div class="lz"></div><div class="rng" style="display:flex;align-items:center;gap:10px;direction:ltr;margin:18px 8px"><span>۰٪</span><input type="range" min="0" max="100" value="35" aria-label="درصد" style="flex:1;accent-color:#078b80;height:36px"><span>۱۰۰٪</span></div>';
+      host.innerHTML = '<div class="lz"></div><div class="rng" style="display:flex;align-items:center;gap:10px;direction:ltr;margin:18px 8px"><span>' + rr('$0\\%$') + '</span><input type="range" min="0" max="100" value="35" aria-label="درصد" style="flex:1;accent-color:#078b80;height:36px"><span>' + rr('$100\\%$') + '</span></div>';
       out = host.querySelector('.lz');
       function paint() {
         var h = '<div class="hg">', i;
@@ -39,13 +39,13 @@ window.LESSONS.P04 = { css: true, calc: true,   /* منطق محاسبه در P0
     /* ---- نوار دوتایی: مقدار و درصد ---- */
     K.pctBar = function (host) {
       var N = 40, p = 25, out;
-      host.innerHTML = '<div class="chips p7-fa" id="pn"></div><div class="lz"></div><div class="rng" style="display:flex;align-items:center;gap:10px;direction:ltr;margin:18px 8px"><span>۰٪</span><input type="range" min="0" max="100" step="5" value="25" aria-label="درصد" style="flex:1;accent-color:#078b80;height:36px"><span>۱۰۰٪</span></div>';
+      host.innerHTML = '<div class="chips p7-fa" id="pn"></div><div class="lz"></div><div class="rng" style="display:flex;align-items:center;gap:10px;direction:ltr;margin:18px 8px"><span>' + rr('$0\\%$') + '</span><input type="range" min="0" max="100" step="5" value="25" aria-label="درصد" style="flex:1;accent-color:#078b80;height:36px"><span>' + rr('$100\\%$') + '</span></div>';
       out = host.querySelector('.lz');
       host.insertBefore(host.querySelector('.rng'), out);
       function chips() { host.querySelector('#pn').innerHTML = [40, 80, 120, 200].map(function (n) { return '<button type="button" class="chip' + (n === N ? ' on' : '') + '" data-n="' + n + '">کل = ' + fa(n) + '</button>'; }).join(''); }
       function paint() {
         var v = N * p / 100, h = '<div class="pdb"><span class="lbl">مقدار</span><div class="bar"><i class="fill" style="width:' + p + '%"></i></div><span class="tu" style="left:' + p + '%">' + M(nf(v)) + '</span>';
-        [0, 25, 50, 75, 100].forEach(function (t) { h += '<i class="tk" style="left:' + t + '%"></i><span class="tn" style="left:' + t + '%">' + fa(nf(N * t / 100)) + '<br><span style="color:var(--pink)">' + fa(t) + '٪</span></span>'; });
+        [0, 25, 50, 75, 100].forEach(function (t) { h += '<i class="tk" style="left:' + t + '%"></i><span class="tn" style="left:' + t + '%">' + fa(nf(N * t / 100)) + '<br><span style="color:var(--pink)">' + M(t + '\\%') + '</span></span>'; });
         h += '</div>' + K.dm(p + '\\%\\times' + N + '=\\dfrac{' + p + '}{100}\\times' + N + '=' + nf(v));
         var NM = { 0: 'هیچ‌چیز از کل', 25: 'یک‌چهارمِ کل', 50: 'نصفِ کل', 75: 'سه‌چهارمِ کل', 100: 'همهٔ کل' };
         h += '<div class="legend" style="font-size:.95rem;color:var(--ink)">' + (NM[p] !== undefined ? '<b>' + M(p + '\\%') + ' یعنی ' + NM[p] + '.</b>' : '') + '<ul style="margin:4px 0;padding-inline-start:22px"><li>بخشِ رنگی: ' + M(nf(v)) + ' تا از ' + M(N) + ' تا، یعنی ' + M(p + '\\%') + ' کل</li><li>باقی‌مانده: ' + M(nf(N - v)) + ' تا، یعنی ' + M((100 - p) + '\\%') + ' کل</li></ul></div>';
@@ -109,7 +109,7 @@ window.LESSONS.P04 = { css: true, calc: true,   /* منطق محاسبه در P0
           K.sn('۲', 'چند درصد؟'),
           '<p>در کلاسی ' + M('24') + ' نفره، ' + M('18') + ' نفر عینکی‌اند. چند درصد؟ بخش را بر کل تقسیم می‌کنیم و در ' + M('100') + ' ضرب می‌کنیم:</p>', AL(['\\dfrac{18}{24}&=\\dfrac{3}{4}', '\\dfrac{3}{4}\\times100&=75']), verdict([['a', '75\\%']]),
           '<p>راه دیگری هم هست: کسر را طوری بنویس که مخرجش ' + M('100') + ' شود؛ آن‌وقت صورت کسر همان درصد است. این کار وقتی شدنی است که ' + M('100') + ' بر «کل» بخش‌پذیر باشد (مثل ' + M('20') + '، ' + M('25') + ' یا ' + M('50') + '). مثلاً ' + M('\\dfrac{9}{25}=\\dfrac{36}{100}=36\\%') + '.</p>',
-          K.box('err', '⚠ خطای رایج', '<p>عددِ ' + M('18') + ' تعداد است، نه درصد. «۱۸ نفر عینکی‌اند» با «۱۸٪ عینکی‌اند» فرق دارد؛ چون کل ' + M('24') + ' است نه ' + M('100') + '.</p>'),
+          K.box('err', '⚠ خطای رایج', '<p>عددِ ' + M('18') + ' تعداد است، نه درصد. «۱۸ نفر عینکی‌اند» با «۱۸% عینکی‌اند» فرق دارد؛ چون کل ' + M('24') + ' است نه ' + M('100') + '.</p>'),
 
           K.sn('۳', 'درصدِ یک مقدار'),
           '<p>برعکسِ بخش قبل: ' + M('25\\%') + ' از ' + M('80') + ' چقدر است؟ درصد را به کسر تبدیل می‌کنیم و در مقدار ضرب می‌کنیم:</p>', K.dm('25\\%\\times80=\\dfrac{25}{100}\\times80=20'),
@@ -123,9 +123,9 @@ window.LESSONS.P04 = { css: true, calc: true,   /* منطق محاسبه در P0
           refs([{ c: 'r1', t: 'چند درصد؟', r: 'بخش ÷ کل، ضرب در ۱۰۰.', e: '\\dfrac{18}{24}\\times100=75\\%' },
           { c: 'r2', t: 'درصدِ مقدار', r: 'درصد ÷ ۱۰۰، ضرب در مقدار.', e: '25\\%\\times80=20' },
           { c: 'r3', t: 'تخفیف', r: 'بعد از ' + M('d\\%') + ' تخفیف، ' + M('(100-d)\\%') + ' قیمت می‌ماند.', e: '75\\%\\times800=600' },
-          { c: 'r4', t: 'میان‌بُر', r: '۱۰٪ = تقسیم بر ۱۰؛ ۵۰٪ = نصف.', e: '10\\%\\times70=7' },
+          { c: 'r4', t: 'میان‌بُر', r: '۱۰% = تقسیم بر ۱۰؛ ۵۰% = نصف.', e: '10\\%\\times70=7' },
           { c: 'r1', t: 'مقایسه', r: 'درصدها فقط با «کل» یکسان قابل‌مقایسه‌اند.', e: '5\\lt10' },
-          { c: 'r3', t: 'کل', r: '۱۰۰٪ یعنی خودِ مقدار.', e: '100\\%\\times n=n' }]),
+          { c: 'r3', t: 'کل', r: '۱۰۰% یعنی خودِ مقدار.', e: '100\\%\\times n=n' }]),
 
           K.sn('۶', 'محاسبهٔ درصد'),
           '<p>هر مرحله دو سؤال دارد. بعد از هر پاسخ، دلیلش را می‌بینی.</p><div class="cover p7-act" id="ss" style="animation:none"></div>',

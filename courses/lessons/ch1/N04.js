@@ -98,11 +98,11 @@ window.LESSONS.N04 = { css: true,
     K.thermo = function () {
       var top = 10, h = 12, y = function (v) { return 20 + (4 - v) * 20; }, s = '', v;
       s += '<line x1="90" y1="14" x2="90" y2="' + (y(-8) + 8) + '" stroke="#14213d" stroke-width="2.5"/><path d="M84 20 L90 8 L96 20" fill="#14213d"/>';
-      for (v = 4; v >= -8; v -= 2) { s += '<line x1="84" y1="' + y(v) + '" x2="96" y2="' + y(v) + '" stroke="#14213d" stroke-width="2"/><text x="72" y="' + (y(v) + 5) + '" text-anchor="end" font-size="14" font-family="Tahoma" fill="#14213d">' + lab(v, 0) + '</text>'; }
+      for (v = 4; v >= -8; v -= 2) { s += '<line x1="84" y1="' + y(v) + '" x2="96" y2="' + y(v) + '" stroke="#14213d" stroke-width="2"/><text x="72" y="' + (y(v) + 5) + '" text-anchor="end" font-size="14" font-family="Vazirmatn" fill="#14213d">' + lab(v, 0) + '</text>'; }
       s += '<line x1="84" y1="' + y(0) + '" x2="150" y2="' + y(0) + '" stroke="#aab4c4" stroke-width="1.5" stroke-dasharray="4 3"/>';
-      s += '<circle cx="90" cy="' + y(-2) + '" r="8" fill="#0e8f7e" stroke="#14213d" stroke-width="2.5"/><text x="108" y="' + (y(-2) + 5) + '" font-size="15" font-weight="bold" font-family="Tahoma" fill="#14213d">شهر اول: ' + lab(-2, 0) + '°</text>';
-      s += '<circle cx="90" cy="' + y(-5) + '" r="8" fill="#d6457a" stroke="#14213d" stroke-width="2.5"/><text x="108" y="' + (y(-5) + 5) + '" font-size="15" font-weight="bold" font-family="Tahoma" fill="#14213d">شهر دوم: ' + lab(-5, 0) + '°</text>';
-      s += '<path d="M200 ' + (y(-5) - 6) + ' L200 ' + (y(-2) + 8) + '" stroke="#0e8f7e" stroke-width="3" fill="none"/><path d="M193 ' + (y(-2) + 14) + ' L200 ' + (y(-2) + 2) + ' L207 ' + (y(-2) + 14) + '" fill="#0e8f7e"/><text x="214" y="' + ((y(-2) + y(-5)) / 2 + 4) + '" font-size="13" font-family="Tahoma" fill="#0e8f7e">گرم‌تر</text>';
+      s += '<circle cx="90" cy="' + y(-2) + '" r="8" fill="#0e8f7e" stroke="#14213d" stroke-width="2.5"/><text x="108" y="' + (y(-2) + 5) + '" font-size="15" font-weight="bold" font-family="Vazirmatn" fill="#14213d">شهر اول: ' + lab(-2, 0) + '°</text>';
+      s += '<circle cx="90" cy="' + y(-5) + '" r="8" fill="#d6457a" stroke="#14213d" stroke-width="2.5"/><text x="108" y="' + (y(-5) + 5) + '" font-size="15" font-weight="bold" font-family="Vazirmatn" fill="#14213d">شهر دوم: ' + lab(-5, 0) + '°</text>';
+      s += '<path d="M200 ' + (y(-5) - 6) + ' L200 ' + (y(-2) + 8) + '" stroke="#0e8f7e" stroke-width="3" fill="none"/><path d="M193 ' + (y(-2) + 14) + ' L200 ' + (y(-2) + 2) + ' L207 ' + (y(-2) + 14) + '" fill="#0e8f7e"/><text x="214" y="' + ((y(-2) + y(-5)) / 2 + 4) + '" font-size="13" font-family="Vazirmatn" fill="#0e8f7e">گرم‌تر</text>';
       return '<div class="figs one"><figure><svg viewBox="0 0 290 ' + (y(-8) + 20) + '" aria-hidden="true">' + s + '</svg><figcaption>روی دماسنج هر چه بالاتر برویم عدد بزرگ‌تر است؛ ' + M('-2') + ' بالاتر از ' + M('-5') + ' قرار دارد.</figcaption></figure></div>';
     };
     /* نوارهای مخرج مشترک: دو کسر را روی یک نوار با تکه‌های هم‌اندازه نشان می‌دهد */
@@ -110,7 +110,7 @@ window.LESSONS.N04 = { css: true,
       var L = lcm(a.d, b.d), W = 288, w = W / L, n1 = a.n * L / a.d, n2 = b.n * L / b.d, s = '', r, i, rows = [[a, n1, '#7fd0c3', 14], [b, n2, '#f2a6c0', 78]];
       rows.forEach(function (rw) {
         var x = rw[0], nn = rw[1], y = rw[3], step = L / x.d;
-        s += '<text x="0" y="' + (y - 4) + '" font-size="13" font-weight="bold" font-family="Tahoma" fill="#14213d">' + fa(nn) + ' از ' + fa(L) + ' قسمت</text>';
+        s += '<text x="0" y="' + (y - 4) + '" font-size="13" font-weight="bold" font-family="Vazirmatn" fill="#14213d">' + fa(nn) + ' از ' + fa(L) + ' قسمت</text>';
         s += '<rect x="2" y="' + y + '" width="' + (nn * w) + '" height="38" fill="' + rw[2] + '"/>';
         for (i = 0; i <= L; i++) { s += '<line x1="' + (2 + i * w) + '" y1="' + y + '" x2="' + (2 + i * w) + '" y2="' + (y + 38) + '" stroke="#14213d" stroke-width="' + (i % step === 0 ? 2.6 : 1) + '" ' + (i % step === 0 ? '' : 'stroke-opacity=".45"') + '/>'; }
         s += '<rect x="2" y="' + y + '" width="' + W + '" height="38" fill="none" stroke="#14213d" stroke-width="2.5"/>';

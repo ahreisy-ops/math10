@@ -21,7 +21,7 @@
     function sv(W, H) { return '<svg class="gsv" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-hidden="true">'; }
     function stx(t, x, y, o) {
       o = o || {}; var fs = o.fs || 13; if (!o.nf) { fs = Math.max(fs, fmin); }
-      return '<text x="' + f2(x) + '" y="' + f2(y + fs * 0.34) + '" text-anchor="' + (o.a || 'middle') + '" font-size="' + fs + '"' + (o.b ? ' font-weight="bold"' : '') + ' fill="' + (o.c || INK) + '" font-family="Tahoma,sans-serif">' + t + '</text>';
+      return '<text x="' + f2(x) + '" y="' + f2(y + fs * 0.34) + '" text-anchor="' + (o.a || 'middle') + '" font-size="' + fs + '"' + (o.b ? ' font-weight="bold"' : '') + ' fill="' + (o.c || INK) + '" font-family="Vazirmatn,sans-serif">' + t + '</text>';
     }
     function sln(a, b, c, w, d) { return '<line x1="' + f2(a[0]) + '" y1="' + f2(a[1]) + '" x2="' + f2(b[0]) + '" y2="' + f2(b[1]) + '" stroke="' + (c || INK) + '" stroke-width="' + (w || 2) + '"' + (d ? ' stroke-dasharray="5 4"' : '') + ' stroke-linecap="round"/>'; }
     function unit(a, b) { var dx = b[0] - a[0], dy = b[1] - a[1], l = Math.sqrt(dx * dx + dy * dy) || 1; return [dx / l, dy / l]; }

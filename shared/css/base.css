@@ -486,7 +486,7 @@ a.btn {
   border-right: 1.5px solid var(--line);
   background: #eef1f7;
   color: var(--ink);
-  font: 700 1.2rem Tahoma, sans-serif;
+  font: 700 1.2rem Vazirmatn, sans-serif;
   cursor: pointer;
 }
 
@@ -997,7 +997,7 @@ a.btn {
 }
 
 .katex .mord.text {
-  font-family: Tahoma, "Segoe UI", system-ui, sans-serif;
+  font-family: "Vazirmatn", Tahoma, "Segoe UI", system-ui, sans-serif;
   font-style: normal;
   unicode-bidi: isolate;
 }

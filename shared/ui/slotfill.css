@@ -7,7 +7,7 @@
 .sf-slot{flex:1;max-width:96px;min-height:70px;border:2px dashed #9aa6b8;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#fff;position:relative;user-select:none}
 .sf-slot:hover{border-color:var(--accent-dark,#2a7f74);background:#eef5fb}
 .sf-slot.over{border-style:solid;border-color:var(--accent,#2a9d8f);background:#e6f6f3}
-.sf-slot .no{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#fff;border:2px solid var(--line,#d5dde8);border-radius:999px;font:bold .7rem Tahoma;padding:0 7px;color:var(--ink-soft,#5b6678)}
+.sf-slot .no{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#fff;border:2px solid var(--line,#d5dde8);border-radius:999px;font:bold .7rem Vazirmatn;padding:0 7px;color:var(--ink-soft,#5b6678)}
 .sf-slot.fill{background:#fbe4ec;border-style:solid;border-color:var(--ink);box-shadow:2px 2px 0 var(--ink);touch-action:none;cursor:grab}
 .sf-slot.ok{background:#d2f0e9;border-color:var(--accent,#2a9d8f);box-shadow:2px 2px 0 var(--accent,#2a9d8f)}
 .sf-slot.bd{background:#fbd5d5;border-color:#b23a3a;box-shadow:2px 2px 0 #b23a3a}

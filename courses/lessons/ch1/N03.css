@@ -13,7 +13,7 @@
 :where(#p-N03) .n3-given{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0}
 :where(#p-N03) .n3-val .katex{font-size:1.5em}
 :where(#p-N03) .n3-in{width:8.5em;min-height:0;padding:4px 8px;font:inherit;font-size:1rem}
-:where(#p-N03) .n3-in::placeholder{text-align:center}
+:where(#p-N03) .n3-in::placeholder{text-align:center;width:100%}
 :where(#p-N03) .n3-mk{min-width:1.4em;}
 :where(#p-N03) .n3-pv{display:flex;justify-content:center;align-items:flex-start;gap:7px;margin:8px 0;direction:rtl}
 :where(#p-N03) .n3-pv>div{text-align:center;min-width:2.8em}
@@ -32,7 +32,7 @@
 :where(#p-N03) .n3-language-icon.dec{width:26px;height:26px}
 :where(#p-N03) .n3-dec-outer{position:absolute;width:20px;height:20px;border:2.5px solid var(--ink);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);}
 :where(#p-N03) .n3-dec-inner{position:absolute;width:7px;height:7px;background:var(--ink);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
-:where(#p-N03) .n3-language-icon.pct{font:700 1rem/1 Tahoma,sans-serif;color:var(--ink);border:2px solid var(--ink);border-radius:50%;width:26px;height:26px;}
+:where(#p-N03) .n3-language-icon.pct{font:700 1rem/1 KaTeX_Main,serif;color:var(--ink);border:2px solid var(--ink);border-radius:50%;width:26px;height:26px;}
 :where(#p-N03) .n3-inbox,:where(#p-N03) .n3-row .n3-in{grid-column:2;grid-row-end:1;width:100%;max-width:150px;height:40px;border:1.5px solid var(--line);border-radius:10px;display:grid;place-items:center;padding:0 8px;font:inherit;font-size:1rem;text-align:center;direction:ltr;background:#fff}
 :where(#p-N03) .n3-inbox.n3-given-box{background:#eef3f7;border-color:#b8c4ce;pointer-events:none}
 :where(#p-N03) .n3-row .n3-in{display:block;line-height:38px}

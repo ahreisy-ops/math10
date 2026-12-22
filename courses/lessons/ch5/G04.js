@@ -104,7 +104,7 @@ window.LESSONS.G04 = {
     K.shadowLab = function (host) {
       host.innerHTML = rr('<p class="ask">ارتفاع خورشید را عوض کن؛ میله‌ای به ارتفاع ' + M('2') + ' متر و درختی به ارتفاع ' + M('8') + ' متر را ببین:</p><div id="shf"></div>' + gslider('shr', 35, 70, 50, 5, [35, 45, 55, 70].map(function (v) { return { v: v, t: M(v + '^\\circ') }; }), 'زاویهٔ تابش خورشید') + '<div class="gval" id="shv" style="margin-top:16px"></div><p class="legend" id="shl" style="margin-top:15px"></p>');
       var inp = host.querySelector('#shr');
-      function mt(v, x, y, c) { return '<text x="' + f2(x) + '" y="' + f2(y + 4) + '" text-anchor="middle" font-size="14" font-weight="bold" fill="' + c + '" font-family="Tahoma,sans-serif">' + MathLite.rtl(v + ' متر') + '</text>'; }
+      function mt(v, x, y, c) { return '<text x="' + f2(x) + '" y="' + f2(y + 4) + '" text-anchor="middle" font-size="14" font-weight="bold" fill="' + c + '" font-family="Vazirmatn,sans-serif">' + MathLite.rtl(v + ' متر') + '</text>'; }
       function scene(h, th, tree) {
         var px = 22, W = 330, H = h * px + 54, g = H - 40, x = 64, t = Math.tan(th * D2R), BRN = '#8a5a2b';
         var sh = h / t, top = [x, g - h * px], end = [x + sh * px, g], O = [x, g], r = Math.min(9, 0.4 * h * px, 0.4 * sh * px);

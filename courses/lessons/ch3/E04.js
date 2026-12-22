@@ -69,7 +69,7 @@ window.LESSONS.E04 = {
       svg += '<rect x="' + x1 + '" y="' + (y - 5) + '" width="' + (x2 - x1) + '" height="10" rx="5" fill="#7fd0c3"/>';
       svg += '<line x1="8" y1="' + y + '" x2="' + (W - 8) + '" y2="' + y + '" stroke="#14213d" stroke-width="2.4"/>';
       svg += '<path d="M' + (W - 8) + ' ' + y + ' l-9 -5 v10 z" fill="#14213d"/><path d="M8 ' + y + ' l9 -5 v10 z" fill="#14213d"/>';
-      for (v = min; v <= max; v++) { svg += '<line x1="' + X(v) + '" y1="' + (y - 5) + '" x2="' + X(v) + '" y2="' + (y + 5) + '" stroke="#14213d" stroke-width="1.5"/><text x="' + X(v) + '" y="' + (y + 22) + '" text-anchor="middle" font-size="14.5" fill="#14213d" font-family="Tahoma,sans-serif">' + (v < 0 ? '−' : '') + F(abs(v)) + '</text>'; }
+      for (v = min; v <= max; v++) { svg += '<line x1="' + X(v) + '" y1="' + (y - 5) + '" x2="' + X(v) + '" y2="' + (y + 5) + '" stroke="#14213d" stroke-width="1.5"/><text x="' + X(v) + '" y="' + (y + 22) + '" text-anchor="middle" font-size="14.5" fill="#14213d" font-family="Vazirmatn,sans-serif">' + (v < 0 ? '−' : '') + F(abs(v)) + '</text>'; }
       svg += '<circle cx="' + X(o.v) + '" cy="' + y + '" r="8" fill="' + (closed ? '#0e8f7e' : '#fff') + '" stroke="#0e8f7e" stroke-width="3.2"/>';
       return svg + '</svg>';
     }
@@ -158,7 +158,7 @@ window.LESSONS.E04 = {
       g += '<line x1="8" y1="' + y + '" x2="' + (W - 8) + '" y2="' + y + '" stroke="#14213d" stroke-width="2.2"/><path d="M' + (W - 8) + ' ' + y + ' l-8 -4.5 v9 z" fill="#14213d"/><path d="M8 ' + y + ' l8 -4.5 v9 z" fill="#14213d"/>';
       if (kind === 'num') { g += '<circle class="e4-pulse" cx="' + x + '" cy="' + y + '" r="7" fill="none" stroke="#0e8f7e" stroke-width="2"/>'; }
       g += '<circle cx="' + x + '" cy="' + y + '" r="7" fill="#0e8f7e" stroke="#0e8f7e" stroke-width="3"' + (kind === 'flip' ? ' class="e4-flipc"' : '') + '/>';
-      if (kind === 'num') { g += '<text x="' + x + '" y="48" text-anchor="middle" font-size="15" fill="#14213d" font-family="Tahoma,sans-serif">' + MathLite.ltr('−' + F(3)) + '</text>'; }
+      if (kind === 'num') { g += '<text x="' + x + '" y="48" text-anchor="middle" font-size="15" fill="#14213d" font-family="Vazirmatn,sans-serif">' + MathLite.ltr('−' + F(3)) + '</text>'; }
       return g + '</svg>';
     }
     function swap(a, b) { return '<span class="e4-sw"><span class="e4-sa">' + a + '</span><span class="e4-sb">' + b + '</span></span>'; }

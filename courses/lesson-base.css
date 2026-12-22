@@ -261,7 +261,7 @@
 
 .pl {
   display: inline-block;
-  font: bold .78rem Tahoma, sans-serif;
+  font: bold .78rem Vazirmatn, sans-serif;
   border-radius: 999px;
   padding: 1px 9px;
   color: var(--white);
@@ -307,7 +307,7 @@
 }
 
 .nl .tx {
-  font: 17px Tahoma, sans-serif;
+  font: 17px Vazirmatn, sans-serif;
   fill: var(--ink);
   text-anchor: middle
 }
@@ -337,7 +337,7 @@
 }
 
 .nl .al {
-  font: bold 15px Tahoma, sans-serif;
+  font: bold 15px Vazirmatn, sans-serif;
   fill: var(--pink);
   text-anchor: middle
 }
@@ -360,7 +360,7 @@
 
 .nl .tip text {
   fill: var(--white);
-  font: bold 16px Tahoma, sans-serif;
+  font: bold 16px Vazirmatn, sans-serif;
   text-anchor: middle
 }
 
@@ -526,7 +526,7 @@
   border: 2.5px solid var(--ink);
   display: grid;
   place-items: center;
-  font: bold 2rem/1 Tahoma, sans-serif
+  font: bold 2rem/1 Vazirmatn, sans-serif
 }
 
 .cd:nth-child(2) .cs {
@@ -623,7 +623,7 @@
   width: min(220px, 60%);
   min-height: 44px;
   padding: 4px 12px;
-  font: bold 1.2rem Tahoma, sans-serif;
+  font: bold 1.2rem Vazirmatn, sans-serif;
   text-align: center
 }
 
@@ -787,7 +787,7 @@
 }
 
 .og i {
-  font: normal .66em Tahoma, "Segoe UI", sans-serif;
+  font: normal .66em Vazirmatn, "Segoe UI", sans-serif;
   direction: rtl;
   margin-top: 2px;
   white-space: nowrap
@@ -885,7 +885,7 @@
   border: 2px solid var(--ink);
   border-radius: 50%;
   background: var(--white);
-  font: bold 1.1rem Tahoma, sans-serif;
+  font: bold 1.1rem Vazirmatn, sans-serif;
   cursor: pointer;
   color: var(--ink)
 }
@@ -1896,7 +1896,7 @@
   border: 2px solid var(--line);
   direction: rtl;
   color: var(--ink-soft);
-  font: bold .8rem Tahoma, sans-serif;
+  font: bold .8rem Vazirmatn, sans-serif;
   vertical-align: middle;
   width: 2rem;
   height: 2rem
@@ -1904,7 +1904,7 @@
 
 :where(#p-N10, #p-P01, #p-P02, #p-P03, #p-P04, #p-P05) .nleq .tg {
   display: inline-block;
-  font: bold .85rem Tahoma, sans-serif;
+  font: bold .85rem Vazirmatn, sans-serif;
   color: var(--ink-soft);
   margin: 0 6px;
   direction: rtl;
@@ -1961,6 +1961,6 @@
 }
 
 :where(#p-N08, #p-N10, #p-P01, #p-P02, #p-P03, #p-P04, #p-P05) .trow .tm {
-  font: bold 1.1rem Tahoma;
+  font: bold 1.1rem Vazirmatn;
   flex: none
 }

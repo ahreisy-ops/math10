@@ -143,7 +143,7 @@ window.QUESTIONS = [
   },
   {
     id: 'Q10', skill: 'N03', secondary: [], difficulty: 'hard', type: 'numeric',
-    prompt: 'کسر ' + M(F(7, 8)) + ' برابر چند درصد است؟ (فقط عدد را بنویس، بدون علامت ٪)',
+    prompt: 'کسر ' + M(F(7, 8)) + ' برابر چند درصد است؟ (فقط عدد را بنویس، بدون علامت %)',
     answer: 87.5, answerHtml: M('87.5'),
     traps: [{ value: 78, err: 'concept' }, { value: 12.5, err: 'concept' }],
     feedback: '7 ÷ 8 = 0.875 و برای تبدیل به درصد در 100 ضرب می‌کنیم: 87.5 درصد.'

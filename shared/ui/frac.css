@@ -21,7 +21,7 @@
     border: 1.5px solid var(--line);
     border-radius: 10px;
     text-align: center;
-    font: bold 1.1rem Tahoma, sans-serif
+    font: bold 1.1rem Vazirmatn, sans-serif
 }
 
 .fr2 .bar {
@@ -66,6 +66,6 @@
 .fr2 .numgrp.numgrp>.numin {
   width: 94px;
     min-height: 40px;
-    font: bold 1.1rem Tahoma, sans-serif;
+    font: bold 1.1rem Vazirmatn, sans-serif;
     text-align: center
 }

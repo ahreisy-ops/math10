@@ -37,20 +37,6 @@
     }
     modal.querySelector('h2').textContent = d.t; modal.querySelector('.infolist').innerHTML = rr(d.h); modal.hidden = false;
   }
-  /* همهٔ عددهای داخل متن درس با KaTeX نمایش داده می‌شوند (جلوگیری از به‌هم‌ریختگی ترتیب در متن فارسی) */
-  function mathify(root) {
-    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), list = [], n;
-    while ((n = w.nextNode())) { if (/[0-9۰-۹]/.test(n.nodeValue) && !n.parentNode.closest('.katex,.sn,.cover,.nl,.stg,.pl,.fq,.og,.ot,.dm,.ord,button,svg,script,style,input')) { list.push(n); } }
-    list.forEach(function (nd) {
-      var t = nd.nodeValue, re = /[0-9۰-۹]+(?:[.٫][0-9۰-۹]+)?/g, last = 0, m, f = document.createDocumentFragment(), sp;
-      while ((m = re.exec(t))) {
-        if (m.index > last) { f.appendChild(document.createTextNode(t.slice(last, m.index))); }
-        sp = document.createElement('span'); sp.className = 'nm';
-        sp.innerHTML = rr('$' + m[0].replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace('٫', '.') + '$'); f.appendChild(sp); last = m.index + m[0].length;
-      }
-      f.appendChild(document.createTextNode(t.slice(last))); nd.parentNode.replaceChild(f, nd);
-    });
-  }
   /* تیک سبز تیره و ضربدر قرمز تیره در همهٔ متن‌های پیام و توضیح (روی زمینهٔ رنگی گم نمی‌شوند) */
   function colorMarks(el) {
     var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), list = [], n;
@@ -246,7 +232,7 @@
       var L = window.LESSONS[sid];
       if (L.setup) { var r = L.setup(K); L.html = r.html; L.init = r.init; L.setup = null; }   // بدنهٔ درس بعد از لود شدن needs ساخته می‌شود
       panel.innerHTML = '<div class="lesson' + (CH === 5 ? ' g5-scope' : '') + '">' + ML.renderRich(L.html(K)) + '</div>';
-      mathify(panel.querySelector('.lesson')); if (L.init) { L.init(panel, K); }
+      if (L.init) { L.init(panel, K); }
     }
     function openSkill(sid) {
       var art = $('sk-' + sid); if (!art) { return; }

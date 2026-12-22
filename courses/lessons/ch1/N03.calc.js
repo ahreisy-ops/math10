@@ -20,7 +20,7 @@ window.CALC.N03 = function (u) {
     }
     function decTex(n, d) {                  /* رشتهٔ TeX اعشار n/d (با خط تکرار برای متناوب) */
       var e = expand(n, d), s = '' + e.ip;
-      if (e.pre.length || e.rep.length) { s += '\\text{٫}' + e.pre.join(''); }
+      if (e.pre.length || e.rep.length) { s += '.' + e.pre.join(''); }
       if (!e.term) { s += '\\overline{' + e.rep.join('') + '}'; }
       return s;
     }

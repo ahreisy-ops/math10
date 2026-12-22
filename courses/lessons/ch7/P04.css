@@ -7,8 +7,8 @@
 :where(#p-P04) .pdb .bar{height:26px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;position:relative;overflow:hidden}
 :where(#p-P04) .pdb .fill{position:absolute;left:0;top:0;bottom:0;background:#7fd0c3;border-right:2.5px solid var(--ink)}
 :where(#p-P04) .pdb .tk{position:absolute;top:30px;width:0;height:8px;border-left:2px solid var(--ink)}
-:where(#p-P04) .pdb .tn{position:absolute;top:40px;transform:translateX(-50%);font:bold .76rem Tahoma,sans-serif;white-space:nowrap}
+:where(#p-P04) .pdb .tn{position:absolute;top:40px;transform:translateX(-50%);font:bold .76rem Vazirmatn,sans-serif;white-space:nowrap}
 :where(#p-P04) .pdb .tu{position:absolute;top:-40px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:2px 9px;font-weight:bold;white-space:nowrap}
 :where(#p-P04) .pdb .tu:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
-:where(#p-P04) .pdb .lbl{position:absolute;right:-4px;top:-16px;font:.72rem Tahoma;color:var(--ink-soft)}
+:where(#p-P04) .pdb .lbl{position:absolute;right:-4px;top:-16px;font:.72rem Vazirmatn;color:var(--ink-soft)}
 

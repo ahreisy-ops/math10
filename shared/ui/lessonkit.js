@@ -6,7 +6,7 @@
   K0.lk = function (K) {
     
     var T = String.raw, NL = '\\\\';
-    function fix(h) { return h.replace(/\$([^$]+)\$/g, function (m, s) { return '$' + s.replace(/(\d)\.(?=\d|\\overline|\{)/g, '$1\\text{٫}').replace(/\\%/g, '\\text{٪}') + '$'; }); }
+    function fix(h) { return h; }   /* موقتاً بی‌اثر: قبلاً ممیز را ٫ و \\% را ٪ می‌کرد. فراخوان‌ها در گام «موتور واحد» حذف می‌شوند */
     function rr(h) { return rr0(fix(h)); }
     var H = {
       fa: fa, R: R, shuffle: shuffle, fb: fb, T: T, fix: fix, rr: rr,

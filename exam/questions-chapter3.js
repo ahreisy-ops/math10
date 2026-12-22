@@ -58,7 +58,7 @@ function RAY(o) {
   s += '<line x1="' + (pad - 10) + '" y1="' + y + '" x2="' + (W - pad + 10) + '" y2="' + y + '" stroke="#14213d" stroke-width="2"/>';
   for (v = o.min; v <= o.max; v++) {
     s += '<line x1="' + px(v) + '" y1="' + (y - 6) + '" x2="' + px(v) + '" y2="' + (y + 6) + '" stroke="#14213d" stroke-width="1.6"/>';
-    s += '<text x="' + px(v) + '" y="' + (y + 24) + '" text-anchor="middle" font-size="11" fill="#14213d" font-family="Tahoma,sans-serif">' +
+    s += '<text x="' + px(v) + '" y="' + (y + 24) + '" text-anchor="middle" font-size="11" fill="#14213d" font-family="Vazirmatn,sans-serif">' +
       String(v).replace('-', '−') + '</text>';
   }
   s += '<line x1="' + px(o.at) + '" y1="' + y + '" x2="' + (o.dir === 'right' ? W - pad + 10 : pad - 10) + '" y2="' + y +

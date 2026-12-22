@@ -73,17 +73,17 @@ function PLANE(o) {
   /* عددهای روی محورها */
   for (i = xmin; i <= xmax; i++) {
     if (i === 0) { continue; }
-    s += '<text x="' + px(i) + '" y="' + (py(0) + 15) + '" text-anchor="middle" font-size="10" fill="#14213d" font-family="Tahoma,sans-serif">' + num(i) + '</text>';
+    s += '<text x="' + px(i) + '" y="' + (py(0) + 15) + '" text-anchor="middle" font-size="10" fill="#14213d" font-family="Vazirmatn,sans-serif">' + num(i) + '</text>';
   }
   for (i = ymin; i <= ymax; i++) {
     if (i === 0) { continue; }
-    s += '<text x="' + (px(0) - 7) + '" y="' + (py(i) + 3.5) + '" text-anchor="end" font-size="10" fill="#14213d" font-family="Tahoma,sans-serif">' + num(i) + '</text>';
+    s += '<text x="' + (px(0) - 7) + '" y="' + (py(i) + 3.5) + '" text-anchor="end" font-size="10" fill="#14213d" font-family="Vazirmatn,sans-serif">' + num(i) + '</text>';
   }
-  s += '<text x="' + (px(0) - 7) + '" y="' + (py(0) + 15) + '" text-anchor="end" font-size="10" fill="#14213d" font-family="Tahoma,sans-serif">0</text>';
+  s += '<text x="' + (px(0) - 7) + '" y="' + (py(0) + 15) + '" text-anchor="end" font-size="10" fill="#14213d" font-family="Vazirmatn,sans-serif">0</text>';
   /* نام محورها */
   if (o.xTitle) {
-    s += '<text x="' + (W / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="12" fill="#14213d" font-family="Tahoma,sans-serif">' + o.xTitle + '</text>';
-    s += '<text x="' + (px(0) + 8) + '" y="12" text-anchor="start" font-size="12" fill="#14213d" font-family="Tahoma,sans-serif">' + o.yTitle + '</text>';
+    s += '<text x="' + (W / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="12" fill="#14213d" font-family="Vazirmatn,sans-serif">' + o.xTitle + '</text>';
+    s += '<text x="' + (px(0) + 8) + '" y="12" text-anchor="start" font-size="12" fill="#14213d" font-family="Vazirmatn,sans-serif">' + o.yTitle + '</text>';
   } else {
     s += '<text x="' + (px(xmax) + 21) + '" y="' + (py(0) + 4) + '" font-size="15" font-style="italic" fill="#14213d" font-family="Times New Roman,serif">x</text>';
     s += '<text x="' + (px(0) + 9) + '" y="' + (py(ymax) - 10) + '" font-size="15" font-style="italic" fill="#14213d" font-family="Times New Roman,serif">y</text>';
@@ -94,7 +94,7 @@ function PLANE(o) {
       p = o.points[i];
       s += '<circle cx="' + px(p.x) + '" cy="' + py(p.y) + '" r="5" fill="#c62828" stroke="#14213d" stroke-width="1.5"/>';
       if (p.label) {
-        s += '<text x="' + (px(p.x) + 8) + '" y="' + (py(p.y) - 7) + '" font-size="13" font-weight="bold" fill="#14213d" font-family="Tahoma,sans-serif">' + p.label + '</text>';
+        s += '<text x="' + (px(p.x) + 8) + '" y="' + (py(p.y) - 7) + '" font-size="13" font-weight="bold" fill="#14213d" font-family="Vazirmatn,sans-serif">' + p.label + '</text>';
       }
     }
   }

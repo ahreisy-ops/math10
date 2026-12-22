@@ -78,12 +78,12 @@
     '.steps li::before{content:counter(st,persian);flex:none;width:28px;height:28px;border-radius:50%;background:#14213d;color:#fff;' +
     'display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:bold;box-shadow:2px 2px 0 #0e8f7e}' +
     '.katex{font-size:1.1em;direction:ltr;unicode-bidi:isolate}' +
-    '.katex .mord.text{font-family:Tahoma,"Segoe UI",system-ui,sans-serif;font-style:normal}' +
+    '.katex .mord.text{font-family:Vazirmatn,"Segoe UI",system-ui,sans-serif;font-style:normal}' +
     'math{direction:ltr;unicode-bidi:isolate;font-size:1.1em}';
 
   var REPORT_CSS = MATH_CSS +
     '*{box-sizing:border-box}' +
-    'body{margin:0;background:#f3f6fa;color:#14213d;font-family:Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.9}' +
+    'body{margin:0;background:#f3f6fa;color:#14213d;font-family:Vazirmatn,"Segoe UI",system-ui,sans-serif;line-height:1.9}' +
     '.rp{max-width:860px;margin:0 auto;padding:18px 14px 40px}' +
     '.rp h1{font-size:1.45rem;margin:0 0 4px}' +
     '.rp h2{font-size:1.12rem;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid #d5dde8}' +
