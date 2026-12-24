@@ -6,7 +6,7 @@
   K0.lk = function (K) {
     
     var T = String.raw, NL = '\\\\';
-    function rr(h) { return rr0(h); }
+    var rr = rr0;
     var H = {
       fa: fa, R: R, shuffle: shuffle, fb: fb, T: T, rr: rr,
       W: function (h) { return '<div class="dm wf">' + h + '</div>'; },

@@ -169,7 +169,7 @@
     var json = JSON.stringify(data).replace(/</g, '\\u003c');
     var prevMode = C.mathMode, reportHtml;
     C.mathMode = 'html';
-    try { reportHtml = buildReport(A, when); } finally { C.mathMode = prevMode; }
+    try { reportHtml = window.MathLite.localizeHtml(buildReport(A, when)); } finally { C.mathMode = prevMode; }
     return '<!DOCTYPE html>\n<html lang="fa" dir="rtl"><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<title>' + esc(window.MathLite.plainRich(META.title)) + '</title><style>' + REPORT_CSS + KATEX_CSS + '</style></head><body>' +

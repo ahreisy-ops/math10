@@ -37,7 +37,7 @@ function BAR(o) {
     'style="direction:ltr;max-width:100%;height:auto;display:block;margin:6px auto" role="img">';
   s += '<text x="' + (W / 2) + '" y="18" text-anchor="middle" font-size="14" font-weight="bold" fill="#14213d" font-family="Vazirmatn,sans-serif">' + o.title + '</text>';
   if (o.yTitle) {
-    s += '<text x="' + L + '" y="34" text-anchor="end" font-size="11" fill="#14213d" font-family="Vazirmatn,sans-serif">' + o.yTitle + '</text>';
+    s += '<text x="' + L + '" y="28" text-anchor="end" font-size="11" fill="#14213d" font-family="Vazirmatn,sans-serif">' + o.yTitle + '</text>';
   }
   for (v = 0; v <= o.ymax + 1e-9; v += o.step) {
     s += '<line x1="' + L + '" y1="' + py(v) + '" x2="' + (W - R) + '" y2="' + py(v) + '" stroke="' + (v === 0 ? '#14213d' : '#d5dde8') + '" stroke-width="' + (v === 0 ? 2 : 1) + '"/>';

@@ -8,7 +8,7 @@
     setup: function (K0) {
       var K = Object.create(K0), H = K0.lk(K), ML = window.MathLite;
       var C = window.CALC.E01();   /* فقط نمایش اینجا؛ محاسبه در E01.calc.js */
-      function maths(t) { return ML.renderRich('$' + t + '$'); }
+      var maths = ML.tex;
       function rich(s) { return ML.renderRich(s); }
       function f(n) { return ML.fa(n); }
       function feedback(ok, head, explanation) {

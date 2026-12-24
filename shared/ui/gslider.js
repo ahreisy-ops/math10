@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var ML = window.MathLite;
-  function m(t) { return ML.renderRich('$' + t + '$'); }
+  var m = ML.tex;
   function rich(s) { return ML.renderRich(s); }
   function esc(s) { return String(s).replace(/"/g, '&quot;'); }
 

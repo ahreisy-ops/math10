@@ -4,22 +4,28 @@
    ========================================================================== */
 (function () {
   'use strict';
+  /* ---------- رقم: تنها جای تبدیل رقم لاتین و فارسی ---------- */
   var FA = '۰۱۲۳۴۵۶۷۸۹';
   function fa(s) {
     return String(s).replace(/\d/g, function (d) { return FA[d]; });
   }
+  function latin(s) { return String(s).replace(/[۰-۹]/g, function (d) { return String(FA.indexOf(d)); }); }
+  /* ---------- جهت: تنها جای ساخت ایزوله‌ها ---------- */
+  function ltr(s) { return '\u2066' + s + '\u2069'; }
+  function rtl(s) { return '\u2067' + s + '\u2069'; }
+  function ltrHtml(s) { return '<bdi style="direction:ltr;unicode-bidi:isolate">' + s + '</bdi>'; }
   // تبدیل رقم‌ها به فارسی فقط در متن (نه داخل تگ‌ها)
   /* عدد علامت‌دار/اعشاری/کسری در متن راست‌به‌چپ جابه‌جا نشود: ایزولهٔ چپ‌به‌راست (کاراکتر، نه تگ؛ پس در متن ساده هم کار می‌کند) */
   function isoNum(txt) {
     return txt.replace(/(^|[\s(\[])((?:[-−]|&minus;)?\d+(?:[.٫]\d+)*(?:\/\d+)?%?)/g, function (m, pre, num) {
       if (!/^[-−&]|[.٫\/]/.test(num)) { return m; }
-      return pre + '\u2066' + num.replace(/^-/, '−') + '\u2069';
+      return pre + ltr(num.replace(/^-/, '−'));
     });
   }
   function faHtml(s) {
     return String(s).replace(/(<[^>]*>)|([^<]+)/g, function (m, tag, txt) {
       if (tag) { return tag; }
-      return isoNum(txt).replace(/\d/g, function (d) { return FA[d]; });
+      return fa(isoNum(txt));
     });
   }
   /* ---------- ریاضی: LaTeX با KaTeX (نسخهٔ محلی کنار فایل‌های chapterN.html) ----------
@@ -41,7 +47,7 @@
   }
   function persianTex(t) {
     return t.replace(/[\d۰-۹]+/g, function (m) {
-      return '\\text{' + m.replace(/\d/g, function (d) { return FA[d]; }) + '}\\vphantom{A}';
+      return '\\text{' + fa(m) + '}\\vphantom{A}';
     });
   }
   function texToPlain(t) {   // نمایش ساده وقتی KaTeX در دسترس نیست
@@ -54,9 +60,13 @@
       .replace(/\^\{\\circ\}/g, '°').replace(/\\([{}])/g, '$1').replace(/\^\{([^{}]*)\}/g, '^$1').replace(/-/g, '−');
     return s;
   }
-  function renderTex(tex) {
+  /* آماده‌سازی TeX: نمادها ← رقم فارسی ← (در حالت mathml) حذف vphantom */
+  function prepareTex(tex) {
     var t = persianTex(symbolsToTex(tex));
-    if (MATH_MODE === 'mathml') { t = t.replace(/\\vphantom\{A\}/g, ''); }
+    return MATH_MODE === 'mathml' ? t.replace(/\\vphantom\{A\}/g, '') : t;
+  }
+  function renderTex(tex) {
+    var t = prepareTex(tex);
     if (window.katex && typeof window.katex.renderToString === 'function') {
       try {
         var out = window.katex.renderToString(t, { throwOnError: false, strict: 'ignore', displayMode: false, output: MATH_MODE === 'mathml' ? 'mathml' : 'html' });
@@ -73,6 +83,14 @@
   var RUN_RE = new RegExp(TOK + '(?:' + TOK + '|\\s(?=' + TOK + '))*', 'g');
   var START_RE = /^(?:&lt;|&gt;|[0-9٠-٩۰-۹A-Za-zπ√∞−+(\[{|])/;
   var CONTENT_RE = /[0-9٠-٩۰-۹A-Za-zπ√∞∈∉⊂⊆∪∩=≤≥≠≈+−×÷]|&lt;|&gt;/;
+  /* تکه‌های $...$ و متن معمولی را جدا می‌کند؛ هر تکه به تابع خودش می‌رود */
+  var TEX_SPLIT = /(\$[^$]*\$)/;
+  function mapMath(str, onText, onTex) {
+    return str.split(TEX_SPLIT).map(function (p) {
+      return (p.length > 1 && p.charAt(0) === '$' && p.charAt(p.length - 1) === '$') ? onTex(p) : onText(p);
+    }).join('');
+  }
+  function keep(p) { return p; }
   function countOf(str, ch) { return str.split(ch).length - 1; }
   function runToTex(c) {
     c = c.replace(/\{/g, '\\{').replace(/\}/g, '\\}')
@@ -95,19 +113,21 @@
     if (!core || !CONTENT_RE.test(core) || /^[0-9٠-٩۰-۹.,٫]+$/.test(core)) { return m; }   // فقط عدد = متن فارسی عادی
     return lead + '$' + runToTex(core) + '$' + trail;
   }
-  /* عبارت‌های ریاضی بدون $ را (فقط در متن، نه داخل تگ‌ها/SVG/فرمول‌های موجود) به $...$ تبدیل می‌کند */
-  /* عدد با نشانه‌هایش (منفی، اعشار، هزارگان، کسر، درصد، درجه) در متن ساده خودکار KaTeX می‌شود: رقم‌ها فارسی (Vazirmatn)، نشانه‌ها با فونت KaTeX */
+  /* ---------- ۲) تشخیص ریاضیِ بدون $ (فقط در متن، نه داخل تگ‌ها/SVG/فرمول‌های موجود) ----------
+     detectText دو گذر دارد: اول عبارت‌ها (wrapRun)، بعد عدد تنهای نشانه‌دار (منفی، اعشار، هزارگان، کسر، درصد، درجه)
+     در تکه‌هایی که هنوز فرمول نشده‌اند. autoMath فقط تگ‌ها را کنار می‌گذارد. */
   var NUMSHAPE_RE = /(^|[^\w\u0600-\u06FF.])((?:[-−]|&minus;)?[0-9۰-۹]+(?:,[0-9۰-۹]{3})*(?:[.٫][0-9۰-۹]+)?(?:\/[0-9۰-۹]+)?(?:%|°)?)/g;
   function numShapes(txt) {
     return txt.replace(NUMSHAPE_RE, function (m, pre, num) {
       var neg = /^(?:[-−]|&minus;)/.test(num), tex;
       if (neg && pre && !/[\s(\[«]/.test(pre)) { return m; }
       if (!neg && !/[,.٫\/%°]/.test(num)) { return m; }
-      tex = num.replace(/^(?:[-−]|&minus;)/, '-').replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 1776); })
+      tex = latin(num.replace(/^(?:[-−]|&minus;)/, '-'))
         .replace(/٫/g, '.').replace(/,/g, '{,}').replace(/%/g, '\\%').replace(/°/g, '^\\circ');
       return pre + '$' + tex + '$';
     });
   }
+  function detectText(q) { return mapMath(q.replace(RUN_RE, wrapRun), numShapes, keep); }
   function autoMath(html) {
     var src = String(html).replace(/<sup>/g, '\uE000').replace(/<\/sup>/g, '\uE001').replace(/<sub>/g, '\uE002').replace(/<\/sub>/g, '\uE003');
     var parts = src.split(/(<[^>]*>)/), out = '', stack = [], skip = 0, svg = 0, i, p, isM, w;
@@ -122,33 +142,36 @@
       } else if (skip > 0 || svg > 0) {
         out += p;
       } else {
-        out += p.split(/(\$[^$]*\$)/).map(function (q) {
-          if (q.length > 1 && q.charAt(0) === '$' && q.charAt(q.length - 1) === '$') { return q; }
-          return q.replace(RUN_RE, wrapRun).split(/(\$[^$]*\$)/).map(function (r) {
-            return (r.length > 1 && r.charAt(0) === '$' && r.charAt(r.length - 1) === '$') ? r : numShapes(r);
-          }).join('');
-        }).join('');
+        out += mapMath(p, detectText, keep);
       }
     }
     return out.replace(/\uE000/g, '<sup>').replace(/\uE001/g, '</sup>').replace(/\uE002/g, '<sub>').replace(/\uE003/g, '</sub>');
   }
-  /* نمایش کامل یک متن: فرمول‌ها با KaTeX و بقیهٔ متن با رقم فارسی */
+  /* ==========================================================================
+     خط لوله: ۱) نرمال‌سازی  ۲) تشخیص ریاضی  ۳) آماده‌سازی TeX  ۴) جهت  ۵) خروجی بر اساس مقصد
+     renderRich (مقصد HTML) و plainRich (متن ساده) و attrValue (ویژگی) ورودی‌های خط لوله‌اند.
+     ========================================================================== */
+  /* ۱) نرمال‌سازی */
   /* «$x=1 \text{یا} x=2$» دو فرمول جدا با «یا/و» بینشان نمایش داده می‌شود */
   function splitOr(html) {
     return String(html).replace(/\$([^$]*\\text\{(?:یا|و)\}[^$]*)\$/g, function (m, body) {
       var parts = body.split(/\\ ?\\text\{(یا|و)\}\\ ?/);
       if (parts.length < 2) { return m; }
-      return '<bdi style="direction:ltr;unicode-bidi:isolate">' + parts.map(function (p, i) { return i % 2 ? ' ' + p + ' ' : '$' + p + '$'; }).join('') + '</bdi>';
+      return ltrHtml(parts.map(function (p, i) { return i % 2 ? ' ' + p + ' ' : '$' + p + '$'; }).join(''));
     });
   }
-  function renderRich(html) {
-    return autoMath(splitOr(html)).split(/(\$[^$]*\$)/).map(function (p) {
-      return (p.length > 1 && p.charAt(0) === '$' && p.charAt(p.length - 1) === '$') ? renderTex(p.slice(1, -1)) : faHtml(p);
-    }).join('');
+  function normalize(src) { return splitOr(String(src)); }
+
+  /* ۵) خروجی HTML: فرمول‌ها با KaTeX و بقیهٔ متن با رقم فارسی */
+  function toHtml(src) {
+    return mapMath(src, faHtml, function (p) { return renderTex(p.slice(1, -1)); });
   }
-  /* همان نمایش، ولی به‌صورت متن ساده (برای گزینه‌های منوی کشویی که HTML نمی‌پذیرند) */
+  function renderRich(html) { return toHtml(autoMath(normalize(html))); }
+
+  /* ۵) خروجی متن ساده (برای گزینه‌های منوی کشویی که HTML نمی‌پذیرند).
+     عمداً از نرمال‌سازی و تشخیص ریاضی رد نمی‌شود. */
   function plainRich(str) {
-    return faHtml(String(str).replace(/\$([^$]*)\$/g, function (m, t) { return '\u2066' + texToPlain(t) + '\u2069'; }));
+    return faHtml(String(str).replace(/\$([^$]*)\$/g, function (m, t) { return ltr(texToPlain(t)); }));
   }
 
   function esc(s) {
@@ -200,12 +223,16 @@
      اگر متن فارسی باشد، رقم لاتینِ آن هم خودکار فارسی می‌شود. */
   var FA_LETTER = /[\u0622-\u063A\u0641-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]/, ATTRS = ['placeholder', 'title', 'aria-label'];
   function needsFa(v) { return !!v && /\d/.test(v) && FA_LETTER.test(v) && !/[A-Za-z]\d/.test(v); }
+  /* ۵) خروجی ویژگی (placeholder، title، aria-label) */
+  function attrValue(v, a) {
+    var out = needsFa(v) ? plainRich(v) : v;
+    /* کادرهای ورودی چپ‌به‌راست‌اند؛ placeholder فارسی باید راست‌به‌چپ چیده شود */
+    return (a === 'placeholder' && FA_LETTER.test(v)) ? rtl(out) : out;
+  }
   function fixAttr(el, a) {
     var v = el.getAttribute(a);
     if (!v || v.charAt(0) === '\u2067') { return; }
-    var out = needsFa(v) ? plainRich(v) : v;
-    /* کادرهای ورودی چپ‌به‌راست‌اند؛ placeholder فارسی باید راست‌به‌چپ چیده شود */
-    if (a === 'placeholder' && FA_LETTER.test(v)) { out = '\u2067' + out + '\u2069'; }
+    var out = attrValue(v, a);
     if (out !== v) { el.setAttribute(a, out); }
   }
   function localize(node) {
@@ -217,6 +244,13 @@
     if (node.nodeType !== 1) { return; }
     ATTRS.forEach(function (a) { fixAttr(node, a); });
     Array.prototype.forEach.call(node.childNodes || [], localize);
+  }
+  /* همان کار ناظر صفحه برای رشتهٔ HTMLی که به صفحه وصل نمی‌شود (فایل گزارش آفلاین) */
+  function localizeHtml(html) {
+    var box = document.createElement('div');
+    box.innerHTML = html;
+    localize(box);
+    return box.innerHTML;
   }
   new MutationObserver(function (ms) {
     if (busy) { return; }
@@ -245,7 +279,9 @@
   }
 
   window.MathLite = {
-    renderRich: renderRich, plainRich: plainRich, faHtml: faHtml, fa: fa, esc: esc, num: NUM, frac: frac,
-    ltr: function (s) { return '\u2066' + s + '\u2069'; }, rtl: function (s) { return '\u2067' + s + '\u2069'; }
+    renderRich: renderRich, plainRich: plainRich, localizeHtml: localizeHtml,
+    /* یک فرمول تنها (بدون $) ← HTML آماده؛ برای جاهایی که رشته مستقیم توی innerHTML می‌رود */
+    tex: function (t) { return renderRich('$' + t + '$'); }, faHtml: faHtml, fa: fa, esc: esc, num: NUM, frac: frac,
+    ltr: ltr, rtl: rtl
   };
 })();

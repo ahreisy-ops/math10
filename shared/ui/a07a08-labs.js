@@ -1,7 +1,7 @@
 /* A07 و A08: کارگاه کشف و آزمون پایانی — فقط نمایش و تعامل؛ تولید سؤال و محاسبه در courses/lessons/ch2/A07.calc.js و A08.calc.js (آبجکت C که درس می‌دهد). بدون اینترنت. */
 (function () {
     'use strict';
-    const tex = t => window.MathLite.renderRich('$' + t + '$'), fa = t => window.MathLite.fa(t);
+    const tex = window.MathLite.tex, fa = t => window.MathLite.fa(t);
     function A07(panelEl, C) {
         const el = panelEl.querySelector('#A07-explore'), expression = C.expression, factors = C.factors, tg = () => C.targets(a, b); let a, b, u, v, solved = false, prediction = null;
         const labelNum = n => '<bdi class="a78-signed" dir="ltr">' + fa(n < 0 ? '−' + Math.abs(n) : '+' + n) + '</bdi>';

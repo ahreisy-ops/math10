@@ -1,7 +1,7 @@
 /* کارگاه‌های A02 تا A04 — فقط نمایش و تعامل؛ تولید سؤال و محاسبه در courses/lessons/ch2/A02|A03|A04.calc.js (آبجکت C که درس می‌دهد).
    بدون اینترنت و وابستگی بیرونی */
 (function(){'use strict';
-const math=t=>window.MathLite.renderRich('$'+t+'$');
+const math=window.MathLite.tex;
 function qParts(p,m){
  const expr='<span class="a78-inline-math">'+m(p.tex)+'</span>';
  const part=p.part||'x';
