@@ -2966,10 +2966,6 @@
   opacity: .55;
 }
 
-.e3x .katex {
-  unicode-bidi: isolate;
-}
-
 .e3-eq {
   direction: ltr;
   text-align: center;

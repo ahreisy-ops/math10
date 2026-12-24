@@ -733,20 +733,9 @@
   }
 }
 
-.lesson .katex-html,
-.lesson .katex-html * {
-  direction: ltr;
-  unicode-bidi: bidi-override
-}
-
+/* متن فارسی داخل فرمول راست‌به‌چپ چیده شود (isolate در base.css است) */
 .lesson .katex .mord.text {
   direction: rtl;
-  unicode-bidi: isolate;
-}
-
-.lesson .katex .mord.text * {
-  direction: rtl;
-  unicode-bidi: normal;
 }
 
 .katex {

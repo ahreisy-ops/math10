@@ -59,8 +59,6 @@
 :where(#p-N09) .n9-w .n9-bal-products{display:flex;justify-content:center;gap:20px;align-items:center;flex-wrap:wrap}
 :where(#p-N09) .n9-w .n9-bal-products .dm{min-width:0;padding-bottom:30px}
 :where(#p-N09) .n9-w .n9-bal-svg{margin-top:8px}
-:where(#p-N09) .n9-w .n9-persian-math .katex .mord.text{direction:rtl!important;unicode-bidi:isolate!important}
-:where(#p-N09) .n9-w .n9-persian-math .katex .mord.text>span{direction:rtl!important;unicode-bidi:isolate!important}
 :where(#p-N09) .n9-chip.sel{background:var(--mark);box-shadow:2px 2px 0 var(--ink)}
 :where(#p-N09) .n9-crew .n9-chip{min-width:46px;min-height:36px;box-shadow:2px 2px 0 var(--ink);display:inline-flex;align-items:center;justify-content:center}
 :where(#p-N09) .n9-crew .n9-chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
