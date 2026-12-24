@@ -5,7 +5,7 @@ window.CALC = window.CALC || {};
 window.CALC.P01 = function (u) {
   var R = u.R, pick = u.pick, shuffle = u.shuffle, uniqBy = u.uniqBy, gcd = u.gcd, fa = u.fa;
   var CN = ['قرمز', 'آبی', 'سبز', 'زرد'];
-  var fr = function (n, d) { var g = gcd(n, d) || 1; n /= g; d /= g; return d === 1 ? String(n) : '\\dfrac{' + n + '}{' + d + '}'; };
+  var fr = function (n, d) { return window.MathLite.frac(n, d, true); };
   var frU = function (n, d) { return '\\dfrac{' + n + '}{' + d + '}'; };
   /* یک گزینهٔ درست + حداکثر سه گزینهٔ نادرست یکتا، درهم */
   function mkOpts(correct, wrongs) {

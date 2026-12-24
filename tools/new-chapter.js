@@ -82,12 +82,12 @@ window.LESSONS.${sid} = {
   needs: ['utils', 'inputs', 'kit'],
   setup: function (K0) {
     var K = Object.create(K0), H = K0.lk(K);
-    var M = H.M, C = window.CALC.${sid}(H);   /* فقط نمایش اینجا؛ محاسبه در ${sid}.calc.js */
+    var C = window.CALC.${sid}(H);   /* فقط نمایش اینجا؛ محاسبه در ${sid}.calc.js */
     return {
       html: function () {
         return [
           K.sn('۱', 'عنوان بخش اول'),
-          '<p>متن توضیح درس. فرمول‌ها را این‌طور بنویس: ' + M('a+b=b+a') + '</p>'
+          '<p>متن توضیح درس. فرمول‌ها را این‌طور بنویس: $a+b=b+a$</p>'
         ].join('');
       },
       init: function (panel) { /* اتصال تمرین‌ها: مثلاً H.final(panel.querySelector('#id'), ...) */ }

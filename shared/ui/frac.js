@@ -14,7 +14,7 @@
     var fmul = function (x, y) { return F(x.n * y.n, x.d * y.d); };
     var inv = function (x) { return x.n < 0 ? { n: -x.d, d: -x.n } : { n: x.d, d: x.n }; };
     var fdiv = function (x, y) { return fmul(x, inv(y)); };
-    var fr = function (n, d) { return (n < 0 ? '-' : '') + '\\dfrac{' + abs(n) + '}{' + d + '}'; };
+    var fr = window.MathLite.frac;
     var ft = function (f) { return f.d === 1 ? '' + f.n : fr(f.n, f.d); };
     var fp = function (f) { return f.n < 0 ? '\\left(' + ft(f) + '\\right)' : ft(f); };
     var fh = function (f) {

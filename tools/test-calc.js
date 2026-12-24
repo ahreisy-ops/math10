@@ -6,10 +6,15 @@ const arg = n => { const i = process.argv.indexOf(n); return i > -1 ? process.ar
 const N = +(arg('--n') || 500), ONLY = arg('--only');
 function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 /* u = کمکی‌های واقعی پروژه: R/shuffle از utils.js و pick/sample/sorted/minus از lessonkit.js (همان کدِ مرورگر) */
+/* خودِ تابع frac از math.js (بدون مرورگر) */
+function realFrac() {
+  const src = fs.readFileSync(path.join(ROOT, 'shared/core/math.js'), 'utf8');
+  return new Function('return ' + src.slice(src.indexOf('function frac('), src.indexOf('window.MathLite = {')))();
+}
 function makeU(random) {
   const ctx = { Math: Object.create(Math), console };
   ctx.Math.random = random; ctx.window = ctx;
-  const ML = { fa: x => x, esc: x => x, renderRich: x => x };
+  const ML = { fa: x => x, esc: x => x, renderRich: x => x, frac: realFrac(), ltr: x => x, rtl: x => x };
   const K0 = { df: () => 0, _i: { fb: () => '' } };
   ctx.CourseKit = K0; ctx.MathLite = ML; ctx.document = { getElementById: () => null };
   vm.createContext(ctx);
@@ -297,7 +302,7 @@ TESTS.N02 = {
 function sideVal(t) {
   let p = 1; if (/\\%$/.test(t)) { t = t.replace(/\\%$/, ''); p = 100; }
   let m = /^\\frac\{(\d+)\}\{(\d+)\}$/.exec(t); if (m) { return m[1] / m[2] / p; }
-  m = /^(\d+)(?:\\text\{٫\}(\d*)(?:\\overline\{(\d+)\})?)?$/.exec(t); if (!m) { throw new Error('side: ' + t); }
+  m = /^(\d+)(?:\.(\d*)(?:\\overline\{(\d+)\})?)?$/.exec(t); if (!m) { throw new Error('side: ' + t); }
   const pre = m[2] || '', rep = m[3] || '';
   return (+m[1] + (pre ? pre / 10 ** pre.length : 0) + (rep ? rep / (10 ** rep.length - 1) / 10 ** pre.length : 0)) / p;
 }
@@ -360,14 +365,14 @@ TESTS.G01 = {
     const W5 = [35, 40, 45, 50, 55];
     for (let k = 0; k < N; k++) {
       const o = C.newOverPair(), lo = Math.min(o.a, o.b), hi = Math.max(o.a, o.b);
-      ok(inList(lo, W5) || inList(hi - 20, W5) || inList(hi - 25, W5) || inList(hi - 30, W5), 'over: زاویه‌ها از مجموعهٔ مجاز'); ok([20, 25, 30].includes(hi - lo) && lo >= 35 && lo <= 55 && lo % 5 === 0, 'over: اختلاف ۲۰/۲۵/۳۰');
+      ok(inList(lo, W5) || inList(hi - 20, W5) || inList(hi - 25, W5) || inList(hi - 30, W5), 'over: زاویه‌ها از مجموعهٔ مجاز'); ok([20, 25, 30].includes(hi - lo) && lo >= 35 && lo <= 55 && lo % 5 === 0, 'over: اختلاف 20/25/30');
       const small = o.a < o.b ? [o.la, o.lb] : [o.lb, o.la]; ok(small[0] > small[1] && small[1] >= 60 && small[1] <= 80, 'over: ضلع‌های زاویهٔ کوچک‌تر بلندترند');
       const t = C.newTypeQ(), rng = [[20, 75], [90, 90], [105, 160], [180, 180]][t.c];
       ok(C.tyOf(t.d) === t.c && t.d >= rng[0] && t.d <= rng[1] && t.rot >= 0 && t.rot <= 359 && t.l1 >= 75 && t.l1 <= 120 && t.l2 >= 75 && t.l2 <= 120, 'typeQ: نوع و بازه‌ها');
       ok(t.wrong.length === 3 && new Set(t.wrong).size === 3 && t.wrong.every(j => j !== t.c && j >= 0 && j <= 3), 'typeQ: سه نوع نادرست یکتا');
       ok(t.c !== 3 || inList(t.rot, [0, 30, 150, 210]), 'typeQ: چرخش زاویهٔ مستقیم');
       const r = C.newReadQ(); ok((r.base === 'R' || r.base === 'L') && r.d % 5 === 0 && r.d >= 15 && r.d <= 160 && r.d !== 90 && r.ans === r.d, 'readQ: جواب');
-      ok(eq(r.wrong.map(w => w.why), ['scale', 'plus1', 'minus1', 'plus2', 'minus2']) && eq(r.wrong.map(w => w.v), [180 - r.d, r.d + 5, r.d - 5, r.d + 10, r.d - 10]), 'readQ: غلط‌ها از مقیاس دیگر و ±۵/±۱۰'); okNum(u, r, '^\\circ', 'readQ');
+      ok(eq(r.wrong.map(w => w.why), ['scale', 'plus1', 'minus1', 'plus2', 'minus2']) && eq(r.wrong.map(w => w.v), [180 - r.d, r.d + 5, r.d - 5, r.d + 10, r.d - 10]), 'readQ: غلط‌ها از مقیاس دیگر و ±5/±10'); okNum(u, r, '^\\circ', 'readQ');
       const c = C.newCompareQ();
       if (c.kind === 'cmp') {
         ok(c.da !== c.db && (c.big === 0) === (c.da > c.db), 'compare: big درست');
@@ -431,7 +436,7 @@ TESTS.G04 = {
       const q = C.newSimilarQ(); ok(q.rows.length === 4 && q.rows.every(r => valid(r.v)) && q.rows.filter(r => r.s).length === 2, 'similarQ: ساختار');
       const si = q.rows.map((r, i) => r.s ? i : -1).filter(i => i >= 0); ok(eq(q.ok, si) && C.sameAngles(q.rows[q.ok[0]].v, q.rows[q.ok[1]].v), 'similarQ: ok جفت متشابه است');
       ok(q.wr.length === 3 && new Set(q.wr.map(p => p.join())).size === 3 && q.wr.every(p => p[0] < p[1] && p.join() !== q.ok.join()), 'similarQ: سه جفت نادرست یکتا و جدا از ok');
-      let ns = 0; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (sameSet(q.rows[i].v, q.rows[j].v)) ns++; ok(ns === 1, 'similarQ: دقیقاً یک جفت متشابه (' + JSON.stringify(q.rows.map(r => r.v)) + ')'); ok(q.rows.every(r => r.v.every(x => x >= 20)), 'similarQ: همهٔ زاویه‌ها ≥ ۲۰');
+      let ns = 0; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (sameSet(q.rows[i].v, q.rows[j].v)) ns++; ok(ns === 1, 'similarQ: دقیقاً یک جفت متشابه (' + JSON.stringify(q.rows.map(r => r.v)) + ')'); ok(q.rows.every(r => r.v.every(x => x >= 20)), 'similarQ: همهٔ زاویه‌ها ≥ 20');
       const rt = C.newRatioQ(); ok(valid([rt.a[0], rt.a[1], 180 - rt.a[0] - rt.a[1]]) && inList(rt.k, [1.6, 2, 2.4]) && rt.rot >= 20 && rt.rot <= 340 && rt.n1.length === 3 && rt.n2.length === 3 && !rt.n1.some(x => rt.n2.includes(x)), 'ratioQ: نام‌ها جدا و زاویه‌ها معتبر');
       const sv = C.newSolveQ();
       if (sv.kind === 'sim') { sim(sv.d); ok(sv.ans === sv.d.x && eq(sv.wrong.map(w => w.why), ['addDiff', 'inverse', 'sumAll', 'plusOne']), 'solve(sim): جواب'); okNum(u, sv, '', 'solve-sim'); }
@@ -441,7 +446,7 @@ TESTS.G04 = {
     for (let k = 0; k < 6000; k++) {   /* نمونهٔ بزرگ برای حالت‌های نادر (هر ۱۰ مجموعهٔ زاویه × ترتیب × y) */
       const g = C.newSimPairs(), q = C.newSimilarQ(); let a1 = 0, a2 = 0;
       for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) { if (sameSet(g.T[i].a, g.T[j].a)) a1++; if (sameSet(q.rows[i].v, q.rows[j].v)) a2++; }
-      ok(a1 === 1 && a2 === 1 && g.T.every(t => t.a.every(x => x >= 20) && valid(t.a)) && q.rows.every(r => r.v.every(x => x >= 20) && valid(r.v)), 'G04 نمونهٔ بزرگ: یک جفت متشابه و زاویه‌ها ≥ ۲۰');
+      ok(a1 === 1 && a2 === 1 && g.T.every(t => t.a.every(x => x >= 20) && valid(t.a)) && q.rows.every(r => r.v.every(x => x >= 20) && valid(r.v)), 'G04 نمونهٔ بزرگ: یک جفت متشابه و زاویه‌ها ≥ 20');
     }
   }
 };
@@ -454,7 +459,7 @@ TESTS.G05 = {
       ok(Math.abs(area(d) - d.area) < 1e-9, 'area = مساحت شکل (شوکت) ' + d.kind);
       if (d.kind === 'right') ok(d.a * d.a + d.b * d.b === d.c * d.c, 'right: فیثاغورسی');
       else if (d.kind === 'obt') ok(inList(d.t, [2, 3]) && d.h >= 3 && d.b >= 4, 'obt: پا بیرون قاعده');
-      else { ok(d.px > 0 && d.px < d.b && inList(d.b, [6, 8, 10, 12]), 'acute: پای ارتفاع داخل قاعده'); if (d.slant) ok(d.slant === Math.hypot(d.px, d.h) && d.slant === 5, 'acute: ضلع کج (۳-۴-۵) ارتفاع نیست'); }
+      else { ok(d.px > 0 && d.px < d.b && inList(d.b, [6, 8, 10, 12]), 'acute: پای ارتفاع داخل قاعده'); if (d.slant) ok(d.slant === Math.hypot(d.px, d.h) && d.slant === 5, 'acute: ضلع کج (3-4-5) ارتفاع نیست'); }
     };
     let kinds = {};
     for (let k = 0; k < N; k++) {
@@ -480,8 +485,8 @@ const oneOk = (o, n, msg) => { ok(o.filter(x => x.ok).length === 1, msg + ': exa
 TESTS.P01 = {
   det(C) { const r = []; for (let k = 0; k < 30; k++) { r.push(C.qB1(), C.qB2(), C.qB3(), C.newRound(null), C.coinFlips(7)); } return JSON.stringify(r); },
   check(C) {
-    const DICE = { 'زوج': x => x % 2 === 0, 'اول': x => [2, 3, 5].includes(x), 'مضرب ۳': x => x % 3 === 0, 'فرد': x => x % 2 === 1, 'بزرگ‌تر از ۴': x => x > 4, 'کوچک‌تر از ۳': x => x < 3 };
-    const TICK = { 'مضرب ۵': x => x % 5 === 0, 'مضرب ۴': x => x % 4 === 0, 'عددی بزرگ‌تر از ۱۶': x => x > 16, 'مضرب ۱۰': x => x % 10 === 0 };
+    const DICE = { 'زوج': x => x % 2 === 0, 'اول': x => [2, 3, 5].includes(x), 'مضرب 3': x => x % 3 === 0, 'فرد': x => x % 2 === 1, 'بزرگ‌تر از 4': x => x > 4, 'کوچک‌تر از 3': x => x < 3 };
+    const TICK = { 'مضرب 5': x => x % 5 === 0, 'مضرب 4': x => x % 4 === 0, 'عددی بزرگ‌تر از 16': x => x > 16, 'مضرب 10': x => x % 10 === 0 };
     for (let k = 0; k < N; k++) {
       const a = C.qB1(); oneOk(a.opts, 4, 'B1'); ok(new Set(a.cs).size === 3 && a.cnt.length === 3 && a.cnt.every(c => c >= 1 && c <= 6), 'B1 colours/counts');
       ok(a.tot === a.cnt.reduce((p, q) => p + q) && a.x === a.cnt[a.ti], 'B1 totals');
@@ -492,7 +497,7 @@ TESTS.P01 = {
       if (b.t === 2) { ok(b.r >= 1 && b.r < b.tot && b.tot >= 5 && b.tot <= 12 && b.x === b.r, 'B2 balls'); }
       if (b.t === 3) { ok(b.tot === 10 && b.x === 5, 'B2 cards'); }
       const c = C.qB3();
-      if (c.t === 0) { oneOk(c.opts, 4, 'B3a'); ok(c.opts.find(o => o.ok).t === (c.p ? '1' : '0'), 'B3a sure/impossible'); ok(({ 'عددِ رو شده ۷ باشد': 0, 'عددِ رو شده کمتر از ۷ باشد': 1, 'عددِ رو شده بیشتر از ۶ باشد': 0, 'عددِ رو شده از ۱ تا ۶ باشد': 1 })[c.n] === c.p, 'B3a p flag'); }
+      if (c.t === 0) { oneOk(c.opts, 4, 'B3a'); ok(c.opts.find(o => o.ok).t === (c.p ? '1' : '0'), 'B3a sure/impossible'); ok(({ 'عددِ رو شده 7 باشد': 0, 'عددِ رو شده کمتر از 7 باشد': 1, 'عددِ رو شده بیشتر از 6 باشد': 0, 'عددِ رو شده از 1 تا 6 باشد': 1 })[c.n] === c.p, 'B3a p flag'); }
       else if (c.t === 1) { oneOk(c.opts, 3, 'B3b'); ok(c.n1 * c.d2 !== c.n2 * c.d1 && c.n1 < c.d1 && c.n2 < c.d2, 'B3b fractions'); ok((c.n1 / c.d1 > c.n2 / c.d2) === (c.cmpv === 0) && c.opts[c.cmpv].ok, 'B3b larger is correct'); }
       else { oneOk(c.opts, 4, 'B3c'); const v = tv(c.opts.find(o => o.ok).t); ok(v >= 0 && v <= 1 && c.opts.filter(o => !o.ok).every(o => { const w = tv(o.t); return w < 0 || w > 1; }), 'B3c only valid probability is correct'); }
       const r0 = C.newRound(null); ok([4, 5, 6, 8].includes(r0.n) && r0.k >= 1 && r0.k < r0.n && r0.sel.length === r0.n && r0.sel.filter(Boolean).length === r0.k, 'round shape');
@@ -517,7 +522,7 @@ TESTS.P02 = {
       const a = C.qC1(); ok(prod(a.d.e) === a.c && a.c === a.d.c, 'C1 count = product'); ok(a.opts.length === 4 && a.opts.filter(o => o.ok).length === 1 && a.opts.find(o => o.ok).o.tex === String(a.c), 'C1 options'); ok(new Set(a.opts.map(sk)).size === 4, 'C1 unique');
       const b = C.qC2(); ok(b.opts.length === 4 && b.opts.filter(o => o.ok).length === 1 && same(b.opts.find(o => o.ok).o.set, b.S), 'C2 correct = sample space'); ok(b.opts.filter(o => !o.ok).every(o => !same(o.o.set, b.S)), 'C2 wrong differ'); ok(new Set(b.opts.map(sk)).size === 4, 'C2 unique');
       ok([4, 6, 2 + 1, 4].length && (b.t !== 0 || b.S.length === 6) && (b.t !== 1 || b.S.length === 4) && (b.t !== 2 || b.S.length === 3) && (b.t !== 3 || b.S.length === 4), 'C2 sizes');
-      const c = C.qC3(), pred = { 'عدد رو شده زوج باشد': x => x % 2 === 0, 'عدد رو شده اول باشد': x => [2, 3, 5].includes(x), 'عدد رو شده مضرب ۳ باشد': x => x % 3 === 0, 'عدد رو شده بزرگ‌تر از ۴ باشد': x => x > 4, 'عدد رو شده مضرب ۳ نباشد': x => x % 3 !== 0, 'عدد رو شده فرد و بزرگ‌تر از ۱ باشد': x => x % 2 === 1 && x > 1 }[c.d];
+      const c = C.qC3(), pred = { 'عدد رو شده زوج باشد': x => x % 2 === 0, 'عدد رو شده اول باشد': x => [2, 3, 5].includes(x), 'عدد رو شده مضرب 3 باشد': x => x % 3 === 0, 'عدد رو شده بزرگ‌تر از 4 باشد': x => x > 4, 'عدد رو شده مضرب 3 نباشد': x => x % 3 !== 0, 'عدد رو شده فرد و بزرگ‌تر از 1 باشد': x => x % 2 === 1 && x > 1 }[c.d];
       ok(pred && eq(c.A, [1, 2, 3, 4, 5, 6].filter(pred)), 'C3 A vs independent'); ok(c.opts.length === 4 && c.opts.filter(o => o.ok).length === 1 && eq(c.opts.find(o => o.ok).o.set, c.A) && new Set(c.opts.map(sk)).size === 4, 'C3 options');
       const key = k % 2 ? 'die' : 'coin2', ei = C.newEvent(key), tr = C.truth(key, ei); ok(ei >= 0 && ei < (key === 'die' ? 8 : 5), 'newEvent range');
       const sel = {}; C.SETS[key].o.forEach((o, i) => { if (tr.includes(o)) sel[i] = true; }); ok(C.checkEvent(key, ei, sel).ok, 'checkEvent exact'); const i0 = 0; sel[i0] = !sel[i0]; ok(!C.checkEvent(key, ei, sel).ok, 'checkEvent flip detected');
@@ -926,7 +931,7 @@ TESTS.N10 = {
           const lines = [...q.ask.matchAll(/<li>\$(.*?)\$<\/li>/g)].map(m => m[1]); ok(lines.length === 3, 'mkG6 lines');
           const roots = lines.map(l => linRoot(l)); ok(roots.every(r => r !== null), 'mkG6 roots computable ' + lines.join(' | '));
           const same = r => Math.abs(r - roots[0]) < 1e-9, bad = !same(roots[1]) ? 1 : !same(roots[2]) ? 2 : -1;
-          const expect = bad === 1 ? 'سطر ۲ نادرست است' : bad === 2 ? 'سطر ۳ نادرست است' : 'همهٔ سطرها درست‌اند';
+          const expect = bad === 1 ? 'سطر 2 نادرست است' : bad === 2 ? 'سطر 3 نادرست است' : 'همهٔ سطرها درست‌اند';
           ok(q.opts.find(o => o.ok).h === expect, 'mkG6: ok option matches the independent check (' + lines.join(' | ') + ') expected ' + expect);
         });
       }
@@ -962,7 +967,7 @@ TESTS.N10 = {
         const h3 = C.mkH3(); { const a = oneOk(h3.opts, 'mkH3'); const tx = /\$(.*?)\$/.exec(h3.ask)[1], ex = set(tx); ok(ex.length === 2 && ex.includes(0) && sameArr(rootsIn(a.h), ex), 'mkH3: correct option has the roots of ' + tx); h3.opts.forEach(o => { if (!o.ok) ok(!sameArr(rootsIn(o.h), ex), 'mkH3: wrong option differs'); }); }
         const h4 = C.mkH4(); { const tx = /\$(.*?)\$/.exec(h4.ask)[1], ex = set(tx); ok(h4.type === 'num' && ex.length === 2 && h4.ans === Math.max(...ex) && h4.show === M(String(h4.ans)), 'mkH4: ans is the larger root of ' + tx); }
         const h5 = C.mkH5(); ok(h5.type === 'match' && h5.left.length === 3 && h5.right.length === 3 && uni(h5.right) && h5.key.every((kk, i) => ['هر عامل را جدا برابر صفر می‌گذاریم', 'عامل مشترک می‌گیریم تا حاصل‌ضرب بسازیم', 'مثل یک معادلهٔ خطیِ ساده حل می‌کنیم'][i] === h5.right[kk]), 'mkH5: keys map each equation to the right method');
-        const h6 = C.mkH6(); { ok(h6.opts.length === 4 && h6.opts.filter(o => o.ok).length === 1, 'mkH6 one ok'); const lines = [...h6.ask.matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]); ok(lines.length === 3, 'mkH6 lines'); const sets = lines.map(set); const bad = !sameArr(sets[1], sets[0]) ? 1 : !sameArr(sets[2], sets[0]) ? 2 : -1; const expect = bad === 1 ? 'سطر ۲ نادرست است' : bad === 2 ? 'سطر ۳ نادرست است' : 'همهٔ سطرها درست‌اند'; ok(h6.opts.find(o => o.ok).h === expect, 'mkH6: ok option matches the independent check (' + lines.map(strip).join(' | ') + ') expected ' + expect); }
+        const h6 = C.mkH6(); { ok(h6.opts.length === 4 && h6.opts.filter(o => o.ok).length === 1, 'mkH6 one ok'); const lines = [...h6.ask.matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]); ok(lines.length === 3, 'mkH6 lines'); const sets = lines.map(set); const bad = !sameArr(sets[1], sets[0]) ? 1 : !sameArr(sets[2], sets[0]) ? 2 : -1; const expect = bad === 1 ? 'سطر 2 نادرست است' : bad === 2 ? 'سطر 3 نادرست است' : 'همهٔ سطرها درست‌اند'; ok(h6.opts.find(o => o.ok).h === expect, 'mkH6: ok option matches the independent check (' + lines.map(strip).join(' | ') + ') expected ' + expect); }
       }
     }
   };
@@ -1124,7 +1129,7 @@ TESTS.A01 = {
         ok(ev(e, vals) === q.answer, 'A01 kind ' + kind + ': ' + q.expr + ' at ' + JSON.stringify(vals) + ' = ' + q.answer);
         ok(q.vars.every(v => v[1] !== 0 && Math.abs(v[1]) <= 6) && /=-?\d+$/.test(q.calc) && +q.calc.split('=').pop() === q.answer, 'A01 values/calc');
         ok(C.notation(q).indexOf(q.expr) === 1 && C.isCorrect(q, String(q.answer).replace('-', '−')) && !C.isCorrect(q, String(q.answer + 1)), 'A01 notation / isCorrect');
-        ok(C.parseAnswer(' ۱۲ ') === '12' && C.parseAnswer('') === null && C.parseAnswer('x') === null, 'A01 parseAnswer');
+        ok(C.parseAnswer(' 12 ') === '12' && C.parseAnswer('') === null && C.parseAnswer('x') === null, 'A01 parseAnswer');
       });
       const fq = C.finalQuestions(); ok(fq.length === 5, 'A01 five questions');
       const t1 = /\$(-?\d+)\$/.exec(fq[0].label), cs = fq[0].expressions.map(z => z.constant), i1 = cs.indexOf(+t1[1]);

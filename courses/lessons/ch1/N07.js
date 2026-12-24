@@ -17,7 +17,7 @@ window.LESSONS.N07 = { css: true,
     var verdict = H.verdict;
     var gcd = H.gcd;
     var SQ = function (n) { return '\\sqrt{' + n + '}'; };
-    var fr = function (n, d) { return '\\dfrac{' + n + '}{' + d + '}'; };
+    var fr = window.MathLite.frac;
     /* قانون .opt svg در style.css اندازهٔ علامت ریشهٔ KaTeX را خراب می‌کند؛ اندازهٔ اصلی را برمی‌گردانیم */
     var fixK = function (root) { [].forEach.call(root.querySelectorAll('.opt .katex svg'), function (v) { v.style.height = 'inherit'; v.style.maxWidth = 'none'; v.style.width = '100%'; }); };
     var C = window.CALC.N07({ R: R, shuffle: shuffle, gcd: gcd });   /* فقط نمایش اینجا؛ محاسبه در N07.calc.js */

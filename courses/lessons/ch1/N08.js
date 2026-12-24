@@ -126,7 +126,7 @@ window.LESSONS.N08 = { css: true,
       }); nw(); paint();
     };
     /* ================= تولید سؤال ================= */
-    var fr = function (n, d) { var g = gcd(n, d); n /= g; d /= g; return d === 1 ? String(n) : (n < 0 ? '-' : '') + '\\dfrac{' + abs(n) + '}{' + d + '}'; };
+    var fr = function (n, d) { return window.MathLite.frac(n, d, true); };
     var sg = function (x, neg) { return neg ? '-' + x.t : x.t; };
     function valTex(v) { var f = [[1, 2], [3, 2], [5, 2], [2, 3], [3, 4], [16, 5]], i; for (i = 0; i < f.length; i++) { if (abs(abs(v) - f[i][0] / f[i][1]) < 1e-9 && Math.round(v * 10) / 10 !== v) { return (v < 0 ? '-' : '') + fr(f[i][0], f[i][1]); } } return tx(v); }
     function genA1() {   // قدرمطلق یک عدد

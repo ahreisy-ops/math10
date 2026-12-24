@@ -230,8 +230,22 @@
   document.addEventListener('DOMContentLoaded', function () { enhanceAll(document); localize(document.documentElement); });
   NUM.enhance = enhanceAll;
 
+  /* کسر LaTeX. علامت منفی همیشه پشت خط کسر می‌آید. simplify=true: ساده می‌کند (مخرج ۱ حذف می‌شود).
+     n و d می‌توانند متن هم باشند (مثل «a»). */
+  function frac(n, d, simplify) {
+    if (typeof d === 'number' && d < 0) { n = -n; d = -d; }
+    if (simplify) {
+      var a = Math.abs(n), b = d, t;
+      while (b) { t = a % b; a = b; b = t; }
+      if (a) { n /= a; d /= a; }
+      if (d === 1) { return String(n); }
+    }
+    var neg = typeof n === 'number' && n < 0;
+    return (neg ? '-' : '') + '\\dfrac{' + (neg ? -n : n) + '}{' + d + '}';
+  }
+
   window.MathLite = {
-    renderRich: renderRich, plainRich: plainRich, faHtml: faHtml, fa: fa, esc: esc, num: NUM,
+    renderRich: renderRich, plainRich: plainRich, faHtml: faHtml, fa: fa, esc: esc, num: NUM, frac: frac,
     ltr: function (s) { return '\u2066' + s + '\u2069'; }, rtl: function (s) { return '\u2067' + s + '\u2069'; }
   };
 })();

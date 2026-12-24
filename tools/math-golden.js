@@ -39,9 +39,17 @@ const CASES = [
   ['plainRich', '$\\frac{1}{2}$'], ['plainRich', '$x^2$'], ['plainRich', '5 × 3'], ['plainRich', '$5 \\times 3$'], ['plainRich', 'از 10 تا 20 درصد: 15%'],
   ['faHtml', 'دمای -12.5 و 3/4 و 100'],
   ['fa', 12345], ['fa', -5], ['fa', '3.14'],
-  ['ltr', 'x = −3'], ['rtl', 'متن (فارسی)']
+  ['ltr', 'x = −3'], ['rtl', 'متن (فارسی)'],
+  /* موردهایی که قبلاً خراب شده بودند */
+  ['renderRich', 'کسر ۷/۸ و عدد ۰.۳۷۵ (رقم فارسی دستی)'],
+  ['renderRich', '<td>اول اعشار، بعد ضرب در 100 (یا مخرج 100)</td>'],
+  ['renderRich', 'بدون علامت %) بنویس'],
+  ['renderRich', '$12/20=60\\%$ و $x=1 \\text{ و } y=2$'],
+  ['renderRich', 'مثلاً -3 یا 1/2'],
+  ['plainRich', 'مثلاً 7/8 یا 0.375'],
+  ['frac', [3, 4]], ['frac', [-3, 4]], ['frac', [3, -4]], ['frac', [6, 8]], ['frac', [6, 8, true]], ['frac', [8, 4, true]], ['frac', [-8, 4, true]], ['frac', [0, 5, true]], ['frac', ['a', 'b']]
 ];
-function run(c) { try { var f = ML[c[0]]; return String(f(c[1])); } catch (e) { return 'ERROR: ' + e.message; } }
+function run(c) { try { var f = ML[c[0]]; return String(Array.isArray(c[1]) ? f.apply(null, c[1]) : f(c[1])); } catch (e) { return 'ERROR: ' + e.message; } }
 const out = {};
 CASES.forEach(function (c) { out[c[0] + ' | ' + c[1]] = run(c); });
 

@@ -155,7 +155,7 @@ window.LESSONS.G04 = {
       var q = CA.newRatioQ(), a = q.a, k = q.k, rot = q.rot, n1 = q.n1, n2 = q.n2;
       var p1 = triFromAng(a[0], a[1], 100), p2 = rotPts(triFromAng(a[0], a[1], 100 * k), rot);
       var s = [0, 1, 2].map(function (i) { return n1[i] + n1[(i + 1) % 3]; }), t = [0, 1, 2].map(function (i) { return n2[i] + n2[(i + 1) % 3]; });
-      var fr = function (x, y) { return '\\dfrac{' + x + '}{' + y + '}'; };
+      var fr = window.MathLite.frac;
       return {
         ask: 'دو مثلث ' + '$' + n1.join('') + '$' + ' و ' + '$' + n2.join('') + '$' + ' متشابه‌اند (رأس‌ها به همین ترتیب متناظرند). کدام تناسب درست است؟', fig: figsP(tri({ pts: p1, names: n1 }), 'مثلث ' + n1.join(''), tri({ pts: p2, names: n2 }), 'مثلث ' + n2.join('')), cq: '', cls: 'm1',
         opts: mkO({ t: '$' + (fr(s[0], t[0]) + '=' + fr(s[1], t[1])) + '$' }, [{ t: '$' + (fr(s[0], t[0]) + '=' + fr(t[1], s[1])) + '$', m: 'یک طرف تناسب را وارونه نوشته‌ای؛ باید در هر دو نسبت ضلعِ مثلثِ اول بالا باشد.' }, { t: '$' + (fr(s[0], t[1]) + '=' + fr(s[1], t[0])) + '$', m: s[0] + ' با ' + t[0] + ' متناظر است، نه ' + t[1] + ' <bdi dir="rtl">(ترتیب حرف‌ها)</bdi>.' }, { t: '$' + (fr(s[0], t[0]) + '=' + fr(s[2], t[1])) + '$', m: s[2] + ' با ' + t[2] + ' متناظر است، نه ' + t[1] + '.' }], true),

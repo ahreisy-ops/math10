@@ -14,7 +14,7 @@ window.LESSONS.P04 = { css: true, calc: true,   /* منطق محاسبه در P0
     var AL = H.AL;
     var verdict = H.verdict;
     var tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
-    var fr = function (n, d) { var g = gcd(n, d) || 1; n /= g; d /= g; return d === 1 ? String(n) : '\\dfrac{' + n + '}{' + d + '}'; };
+    var fr = function (n, d) { return window.MathLite.frac(n, d, true); };
     var nf = H.numFmt(4);
     var CA = window.CALC.P04({ R: R, pick: pick, shuffle: shuffle, uniqBy: uniqBy, fa: fa });
     /* جدول فراوانی/داده جمع‌وجور؛ rows: آرایهٔ ردیف‌ها (ردیف اول سرستون) — hl: اندیس ستون برجسته */

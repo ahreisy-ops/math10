@@ -14,7 +14,7 @@ window.CALC.E05 = function (u) {
     var REL = { lt: '\\lt ', gt: '\\gt ', le: '\\leq ', ge: '\\geq ' }, RELT = { lt: '<', gt: '>', le: '≤', ge: '≥' };
     var RELS = ['lt', 'gt', 'le', 'ge'];
     var lcm = function (a, b) { return a * b / gcd(a, b); };
-    var dfr = function (n, d) { return '\\dfrac{' + n + '}{' + d + '}'; };
+    var dfr = window.MathLite.frac;
     function rat(n, d) { var g = gcd(n, d) || 1, s = (n < 0) !== (d < 0) ? -1 : 1; n = abs(n) / g; d = abs(d) / g; return d === 1 ? String(s * n) : (s < 0 ? '-' : '') + dfr(n, d); }
     function eqs(l, r) { return l + '=' + r; }
     function xs(a) { return ax(a); }   // ضریب x

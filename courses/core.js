@@ -184,6 +184,8 @@
     $('btnExam').href = '../exam/exam.html?ch=' + C.n;
     var arrow = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" /></svg>'; };
     $('chNav').innerHTML = K.nav({ first: C.n === 1, off: C.n === window.CHAPTER_REG.count, prevLabel: arrow('m9 5 7 7-7 7'), label: arrow('m15 5-7 7 7 7') });
+    /* ویژگی‌های ناوبری سؤال‌ها روی این دو دکمه لازم نیست (وگرنه کد و تست‌ها آن‌ها را دکمهٔ «سؤال بعدی» می‌گیرند) */
+    $('chNav').querySelectorAll('button').forEach(function (b) { ['data-p', 'data-nx', 'data-scroll'].forEach(function (x) { b.removeAttribute(x); }); });
     $('chNav').onclick = function (e) {
       var b = e.target.closest('button');
       if (b) { location.href = 'course.html?ch=' + (C.n + (b.classList.contains('nav-next') ? 1 : -1)); }
