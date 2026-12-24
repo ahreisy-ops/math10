@@ -9,7 +9,7 @@
     var X = function (v) { return X0 + (v - MIN) * U; };
     var sg = function (v) { return (v < 0 ? '\u2212' : '') + fa(Math.abs(v)); };
     var bd = function (s) { return '<bdi dir="ltr">' + s + '</bdi>'; };
-    host.innerHTML = '<div class="nl-sc"><svg viewBox="0 0 660 122" role="img" aria-label="محور اعداد از ۱۰- تا ۱۰"><defs><marker id="nlah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d6457a"/></marker></defs>' +
+    host.innerHTML = '<div class="nl-sc"><svg viewBox="0 0 660 122" role="img" aria-label="محور اعداد از -10 تا 10"><defs><marker id="nlah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d6457a"/></marker></defs>' +
       '<g id="arcs"></g><line class="ax" x1="12" y1="' + AY + '" x2="648" y2="' + AY + '"/><g id="ticks"></g><g id="gh"></g><g id="pts"></g><g id="tip" class="tip" visibility="hidden"><path d="M-7 25L0 33L7 25z"/><rect x="-26" y="0" width="52" height="26" rx="8"/><text x="0" y="19"></text></g></svg></div><p class="nl-scrollhint">برای دیدن بقیهٔ محور، آن را به چپ و راست بکش.</p>' +
       '<p class="hint" id="hint"></p><div id="info"></div><div class="ctl"><button type="button" class="btn" id="bR">▶ یک واحد به راست</button><button type="button" class="btn" id="bL">یک واحد به چپ ◀</button><button type="button" class="btn" id="bX">از اول</button></div>';
     var sc = host.querySelector('.nl-sc'), centered = false;
@@ -40,10 +40,10 @@
       for (i = a; i !== b; i += s) {
         x1 = X(i); x2 = X(i + s); m = (x1 + x2) / 2;
         el('path', { 'class': 'arc', d: 'M' + x1 + ' ' + (AY - 10) + ' Q' + m + ' ' + (AY - 48) + ' ' + x2 + ' ' + (AY - 10), 'marker-end': 'url(#nlah)' }, arcs);
-        el('text', { 'class': 'al', x: m, y: AY - 34 }, arcs).textContent = s > 0 ? '+۱' : '\u2212۱';
+        el('text', { 'class': 'al', x: m, y: AY - 34 }, arcs).textContent = s > 0 ? '+1' : '\u22121';
       }
       var ds = d > 0 ? '+' + fa(d) : sg(d);
-      hint.textContent = d === 0 ? 'هر دو نقطه یکی‌اند؛ حرکتی نداریم.' : 'هر قوس یک واحد حرکت است؛ ' + (s > 0 ? 'قوس‌های «' + MathLite.ltr('+۱') + '» یعنی حرکت به راست.' : 'قوس‌های «' + MathLite.ltr('\u2212۱') + '» یعنی حرکت به چپ.');
+      hint.textContent = d === 0 ? 'هر دو نقطه یکی‌اند؛ حرکتی نداریم.' : 'هر قوس یک واحد حرکت است؛ ' + (s > 0 ? 'قوس‌های «' + MathLite.ltr('+1') + '» یعنی حرکت به راست.' : 'قوس‌های «' + MathLite.ltr('\u22121') + '» یعنی حرکت به چپ.');
       info.innerHTML = '<div class="nlinfo"><div class="a">عدد اول<b>' + bd(sg(a)) + '</b></div><div class="m">عدد دوم (حرکت)<b>' + bd(ds) + '</b></div><div class="b">جواب<b>' + bd(sg(b)) + '</b></div></div>' +
         '<div class="nleq"><i class="dpill is-accent">' + sg(a) + '</i> + <i class="dpill is-pink">(' + ds + ')</i> = <i class="dpill is-mark">' + sg(b) + '</i></div>';
     }

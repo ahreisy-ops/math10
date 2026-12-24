@@ -6,7 +6,7 @@ window.CALC = window.CALC || {};
 window.CALC.A08 = function (u) {
   var R = u.R, nz = u.NZ, shuffle = u.shuffled;
   /* فرمولِ درون‌متنِ پیش‌رندر در نسخهٔ قبلی با M ساخته می‌شد؛ اینجا فقط نشانه‌گذاری می‌شود: ⟦tex⟧ (رندر با a07a08-labs.js) */
-  var M = function (t) { return '\u27E6' + t + '\u27E7'; };
+  var MARK = function (t) { return '\u27E6' + t + '\u27E7'; };
   const sign = n => n < 0 ? String(n) : '+' + n;
   /* ---------- «آیا حذف مجاز است؟» ---------- */
     const yesPool = [
@@ -46,15 +46,15 @@ window.CALC.A08 = function (u) {
   }
   /* ---------- آزمون پایانی ---------- */
   const q08 = [
-      () => { let a = R(2, 7); return Q('مقدار غیرمجاز', 'در کسر {expr}، کدام مقدار برای متغیر ' + M('x') + ' غیرمجاز است؟', '\\frac{x+1}{x-' + a + '}', String(a), [String(-a), '0', String(a + 1)], 'مخرج اولیه نباید صفر شود. برای تعیین مقدار ممنوع، آن را برابر صفر قرار بده.', 'number') },
+      () => { let a = R(2, 7); return Q('مقدار غیرمجاز', 'در کسر {expr}، کدام مقدار برای متغیر ' + MARK('x') + ' غیرمجاز است؟', '\\frac{x+1}{x-' + a + '}', String(a), [String(-a), '0', String(a + 1)], 'مخرج اولیه نباید صفر شود. برای تعیین مقدار ممنوع، آن را برابر صفر قرار بده.', 'number') },
       () => { let a = R(2, 6); return Q('حذف عامل مشترک', 'کسر {expr} با حفظ شرط مخرج اولیه به چه عبارتی ساده می‌شود؟', '\\frac{x(x+' + a + ')}{x}', 'x+' + a, ['x', 'x-' + a, String(a)], 'عامل $x$ از صورت و مخرج حذف می‌شود؛ شرط $x\\ne0$ باقی می‌ماند.') },
-      () => { let a = R(2, 6); return Q('تفاضل مربع‌ها', 'کسر {expr} با شرط ' + M('x\\ne ' + a) + ' چگونه ساده می‌شود؟', '\\frac{x^2-' + a * a + '}{x-' + a + '}', 'x+' + a, ['x-' + a, 'x^2+' + a, '1'], 'ابتدا صورت را به کمک اتحاد مزدوج تجزیه کن.') },
+      () => { let a = R(2, 6); return Q('تفاضل مربع‌ها', 'کسر {expr} با شرط ' + MARK('x\\ne ' + a) + ' چگونه ساده می‌شود؟', '\\frac{x^2-' + a * a + '}{x-' + a + '}', 'x+' + a, ['x-' + a, 'x^2+' + a, '1'], 'ابتدا صورت را به کمک اتحاد مزدوج تجزیه کن.') },
       () => { let a = R(2, 6); return Q('حذف نادرست جمله', 'کدام بازنویسیِ {expr} درست است؟', '\\frac{x+' + a + '}{x}', '1+\\frac{' + a + '}{x}', ['1', 'x+' + a, '\\frac{' + a + '}{x}'], 'صورت یک جمع است؛ نمی‌توان $x$ را از یک جمله حذف کرد.') },
       () => { let a = R(2, 5); return Q('جمع با مخرج مشترک', 'حاصل جمع {expr} کدام است؟', '\\frac{x}{2}+\\frac{' + a + '}{3}', '\\frac{3x+' + (2 * a) + '}{6}', ['\\frac{x+' + a + '}{5}', '\\frac{3x+' + a + '}{6}', '\\frac{2x+' + (3 * a) + '}{6}'], 'مخرج مشترک $6$ است؛ صورت هر کسر به نسبت تبدیل مخرج ضرب می‌شود.') },
       () => { let a = R(2, 6); return Q('تفریق و توزیع علامت', 'حاصل تفریق {expr} کدام است؟', '\\frac{x}{2}-\\frac{x-' + a + '}{2}', '\\frac{' + a + '}{2}', ['0', '-' + a, 'x-' + a], 'صورت‌ها را با پرانتز تفریق کن؛ $x-x=0$ می‌شود.') },
       () => { let a = R(2, 5); return Q('شرط پس از ساده‌سازی', 'در ساده‌کردن کسر {expr} کدام شرط همچنان برقرار است؟', '\\frac{x^2-' + a * a + '}{x-' + a + '}', 'x\\ne ' + a, ['x\\ne ' + (-a), 'x\\ne 0', 'x\\ne ' + (a + 1)], 'شرط را از مخرج کسر اصلی به دست بیاور، نه شکل ساده‌شده.') },
       () => { let a = R(2, 5); return Q('مخرج‌های حرفی', 'برای جمع دو کسر {expr} کدام مخرج مشترک مناسب است؟', '\\frac{1}{x}+\\frac{1}{x+' + a + '}', 'x(x+' + a + ')', ['x+' + a, '2x+' + a, 'x^2+' + a], 'برای دو مخرج بدون عامل مشترک، حاصل‌ضرب آن‌ها یک مخرج مشترک مناسب است.') },
-      () => { let a = R(2, 6); return Q('تجزیهٔ صورت و مخرج', 'کسر {expr} را با حفظ شرط‌های مخرج اولیه ساده کن.', '\\frac{x^2+' + a + 'x}{x^2-' + a + 'x}', '\\frac{x+' + a + '}{x-' + a + '}', ['1', '\\frac{x+' + a + '}{x}', '\\frac{x^2+' + a + '}{x^2-' + a + '}'], 'از صورت و مخرج $x$ فاکتور می‌گیریم: ' + M('\\frac{x(x+' + a + ')}{x(x-' + a + ')}') + '؛ سپس $x$ ساده می‌شود. شرط‌ها $x\\ne0$ و $x\\ne ' + a + '$ می‌مانند.') }
+      () => { let a = R(2, 6); return Q('تجزیهٔ صورت و مخرج', 'کسر {expr} را با حفظ شرط‌های مخرج اولیه ساده کن.', '\\frac{x^2+' + a + 'x}{x^2-' + a + 'x}', '\\frac{x+' + a + '}{x-' + a + '}', ['1', '\\frac{x+' + a + '}{x}', '\\frac{x^2+' + a + '}{x^2-' + a + '}'], 'از صورت و مخرج $x$ فاکتور می‌گیریم: ' + MARK('\\frac{x(x+' + a + ')}{x(x-' + a + ')}') + '؛ سپس $x$ ساده می‌شود. شرط‌ها $x\\ne0$ و $x\\ne ' + a + '$ می‌مانند.') }
   ];
   function Q(goal, prompt, tex, answer, distractors, reason, kind = 'tex') { const canonical = x => { const p = /^\((-?\d+),(-?\d+)\)$/.exec(x); if (p) return 'pair:' + ([+p[1], +p[2]].sort((a, b) => a - b).join(',')); const f = /^\(x([+-]\d+)\)\(x([+-]\d+)\)$/.exec(x); return f ? 'factors:' + ([+f[1], +f[2]].sort((a, b) => a - b).join(',')) : x; }; const seen = new Set([canonical(answer)]); const unique = []; for (const x of distractors) { const k = canonical(x); if (!seen.has(k)) { unique.push(x); seen.add(k) } } const opts = [answer, ...unique]; let backups = ['0', '1', '-1', 'x', 'x+1', 'x-1', '2']; for (const x of backups) { if (opts.length >= 4) break; if (!seen.has(canonical(x))) { opts.push(x); seen.add(canonical(x)) } } return { goal, prompt, tex, answer, opts: shuffle(opts.slice(0, 4)), reason, kind }; }
   function isCorrect(item, option) { if (option === item.answer) return true; const pair = s => /^\((-?\d+),(-?\d+)\)$/.exec(s); if (item.goal === 'تشخیص دو عدد مناسب') { const x = pair(option), y = pair(item.answer); return !!(x && y && x[1] === y[2] && x[2] === y[1]); } return false; }

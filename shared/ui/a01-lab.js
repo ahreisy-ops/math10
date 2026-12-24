@@ -1,27 +1,27 @@
 /* A01 — کارت‌های جایگذاری و مرور پایانی؛ فقط نمایش و تعامل (تولید سؤال در courses/lessons/ch2/A01.calc.js — آبجکت C که درس می‌دهد). بدون اینترنت. */
 (function () {
   'use strict';
-  const ML = window.MathLite, M = s => ML.renderRich('$' + s + '$'), R = s => ML.renderRich(s), fa = ML.fa;
+  const ML = window.MathLite, R = s => ML.renderRich(s), fa = ML.fa;
   const input = (id, placeholder = 'پاسخ عددی') => '<input class="numin a01-number-input" id="' + id + '" type="text" inputmode="decimal" autocomplete="off" placeholder="' + placeholder + '">';
   function lab(host, C) {
     const names = ['عبارت خطی', 'عبارت دو‌متغیره', 'عبارت توان‌دار'], desc = ['متغیر در آن فقط به توان یک است.', 'در آن دو متغیر مستقل داریم.', 'متغیر می‌تواند توانی بیشتر از یک داشته باشد.'];
     let kind = -1, q = null, done = false, answer = '';
     function tiles() {
-      host.innerHTML = '<div class="cards"><div class="cgrid a01-three">' +
+      host.innerHTML = window.MathLite.renderRich('<div class="cards"><div class="cgrid a01-three">' +
         names.map((n, i) => '<button class="cd" type="button" data-kind="' + i +
           '"><span class="cs">' + (i + 1) + '</span><b>' + n + '</b><small>' + desc[i] +
           '</small></button>').join('') +
-        '</div><div class="cover a01-card-detail" hidden></div></div>';
+        '</div><div class="cover a01-card-detail" hidden></div></div>');
     }
     function fresh() { q = C.make(kind); done = false; answer = ''; paint(); }
     function paint() {
       const cover = host.querySelector('.a01-card-detail'); if (!cover) return;
       let h = '<div class="ch">' + '<button type="button" class="x" data-act="close" aria-label="بستن">✕</button></div>';
       h += '<div class="cards-title"><b>' + names[kind] + '</b></div>'
-      h += '<p>مقدار عبارت زیر را برای مقدارهای داده‌شده محاسبه کن:</p><div class="dm">' + M(C.notation(q)) + '</div>';
+      h += '<p>مقدار عبارت زیر را برای مقدارهای داده‌شده محاسبه کن:</p><div class="dm">' + '$' + C.notation(q) + '$' + '</div>';
       if (!done) { h += '<div class="a01-card-entry">' + input('a01-lab-input') + '</div><div class="opts a01-center"><button class="btn primary" type="button" data-act="check">ثبت</button></div>'; }
-      else { const ok = C.isCorrect(q, answer); h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'آفرین، درست محاسبه کردی.' : 'پاسخ درست را در محاسبهٔ زیر ببین.') + '</div><div class="ex"><div class="dm">' + M(C.notation(q) + '=' + q.calc) + '</div></div><div class="opts a01-center">' + (ok ? '<button class="btn primary" data-act="new" data-scroll=".a01-card-detail">مثال جدید</button>' : '<button class="btn" data-act="retry">همین مثال دوباره</button><button class="btn primary" data-act="new" data-scroll=".a01-card-detail">مثال جدید</button>') + '</div>'; }
-      cover.innerHTML = h; cover.hidden = false;
+      else { const ok = C.isCorrect(q, answer); h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'آفرین، درست محاسبه کردی.' : 'پاسخ درست را در محاسبهٔ زیر ببین.') + '</div><div class="ex"><div class="dm">' + '$' + (C.notation(q) + '=' + q.calc) + '$' + '</div></div><div class="opts a01-center">' + (ok ? '<button class="btn primary" data-act="new" data-scroll=".a01-card-detail">مثال جدید</button>' : '<button class="btn" data-act="retry">همین مثال دوباره</button><button class="btn primary" data-act="new" data-scroll=".a01-card-detail">مثال جدید</button>') + '</div>'; }
+      cover.innerHTML = window.MathLite.renderRich(h); cover.hidden = false;
     }
     host.addEventListener('click', e => {
       let b = e.target.closest('button'); if (!b || !host.contains(b)) return;

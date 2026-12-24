@@ -288,3 +288,12 @@
   border: 0;
   background: rgba(0, 0, 0, .06);
   }
+
+/* دکمه‌های فصل قبل/بعد (ساخته‌شده با K.nav) */
+.chapnav { margin-inline-start: auto; }
+.chapnav .nav-row { display: flex; gap: 14px; margin: 0 0 22px; }
+.chapnav .opts .btn { position: relative; display: grid; place-items: center; flex: 0 0 46px; width: 46px; min-width: 46px; height: 46px; min-height: 46px; padding: 0; border-radius: 50%; }
+.chapnav .btn::after { position: absolute; top: calc(100% + 4px); font-size: .8rem; white-space: nowrap; color: var(--ink); }
+.chapnav .nav-prev::after { content: "فصل قبل"; }
+.chapnav .nav-next::after { content: "فصل بعد"; }
+.chapnav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }

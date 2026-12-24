@@ -3,7 +3,7 @@
    u: { R, M, shuffle, mc, uniqBy, fa } از K0._u و MathLite. */
 window.CALC = window.CALC || {};
 window.CALC.E04 = function (u) {
-    var R = u.R, M = u.M, shuffle = u.shuffle, mc = u.mc, uniqBy = u.uniqBy, F = u.fa, abs = Math.abs;
+    var R = u.R, shuffle = u.shuffle, mc = u.mc, uniqBy = u.uniqBy, F = u.fa, abs = Math.abs;
     var choose = function (a) { return a[R(0, a.length - 1)]; };
     var nz = function (a, b) { var v = 0; while (v === 0) { v = R(a, b); } return v; };
     var coef = function (a) { return a === 1 ? '' : a === -1 ? '-' : String(a); };
@@ -57,14 +57,14 @@ window.CALC.E04 = function (u) {
       if (kind !== 'B') {
         steps.push({ ask: 'ابتدا عدد ثابت را حذف می‌کنیم. خط بعدی کدام است؟', opts: mc({ t: mid }, [{ t: ax(q.a) + REL[q.rel] + (q.c + q.b), m: 'برای حذف عدد ثابت باید عملِ وارون انجام دهی.' }, { t: ax(q.a) + REL[flipRel(q.rel)] + (q.c - q.b), m: 'جمع و تفریق جهت را برعکس نمی‌کنند.' }, { t: ax(-q.a) + REL[q.rel] + (q.c - q.b), m: 'علامت جملهٔ x را بی‌دلیل عوض کرده‌ای.' }]), line: mid, why: 'جملهٔ ثابت حذف شد و جهت ماند.' });
       }
-      steps.push({ ask: 'دو طرف را بر ' + M(String(q.a)) + (q.a < 0 ? ' (عددی منفی)' : ' (عددی مثبت)') + ' تقسیم می‌کنیم. جواب نامعادله کدام است؟', opts: mc({ t: 'x' + REL[q.rel2] + q.x0 }, [{ t: 'x' + REL[q.a < 0 ? q.rel : flipRel(q.rel)] + q.x0, m: q.a < 0 ? 'تقسیم بر عددِ منفی جهت را برعکس می‌کند.' : 'تقسیم بر عددِ مثبت جهت را برعکس نمی‌کند.' }, { t: 'x' + REL[q.rel2] + (-q.x0), m: 'علامت عدد را اشتباه کرده‌ای.' }, { t: 'x' + REL[flipRel(q.rel2)] + (-q.x0), m: 'هم جهت و هم علامت اشتباه است.' }]), line: 'x' + REL[q.rel2] + q.x0, why: 'جواب نامعادله به دست آمد.' });
-      steps.push({ ask: 'حالا جواب ' + M('x' + REL[q.rel2] + q.x0) + ' را به‌صورت بازه بنویس.', opts: mc({ t: interval(q.rel2, q.x0) }, wrongIntervals({ v: q.x0, rel: q.rel2 })), line: interval(q.rel2, q.x0), why: 'کروشه برای ≤ و ≥، پرانتز برای < و >، و بی‌نهایت همیشه پرانتز.' });
-      return { tex: q.tex, steps: steps, end: 'جواب: ' + M(interval(q.rel2, q.x0)) };
+      steps.push({ ask: 'دو طرف را بر ' + '$' + String(q.a) + '$' + (q.a < 0 ? ' (عددی منفی)' : ' (عددی مثبت)') + ' تقسیم می‌کنیم. جواب نامعادله کدام است؟', opts: mc({ t: 'x' + REL[q.rel2] + q.x0 }, [{ t: 'x' + REL[q.a < 0 ? q.rel : flipRel(q.rel)] + q.x0, m: q.a < 0 ? 'تقسیم بر عددِ منفی جهت را برعکس می‌کند.' : 'تقسیم بر عددِ مثبت جهت را برعکس نمی‌کند.' }, { t: 'x' + REL[q.rel2] + (-q.x0), m: 'علامت عدد را اشتباه کرده‌ای.' }, { t: 'x' + REL[flipRel(q.rel2)] + (-q.x0), m: 'هم جهت و هم علامت اشتباه است.' }]), line: 'x' + REL[q.rel2] + q.x0, why: 'جواب نامعادله به دست آمد.' });
+      steps.push({ ask: 'حالا جواب ' + '$' + 'x' + REL[q.rel2] + q.x0 + '$' + ' را به‌صورت بازه بنویس.', opts: mc({ t: interval(q.rel2, q.x0) }, wrongIntervals({ v: q.x0, rel: q.rel2 })), line: interval(q.rel2, q.x0), why: 'کروشه برای ≤ و ≥، پرانتز برای < و >، و بی‌نهایت همیشه پرانتز.' });
+      return { tex: q.tex, steps: steps, end: 'جواب: ' + '$' + interval(q.rel2, q.x0) + '$' };
     }
     /* آزمون پایانی: داده‌ی هر پرسش (مشخصهٔ محور در fig؛ SVG آن را درس می‌سازد) */
     function mkF1() {
       var q = iq4(), right = q.rel === 'gt' || q.rel === 'ge', closed = q.rel === 'ge' || q.rel === 'le';
-      return { type: 'mc', ask: 'این محور کدام بازه را نشان می‌دهد؟', fig: { min: -5, max: 5, v: q.v, rel: q.rel }, opts: mc({ t: q.iv }, wrongIntervals(q)), why: 'سه پرسش را از محور بپرس: دایره روی ' + M(String(q.v)) + ' است؛ دایره ' + (closed ? 'توپر است (کروشه)' : 'توخالی است (پرانتز)') + '؛ ناحیهٔ سبز به سمت ' + (right ? 'راست' : 'چپ') + ' می‌رود (' + M(right ? '+\\infty' : '-\\infty') + ' با پرانتز). پس ' + M(q.iv) + '.' };
+      return { type: 'mc', ask: 'این محور کدام بازه را نشان می‌دهد؟', fig: { min: -5, max: 5, v: q.v, rel: q.rel }, opts: mc({ t: q.iv }, wrongIntervals(q)), why: 'سه پرسش را از محور بپرس: دایره روی ' + '$' + String(q.v) + '$' + ' است؛ دایره ' + (closed ? 'توپر است (کروشه)' : 'توخالی است (پرانتز)') + '؛ ناحیهٔ سبز به سمت ' + (right ? 'راست' : 'چپ') + ' می‌رود (' + '$' + (right ? '+\\infty' : '-\\infty') + '$' + ' با پرانتز). پس ' + '$' + q.iv + '$' + '.' };
     }
     function mkF2() {
       var q = iq4(), right = q.rel === 'gt' || q.rel === 'ge', mk = function (rel, v) { return { min: -4, max: 4, v: v, rel: rel, W: 280, H: 62, mini: 1 }; };
@@ -72,13 +72,13 @@ window.CALC.E04 = function (u) {
       var cand = [{ rel: q.rel, v: q.v, ok: 1 }, { rel: flipRel(q.rel), v: q.v, ok: 0 }, { rel: (q.rel === 'lt' ? 'le' : q.rel === 'le' ? 'lt' : q.rel === 'gt' ? 'ge' : 'gt'), v: q.v, ok: 0 }, { rel: q.rel, v: -q.v, ok: 0 }];
       cand = uniqBy(cand, function (c) { return c.rel + c.v; });
       if (cand.length < 4) { cand.push({ rel: flipRel(q.rel) === 'lt' ? 'le' : 'ge', v: q.v + 1, ok: 0 }); }
-      return { type: 'mc', ask: 'بازهٔ ' + M(q.iv) + ' روی کدام محور درست نشان داده شده است؟', opts: shuffle(cand).slice(0, 4).map(function (c) { return { fig: mk(c.rel, c.v), ok: !!c.ok }; }), why: 'دایرهٔ ' + (q.rel === 'ge' || q.rel === 'le' ? 'توپر (عدد مرزی جزو جواب است)' : 'توخالی (عدد مرزی جزو جواب نیست)') + ' و ناحیهٔ سبز به سمت ' + (q.rel === 'gt' || q.rel === 'ge' ? 'راست' : 'چپ') + '.' };
+      return { type: 'mc', ask: 'بازهٔ ' + '$' + q.iv + '$' + ' روی کدام محور درست نشان داده شده است؟', opts: shuffle(cand).slice(0, 4).map(function (c) { return { fig: mk(c.rel, c.v), ok: !!c.ok }; }), why: 'دایرهٔ ' + (q.rel === 'ge' || q.rel === 'le' ? 'توپر (عدد مرزی جزو جواب است)' : 'توخالی (عدد مرزی جزو جواب نیست)') + ' و ناحیهٔ سبز به سمت ' + (q.rel === 'gt' || q.rel === 'ge' ? 'راست' : 'چپ') + '.' };
     }
     function mkF3() {
-      var vs = shuffle([-3, -2, -1, 1, 2, 3, 4]).slice(0, 3), rels = shuffle(['lt', 'le', 'ge', 'gt']).slice(0, 3), left = rels.map(function (r, i) { return M(relTex(r, vs[i])); }), swap = function (r) { return r === 'lt' ? 'le' : r === 'le' ? 'lt' : r === 'gt' ? 'ge' : 'gt'; }, rows;
+      var vs = shuffle([-3, -2, -1, 1, 2, 3, 4]).slice(0, 3), rels = shuffle(['lt', 'le', 'ge', 'gt']).slice(0, 3), left = rels.map(function (r, i) { return '$' + relTex(r, vs[i]) + '$'; }), swap = function (r) { return r === 'lt' ? 'le' : r === 'le' ? 'lt' : r === 'gt' ? 'ge' : 'gt'; }, rows;
       rows = rels.map(function (r, i) { var v = vs[i], o = shuffle([{ t: plainIv(r, v), ok: 1 }, { t: plainIv(swap(r), v), ok: 0 }, { t: plainIv(flipRel(r), v), ok: 0 }, { t: plainIv(r, -v), ok: 0 }]); return { opts: o, key: o.findIndex(function (z) { return z.ok; }) }; });
       var key = rows.map(function (r) { return r.key; });
-      return { type: 'match', ask: 'برای هر نامعادله، بازهٔ درست را از فهرست انتخاب کن.', left: left, rows: rows, key: key, why: 'کروشه برای ≤ و ≥ و پرانتز برای < و >؛ جهت بازه همان جهت نامعادله است.', show: left.map(function (l, i) { return l + ' ← ' + M(interval(rels[i], vs[i])); }).join('، ') };
+      return { type: 'match', ask: 'برای هر نامعادله، بازهٔ درست را از فهرست انتخاب کن.', left: left, rows: rows, key: key, why: 'کروشه برای ≤ و ≥ و پرانتز برای < و >؛ جهت بازه همان جهت نامعادله است.', show: left.map(function (l, i) { return l + ' ← ' + '$' + interval(rels[i], vs[i]) + '$'; }).join('، ') };
     }
     function mkF4() {
       var q = iq4(), right = q.rel === 'gt' || q.rel === 'ge', closed = q.rel === 'ge' || q.rel === 'le',
@@ -88,20 +88,20 @@ window.CALC.E04 = function (u) {
         correct = nums.filter(inSet)[0];
       return {
         type: 'mc',
-        ask: 'کدام عدد جزو جواب بازهٔ ' + M(q.iv) + ' است؟',
-        opts: shuffle(nums.map(function (n) { return { h: M(String(n)), ok: n === correct }; })),
-        why: 'عدد مرزی ' + M(String(q.v)) + (closed ? ' با کروشه جزو جواب است' : ' با پرانتز جزو جواب نیست') + '؛ عددهای سمتِ ' + (right ? 'راست' : 'چپ') + ' (ناحیهٔ سبز) جواب‌اند.'
+        ask: 'کدام عدد جزو جواب بازهٔ ' + '$' + q.iv + '$' + ' است؟',
+        opts: shuffle(nums.map(function (n) { return { h: '$' + String(n) + '$', ok: n === correct }; })),
+        why: 'عدد مرزی ' + '$' + String(q.v) + '$' + (closed ? ' با کروشه جزو جواب است' : ' با پرانتز جزو جواب نیست') + '؛ عددهای سمتِ ' + (right ? 'راست' : 'چپ') + ' (ناحیهٔ سبز) جواب‌اند.'
       };
     }
     function mkF5() {
       var q = iqS('C'), mid = ax(q.a) + REL[q.rel] + (q.c - q.b), good = 'x' + REL[q.rel2] + q.x0, ivOk = interval(q.rel2, q.x0), kind = R(0, 3), L2 = good, L3 = ivOk, bad = -1, txt, w;
-      if (kind === 0) { L2 = 'x' + REL[q.rel] + q.x0; L3 = interval(q.rel, q.x0); bad = 1; txt = 'خط ۲ نادرست است: در تقسیم بر ' + M(String(q.a)) + ' که منفی است، جهت علامت باید برگردد؛ پس ' + M(good) + ' و بازه ' + M(ivOk) + ' است.'; }
-      else if (kind === 1) { L2 = 'x' + REL[q.rel2] + (-q.x0); L3 = interval(q.rel2, -q.x0); bad = 1; txt = 'خط ۲ نادرست است: ' + M(String(q.a * q.x0)) + ' تقسیم بر ' + M(String(q.a)) + ' برابر ' + M(String(q.x0)) + ' است، نه ' + M(String(-q.x0)) + '؛ جواب ' + M(good) + ' و بازه ' + M(ivOk) + ' است.'; }
-      else if (kind === 2) { w = choose([wrongIntervals({ v: q.x0, rel: q.rel2 })[0], wrongIntervals({ v: q.x0, rel: q.rel2 })[3]]); L3 = w.t; bad = 2; txt = 'خط ۳ نادرست است: ' + w.m + ' درستش ' + M(ivOk) + ' است.'; }
+      if (kind === 0) { L2 = 'x' + REL[q.rel] + q.x0; L3 = interval(q.rel, q.x0); bad = 1; txt = 'خط 2 نادرست است: در تقسیم بر ' + '$' + String(q.a) + '$' + ' که منفی است، جهت علامت باید برگردد؛ پس ' + '$' + good + '$' + ' و بازه ' + '$' + ivOk + '$' + ' است.'; }
+      else if (kind === 1) { L2 = 'x' + REL[q.rel2] + (-q.x0); L3 = interval(q.rel2, -q.x0); bad = 1; txt = 'خط 2 نادرست است: ' + '$' + String(q.a * q.x0) + '$' + ' تقسیم بر ' + '$' + String(q.a) + '$' + ' برابر ' + '$' + String(q.x0) + '$' + ' است، نه ' + '$' + String(-q.x0) + '$' + '؛ جواب ' + '$' + good + '$' + ' و بازه ' + '$' + ivOk + '$' + ' است.'; }
+      else if (kind === 2) { w = choose([wrongIntervals({ v: q.x0, rel: q.rel2 })[0], wrongIntervals({ v: q.x0, rel: q.rel2 })[3]]); L3 = w.t; bad = 2; txt = 'خط 3 نادرست است: ' + w.m + ' درستش ' + '$' + ivOk + '$' + ' است.'; }
       else { txt = 'هر سه خط درست است: جهت پس از تقسیم بر عدد منفی برگشته و بازه با پرانتز و کروشهٔ درست نوشته شده است.'; }
-      return { type: 'mc', ask: 'نامعادلهٔ ' + M(q.tex) + ' را این‌طور حل کرده و جواب را به بازه نوشته‌اند:<ol class="e3-final-lines"><li>' + M(mid) + '</li><li>' + M(L2) + '</li><li>' + M(L3) + '</li></ol>کدام گزینه درست است؟', opts: [{ h: 'خط ۱ نادرست است', ok: false }, { h: 'خط ۲ نادرست است', ok: bad === 1 }, { h: 'خط ۳ نادرست است', ok: bad === 2 }, { h: 'هر سه خط درست است', ok: bad < 0 }], why: txt };
+      return { type: 'mc', ask: 'نامعادلهٔ ' + '$' + q.tex + '$' + ' را این‌طور حل کرده و جواب را به بازه نوشته‌اند:<ol class="e3-final-lines"><li>' + '$' + mid + '$' + '</li><li>' + '$' + L2 + '$' + '</li><li>' + '$' + L3 + '$' + '</li></ol>کدام گزینه درست است؟', opts: [{ h: 'خط 1 نادرست است', ok: false }, { h: 'خط 2 نادرست است', ok: bad === 1 }, { h: 'خط 3 نادرست است', ok: bad === 2 }, { h: 'هر سه خط درست است', ok: bad < 0 }], why: txt };
     }
-    function mkF6() { var q = iqS(choose(['C', 'D', 'B'])), iv = interval(q.rel2, q.x0); return { type: 'mc', ask: 'جواب نامعادلهٔ ' + M(q.tex) + ' را به‌صورت بازه بنویس.', opts: mc({ t: iv }, wrongIntervals({ v: q.x0, rel: q.rel2 }).concat([{ t: interval(q.rel, q.x0), m: q.a < 0 ? 'تقسیم بر عددِ منفی جهت را برعکس می‌کند؛ این‌جا برعکس نشده است.' : 'جهتِ علامت اشتباه شده است.' }])), why: 'اول نامعادله را حل کن: ' + M('x' + REL[q.rel2] + q.x0) + '؛ بعد آن را با پرانتز یا کروشهٔ درست به‌صورت بازه بنویس: ' + M(iv) + '.' }; }
+    function mkF6() { var q = iqS(choose(['C', 'D', 'B'])), iv = interval(q.rel2, q.x0); return { type: 'mc', ask: 'جواب نامعادلهٔ ' + '$' + q.tex + '$' + ' را به‌صورت بازه بنویس.', opts: mc({ t: iv }, wrongIntervals({ v: q.x0, rel: q.rel2 }).concat([{ t: interval(q.rel, q.x0), m: q.a < 0 ? 'تقسیم بر عددِ منفی جهت را برعکس می‌کند؛ این‌جا برعکس نشده است.' : 'جهتِ علامت اشتباه شده است.' }])), why: 'اول نامعادله را حل کن: ' + '$' + 'x' + REL[q.rel2] + q.x0 + '$' + '؛ بعد آن را با پرانتز یا کروشهٔ درست به‌صورت بازه بنویس: ' + '$' + iv + '$' + '.' }; }
     return {
       REL: REL, RELT: RELT, RELS: RELS, flipRel: flipRel, ax: ax, lin: lin, interval: interval, relTex: relTex, plainIv: plainIv,
       iq4: iq4, wrongIntervals: wrongIntervals, readOpts: readOpts, drawOpts: drawOpts, iqS: iqS, genFull: genFull,

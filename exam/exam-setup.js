@@ -5,7 +5,7 @@
   var c = window.CH[n], P = c.meta.page || {}, H = (window.HEROES || {})[n];
   window.EXAM_META = c.meta;
   window.SKILLS = c.skills;
-  document.title = (P.title || c.meta.chapterTitle) + ' — ارزیابی پیش‌نیازهای ریاضی ۱ دهم';
+  document.title = (P.title || c.meta.chapterTitle) + ' — ارزیابی پیش‌نیازهای ریاضی 1 دهم';
   document.getElementById('cH1').textContent = P.h1 || c.meta.chapterTitle;
   document.getElementById('cLead').textContent = P.lead || '';
   if (H) { var h = document.getElementById('heroHost'); h.className = H.cls; h.innerHTML = H.svg; }

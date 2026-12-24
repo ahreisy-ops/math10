@@ -13,8 +13,8 @@ window.LESSONS.N06 = { css: true,
     var pick = H.pick;  /* ابزارهای مشترک: lessonkit.js */
     var T = String.raw, NL = '\\\\', tm = '\\times', dv = '\\div';
 
-    var fix = H.fix, rr = H.rr, M = H.M, AL = H.AL;
-    var tipBtn = function (key, title, html) { return K.info(key, title, fix(html)); };
+    var rr = H.rr, AL = H.AL;
+    var tipBtn = function (key, title, html) { return K.info(key, title, (html)); };
     var BL = function (s) { return '{\\color{blue}' + s + '}'; }, CR = function (s) { return '{\\color{crimson}' + s + '}'; }, GR = function (s) { return '{\\color{green}' + s + '}'; };
 
     /* ---------- محاسبهٔ دقیق (نسبت‌های صحیح) ---------- */
@@ -35,9 +35,9 @@ window.LESSONS.N06 = { css: true,
       var b = -4, n = 3, par = true, BASES = [-4, -3, -2, 2, 3, 4];
       function paint() {
         var neg = b < 0, h = '', fac = [], i, ex, val, note;
-        h = '<div class="n6-line" style="direction:rtl;flex-wrap:wrap"><span>پایه:</span><span style="display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center;direction:ltr">'; BASES.forEach(function (x) { h += '<button type="button" class="n6-chip n6-base-btn' + (x === b ? ' sel' : '') + '" data-b="' + x + '">' + M(x < 0 ? '(' + x + ')' : x) + '</button>'; });
+        h = '<div class="n6-line" style="direction:rtl;flex-wrap:wrap"><span>پایه:</span><span style="display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center;direction:ltr">'; BASES.forEach(function (x) { h += '<button type="button" class="n6-chip n6-base-btn' + (x === b ? ' sel' : '') + '" data-b="' + x + '">' + '$' + (x < 0 ? '(' + x + ')' : x) + '$' + '</button>'; });
         h += '</span></div><div class="n6-line" style="direction:rtl"><span>توان:</span><span style="direction:ltr;display:inline-flex;gap:8px;align-items:center"><button type="button" class="btn btn-ic round n6-sign-step" data-n="-1">−</button><b>' + fa(n) + '</b><button type="button" class="btn btn-ic round n6-sign-step" data-n="1">+</button></span></div>';
-        if (neg) { h += '<div class="n6-line" style="direction:rtl"><button type="button" class="n6-chip n6-mode-btn' + (par ? ' sel' : '') + '" data-p="1"><span>با پرانتز:</span><span dir="ltr">' + M('(' + b + ')^{' + n + '}') + '</span></button><button type="button" class="n6-chip n6-mode-btn' + (!par ? ' sel' : '') + '" data-p="0"><span>بدون پرانتز:</span><span dir="ltr">' + M(b + '^{' + n + '}') + '</span></button></div>'; }
+        if (neg) { h += '<div class="n6-line" style="direction:rtl"><button type="button" class="n6-chip n6-mode-btn' + (par ? ' sel' : '') + '" data-p="1"><span>با پرانتز:</span><span dir="ltr">' + '$' + '(' + b + ')^{' + n + '}' + '$' + '</span></button><button type="button" class="n6-chip n6-mode-btn' + (!par ? ' sel' : '') + '" data-p="0"><span>بدون پرانتز:</span><span dir="ltr">' + '$' + (b + '^{' + n + '}') + '$' + '</span></button></div>'; }
         if (!neg || par) {
           for (i = 0; i < n; i++) { fac.push(bt(Z(b))); }
           val = Math.pow(b, n);
@@ -93,7 +93,7 @@ window.LESSONS.N06 = { css: true,
       ];
       return '<div id="n6-static" class="n6-static-pattern">' + lines.map(function (line, i) {
         return (i ? '<div class="n6-div-step"><span class="n6-div-pill" dir="ltr"><span class="n6-down">↓</span><span>÷</span><span>' + fa(2) + '</span></span></div>' : '')
-          + '<div class="n6-pr"><span class="e">' + M(line[0]) + '</span><span class="eq">' + M('=') + '</span><span class="v">' + M(line[1]) + '</span></div>';
+          + '<div class="n6-pr"><span class="e">' + '$' + line[0] + '$' + '</span><span class="eq">$=$</span><span class="v">' + '$' + line[1] + '$' + '</span></div>';
       }).join('') + '</div>';
     }
 
@@ -105,10 +105,10 @@ window.LESSONS.N06 = { css: true,
         paint();
       }
       function paint() {
-        var h = '<p class="ask">هر ردیف را که پایین می‌آییم، مقدار بر ' + fa(b) + ' تقسیم می‌شود. ردیف‌های خالی را کامل کن (عدد صحیح، کسر مثل ' + '<bdi dir="ltr" style="white-space:nowrap">' + M('1') + '/' + M('8') + '</bdi>' + ' یا اعشار):</p>';
+        var h = '<p class="ask">هر ردیف را که پایین می‌آییم، مقدار بر ' + fa(b) + ' تقسیم می‌شود. ردیف‌های خالی را کامل کن (عدد صحیح، کسر مثل <bdi dir="ltr" style="white-space:nowrap">$1$/$8$</bdi> یا اعشار):</p>';
         rows.forEach(function (r, i) {
           if (i) { h += '<div class="n6-div-step"><span class="n6-div-pill" dir="ltr"><span class="n6-down">↓</span><span>÷</span><span>' + fa(b) + '</span></span></div>'; }
-          h += '<div class="n6-pr"><span class="e">' + M(b + '^{' + r.e + '}') + '</span><span class="eq">' + M('=') + '</span><span class="v">' + (r.blank ? '<input class="numin n6-in" data-nosign="1" data-e="' + r.e + '" type="text" dir="ltr" autocomplete="off" placeholder="؟"' + (solved ? ' value="' + ML.esc(r.val || '') + '" disabled' : '') + '><span class="n6-mk" data-e="' + r.e + '"' + (solved ? ' style="color:#0a6f61"' : '') + '>' + (solved ? '✓' : '') + '</span>' : M(rt(r.v))) + '</span></div>';
+          h += '<div class="n6-pr"><span class="e">' + '$' + (b + '^{' + r.e + '}') + '$' + '</span><span class="eq">$=$</span><span class="v">' + (r.blank ? '<input class="numin n6-in" data-nosign="1" data-e="' + r.e + '" type="text" dir="ltr" autocomplete="off" placeholder="؟"' + (solved ? ' value="' + ML.esc(r.val || '') + '" disabled' : '') + '><span class="n6-mk" data-e="' + r.e + '"' + (solved ? ' style="color:#0a6f61"' : '') + '>' + (solved ? '✓' : '') + '</span>' : '$' + rt(r.v) + '$') + '</span></div>';
         });
         h += '<div class="n6-msg"></div><div class="opts">' + (solved ? '' : '<button type="button" class="btn" data-ck="1">بررسی</button>') + (solved ? '' : '<button type="button" class="btn primary" data-nx="1" data-scroll>پایهٔ دیگر</button>') + '</div><div class="n6f"></div>';
         host.innerHTML = rr(h);
@@ -123,7 +123,7 @@ window.LESSONS.N06 = { css: true,
         });
         if (!all) { host.querySelector('.n6-msg').textContent = hint || 'هر قدم پایین‌تر یعنی تقسیم بر ' + fa(b) + '؛ از ردیف بالاییِ همان خانه ادامه بده.'; return; }
         solved = true; paint();
-        host.querySelector('.n6f').innerHTML = rr(fb(true, '✓ درست است!') + '<div class="ex">' + K.dm(b + '^{-1}=\\frac{1}{' + b + '}\\qquad ' + b + '^{-2}=\\frac{1}{' + b + '^{2}}=\\frac{1}{' + Math.pow(b, 2) + '}') + '<p>می‌بینی که هر توان منفی یک کسر است: ' + M('a^{-n}=\\frac{1}{a^{n}}') + '.</p></div><div class="opts"><button type="button" class="btn primary" data-nx="1" data-scroll>پایه‌ای دیگر</button></div>');
+        host.querySelector('.n6f').innerHTML = rr(fb(true, '✓ درست است!') + '<div class="ex">' + K.dm(b + '^{-1}=\\frac{1}{' + b + '}\\qquad ' + b + '^{-2}=\\frac{1}{' + b + '^{2}}=\\frac{1}{' + Math.pow(b, 2) + '}') + '<p>می‌بینی که هر توان منفی یک کسر است: $a^{-n}=\\frac{1}{a^{n}}$.</p></div><div class="opts"><button type="button" class="btn primary" data-nx="1" data-scroll>پایه‌ای دیگر</button></div>');
       }
       host.addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) { return; } if (x.dataset.ck) { check(); } else if (x.dataset.nx) { newQ(); } });
       newQ();
@@ -138,31 +138,31 @@ window.LESSONS.N06 = { css: true,
         var a = p.a, m = p.m, n = p.n, S = p.S, err = p.err;
         var ex = P2(a, m) + tm + P2(a, n), val = Math.pow(a, S), L = [ex + '=' + P2(a, m + '+' + n), P2(a, m + '+' + n) + '=' + P2(a, S), P2(a, S) + '=' + val], w = err === 2 ? 2 : 0;
         L[w] = err === 0 ? ex + '=' + P2(a, m + tm + n) : err === 1 ? ex + '=(' + a + tm + a + ')^{' + m + '+' + n + '}' : P2(a, S) + '=' + a + tm + S;
-        return { ex: ex, lines: L, w: w, why: err === 0 ? 'وقتی دو توان هم‌پایه را در هم ضرب می‌کنیم، توان‌ها <b>جمع</b> می‌شوند، نه ضرب. مرحلهٔ درست: ' + M(ex + '=' + P2(a, m + '+' + n)) : err === 1 ? 'پایه هنگام ضرب عوض نمی‌شود؛ همان ' + fa(a) + ' می‌ماند و فقط توان‌ها جمع می‌شوند. مرحلهٔ درست: ' + M(ex + '=' + P2(a, m + '+' + n)) : 'توان یعنی ضرب تکراری، نه ضرب پایه در توان. مرحلهٔ درست: ' + M(P2(a, S) + '=' + val) };
+        return { ex: ex, lines: L, w: w, why: err === 0 ? 'وقتی دو توان هم‌پایه را در هم ضرب می‌کنیم، توان‌ها <b>جمع</b> می‌شوند، نه ضرب. مرحلهٔ درست: ' + '$' + (ex + '=' + P2(a, m + '+' + n)) + '$' : err === 1 ? 'پایه هنگام ضرب عوض نمی‌شود؛ همان ' + fa(a) + ' می‌ماند و فقط توان‌ها جمع می‌شوند. مرحلهٔ درست: ' + '$' + (ex + '=' + P2(a, m + '+' + n)) + '$' : 'توان یعنی ضرب تکراری، نه ضرب پایه در توان. مرحلهٔ درست: ' + '$' + (P2(a, S) + '=' + val) + '$' };
       },
       function (p) {                                                                /* تقسیم هم‌پایه */
         var a = p.a, m = p.m, n = p.n, D = p.D, err = p.err;
         var ex = P2(a, m) + dv + P2(a, n), val = Math.pow(a, D), L = [ex + '=' + P2(a, m + '-' + n), P2(a, m + '-' + n) + '=' + P2(a, D), P2(a, D) + '=' + val], w = err === 2 ? 2 : 0;
         L[w] = err === 0 ? ex + '=' + P2(a, n + '-' + m) : err === 1 ? ex + '=' + P2(a, m + '+' + n) : P2(a, D) + '=' + a + tm + D;
-        return { ex: ex, lines: L, w: w, why: err === 0 ? 'در تقسیم، توانِ <b>مخرج</b> از توانِ صورت کم می‌شود (نه برعکس). مرحلهٔ درست: ' + M(ex + '=' + P2(a, m + '-' + n)) : err === 1 ? 'در تقسیم، توان‌ها <b>کم</b> می‌شوند، نه جمع. مرحلهٔ درست: ' + M(ex + '=' + P2(a, m + '-' + n)) : 'توان یعنی ضرب تکراری. مرحلهٔ درست: ' + M(P2(a, D) + '=' + val) };
+        return { ex: ex, lines: L, w: w, why: err === 0 ? 'در تقسیم، توانِ <b>مخرج</b> از توانِ صورت کم می‌شود (نه برعکس). مرحلهٔ درست: ' + '$' + (ex + '=' + P2(a, m + '-' + n)) + '$' : err === 1 ? 'در تقسیم، توان‌ها <b>کم</b> می‌شوند، نه جمع. مرحلهٔ درست: ' + '$' + (ex + '=' + P2(a, m + '-' + n)) + '$' : 'توان یعنی ضرب تکراری. مرحلهٔ درست: ' + '$' + (P2(a, D) + '=' + val) + '$' };
       },
       function (p) {                                                                /* توان منفی در ضرب */
         var a = p.a, n = p.n, k = p.k, err = p.err, ex = P2(a, -n) + tm + P2(a, k), val = Math.pow(a, k - n);
         var L = [ex + '=' + P2(a, '-' + n + '+' + k), P2(a, '-' + n + '+' + k) + '=' + P2(a, k + '-' + n), P2(a, k + '-' + n) + '=' + val], w = err === 2 ? 1 : 0;
         L[w] = err === 0 ? ex + '=' + P2(a, n + '+' + k) : err === 1 ? ex + '=' + P2(a, '-' + n + tm + k) : P2(a, '-' + n + '+' + k) + '=' + P2(a, '-(' + k + '-' + n + ')');
-        return { ex: ex, lines: L, w: w, why: err === 0 ? 'توان ' + M('-' + n) + ' منفی است و نباید علامتش را بیندازیم؛ توان‌ها با علامتشان جمع می‌شوند: ' + M(P2(a, '-' + n) + tm + P2(a, k) + '=' + P2(a, '-' + n + '+' + k)) : err === 1 ? 'در ضرب هم‌پایه‌ها توان‌ها جمع می‌شوند، نه ضرب. مرحلهٔ درست: ' + M(ex + '=' + P2(a, '-' + n + '+' + k)) : M('-' + n + '+' + k + '=' + k + '-' + n) + ' است و علامت منفی بیرونِ آن نمی‌آید. مرحلهٔ درست: ' + M(P2(a, '-' + n + '+' + k) + '=' + P2(a, k + '-' + n)) };
+        return { ex: ex, lines: L, w: w, why: err === 0 ? 'توان ' + '$' + '-' + n + '$' + ' منفی است و نباید علامتش را بیندازیم؛ توان‌ها با علامتشان جمع می‌شوند: ' + '$' + (P2(a, '-' + n) + tm + P2(a, k) + '=' + P2(a, '-' + n + '+' + k)) + '$' : err === 1 ? 'در ضرب هم‌پایه‌ها توان‌ها جمع می‌شوند، نه ضرب. مرحلهٔ درست: ' + '$' + (ex + '=' + P2(a, '-' + n + '+' + k)) + '$' : '$' + '-' + n + '+' + k + '=' + k + '-' + n + '$' + ' است و علامت منفی بیرونِ آن نمی‌آید. مرحلهٔ درست: ' + '$' + (P2(a, '-' + n + '+' + k) + '=' + P2(a, k + '-' + n)) + '$' };
       },
       function (p) {                                                                /* علامت پایهٔ منفی */
         var b = p.b, n = p.n, ev = n % 2 === 0, sg = ev ? '1' : '-1', ex = '(-' + b + ')^{' + n + '}', val = (ev ? 1 : -1) * Math.pow(b, n);
         var err = p.err, L = [ex + '=(-1)^{' + n + '}' + tm + P2(b, n), '(-1)^{' + n + '}=' + sg, sg + tm + P2(b, n) + '=' + val], w = err;
         L[err] = err === 0 ? ex + '=-1' + tm + P2(b, n) : err === 1 ? '(-1)^{' + n + '}=' + (ev ? '-1' : '1') : sg + tm + P2(b, n) + '=' + (-val);
-        return { ex: ex, lines: L, w: w, why: err === 0 ? 'هر عامل ' + M('-' + b) + ' را می‌شود ' + M('(-1)' + tm + b) + ' نوشت؛ پس ' + M('(-1)^{' + n + '}') + ' ظاهر می‌شود، نه ' + M('-1') + '. مرحلهٔ درست: ' + M(ex + '=(-1)^{' + n + '}' + tm + P2(b, n)) : err === 1 ? 'تعداد عامل‌های منفی ' + (ev ? 'زوج' : 'فرد') + ' است؛ پس ' + M('(-1)^{' + n + '}=' + sg) + '. مرحلهٔ درست: ' + M('(-1)^{' + n + '}=' + sg) : 'با ' + M('(-1)^{' + n + '}=' + sg) + ' علامت جواب ' + (ev ? 'مثبت' : 'منفی') + ' است. مرحلهٔ درست: ' + M(sg + tm + P2(b, n) + '=' + val) };
+        return { ex: ex, lines: L, w: w, why: err === 0 ? 'هر عامل ' + '$' + '-' + b + '$' + ' را می‌شود ' + '$' + '(-1)' + tm + b + '$' + ' نوشت؛ پس ' + '$' + '(-1)^{' + n + '}' + '$' + ' ظاهر می‌شود، نه $-1$. مرحلهٔ درست: ' + '$' + (ex + '=(-1)^{' + n + '}' + tm + P2(b, n)) + '$' : err === 1 ? 'تعداد عامل‌های منفی ' + (ev ? 'زوج' : 'فرد') + ' است؛ پس ' + '$' + '(-1)^{' + n + '}=' + sg + '$' + '. مرحلهٔ درست: ' + '$' + '(-1)^{' + n + '}=' + sg + '$' : 'با ' + '$' + '(-1)^{' + n + '}=' + sg + '$' + ' علامت جواب ' + (ev ? 'مثبت' : 'منفی') + ' است. مرحلهٔ درست: ' + '$' + (sg + tm + P2(b, n) + '=' + val) + '$' };
       },
       function (p) {                                                                /* توان صفر */
         var a = p.a, m = p.m, err = p.err;
         var ex = P2(a, 0) + tm + P2(a, m), val = Math.pow(a, m), L = [ex + '=' + P2(a, '0+' + m), P2(a, '0+' + m) + '=' + P2(a, m), P2(a, m) + '=' + val], w = err === 2 ? 2 : err;
         L[w] = err === 0 ? ex + '=' + P2(a, '0' + tm + m) : err === 1 ? P2(a, '0+' + m) + '=0' : P2(a, m) + '=' + a + tm + m;
-        return { ex: ex, lines: L, w: w, why: err === 0 ? 'برای ضرب هم‌پایه‌ها توان‌ها جمع می‌شوند، نه ضرب. مرحلهٔ درست: ' + M(ex + '=' + P2(a, '0+' + m)) : err === 1 ? M('0+' + m + '=' + m) + '؛ پس ' + M(P2(a, '0+' + m) + '=' + P2(a, m)) + ' و صفر نمی‌شود.' : 'توان یعنی ضرب تکراری، نه ضرب پایه در توان. مرحلهٔ درست: ' + M(P2(a, m) + '=' + val) };
+        return { ex: ex, lines: L, w: w, why: err === 0 ? 'برای ضرب هم‌پایه‌ها توان‌ها جمع می‌شوند، نه ضرب. مرحلهٔ درست: ' + '$' + (ex + '=' + P2(a, '0+' + m)) + '$' : err === 1 ? '$' + '0+' + m + '=' + m + '$' + '؛ پس ' + '$' + (P2(a, '0+' + m) + '=' + P2(a, m)) + '$' + ' و صفر نمی‌شود.' : 'توان یعنی ضرب تکراری، نه ضرب پایه در توان. مرحلهٔ درست: ' + '$' + (P2(a, m) + '=' + val) + '$' };
       }
     ];
     K.inspect = function (host) {
@@ -170,7 +170,7 @@ window.LESSONS.N06 = { css: true,
       H.final(host, INSPECT.map(function (_, k) {
         return function () {
           if (k === 0) { order = C.inspectOrder(); }
-          var q = INSPECT[order[k]](C.inspectDraw(order[k])); return H.fixQ({ ask: 'عبارت ' + M(q.ex) + ' را ساده کرده‌ایم، ولی <b>یکی از سه مرحله اشتباه</b> است. آن را پیدا کن و روی آن بزن.', expl: function () { return '<p>' + q.why + '</p>'; }, opts: q.lines.map(function (l, k) { return { h: '<span class="n6-inspect-option" dir="rtl"><span class="n6-sl">مرحلهٔ ' + fa(k + 1) + '</span><span class="n6-inspect-math" dir="ltr">' + M(l) + '</span></span>', ok: k === q.w, m: 'این مرحله درست است. مرحلهٔ اشتباه را پیدا کن.' }; }) });
+          var q = INSPECT[order[k]](C.inspectDraw(order[k])); return ({ ask: 'عبارت ' + '$' + q.ex + '$' + ' را ساده کرده‌ایم، ولی <b>یکی از سه مرحله اشتباه</b> است. آن را پیدا کن و روی آن بزن.', expl: function () { return '<p>' + q.why + '</p>'; }, opts: q.lines.map(function (l, k) { return { h: '<span class="n6-inspect-option" dir="rtl"><span class="n6-sl">مرحلهٔ ' + fa(k + 1) + '</span><span class="n6-inspect-math" dir="ltr">' + '$' + l + '$' + '</span></span>', ok: k === q.w, m: 'این مرحله درست است. مرحلهٔ اشتباه را پیدا کن.' }; }) });
         };
       }));
     };
@@ -178,42 +178,42 @@ window.LESSONS.N06 = { css: true,
     /* ============ آزمون پایانی (۵ سؤال تصادفی) ============ */
     function stmt(type, ok, d) {                                                      /* برابری درست یا نادرست */
       var a = d.a, n = d.n, m = d.m, k = d.k, good, bad, why;
-      if (type === 0) { good = P2(a, 0) + '=1'; bad = P2(a, 0) + '=' + ['0', '' + a][d.bi]; why = 'هر عدد غیرصفر به توان صفر برابر ۱ است.'; }
-      else if (type === 1) { good = P2(a, -n) + '=\\frac{1}{' + Math.pow(a, n) + '}'; bad = P2(a, -n) + '=' + ['-' + Math.pow(a, n), '-\\frac{1}{' + Math.pow(a, n) + '}'][d.bi]; why = 'توان منفی عدد را منفی نمی‌کند؛ آن را «یک تقسیم بر ...» می‌کند: ' + M(P2(a, -n) + '=\\frac{1}{' + P2(a, n) + '}') + '.'; }
+      if (type === 0) { good = P2(a, 0) + '=1'; bad = P2(a, 0) + '=' + ['0', '' + a][d.bi]; why = 'هر عدد غیرصفر به توان صفر برابر 1 است.'; }
+      else if (type === 1) { good = P2(a, -n) + '=\\frac{1}{' + Math.pow(a, n) + '}'; bad = P2(a, -n) + '=' + ['-' + Math.pow(a, n), '-\\frac{1}{' + Math.pow(a, n) + '}'][d.bi]; why = 'توان منفی عدد را منفی نمی‌کند؛ آن را «یک تقسیم بر ...» می‌کند: ' + '$' + (P2(a, -n) + '=\\frac{1}{' + P2(a, n) + '}') + '$' + '.'; }
       else if (type === 2) { good = P2(a, m) + tm + P2(a, n) + '=' + P2(a, m + '+' + n); bad = P2(a, m) + tm + P2(a, n) + '=' + P2(a, m + tm + n); why = 'در ضرب هم‌پایه‌ها توان‌ها جمع می‌شوند.'; }
       else if (type === 3) { good = P2(a, m) + dv + P2(a, n) + '=' + P2(a, m + '-' + n); bad = P2(a, m) + dv + P2(a, n) + '=' + P2(a, n + '-' + m); why = 'در تقسیم هم‌پایه‌ها، توانِ مخرج از توانِ صورت کم می‌شود.'; }
       else { good = '(-' + a + ')^{' + n + '}=' + Math.pow(a, n); bad = '(-' + a + ')^{' + n + '}=-' + Math.pow(a, n); why = 'توان زوج است؛ پس منفی‌ها دو‌به‌دو مثبت می‌شوند.'; }
-      return { tex: ok ? good : bad, good: good, why: '<p>برابری درست: ' + M(good) + '</p>' + (ok ? '' : '<p>' + why + '</p>') };
+      return { tex: ok ? good : bad, good: good, why: '<p>برابری درست: ' + '$' + good + '$' + '</p>' + (ok ? '' : '<p>' + why + '</p>') };
     }
     K.finalN06 = function (host) {
       var uniq = H.uniqH;
-      var mk = function (tex, mm) { return { h: M(tex), m: mm }; };
+      var mk = function (tex, mm) { return { h: '$' + tex + '$', m: mm }; };
       function qValue() {
         var d = C.valueQ(), a = d.a, n = d.n, c = rpow(a, n), ex = pt(a, n), neg = function (r) { return simp(-r.n, r.d); };
         var cands = [[neg(c), 'علامت را بررسی کن: ' + (a.n < 0 ? 'تعداد عامل‌های منفی ' + fa(n) + ' است و زوج یا فرد بودنش علامت جواب را تعیین می‌کند.' : 'پایه مثبت است؛ پس جواب مثبت است.')],
         [simp(a.n * n, a.d), 'توان یعنی ضرب تکراریِ پایه در خودش، نه ضرب پایه در توان.'], [rpow(a, n - 1), 'تعداد عامل‌ها را یکی کم گرفته‌ای.'], [rpow(a, n + 1), 'یک عامل اضافه گرفته‌ای؛ فقط ' + fa(n) + ' عامل داریم.'], [neg(simp(a.n * n, a.d)), 'توان یعنی ضرب تکراری، نه ضرب پایه در توان.']];
-        var out = [{ h: M(rt(c)), ok: true }], seen = {}; seen[rt(c)] = 1;
+        var out = [{ h: '$' + rt(c) + '$', ok: true }], seen = {}; seen[rt(c)] = 1;
         cands.forEach(function (x) { var k = rt(x[0]); if (!seen[k] && out.length < 4) { seen[k] = 1; out.push(mk(k, x[1])); } });
-        return { ask: 'مقدار ' + M(ex) + ' کدام است؟', expl: function () { return '<p>' + M(ex + '=' + Array(n + 1).join(bt(a) + tm).slice(0, -tm.length) + '=' + rt(c)) + '</p>'; }, opts: out };
+        return { ask: 'مقدار ' + '$' + ex + '$' + ' کدام است؟', expl: function () { return '<p>' + '$' + (ex + '=' + Array(n + 1).join(bt(a) + tm).slice(0, -tm.length) + '=' + rt(c)) + '$' + '</p>'; }, opts: out };
       }
       function qProduct() {
         var d = C.productQ(), a = d.a, m = d.m, n = d.n;
         return {
-          ask: 'حاصل ' + M(P2(a, m) + tm + P2(a, n)) + ' را به‌صورت یک توان بنویس:', expl: function () { return '<p>' + M(P2(a, m) + tm + P2(a, n) + '=' + P2(a, m + '+' + n) + '=' + P2(a, m + n)) + '</p>'; }, opts: [{ h: M(P2(a, m + n)), ok: true },
+          ask: 'حاصل ' + '$' + (P2(a, m) + tm + P2(a, n)) + '$' + ' را به‌صورت یک توان بنویس:', expl: function () { return '<p>' + '$' + (P2(a, m) + tm + P2(a, n) + '=' + P2(a, m + '+' + n) + '=' + P2(a, m + n)) + '$' + '</p>'; }, opts: [{ h: '$' + P2(a, m + n) + '$', ok: true },
           mk(P2(a, m * n), 'توان‌ها را در هم ضرب کرده‌ای؛ باید جمع کنی.'), mk('(' + a + tm + a + ')^{' + (m + n) + '}', 'پایه عوض نمی‌شود؛ همان ' + fa(a) + ' می‌ماند.'), mk(P2(a, m - n), 'تفریق مال تقسیم است؛ در ضرب توان‌ها جمع می‌شوند.')]
         };
       }
       function qQuot() {
         var d = C.quotQ(), a = d.a, m = d.m, n = d.n;
         return {
-          ask: 'حاصل ' + M(P2(a, m) + dv + P2(a, n)) + ' را به‌صورت یک توان بنویس:', expl: function () { return '<p>' + M(P2(a, m) + dv + P2(a, n) + '=' + P2(a, m + '-' + n) + '=' + P2(a, m - n)) + (m < n ? '</p><p>توان منفی شد، یعنی جواب یک کسر است: ' + M(P2(a, m - n) + '=\\frac{1}{' + Math.pow(a, n - m) + '}') : '') + '</p>'; }, opts: [{ h: M(P2(a, m - n)), ok: true },
+          ask: 'حاصل ' + '$' + (P2(a, m) + dv + P2(a, n)) + '$' + ' را به‌صورت یک توان بنویس:', expl: function () { return '<p>' + '$' + (P2(a, m) + dv + P2(a, n) + '=' + P2(a, m + '-' + n) + '=' + P2(a, m - n)) + '$' + (m < n ? '</p><p>توان منفی شد، یعنی جواب یک کسر است: ' + '$' + (P2(a, m - n) + '=\\frac{1}{' + Math.pow(a, n - m) + '}') + '$' : '') + '</p>'; }, opts: [{ h: '$' + P2(a, m - n) + '$', ok: true },
           mk(P2(a, n - m), 'ترتیب تفریق را برعکس کرده‌ای: توانِ صورت منهای توانِ مخرج.'), mk(P2(a, m + n), 'در تقسیم توان‌ها کم می‌شوند، نه جمع.'), mk(P2(a, m * n), 'توان‌ها در هم ضرب نمی‌شوند؛ در تقسیم کم می‌شوند.')]
         };
       }
       function qNeg() {
         var d = C.negQ(), a = d.a, n = d.n, c = rpow(a, -n), neg = function (r) { return simp(-r.n, r.d); };
         return {
-          ask: 'مقدار ' + M(pt(a, -n)) + ' کدام است؟', expl: function () { return '<p>' + M(pt(a, -n) + '=\\frac{1}{' + pt(a, n) + '}=' + rt(c)) + '</p>'; }, opts: [{ h: M(rt(c)), ok: true },
+          ask: 'مقدار ' + '$' + pt(a, -n) + '$' + ' کدام است؟', expl: function () { return '<p>' + '$' + (pt(a, -n) + '=\\frac{1}{' + pt(a, n) + '}=' + rt(c)) + '$' + '</p>'; }, opts: [{ h: '$' + rt(c) + '$', ok: true },
           mk(rt(neg(c)), 'توان منفی عدد را منفی نمی‌کند.'), mk(rt(rpow(a, n)), 'علامت توان را نادیده گرفته‌ای؛ توان منفی یعنی «یک تقسیم بر ...» (وارونه).'), mk(rt(neg(rpow(a, n))), 'توان منفی عدد را منفی نمی‌کند؛ فقط وارونه‌اش می‌کند.')]
         };
       }
@@ -221,24 +221,24 @@ window.LESSONS.N06 = { css: true,
         var wq = C.whichQ(), ty = wq.ty,
           g = stmt(ty[0], true, wq.draws[0]),
           opts = [{
-            h: M(g.tex),
+            h: '$' + g.tex + '$',
             ok: true
           }];
         [1, 2, 3].forEach(function (x) {
           var w = stmt(ty[x], false, wq.draws[x]);
           opts.push({
-            h: M(w.tex),
+            h: '$' + w.tex + '$',
             m: 'این برابری نادرست است.' + w.why
           });
         });
         return { ask: 'کدام برابری درست است؟', expl: function () { return g.why; }, opts: opts };
       }
-      H.final(host, [qValue, qProduct, qQuot, qNeg, qWhich].map(function (f) { return function () { var q, tries = 0; do { q = f(); tries++; } while (uniq(q.opts).length !== 4 && tries < 150); q.opts = shuffle(uniq(q.opts)); return H.fixQ(q); }; }));
+      H.final(host, [qValue, qProduct, qQuot, qNeg, qWhich].map(function (f) { return function () { var q, tries = 0; do { q = f(); tries++; } while (uniq(q.opts).length !== 4 && tries < 150); q.opts = shuffle(uniq(q.opts)); return (q); }; }));
     };
 
     /* ---------- دیالوگ‌های i و شکل مربع/مکعب ---------- */
     var TERMS = '<ul><li><b style="color:blue">پایه</b>: عددی که در خودش ضرب می‌شود.</li><li><b style="color:crimson">توان</b>: تعداد دفعاتی که پایه در خودش ضرب می‌شود.</li></ul>' +
-      '<p>' + M(BL('a') + '^{' + CR('n') + '}') + ' را «<span style="color:blue">a</span> به توان <span style="color:crimson">n</span>» می‌خوانیم. توان ۲ را «مربع» و توان ۳ را «مکعب» هم می‌گوییم: ' + M('a^{2}') + ' «مربعِ ' + M('a') + '» و ' + M('a^{3}') + ' «مکعبِ ' + M('a') + '» است.</p>';
+      '<p>' + '$' + (BL('a') + '^{' + CR('n') + '}') + '$' + ' را «<span style="color:blue">a</span> به توان <span style="color:crimson">n</span>» می‌خوانیم. توان 2 را «مربع» و توان 3 را «مکعب» هم می‌گوییم: $a^{2}$ «مربعِ $a$» و $a^{3}$ «مکعبِ $a$» است.</p>';
     function sqfig() {
       function sqSvg() {
         var h = '<svg viewBox="0 0 190 136" style="width:100%;max-width:170px;display:block;margin:0 auto" role="img" aria-label="مربع">', i, j;
@@ -252,8 +252,8 @@ window.LESSONS.N06 = { css: true,
       }
       var caption = 'font-size:.78rem;line-height:1.25;margin-top:0;white-space:nowrap';
       return '<div class="n6-sqfigs" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:440px;margin:8px auto;direction:rtl;align-items:start">'
-        + '<figure style="margin:0;min-width:0;text-align:center"><div style="font-weight:700;margin-bottom:2px">مربع</div>' + sqSvg() + '<figcaption style="' + caption + '">' + M(String.raw`3\times3=3^{2}=9`) + '</figcaption></figure>'
-        + '<figure style="margin:0;min-width:0;text-align:center"><div style="font-weight:700;margin-bottom:2px">مکعب</div>' + cubeSvg() + '<figcaption style="' + caption + '">' + M(String.raw`3\times3\times3=3^{3}=27`) + '</figcaption></figure>'
+        + '<figure style="margin:0;min-width:0;text-align:center"><div style="font-weight:700;margin-bottom:2px">مربع</div>' + sqSvg() + '<figcaption style="' + caption + '">' + '$' + (String.raw`3\times3=3^{2}=9`) + '$' + '</figcaption></figure>'
+        + '<figure style="margin:0;min-width:0;text-align:center"><div style="font-weight:700;margin-bottom:2px">مکعب</div>' + cubeSvg() + '<figcaption style="' + caption + '">' + '$' + (String.raw`3\times3\times3=3^{3}=27`) + '$' + '</figcaption></figure>'
         + '</div>';
     }
     var XC = '{\\color{crimson}\\cancel{3}}';
@@ -263,43 +263,43 @@ window.LESSONS.N06 = { css: true,
         tipBtn('n6-terms', 'اصطلاح‌ها: پایه و توان', TERMS);
         var host = function (id) { return '<div class="cover n6-w" id="' + id + '" style="animation:none"></div>'; };
         var pw = function (a, e) { return a + '^{' + e + '}'; };
-        var rowsTbl = []; for (var e = 1; e <= 6; e++) { rowsTbl.push([M(pw(2, e)), M(Array(e + 1).join('2' + tm).slice(0, -tm.length)), M('' + Math.pow(2, e))]); }
-        return fix([
+        var rowsTbl = []; for (var e = 1; e <= 6; e++) { rowsTbl.push(['$' + pw(2, e) + '$', '$' + Array(e + 1).join('2' + tm).slice(0, -tm.length) + '$', '$' + '' + Math.pow(2, e) + '$']); }
+        return ([
           /* ───────── ۱ ───────── */
-          K.sn('۱', 'توان؛ نوشتنِ کوتاهِ ضرب تکراری'),
-          '<p>فرض کن یک سلول زنده هر ساعت به دو سلول تقسیم می‌شود. بعد از ۵ ساعت چند سلول داریم؟ هر ساعت تعداد سلول‌ها در ۲ ضرب می‌شود:</p>', K.dm(T`2\times2\times2\times2\times2=32`),
+          K.sn('1', 'توان؛ نوشتنِ کوتاهِ ضرب تکراری'),
+          '<p>فرض کن یک سلول زنده هر ساعت به دو سلول تقسیم می‌شود. بعد از 5 ساعت چند سلول داریم؟ هر ساعت تعداد سلول‌ها در 2 ضرب می‌شود:</p>', K.dm(T`2\times2\times2\times2\times2=32`),
           '<p>نوشتن ضرب‌های تکراریِ بلند خسته‌کننده است. برای کوتاه‌نویسی آن را به‌صورت توان می‌نویسیم:</p>', K.dm(T`2^{5}=2\times2\times2\times2\times2=32`),
-          T`<p>$2^{5}$ را «۲ به توان ۵» می‌خوانیم. عددی که در خودش ضرب می‌شود ($2$) پایه، و تعداد دفعاتِ ضرب ($5$) توان نام دارد ${tipBtn('n6-terms', 'اصطلاح‌ها: پایه و توان', TERMS)}. به‌طور کلی:</p>`,
+          T`<p>$2^{5}$ را «2 به توان 5» می‌خوانیم. عددی که در خودش ضرب می‌شود ($2$) پایه، و تعداد دفعاتِ ضرب ($5$) توان نام دارد ${tipBtn('n6-terms', 'اصطلاح‌ها: پایه و توان', TERMS)}. به‌طور کلی:</p>`,
           K.dm(T`${BL('a')}^{${CR('n')}}=\underbrace{${BL('a')}\times${BL('a')}\times\cdots\times${BL('a')}}_{n}`),
-          T`<p>پایه را آبی و توان را قرمز نوشته‌ایم؛ زیر آکولاد هم می‌بینی که $n$ عامل داریم. توان ۱ یعنی فقط یک عامل: $a^{1}=a$.</p>`,
+          T`<p>پایه را آبی و توان را قرمز نوشته‌ایم؛ زیر آکولاد هم می‌بینی که $n$ عامل داریم. توان 1 یعنی فقط یک عامل: $a^{1}=a$.</p>`,
           K.tbl(['توان', 'ضرب تکراری', 'مقدار'], rowsTbl),
-          T`<h4>چرا «مربع» و «مکعب»؟</h4><p>توان ۲ و ۳ اسم‌های ویژه دارند، چون با مساحتِ مربع و حجمِ مکعب مرتبط‌اند. مربعی به ضلع ۳ واحد، $3\times3=9$ خانهٔ واحد دارد. مکعبی به ضلع ۳ واحد هم از ۳ لایهٔ ۹تایی ساخته می‌شود:</p>`, sqfig(),
-          K.box('err', '⚠ اشتباه رایج', T`<p>$2^{5}$ یعنی ۵ عامل ۲ که در هم ضرب شده‌اند؛ نه ضرب ۲ در ۵. پس $2^{5}=32$ ولی $2\times5=10$.</p>`),
+          T`<h4>چرا «مربع» و «مکعب»؟</h4><p>توان 2 و 3 اسم‌های ویژه دارند، چون با مساحتِ مربع و حجمِ مکعب مرتبط‌اند. مربعی به ضلع 3 واحد، $3\times3=9$ خانهٔ واحد دارد. مکعبی به ضلع 3 واحد هم از 3 لایهٔ 9تایی ساخته می‌شود:</p>`, sqfig(),
+          K.box('err', '⚠ اشتباه رایج', T`<p>$2^{5}$ یعنی 5 عامل 2 که در هم ضرب شده‌اند؛ نه ضرب 2 در 5. پس $2^{5}=32$ ولی $2\times5=10$.</p>`),
 
           /* ───────── ۲ ───────── */
-          K.sn('۲', 'پایهٔ منفی و پایهٔ کسری'),
+          K.sn('2', 'پایهٔ منفی و پایهٔ کسری'),
           T`<p>پایه می‌تواند منفی یا کسر باشد. باید دقیقاً معلوم باشد چه چیزی در خودش ضرب می‌شود؛ برای همین پایهٔ منفی یا کسری را داخل پرانتز می‌نویسیم. ببین $-2$ به توان‌های مختلف چه می‌شود:</p>`,
           AL([T`(-2)^{1}&=${CR('-2')}`, T`(-2)^{2}&=${CR('(-2)')}\times(-2)=${BL('4')}`, T`(-2)^{3}&=${BL('4')}\times(-2)=${GR('-8')}`, T`(-2)^{4}&=${GR('(-8)')}\times(-2)=16`]),
           '<p>علامت جواب الگو دارد:</p>', K.tbl(['توان', 'علامت جواب (پایهٔ منفی)'], [['زوج', 'مثبت'], ['فرد', 'منفی']]),
           '<p>دلیلش این است که منفی‌ها دو‌به‌دو یکدیگر را مثبت می‌کنند؛ اگر تعدادشان فرد باشد، یکی بدون جفت می‌ماند.</p>',
-          K.box('err', '⚠ پرانتز مهم است', T`<p>$(-2)^{4}$ و $-2^{4}$ یکی نیستند. در $(-2)^{4}$ پایه $-2$ است:</p>` + K.dm(T`(-2)^{4}=16`) + T`<p>اما در $-2^{4}$ توان فقط به ۲ می‌رسد و علامت منفی بعد از آن می‌آید:</p>` + K.dm(T`-2^{4}=-(2\times2\times2\times2)=-16`)),
+          K.box('err', '⚠ پرانتز مهم است', T`<p>$(-2)^{4}$ و $-2^{4}$ یکی نیستند. در $(-2)^{4}$ پایه $-2$ است:</p>` + K.dm(T`(-2)^{4}=16`) + T`<p>اما در $-2^{4}$ توان فقط به 2 می‌رسد و علامت منفی بعد از آن می‌آید:</p>` + K.dm(T`-2^{4}=-(2\times2\times2\times2)=-16`)),
           '<h4>پایهٔ کسری</h4><p>اگر پایه کسر باشد، کل کسر در خودش ضرب می‌شود (ضرب کسرها را در درس قبل دیدی):</p>',
           AL([T`\left(\frac{2}{3}\right)^{3}&=\frac{2}{3}\times\frac{2}{3}\times\frac{2}{3}`, T`&=\frac{2\times2\times2}{3\times3\times3}=\frac{8}{27}=\frac{2^{3}}{3^{3}}`]),
           '<p>یعنی هم صورت و هم مخرج به توان می‌رسند:</p>', K.dm(T`\left(\frac{a}{b}\right)^{n}=\frac{a^{n}}{b^{n}}`),
           '<h4>علامت‌یاب</h4><p>پایه و توان را عوض کن و علامت جواب را ببین. برای پایهٔ منفی، حالت «با پرانتز» و «بدون پرانتز» را مقایسه کن:</p>', host('n6a'),
 
           /* ───────── ۳ ───────── */
-          K.sn('۳', 'ضرب توان‌های هم‌پایه'),
+          K.sn('3', 'ضرب توان‌های هم‌پایه'),
           T`<p>ببینیم $2^{3}\times2^{4}$ چه می‌شود. هر توان را به ضرب تکراری باز می‌کنیم (عامل‌های توان اول آبی و توان دوم سبز):</p>`,
           '<div class="n06-same-base-product"><div class="n06-same-base-product-desktop">' + K.dm(T`2^{3}\times2^{4}=\left(${BL('2\\times2\\times2')}\right)\times\left(${GR('2\\times2\\times2\\times2')}\right)=2^{7}`) + '</div><div class="n06-same-base-product-mobile">' + K.dm(T`2^{3}\times2^{4}`) + K.dm(T`=\left(${BL('2\\times2\\times2')}\right)\times`) + K.dm(T`\left(${GR('2\\times2\\times2\\times2')}\right)`) + K.dm(T`=2^{7}`) + '</div></div>',
           T`<p>روی هم $3+4=7$ عامل $2$ داریم؛ یعنی توان‌ها <b>جمع</b> می‌شوند:</p>`, K.dm(T`a^{m}\times a^{n}=a^{m+n}`),
           '<p>شرط این قانون این است که پایه‌ها یکی باشند.</p>',
-          K.box('err', '⚠ اشتباه رایج', T`<p>$2^{3}\times2^{4}$ نه $4^{7}$ است و نه $2^{12}$. پایه همان ۲ می‌ماند (پایه‌ها با هم ضرب نمی‌شوند) و توان‌ها جمع می‌شوند، نه ضرب: $2^{3}\times2^{4}=2^{7}$.</p>`),
+          K.box('err', '⚠ اشتباه رایج', T`<p>$2^{3}\times2^{4}$ نه $4^{7}$ است و نه $2^{12}$. پایه همان 2 می‌ماند (پایه‌ها با هم ضرب نمی‌شوند) و توان‌ها جمع می‌شوند، نه ضرب: $2^{3}\times2^{4}=2^{7}$.</p>`),
           '<h4>مثال‌ها</h4>', '<div class="n06-product-examples"><div class="n06-product-examples-desktop">' + AL([T`5^{2}\times5^{6}&=5^{2+6}=5^{8}`, T`(-2)^{3}\times(-2)^{2}&=(-2)^{3+2}=(-2)^{5}=-32`, T`3\times3^{4}&=3^{1}\times3^{4}=3^{1+4}=3^{5}`]) + '</div><div class="n06-product-examples-mobile">' + K.dm(T`5^{2}\times5^{6}=5^{2+6}=5^{8}`) + K.dm(T`(-2)^{3}\times(-2)^{2}=(-2)^{3+2}`) + K.dm(T`=(-2)^{5}=-32`) + K.dm(T`3\times3^{4}=3^{1}\times3^{4}`) + K.dm(T`=3^{1+4}=3^{5}`) + '</div></div>',
-          T`<p>در مثال آخر، ۳ توان ندارد؛ یعنی توانش ۱ است: $3=3^{1}$.</p>`,
+          T`<p>در مثال آخر، 3 توان ندارد؛ یعنی توانش 1 است: $3=3^{1}$.</p>`,
 
           /* ───────── ۴ ───────── */
-          K.sn('۴', 'تقسیم توان‌های هم‌پایه'),
+          K.sn('4', 'تقسیم توان‌های هم‌پایه'),
           T`<p>حالا $3^{5}\div3^{2}$ را حساب کنیم. آن را به‌صورت کسر می‌نویسیم و عامل‌های مشترکِ بالا و پایین را ساده می‌کنیم (عامل‌های ساده‌شده قرمز و خط‌خورده‌اند):</p>`,
           '<div class="n06-cancel-example"><div class="n06-cancel-example-desktop">' + AL([T`\frac{3^{5}}{3^{2}}&=\frac{3\times3\times3\times3\times3}{3\times3}`, T`&=\frac{${XC}\times${XC}\times3\times3\times3}{${XC}\times${XC}}=3^{3}`]) + '</div><div class="n06-cancel-example-mobile">' + K.dm(T`\frac{3^{5}}{3^{2}}`) + K.dm(T`=\frac{3\times3\times3\times3\times3}{3\times3}`) + K.dm(T`=\frac{${XC}\times${XC}\times3\times3\times3}{${XC}\times${XC}}`) + K.dm(T`=3^{3}`) + '</div></div>',
           '<p>دو عامل از پایین، دو عامل از بالا را حذف کرد و سه عامل ماند؛ یعنی توان‌ها <b>کم</b> می‌شوند:</p>', K.dm(T`a^{m}\div a^{n}=a^{m-n}\qquad(a\neq0)`),
@@ -309,17 +309,17 @@ window.LESSONS.N06 = { css: true,
           '<h4>شمارش عامل‌ها</h4><p>این‌جا عامل‌ها را خودت بشمار. گاهی ضرب است و گاهی تقسیم؛ هر دو قانون را آزمایش کن:</p>', host('n6b'),
 
           /* ───────── ۵ ───────── */
-          K.sn('۵', 'توان صفر'),
+          K.sn('5', 'توان صفر'),
           '<p>اگر دو توانِ هم‌پایه و با توان‌های برابر را بر هم تقسیم کنیم چه می‌شود؟ از دو راه حساب می‌کنیم:</p>',
           AL([T`5^{3}\div5^{3}&=\frac{125}{125}=1`, T`5^{3}\div5^{3}&=5^{3-3}=5^{0}`]),
           '<p>هر دو حاصل باید یکی باشند؛ پس:</p>', K.dm(T`5^{0}=1`),
           '<p>این برای هر پایهٔ غیرصفر درست است:</p>', K.dm(T`a^{0}=1\qquad(a\neq0)`),
           AL([T`(-7)^{0}&=1`, T`\left(\frac{2}{3}\right)^{0}&=1`]),
-          K.box('err', '⚠ اشتباه رایج', T`<p>$5^{0}$ نه صفر است و نه ۵؛ برابر ۱ است. «هیچ بار ضرب‌کردن» نتیجه‌اش صفر نمی‌شود، بلکه همان عنصر خنثای ضرب یعنی ۱ است.</p>`),
+          K.box('err', '⚠ اشتباه رایج', T`<p>$5^{0}$ نه صفر است و نه 5؛ برابر 1 است. «هیچ بار ضرب‌کردن» نتیجه‌اش صفر نمی‌شود، بلکه همان عنصر خنثای ضرب یعنی 1 است.</p>`),
 
           /* ───────── ۶ ───────── */
-          K.sn('۶', 'توان منفی'),
-          '<p>یک الگو را ادامه بدهیم. هر ردیف را که پایین می‌آییم، توان یکی کم می‌شود و مقدار نصف (تقسیم بر ۲):</p>',
+          K.sn('6', 'توان منفی'),
+          '<p>یک الگو را ادامه بدهیم. هر ردیف را که پایین می‌آییم، توان یکی کم می‌شود و مقدار نصف (تقسیم بر 2):</p>',
           fixedNegativePattern(),
           '<p>می‌بینی که توان منفی یعنی «یک تقسیم بر ...»:</p>', K.dm(T`a^{-n}=\frac{1}{a^{n}}\qquad(a\neq0)`),
           '<p>همین نتیجه را از قانون تقسیم هم می‌گیریم:</p>', AL([T`2^{3}\div2^{5}&=2^{3-5}=2^{-2}`, T`\frac{2^{3}}{2^{5}}&=\frac{2\times2\times2}{2\times2\times2\times2\times2}=\frac{1}{2^{2}}`]),
@@ -329,7 +329,7 @@ window.LESSONS.N06 = { css: true,
           '<h4>الگوی کوچک‌شونده</h4><p>خودت الگو را ادامه بده و به توان‌های منفی برس:</p>', host('n6c'),
 
           /* ───────── ۷ ───────── */
-          K.sn('۷', 'ترکیب قانون‌ها'),
+          K.sn('7', 'ترکیب قانون‌ها'),
           '<p>در مسئله‌های بلندتر، قانون‌ها را پشت سر هم به کار می‌بریم.</p><p>روش کار این است:</p><ul><li>اول همهٔ پایه‌ها را یکی کن؛</li><li>بعد برای ضرب توان‌ها را جمع و برای تقسیم کم کن؛</li><li>در پایان مقدار را بنویس.</li></ul>',
           T`<h4>مثال اول</h4>`, AL([T`\frac{2^{5}\times2^{-2}}{2^{4}}&=\frac{2^{5+(-2)}}{2^{4}}=\frac{2^{3}}{2^{4}}`, T`&=2^{3-4}=2^{-1}=\frac{1}{2}`]),
           T`<h4>مثال دوم: پایه‌های متفاوت</h4><p>در $4\times2^{3}$ پایه‌ها فرق دارند، اما $4=2^{2}$ است. اول هم‌پایه‌شان می‌کنیم:</p>`, AL([T`4\times2^{3}&=2^{2}\times2^{3}`, T`&=2^{2+3}=2^{5}=32`]),
@@ -338,11 +338,11 @@ window.LESSONS.N06 = { css: true,
           K.box('note', 'در این درس نیست', T`<p>توان‌رسانی به یک توان (مثل $(2^{3})^{2}$) و توانِ حاصل‌ضرب (مثل $(2\times3)^{2}$) در این درس لازم نیست.</p>`),
 
           /* ───────── ۸ ───────── */
-          K.sn('۸', 'بازرس خطا'),
+          K.sn('8', 'بازرس خطا'),
           '<p>در هر سؤال، حلِ یک عبارت را در سه مرحله می‌بینی. یکی از مرحله‌ها اشتباه است؛ بازرس باش و آن را پیدا کن:</p>', host('n6d'),
 
           /* ───────── ۹ ───────── */
-          K.sn('۹', 'آزمون پایانی'),
+          K.sn('9', 'آزمون پایانی'),
           '<p>پنج سؤال با عددهای تصادفی. هر بار که از اول شروع کنی، سؤال‌ها عوض می‌شوند.</p>', host('n6e'),
           K.box('sum', 'جمع‌بندی', T`<ul><li>$a^{n}$ یعنی $n$ عاملِ $a$ که در هم ضرب شده‌اند. پایهٔ منفی یا کسری را داخل پرانتز می‌نویسیم.</li><li>پایهٔ منفی: توان زوج جواب مثبت و توان فرد جواب منفی می‌دهد. $(-2)^{4}$ با $-2^{4}$ فرق دارد.</li><li>ضرب هم‌پایه‌ها: توان‌ها جمع می‌شوند: $a^{m}\times a^{n}=a^{m+n}$.</li><li>تقسیم هم‌پایه‌ها: توان‌ها کم می‌شوند: $a^{m}\div a^{n}=a^{m-n}$.</li><li>$a^{0}=1$ و $a^{-n}=\dfrac{1}{a^{n}}$ (به شرط $a\neq0$). توان منفی عدد را منفی نمی‌کند.</li></ul><p>در درس بعد (جذر) و در محاسبهٔ ضلع‌های مثلث قائم‌الزاویه از همین توان‌ها استفاده می‌کنیم.</p>`)
         ].join(''));

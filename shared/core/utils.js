@@ -6,14 +6,6 @@
     var NZ = function (a, b) { var v; do { v = R(a, b); } while (!v); return v; };
     var P = function (n) { return n < 0 ? '(' + n + ')' : '' + n; };
     var SG = function (n) { return n === 'U' ? 'تعریف‌نشده' : '$' + n + '$'; };
-    /* M: «یا» و «و» داخل فرمول برعکس رندر می‌شوند؛ پس بیرون از فرمول و در یک بلوک چپ‌به‌راست گذاشته می‌شوند */
-    var M = function (s) {
-      s = String(s);
-      if (!/\\text\{(یا|و)\}/.test(s)) { return '$' + s + '$'; }
-      var parts = s.split(/\\ ?\\text\{(یا|و)\}\\ ?/), out = '', i;
-      for (i = 0; i < parts.length; i++) { out += i % 2 ? ' ' + parts[i] + ' ' : '$' + parts[i] + '$'; }
-      return '<bdi style="direction:ltr;unicode-bidi:isolate">' + out + '</bdi>';
-    };
     var shuffle = function (a) { for (var i = a.length - 1, j, t; i > 0; i--) { j = R(0, i); t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
     function uniqBy(arr, key) { var s = {}; return arr.filter(function (x) { var k = key(x); if (s[k]) { return false; } s[k] = 1; return true; }); }
     /* گزینه‌های چندگزینه‌ای: یک درست + سه نادرست (در صورت کمبود، با تغییر یکی از عددهای پاسخ درست پر می‌شود) → آرایهٔ مخلوط {h, ok, m}
@@ -36,11 +28,11 @@
       while (mm && list.length < 4 && k < offs.length) { var nt = 'x=' + (+mm[1] + offs[k++]); if (!list.some(function (z) { return z.t === nt; })) { list.push({ t: nt, ok: 0, m: 'محاسبه را دوباره بررسی کن.' }); } }
       if (list.length < 4) { list = list.concat(nearby(correct.t, list)); }
       w = shuffle(list.slice(1)).slice(0, 3);
-      return shuffle([list[0]].concat(w).map(function (z) { return { h: raw ? z.t : M(z.t), ok: !!z.ok, m: z.m || 'این گزینه درست نیست.' }; }));
+      return shuffle([list[0]].concat(w).map(function (z) { return { h: raw ? z.t : '$' + z.t + '$', ok: !!z.ok, m: z.m || 'این گزینه درست نیست.' }; }));
     }
     function parse(s) {
       s = (s || '').replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 1776; }).replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; }).replace(/[−–—﹣‐]/g, '-').replace(/\s/g, '');
       return /^-?\d+$/.test(s) ? +s : null;
     }
-  K0._u = { R: R, NZ: NZ, P: P, SG: SG, M: M, shuffle: shuffle, uniqBy: uniqBy, mc: mc, shuffled: function (a) { return shuffle(a.slice()); }, parse: parse };
+  K0._u = { R: R, NZ: NZ, P: P, SG: SG, shuffle: shuffle, uniqBy: uniqBy, mc: mc, shuffled: function (a) { return shuffle(a.slice()); }, parse: parse };
 })();

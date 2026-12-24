@@ -1,4 +1,4 @@
-/* lessonkit.js — ابزارهای مشترک درس‌ها: نمایش ریاضی (fix/rr/M/AL)، دیالوگ i، تشخیص عدد، رنگ‌ها و نمودار ون (venn). استفاده:  var H = K0.lk(K);  (K = ابزارِ محلیِ درس) */
+/* lessonkit.js — ابزارهای مشترک درس‌ها: نمایش ریاضی (rr/M/AL)، دیالوگ i، تشخیص عدد، رنگ‌ها و نمودار ون (venn). استفاده:  var H = K0.lk(K);  (K = ابزارِ محلیِ درس) */
 (function () {
   'use strict';
   var K0 = window.CourseKit, ML = window.MathLite, fa = ML.fa, rr0 = ML.renderRich;
@@ -6,19 +6,12 @@
   K0.lk = function (K) {
     
     var T = String.raw, NL = '\\\\';
-    function fix(h) { return h; }   /* موقتاً بی‌اثر: قبلاً ممیز را ٫ و \\% را ٪ می‌کرد. فراخوان‌ها در گام «موتور واحد» حذف می‌شوند */
-    function rr(h) { return rr0(fix(h)); }
+    function rr(h) { return rr0(h); }
     var H = {
-      fa: fa, R: R, shuffle: shuffle, fb: fb, T: T, fix: fix, rr: rr,
-      M: function (s) { return '$' + s + '$'; },
-      fixQ: function (q) {   // اعمال fix روی همهٔ متن‌های یک سؤال H.final (ممیز و درصد فارسی)
-        var e = q.expl; q.ask = fix(q.ask); if (q.fig) { q.fig = fix(q.fig); } if (q.cq) { q.cq = fix(q.cq); }
-        (q.opts || []).forEach(function (o) { o.h = fix(o.h); if (o.m) { o.m = fix(o.m); } });
-        q.expl = function () { return fix(typeof e === 'function' ? e() : e); }; return q;
-      },
+      fa: fa, R: R, shuffle: shuffle, fb: fb, T: T, rr: rr,
       W: function (h) { return '<div class="dm wf">' + h + '</div>'; },
       AL: function (lines) { return K.dm('\\begin{aligned}' + lines.join(NL) + '\\end{aligned}'); },
-      tip: function (key, title, html) { return K.info(key, title, fix(html)); },
+      tip: function (key, title, html) { return K.info(key, title, html); },
       BL: function (s) { return '{\\color{blue}' + s + '}'; }, CR: function (s) { return '{\\color{crimson}' + s + '}'; }, GR: function (s) { return '{\\color{green}' + s + '}'; },
       pick: function (a) { return a[R(0, a.length - 1)]; },
       host: function (id) { return '<div class="cover lk-w" id="' + id + '" style="animation:none"></div>'; },
@@ -123,6 +116,7 @@
        raw: اگر true باشد گزینه‌ها آمادهٔ نمایش‌اند و از rr0 رد نمی‌شوند (مثلاً کسرهای ساخته‌شده با fh)
        after (اختیاری): تابعی که پس از رسم هر سؤال با host صدا زده می‌شود (مثلاً برای تنظیم اندازهٔ شکل‌ها) */
     H.final = function (host, gens, after) {
+      host.classList.add('final-quiz');
       var qs, i, ans, res, sel;
       function build() { qs = gens.map(function (g) { return g(); }); i = 0; ans = []; res = []; sel = {}; }
       var parseNum = H.parseNum;
@@ -152,7 +146,7 @@
         if (ty === 'mc') { q.opts.forEach(function (op, k) { oh += '<button type="button" class="btn opt' + (done ? (op.ok ? ' right' : k === a ? ' wrong' : '') : '') + '" data-o="' + k + '"' + (done ? ' disabled' : '') + '>' + op.h + '</button>'; }); }
         else if (ty === 'multi') { q.opts.forEach(function (op, k) { var on = cur.indexOf(k) > -1; oh += '<button type="button" class="btn opt' + (done ? (op.ok ? ' right' : on ? ' wrong' : '') : on ? ' sel' : '') + '" data-t="' + k + '"' + (done ? ' disabled' : '') + '>' + op.h + '</button>'; }); }
         else if (ty === 'custom') { oh = q.body(a, cur); }
-        else if (ty === 'num') { oh = '<div class="lk-numrow"><span class="lbl">' + H.M(q.lbl || 'x=') + '</span><input class="numin lk-num" type="text" inputmode="decimal" autocomplete="off" aria-label="پاسخ"' + (done ? ' disabled value="' + (a < 0 ? '−' : '') + fa(Math.abs(a)) + '"' : '') + '></div>'; }
+        else if (ty === 'num') { oh = '<div class="lk-numrow"><span class="lbl">' + '$' + (q.lbl || 'x=') + '$' + '</span><input class="numin lk-num" type="text" inputmode="decimal" autocomplete="off" aria-label="پاسخ"' + (done ? ' disabled value="' + (a < 0 ? '−' : '') + fa(Math.abs(a)) + '"' : '') + '></div>'; }
         else { oh = q.left.map(function (l, r) { return '<div class="lk-mrow' + (done ? (a[r] === q.key[r] ? ' right' : ' wrong') : '') + '"><span class="l">' + l + '</span><select data-row="' + r + '"' + (done ? ' disabled' : '') + '><option value="">انتخاب کن…</option>' + (q.rows ? q.rows[r].opts.map(function (rt) { return rt.t; }) : q.right).map(function (rt, k) { return '<option value="' + k + '"' + (cur[r] === k ? ' selected' : '') + '>' + rt + '</option>'; }).join('') + '</select></div>'; }).join(''); }
         if (done) {
           if (ty === 'mc') { o = q.opts[a]; msg = o.ok ? '✓ درست است!' : (o.m || 'این گزینه درست نیست.'); }
@@ -181,6 +175,7 @@
     /* ---------- درست یا نادرست؟ شش جمله از مجموعهٔ سؤال‌ها ----------
        pool: [{h(html), ok(1/0), e(html), fig?}]؛ after مثل H.final اختیاری است */
     H.tf = function (host, pool, after) {
+      host.classList.add('tf-quiz');
       var L, i, answers;
       function nw() { L = shuffle(pool.slice()).slice(0, 6); i = 0; answers = L.map(function () { return null; }); }
       function paint() {
@@ -206,20 +201,19 @@
       }); nw(); paint();
     };
     /* ---------- ابزارهای تکراریِ درس‌ها (قبلاً در هر درس کپی جدا داشتند) ---------- */
-    var M0 = _u.M;
     H.f2 = function (n) { return Math.round(n * 100) / 100; };
     H.uniqBy = _u.uniqBy;
-    H.fan = function (v) { var s = String(+(+v).toFixed(2)); return fa(s === '-0' ? '0' : s).replace('.', '٫'); };   /* عدد فارسی با ممیز ٫ (حداکثر دو رقم اعشار) */
+    H.fan = function (v) { var s = String(+(+v).toFixed(2)); return fa(s === '-0' ? '0' : s); };   /* عدد فارسی (حداکثر دو رقم اعشار؛ ممیز «.») */
     H.refs = function (cells) { return '<div class="sg refs">' + cells.map(function (c) { return '<div class="' + c.c + '"><b>' + c.t + '</b><span>' + c.r + '</span>' + K.dm(c.e) + '</div>'; }).join('') + '</div>'; };   /* cells: [{c: کلاس رنگ, t: عنوان, r: توضیح, e: TeX}] */
     H.fig1 = function (inner, cap) { return '<div class="figs one"><figure>' + inner + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure></div>'; };
     H.gradSlider = function (id, min, max, val, step, ticks, label) {   /* نوار لغزندهٔ بومی با درجه‌بندی KaTeX — ticks: [{v, t}] */
       var tot = max - min, h = '<div class="g-sl graduated-range" style="--gr-total:' + tot + '">' + (label ? '<div class="lab"><span>' + label + '</span></div>' : '') + '<input type="range" id="' + id + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '" aria-label="' + (label || id) + '"><div class="graduated-ticks">';
-      ticks.forEach(function (t) { h += '<span style="--gr-step:' + (t.v - min) + '"><i></i>' + (t.t === undefined ? M0(String(t.v)) : t.t) + '</span>'; });
+      ticks.forEach(function (t) { h += '<span style="--gr-step:' + (t.v - min) + '"><i></i>' + (t.t === undefined ? '$' + t.v + '$' : t.t) + '</span>'; });
       return h + '</div></div>';
     };
     H.mkO = function (correct, wrongs, raw) {   /* گزینه‌ساز مشترک: correct/wrongs: {t, m} — t: TeX (یا HTML وقتی raw=true) */
       var list = _u.uniqBy([{ t: correct.t, ok: 1, m: '' }].concat(wrongs.map(function (w) { return { t: w.t, ok: 0, m: w.m }; })), function (x) { return x.t; }), w = shuffle(list.slice(1)).slice(0, 3);
-      return shuffle([list[0]].concat(w).map(function (z) { return { h: raw ? z.t : M0(z.t), ok: !!z.ok, m: z.m || 'این گزینه درست نیست.' }; }));
+      return shuffle([list[0]].concat(w).map(function (z) { return { h: raw ? z.t : '$' + z.t + '$', ok: !!z.ok, m: z.m || 'این گزینه درست نیست.' }; }));
     };
     /* ---------- ابزارهای مشترکِ عدد (پیش‌تر در هر درس کپی جدا داشتند) ---------- */
     H.parseNum = function (s) {   /* متن ورودی (ارقام فارسی/عربی، ممیز و منفیِ مختلف) ← عدد یا null */
@@ -243,7 +237,7 @@
       function nw() { q = gen(); done = false; tries = 0; fbh = ''; val = ''; }
       function paint() {
         var h = '<p class="ask">' + q.ask + '</p>' + (q.fig || '') + (q.cq ? '<div class="cq">' + q.cq + '</div>' : '');
-        h += '<div class="numrow"><input class="numin" data-nosign="1" id="gin" type="text" inputmode="decimal" autocomplete="off" aria-label="پاسخ"' + (done ? ' disabled' : '') + 'placeholder="?"><span class="unit">' + (q.unit || '') + '</span></div>' + fbh;
+        h += '<div class="numrow"><input class="numin" data-nosign="1" id="gin" type="text" inputmode="decimal" autocomplete="off" aria-label="پاسخ"' + (done ? ' disabled' : '') + 'placeholder="؟"><span class="unit">' + (q.unit || '') + '</span></div>' + fbh;
         if (done) { h += '<div class="ex">' + q.expl() + '</div>'; }
         h += done ? '<div class="opts g-ops"><button type="button" class="btn primary" data-nw="1" data-scroll>مسئلهٔ دیگر</button></div>' : '<div class="opts g-pair"><button type="button" class="btn" data-go="1">بررسی</button><button type="button" class="btn primary" data-nw="1" data-scroll>مسئلهٔ دیگر</button></div>';
         host.innerHTML = rr0(h); var inp = host.querySelector('#gin'); inp.value = val;
@@ -273,12 +267,12 @@
     /* ---------- قالب «اتاق تمرین» (درس‌های فصل ۳): مسئلهٔ گام‌به‌گام با انتخاب گزینه و راه‌حل ---------- */
     H.REFRESH = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg>';
     H.intro = function (kicker, p, route) { return '<div class="e01-intro"><span class="e01-kicker">' + kicker + '</span><p>' + p + '</p><div class="e01-route" aria-label="مسیر این درس">' + route.map(function (r) { return '<span>' + r + '</span>'; }).join('<i aria-hidden="true">←</i>') + '</div></div>'; };
-    H.head = function (tex) { return '<div class="e02-problem-head"><span class="e02-problem-chip">' + _u.M(tex) + '</span><button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="مسئلهٔ جدید" aria-label="تغییر مسئله">' + H.REFRESH + '</button></div>'; };
+    H.head = function (tex) { return '<div class="e02-problem-head"><span class="e02-problem-chip">' + '$' + tex + '$' + '</span><button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="مسئلهٔ جدید" aria-label="تغییر مسئله">' + H.REFRESH + '</button></div>'; };
     H.mark = function (ok, text) { return '<div class="fb ' + (ok ? 'ok' : 'bad') + '" role="status">' + text + '</div>'; };
     H.activity = function (title, id, lead) { return '<h4 class="e02-activity-title">' + title + '</h4><p class="e02-activity-lead">' + lead + '</p><div class="e01-interaction e02-activity" id="' + id + '" data-activity><div data-stage></div></div>'; };
     /* gen() → {tex, steps:[{opts, why, line}], end}؛ o.log: نمایش «معادلهٔ فعلی» بین گام‌ها */
     H.guide = function (root, gen, o) {
-      var M = _u.M, F = fa, rr = rr0, head = H.head, mark = H.mark;
+      var F = fa, rr = rr0, head = H.head, mark = H.mark;
       var st = root.querySelector('[data-stage]'), p, si, tries, okIdx, last, wrong, log, done, withLog = !!(o && o.log);
       function nw() {
         p = gen(); si = 0; wrong = 0; log = []; done = false;
@@ -288,7 +282,7 @@
         var h = head(p.tex), j, s;
         for (j = 0; j <= si; j++) {
           s = p.steps[j];
-          if (withLog && j) { h += '<div class="e3-sep"><div class="e5-cur"><span>معادلهٔ فعلی</span><div dir="ltr">' + M((function () { for (var q = j - 1; q >= 0; q--) { if (p.steps[q].line.indexOf('=') > -1) { return p.steps[q].line; } } return p.tex; })()) + '</div></div></div>'; }
+          if (withLog && j) { h += '<div class="e3-sep"><div class="e5-cur"><span>معادلهٔ فعلی</span><div dir="ltr">' + '$' + (function () { for (var q = j - 1; q >= 0; q--) { if (p.steps[q].line.indexOf('=') > -1) { return p.steps[q].line; } } return p.tex; })() + '$' + '</div></div></div>'; }
           h += '<p class="ask e3-ask' + (j && !withLog ? ' e3-sep' : '') + '">' + F(j + 1) + '. ' + s.ask + '</p><div class="e01-answer-grid">' + s.opts.map(function (op, i) { var cl = okIdx[j] !== undefined ? (op.ok ? ' e01-right' : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : '')) : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : ''); return '<button type="button" class="btn e01-answer' + cl + '" data-pick="' + i + '"' + (okIdx[j] !== undefined || tries[j].indexOf(i) > -1 ? ' disabled' : '') + '>' + op.h + '</button>'; }).join('') + '</div>';
           if (last[j] !== undefined) { var lo = s.opts[last[j]]; h += mark(lo.ok, lo.ok ? '✓ درست است. ' + s.why + (done && j === si ? '<br><b>حل کامل شد' + (wrong ? '' : ' (بدون خطا)') + '.</b> ' + (p.end || '') : '') : lo.m); }
         }

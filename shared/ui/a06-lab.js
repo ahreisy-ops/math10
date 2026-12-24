@@ -1,7 +1,7 @@
 /* A06 — کارگاه اختصاصی تجزیه با عامل مشترک؛ فقط نمایش و تعامل (تولید سؤال در courses/lessons/ch2/A06.calc.js — آبجکت C که درس می‌دهد). بدون وابستگی آنلاین. */
 (function(){'use strict';
-const M=t=>window.MathLite.renderRich('$'+t+'$');
-function inlinePrompt(q,m=M){const e=m(q.expr);switch(q.type){
+
+function inlinePrompt(q,m){const e=m(q.expr);switch(q.type){
 case 'number':case 'letter':case 'both':return 'بزرگ‌ترین عامل مشترک عبارت '+e+' کدام است؟';
 case 'negative':return 'برای اینکه پس از خارج‌کردن بزرگ‌ترین عامل مشترک عددی از عبارت '+e+'، ضریب '+m('x')+' در پرانتز مثبت باشد، کدام عامل را باید بیرون بکشیم؟';
 case 'bracket':return 'در عبارت '+e+' کدام پرانتز به‌طور کامل مشترک است؟';

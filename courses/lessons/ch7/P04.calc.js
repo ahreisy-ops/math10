@@ -3,7 +3,7 @@
    گزینه‌ها: { t: TeX } یا { x: متن ساده } همراه با ok و m. */
 window.CALC = window.CALC || {};
 window.CALC.P04 = function (u) {
-  var R = u.R, pick = u.pick, shuffle = u.shuffle, uniqBy = u.uniqBy, fa = u.fa, M = u.M;
+  var R = u.R, pick = u.pick, shuffle = u.shuffle, uniqBy = u.uniqBy, fa = u.fa;
   /* یک گزینهٔ درست + حداکثر سه نادرستِ یکتا (بر اساس مقدار)، درهم؛ t = TeX گزینه (پیش‌فرض: خودِ مقدار) */
   function pctOpts(correct, wrongs) {
     var list = uniqBy([{ v: correct, ok: 1, m: '', t: null }].concat(wrongs), function (x) { return String(x.v); }), w = shuffle(list.slice(1)).slice(0, 3);
@@ -14,7 +14,7 @@ window.CALC.P04 = function (u) {
     if (part !== Math.round(part)) { return qE1(); }
     return {
       tot: tot, p: p, part: part,
-      opts: pctOpts(p, [{ v: part, t: String(part) + '\\%', m: 'این تعداد است، نه درصد؛ باید «بخش ÷ کل» را در ۱۰۰ ضرب کنی.' }, { v: 100 - p, t: String(100 - p) + '\\%', m: 'این درصد افرادِ غیرعینکی است.' }, { v: p / 2, t: String(p / 2) + '\\%', m: 'حساب را دوباره بررسی کن.' }, { v: p + 10, t: String(p + 10) + '\\%', m: 'حساب را دوباره بررسی کن.' }, { v: p - 5, t: String(p - 5) + '\\%', m: 'حساب را دوباره بررسی کن.' }])
+      opts: pctOpts(p, [{ v: part, t: String(part) + '\\%', m: 'این تعداد است، نه درصد؛ باید «بخش ÷ کل» را در 100 ضرب کنی.' }, { v: 100 - p, t: String(100 - p) + '\\%', m: 'این درصد افرادِ غیرعینکی است.' }, { v: p / 2, t: String(p / 2) + '\\%', m: 'حساب را دوباره بررسی کن.' }, { v: p + 10, t: String(p + 10) + '\\%', m: 'حساب را دوباره بررسی کن.' }, { v: p - 5, t: String(p - 5) + '\\%', m: 'حساب را دوباره بررسی کن.' }])
     };
   }
   function qE2() {                                                       /* درصدِ یک مقدار */
@@ -22,7 +22,7 @@ window.CALC.P04 = function (u) {
     if (r !== Math.round(r * 10) / 10) { return qE2(); }
     return {
       tot: tot, p: p, r: r,
-      opts: pctOpts(r, [{ v: p, m: 'این خودِ درصد است؛ باید آن را از ' + fa(tot) + ' بگیری.' }, { v: tot - r, m: 'این مقدارِ باقی‌مانده (۱۰۰% منهای ' + fa(p) + '%) است.' }, { v: r * 10, m: 'اعشار را اشتباه جابه‌جا کرده‌ای؛ ' + fa(p) + '% یعنی ' + M('\\dfrac{' + p + '}{100}') + '.' }, { v: tot + r, m: 'درصد از یک مقدار، از خودِ آن مقدار بیشتر نمی‌شود (تا ۱۰۰%).' }])
+      opts: pctOpts(r, [{ v: p, m: 'این خودِ درصد است؛ باید آن را از ' + fa(tot) + ' بگیری.' }, { v: tot - r, m: 'این مقدارِ باقی‌مانده (100% منهای ' + fa(p) + '%) است.' }, { v: r * 10, m: 'اعشار را اشتباه جابه‌جا کرده‌ای؛ ' + fa(p) + '% یعنی ' + '$' + '\\dfrac{' + p + '}{100}' + '$' + '.' }, { v: tot + r, m: 'درصد از یک مقدار، از خودِ آن مقدار بیشتر نمی‌شود (تا 100%).' }])
     };
   }
   function qE3() {                                                       /* t: ۰ تخفیف، ۱ مقایسهٔ دو «درصد از» */

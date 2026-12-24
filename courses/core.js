@@ -130,7 +130,7 @@
   /* K.nav(o): دکمه‌های «سؤال قبلی» و «بعدی/بررسی/مشاهدهٔ نتیجه»؛ o: {first: قبلی غیرفعال، check: دکمهٔ اصلی «بررسی» (data-ck)، off: دکمهٔ اصلی غیرفعال، last: آخرین سؤال، label: متن دلخواه، nextScroll: صفتِ اسکرول دکمهٔ اصلی (پیش‌فرض ' data-scroll')} */
   K.nav = function (o) {
     var ns = o.nextScroll !== undefined ? o.nextScroll : ' data-scroll';
-    return '<div class="opts nav-row"><button type="button" class="btn nav-prev" data-p="1"' + (o.first ? ' disabled' : '') + ' data-scroll>سؤال قبلی</button><button type="button" class="btn primary nav-next" ' + (o.check ? 'data-ck="1"' : 'data-nx="1"') + (o.off ? ' disabled' : '') + ns + '>' + (o.label || (o.check ? 'بررسی' : o.last ? 'مشاهدهٔ نتیجه' : 'سؤال بعدی')) + '</button></div>';
+    return '<div class="opts nav-row"><button type="button" class="btn nav-prev" data-p="1"' + (o.first ? ' disabled' : '') + ' data-scroll>' + (o.prevLabel || 'سؤال قبلی') + '</button><button type="button" class="btn primary nav-next" ' + (o.check ? 'data-ck="1"' : 'data-nx="1"') + (o.off ? ' disabled' : '') + ns + '>' + (o.label || (o.check ? 'بررسی' : o.last ? 'مشاهدهٔ نتیجه' : 'سؤال بعدی')) + '</button></div>';
   };
   /* K.endActions(s, n, o): صفحهٔ نتیجه با «مرور سؤال‌ها» و «سؤال‌های جدید»؛ o.wrap: کلاس جعبهٔ دکمه‌ها (پیش‌فرض 'opts end-actions') */
   K.endActions = function (s, n, o) {
@@ -182,6 +182,12 @@
     $('cNum').textContent = fa(C.n); $('cTitle').textContent = C.title; $('cDesc').textContent = C.desc || '';
     document.title = 'درسنامه — ' + C.title;
     $('btnExam').href = '../exam/exam.html?ch=' + C.n;
+    var arrow = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" /></svg>'; };
+    $('chNav').innerHTML = K.nav({ first: C.n === 1, off: C.n === window.CHAPTER_REG.count, prevLabel: arrow('m9 5 7 7-7 7'), label: arrow('m15 5-7 7 7 7') });
+    $('chNav').onclick = function (e) {
+      var b = e.target.closest('button');
+      if (b) { location.href = 'course.html?ch=' + (C.n + (b.classList.contains('nav-next') ? 1 : -1)); }
+    };
 
     function chips(sid) {
       var s = S[sid], h = '';

@@ -10,7 +10,7 @@
    ماژول 'tri' در core.js ثبت شده و به 'kit' وابسته است. */
 (function () {
   'use strict';
-  var K0 = window.CourseKit, ML = window.MathLite, rr = ML.renderRich, M = K0._u.M, abs = Math.abs;
+  var K0 = window.CourseKit, ML = window.MathLite, rr = ML.renderRich, abs = Math.abs;
   var INK = '#14213d', PINK = '#d6457a', D2R = Math.PI / 180;
   var f2 = function (n) { return Math.round(n * 100) / 100; };
 
@@ -83,7 +83,7 @@
           var so = (o.so && o.so[i]) || [0, 0];
           var lx = mid[0] + nr[0] * sg * so2 + so[0], ly = mid[1] + nr[1] * sg * so2 + so[1];
           s += o.sl[i] === 'x'
-            ? '<foreignObject x="' + f2(lx - 15) + '" y="' + f2(ly - 13) + '" width="30" height="26"><div style="display:flex;align-items:center;justify-content:center;height:26px;font-size:15px;font-weight:700;color:' + (o.slc || INK) + '">' + rr(M('x')) + '</div></foreignObject>'
+            ? '<foreignObject x="' + f2(lx - 15) + '" y="' + f2(ly - 13) + '" width="30" height="26"><div style="display:flex;align-items:center;justify-content:center;height:26px;font-size:15px;font-weight:700;color:' + (o.slc || INK) + '">' + rr('$x$') + '</div></foreignObject>'
             : stx(o.sl[i], lx, ly, { fs: 13, b: 1, c: o.slc || INK });
         }
       }

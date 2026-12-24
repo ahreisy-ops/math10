@@ -15,8 +15,8 @@ window.LESSONS.N09 = { css: true,
     var C = window.CALC.N09({ R: R, pick: pick, gcd: gcd, divisors: divisors, lcm2: lcm2 });   /* فقط نمایش اینجا؛ محاسبه در N09.calc.js */
     var T = String.raw, NL = '\\\\', tm = '\\times', dv = '\\div', CL = '\\mathbin{:}';
 
-    var fix = H.fix, rr = H.rr, M = H.M, AL = H.AL;
-    var tipBtn = function (key, title, html) { return K.info(key, title, fix(html)); };
+    var rr = H.rr, AL = H.AL;
+    var tipBtn = function (key, title, html) { return K.info(key, title, (html)); };
     var BL = function (s) { return '{\\color{blue}' + s + '}'; }, CR = function (s) { return '{\\color{crimson}' + s + '}'; }, GR = function (s) { return '{\\color{green}' + s + '}'; };
     var RT = function (a, b) { return a + CL + b; };                                                   /* a:b */
     /* ضرب/تقسیم هر دو جملهٔ نسبت در یک عدد: عدد قرمز و جدا کنار هر جمله (مثل درس کسرها) */
@@ -45,7 +45,7 @@ window.LESSONS.N09 = { css: true,
         h += '<div class="n9-line" dir="rtl"><div><div class="n9-sw" style="background:' + mixColor(p, q) + '"></div><div class="n9-cap">رنگ هدف: ' + fa(p) + ' آبی<br>و ' + fa(q) + ' زرد</div></div><div><div class="n9-sw" style="background:' + mixColor(b, y) + '"></div><div class="n9-cap">رنگ تو: ' + fa(b) + ' آبی<br>و ' + fa(y) + ' زرد</div></div></div>';
         h += '<div class="n9-dots"><div class="n9-dotrow">' + dots(y, '#e8b800') + '</div><div class="n9-dotrow">' + dots(b, 'blue') + '</div></div>';
         h += '<div class="n9-cap" style="font-weight:bold;font-size:1rem;margin:6px 0">قطره‌های ' + (fixB ? 'زرد' : 'آبی') + ':</div>';
-        h += '<div class="n9-stp"><button type="button" class="btn" data-s="-5">' + M('-5') + '</button><button type="button" class="btn" data-s="-1">' + M('-') + '</button><b class="n9-cnt">' + M(String(adj)) + '</b><button type="button" class="btn" data-s="1">' + M('+') + '</button><button type="button" class="btn" data-s="5">' + M('+5') + '</button></div>';
+        h += '<div class="n9-stp"><button type="button" class="btn" data-s="-5">$-5$</button><button type="button" class="btn" data-s="-1">$-$</button><b class="n9-cnt">' + '$' + String(adj) + '$' + '</b><button type="button" class="btn" data-s="1">$+$</button><button type="button" class="btn" data-s="5">$+5$</button></div>';
         if (solved) { h += fb(true, 'رنگ‌ها یکی شد! ✓') + K.dm(RC(p, q, tm, k) + '=' + RT(p * k, q * k)) + '<div class="ex"><p>هر دو مقدار را در ' + fa(k) + ' ضرب کردیم؛ پس نسبت همان ماند و رنگ هم همان ماند.</p></div>'; }
         else if (hint) { h += '<p class="n9-cap" style="color:#9b2c2c;font-size:.9rem">' + hint + ' هنوز دقیقاً یکی نیست.</p>'; }
         h += '<div class="n9-next"><button type="button" class="btn primary" data-nx="1" data-scroll>' + (solved ? 'رنگ بعدی' : 'رنگ دیگر') + '</button></div></div>';
@@ -67,15 +67,15 @@ window.LESSONS.N09 = { css: true,
         return '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y + 40) + '" stroke="currentColor" stroke-width="2"/><rect x="' + (x - 62) + '" y="' + (y + 40) + '" width="124" height="52" rx="12" style="fill:' + (isX ? '#fdecec' : '#e9f1fb') + ';stroke:' + (bal ? 'green' : 'currentColor') + '" stroke-width="2"/>';
       }
       function label(x, y, v) {
-        return '<span class="n9-bal-lab N04-Ex01-P02" style="left:' + (100 * x / 500) + '%;top:' + ((100 * (y + 51) / 250) + 2) + '%">' + M(v) + '</span>';
+        return '<span class="n9-bal-lab N04-Ex01-P02" style="left:' + (100 * x / 500) + '%;top:' + ((100 * (y + 51) / 250) + 2) + '%">' + '$' + v + '$' + '</span>';
       }
       return '<div class="n9-bal-svg"><svg viewBox="0 0 500 250" style="width:100%;display:block;font-family:inherit;direction:ltr" role="img" aria-label="ترازو">' +
         '<polygon points="' + (cx - 20) + ',165 ' + (cx + 20) + ',165 ' + cx + ',' + cy + '" style="fill:#c9d1da;stroke:currentColor" stroke-width="2"/><rect x="' + (cx - 50) + '" y="165" width="100" height="10" rx="4" fill="currentColor"/>' +
         '<line x1="' + lx + '" y1="' + ly + '" x2="' + rx + '" y2="' + ry + '" style="stroke:' + col + '" stroke-width="7" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + cy + '" r="8" fill="currentColor"/>' +
         pan(lx, ly, xl) + pan(rx, ry, !xl) + '</svg>' +
         label(lx, ly, labL) + label(rx, ry, labR) +
-        '<span class="n9-bal-val N04-Ex01-P02" style="left:' + (100 * lx / 500) + '%;top:' + (100 * (ly + 76) / 250) + '%">' + M(String(L)) + '</span>' +
-        '<span class="n9-bal-val N04-Ex01-P02" style="left:' + (100 * rx / 500) + '%;top:' + (100 * (ry + 76) / 250) + '%">' + M(String(Rr)) + '</span></div>';
+        '<span class="n9-bal-val N04-Ex01-P02" style="left:' + (100 * lx / 500) + '%;top:' + (100 * (ly + 76) / 250) + '%">' + '$' + String(L) + '$' + '</span>' +
+        '<span class="n9-bal-val N04-Ex01-P02" style="left:' + (100 * rx / 500) + '%;top:' + (100 * (ry + 76) / 250) + '%">' + '$' + String(Rr) + '$' + '</span></div>';
     }
     var genProp = C.genProp;   /* A:B = C:D با یک مجهول */
     K.balance = function (host) {
@@ -86,32 +86,32 @@ window.LESSONS.N09 = { css: true,
         c[hid] = x; L = c[0] * c[3]; Rr = c[1] * c[2]; bal = L === Rr; xl = hid === 0 || hid === 3;
         other = hid === 0 ? c[3] : hid === 3 ? c[0] : hid === 1 ? c[2] : c[1];
         labL = (hid === 0 ? xs : String(c[0])) + '\\times ' + (hid === 3 ? xs : String(c[3])); labR = (hid === 1 ? xs : String(c[1])) + '\\times ' + (hid === 2 ? xs : String(c[2]));
-        h = '<p class="ask">در تناسبِ زیر، ' + M(xs) + ' را طوری پیدا کن که ترازو به تعادل برسد. (ترازو حاصل‌ضرب‌های ضربدری را مقایسه می‌کند.)</p>';
+        h = '<p class="ask">در تناسبِ زیر، ' + '$' + xs + '$' + ' را طوری پیدا کن که ترازو به تعادل برسد. (ترازو حاصل‌ضرب‌های ضربدری را مقایسه می‌کند.)</p>';
         /*      h += '<div class="n9-bal-single" dir="ltr">' + M('\\dfrac{' + cell(0) + '}{' + cell(1) + '}=\\dfrac{' + cell(2) + '}{' + cell(3) + '}\\;\\Rightarrow');
                 h += '<div class="n9-bal-factor">' + M('\\underbrace{' + cell(0) + '\\times ' + cell(3) + '}') + '<span>کفه چپ ترازو</span></div>';
                 h += M('=') + '<div class="n9-bal-factor">' + M('\\underbrace{' + cell(1) + '\\times ' + cell(2) + '}') + '<span>کفه راست ترازو</span></div></div>';*/
 
         h += '<div class="n06-same-base-product"><div class="n06-same-base-product-desktop">';
-        h += '<div class="n9-bal-single" dir="ltr">' + M('\\dfrac{' + cell(0) + '}{' + cell(1) + '}=\\dfrac{' + cell(2) + '}{' + cell(3) + '}\\;\\Rightarrow');
-        h += '<div class="n9-bal-factor">' + M('\\underbrace{' + cell(0) + '\\times ' + cell(3) + '}') + '<span>کفه چپ ترازو</span></div>';
-        h += M('=') + '<div class="n9-bal-factor">' + M('\\underbrace{' + cell(1) + '\\times ' + cell(2) + '}') + '<span>کفه راست ترازو</span></div></div>';
+        h += '<div class="n9-bal-single" dir="ltr">' + '$' + '\\dfrac{' + cell(0) + '}{' + cell(1) + '}=\\dfrac{' + cell(2) + '}{' + cell(3) + '}\\;\\Rightarrow' + '$';
+        h += '<div class="n9-bal-factor">' + '$' + '\\underbrace{' + cell(0) + '\\times ' + cell(3) + '}' + '$' + '<span>کفه چپ ترازو</span></div>';
+        h += '$=$<div class="n9-bal-factor">' + '$' + '\\underbrace{' + cell(1) + '\\times ' + cell(2) + '}' + '$' + '<span>کفه راست ترازو</span></div></div>';
 
         h += '</div><div class="n06-same-base-product-mobile">';
         // خط اول: فقط کسرها
-        h += '<div class="n9-bal-single" dir="ltr" style="margin-bottom: 10px;">' + M('\\dfrac{' + cell(0) + '}{' + cell(1) + '}=\\dfrac{' + cell(2) + '}{' + cell(3) + '}') + '</div>';
+        h += '<div class="n9-bal-single" dir="ltr" style="margin-bottom: 10px;">' + '$' + '\\dfrac{' + cell(0) + '}{' + cell(1) + '}=\\dfrac{' + cell(2) + '}{' + cell(3) + '}' + '$' + '</div>';
         // خط دوم: علامت نتیجه، کفه چپ، مساوی و کفه راست
         h += '<div class="n9-bal-single" dir="ltr">';
-        h += '<div class="n9-bal-factor">' + M('\\Rightarrow\\underbrace{' + cell(0) + '\\times ' + cell(3) + '}') + '<span>کفه چپ ترازو</span></div>';
-        h += M('=') + '<div class="n9-bal-factor">' + M('\\underbrace{' + cell(1) + '\\times ' + cell(2) + '}') + '<span>کفه راست ترازو</span></div></div>';
+        h += '<div class="n9-bal-factor">' + '$' + '\\Rightarrow\\underbrace{' + cell(0) + '\\times ' + cell(3) + '}' + '$' + '<span>کفه چپ ترازو</span></div>';
+        h += '$=$<div class="n9-bal-factor">' + '$' + '\\underbrace{' + cell(1) + '\\times ' + cell(2) + '}' + '$' + '<span>کفه راست ترازو</span></div></div>';
 
         h += '</div></div>';
 
 
         h += scaleSvg(L, Rr, labL, labR, xl, bal);
-        h += '<div class="n9-line n9-bal-ctrl"><span class="n9-stp"><button type="button" class="btn" data-s="-5">' + M('-5') + '</button><button type="button" class="btn" data-s="-1">' + M('-1') + '</button><b>' + M('x=' + x) + '</b><button type="button" class="btn" data-s="1">' + M('+1') + '</button><button type="button" class="btn" data-s="5">' + M('+5') + '</button></span></div>';
+        h += '<div class="n9-line n9-bal-ctrl"><span class="n9-stp"><button type="button" class="btn" data-s="-5">$-5$</button><button type="button" class="btn" data-s="-1">$-1$</button><b>' + '$' + 'x=' + x + '$' + '</b><button type="button" class="btn" data-s="1">$+1$</button><button type="button" class="btn" data-s="5">$+5$</button></span></div>';
         if (bal) {
           P = xl ? Rr : L; X = x;
-          h += fb(true, '✓ تعادل! ' + M('x=' + x)) + '<div class="ex"><p>حاصل‌ضرب‌های ضربدری باید برابر باشند:</p>' + AL([T`${other}\times x&=${P}`, T`x&=${P}${dv}${other}=${CR(X)}`]) + '</div>';
+          h += fb(true, '✓ تعادل! ' + '$' + 'x=' + x + '$') + '<div class="ex"><p>حاصل‌ضرب‌های ضربدری باید برابر باشند:</p>' + AL([T`${other}\times x&=${P}`, T`x&=${P}${dv}${other}=${CR(X)}`]) + '</div>';
         } else { h += '<p class="n9-cap" style="font-size:.9rem;color:#9b2c2c">' + (((L > Rr) === xl) ? 'کفهٔ x سنگین‌تر است؛ x را کمتر کن.' : 'کفهٔ x سبک‌تر است؛ x را بیشتر کن.') + '</p>'; }
         h += '<div class="opts n9-bal-next"><button type="button" class="btn primary" data-nx="1" data-scroll>' + (bal ? 'تناسب بعدی' : 'تناسب دیگر') + '</button></div>';
         host.innerHTML = rr(h);
@@ -135,7 +135,7 @@ window.LESSONS.N09 = { css: true,
       }
       function newQ() { var z = C.newCrew(); T0 = z.T0; ws = z.ws; tgt = z.tgt; w = 0; host.dataset.t = T0; host.dataset.tgt = tgt; paint(); }
       function paint() {
-        var d = w ? T0 / w : 0, h = '<p class="ask">برای ساختن یک دیوار ' + fa(T0) + ' بخش کار لازم است و هر کارگر در هر روز ۱ بخش می‌سازد. دیوار باید در <b>' + fa(tgt) + ' روز</b> تمام شود. تعداد کارگرها را انتخاب کن؛ هر ردیفِ تقویم یک کارگر و هر ستون یک روز است:</p>';
+        var d = w ? T0 / w : 0, h = '<p class="ask">برای ساختن یک دیوار ' + fa(T0) + ' بخش کار لازم است و هر کارگر در هر روز 1 بخش می‌سازد. دیوار باید در <b>' + fa(tgt) + ' روز</b> تمام شود. تعداد کارگرها را انتخاب کن؛ هر ردیفِ تقویم یک کارگر و هر ستون یک روز است:</p>';
         h += '<div class="n9-line">' + ws.map(function (x) { return '<button type="button" class="n9-chip' + (x === w ? ' sel' : '') + '" data-w="' + x + '">' + fa(x) + '</button>'; }).join('') + '</div>';
         if (w) {
           h += cal(w, d) + '<p class="n9-cap" style="font-size:.95rem">' + fa(w) + ' کارگر ← ' + fa(d) + ' روز</p>';
@@ -153,15 +153,15 @@ window.LESSONS.N09 = { css: true,
     var genTable = C.genTable;
     function tableHtml(g, showQ, showP) {
       var rows = [['x'].concat(g.xs.map(fa)), ['y'].concat(g.ys.map(fa))];
-      if (showQ) { rows.push({ c: 'tool', r: [M('y\\div x')].concat(g.xs.map(function (x, i) { return M(rt(simp(g.ys[i], x))); })) }); }
-      if (showP) { rows.push({ c: 'tool', r: [M('x\\times y')].concat(g.xs.map(function (x, i) { return M('' + x * g.ys[i]); })) }); }
+      if (showQ) { rows.push({ c: 'tool', r: ['$y\\div x$'].concat(g.xs.map(function (x, i) { return '$' + rt(simp(g.ys[i], x)) + '$'; })) }); }
+      if (showP) { rows.push({ c: 'tool', r: ['$x\\times y$'].concat(g.xs.map(function (x, i) { return '$' + '' + x * g.ys[i] + '$'; })) }); }
       return TableKit.build(rows, { head: 'row', cls: 'ltr n9-t', wrap: false });
     }
     function tableExplain(g) {
       var q0 = simp(g.ys[0], g.xs[0]), p0 = g.xs[0] * g.ys[0];
-      return g.kind === 'd' ? '<p>خارج‌قسمتِ ' + M(T`\frac{y}{x}`) + ' همه‌جا برابر ' + M(rt(q0)) + ' است؛ پس تناسب <b>مستقیم</b> است.</p>'
-        : g.kind === 'i' ? '<p>حاصل‌ضرب ' + M(T`x\times y`) + ' همه‌جا برابر ' + M('' + p0) + ' است؛ پس تناسب <b>وارون</b> است.</p>'
-          : '<p>نه خارج‌قسمتِ ' + M(T`\frac{y}{x}`) + ' ثابت است و نه حاصل‌ضرب ' + M(T`x\times y`) + '. هر دو با هم بزرگ می‌شوند، اما این به‌تنهایی تناسب مستقیم نیست؛ پس <b>هیچ‌کدام</b>.</p>';
+      return g.kind === 'd' ? '<p>خارج‌قسمتِ ' + '$' + (T`\frac{y}{x}`) + '$' + ' همه‌جا برابر ' + '$' + rt(q0) + '$' + ' است؛ پس تناسب <b>مستقیم</b> است.</p>'
+        : g.kind === 'i' ? '<p>حاصل‌ضرب ' + '$' + (T`x\times y`) + '$' + ' همه‌جا برابر ' + '$' + '' + p0 + '$' + ' است؛ پس تناسب <b>وارون</b> است.</p>'
+          : '<p>نه خارج‌قسمتِ ' + '$' + (T`\frac{y}{x}`) + '$' + ' ثابت است و نه حاصل‌ضرب ' + '$' + (T`x\times y`) + '$' + '. هر دو با هم بزرگ می‌شوند، اما این به‌تنهایی تناسب مستقیم نیست؛ پس <b>هیچ‌کدام</b>.</p>';
     }
     K.constLab = function (host) {
       host.classList.add('n9-const');
@@ -196,9 +196,9 @@ window.LESSONS.N09 = { css: true,
       function (x1, y1, x2) { return 'خوراک ' + fa(x1) + ' اسب برای ' + fa(y1) + ' روز کافی است. همین خوراک برای ' + fa(x2) + ' اسب چند روز کافی است؟'; }
     ];
     function numOpts(correct, cands) {                                             /* گزینه‌های عددی متمایز و مثبت */
-      var out = [{ h: M('' + correct), ok: true }], seen = {}, extra = [[correct + 2, ''], [Math.max(1, correct - 2), ''], [correct * 2, '']];
+      var out = [{ h: '$' + '' + correct + '$', ok: true }], seen = {}, extra = [[correct + 2, ''], [Math.max(1, correct - 2), ''], [correct * 2, '']];
       seen[correct] = 1;
-      cands.concat(extra).forEach(function (c) { var n = c[0]; if (out.length < 4 && n > 0 && n === Math.round(n) && !seen[n]) { seen[n] = 1; out.push({ h: M('' + n), m: c[1] || 'محاسبه‌ات را دوباره بررسی کن.' }); } });
+      cands.concat(extra).forEach(function (c) { var n = c[0]; if (out.length < 4 && n > 0 && n === Math.round(n) && !seen[n]) { seen[n] = 1; out.push({ h: '$' + '' + n + '$', m: c[1] || 'محاسبه‌ات را دوباره بررسی کن.' }); } });
       return out;
     }
     K.finalN09 = function (host) {
@@ -206,8 +206,8 @@ window.LESSONS.N09 = { css: true,
         var sd = C.simpQ(), a = sd.a, b = sd.b, g = sd.g;
         var A = a * g, B = b * g, f = 0, i; for (i = 2; i < g; i++) { if (g % i === 0) { f = i; break; } }
         var half = f ? RT(a * (g / f), b * (g / f)) : RT(A, B);
-        var opts = [{ h: M(RT(a, b)), ok: true }, { h: M(RT(b, a)), m: 'ترتیب جمله‌ها را عوض کرده‌ای؛ ' + M(RT(A, B)) + ' با ' + M(RT(B, A)) + ' فرق دارد.' }, { h: M(half), m: 'این نسبت با نسبت اصلی برابر است، اما هنوز ساده‌ترین شکل نیست.' }, { h: M(RT(a, B)), m: 'فقط یک جمله را ساده کرده‌ای؛ باید هر دو جمله را بر یک عدد تقسیم کنی.' }];
-        return { ask: 'ساده‌ترین شکل نسبت ' + M(RT(A, B)) + ' کدام است؟', expl: function () { return '<p>' + M(RC(A, B, dv, g) + '=' + RT(a, b)) + '</p>'; }, opts: opts };
+        var opts = [{ h: '$' + RT(a, b) + '$', ok: true }, { h: '$' + RT(b, a) + '$', m: 'ترتیب جمله‌ها را عوض کرده‌ای؛ ' + '$' + RT(A, B) + '$' + ' با ' + '$' + RT(B, A) + '$' + ' فرق دارد.' }, { h: '$' + half + '$', m: 'این نسبت با نسبت اصلی برابر است، اما هنوز ساده‌ترین شکل نیست.' }, { h: '$' + RT(a, B) + '$', m: 'فقط یک جمله را ساده کرده‌ای؛ باید هر دو جمله را بر یک عدد تقسیم کنی.' }];
+        return { ask: 'ساده‌ترین شکل نسبت ' + '$' + RT(A, B) + '$' + ' کدام است؟', expl: function () { return '<p>' + '$' + (RC(A, B, dv, g) + '=' + RT(a, b)) + '$' + '</p>'; }, opts: opts };
       }
       function qProp() {
         var pq = C.propQ(), v = pq.v, hid = pq.hid, c = hid, correct = v[hid], add, cell = function (i) { return i === hid ? CR('x') : '' + v[i]; };
@@ -216,27 +216,27 @@ window.LESSONS.N09 = { css: true,
         var other = hid === 0 ? v[1] * v[2] / v[3] : hid === 1 ? v[0] * v[3] / v[2] : hid === 2 ? v[0] * v[3] / v[1] : v[1] * v[2] / v[0];
         var P = hid === 0 || hid === 3 ? v[1] * v[2] : v[0] * v[3], f = hid === 0 ? v[3] : hid === 3 ? v[0] : hid === 1 ? v[2] : v[1];
         cands.push([P * f, 'حاصل‌ضرب ضربدری را باید بر عدد دیگر تقسیم کنی، نه اینکه در آن ضرب کنی.']);
-        return { ask: 'در تناسب زیر، مقدار ' + M(CR('x')) + ' چند است؟', fig: K.dm('\\frac{' + cell(0) + '}{' + cell(1) + '}=\\frac{' + cell(2) + '}{' + cell(3) + '}'), expl: function () { return '<p>' + (hid === 0 || hid === 3 ? M(v[1] + tm + v[2] + '=' + f + tm + ' x') : M(v[0] + tm + v[3] + '=' + f + tm + ' x')) + '، پس ' + M('x=' + correct) + '.</p>'; }, opts: numOpts(correct, cands) };
+        return { ask: 'در تناسب زیر، مقدار ' + '$' + CR('x') + '$' + ' چند است؟', fig: K.dm('\\frac{' + cell(0) + '}{' + cell(1) + '}=\\frac{' + cell(2) + '}{' + cell(3) + '}'), expl: function () { return '<p>' + (hid === 0 || hid === 3 ? '$' + (v[1] + tm + v[2] + '=' + f + tm + ' x') + '$' : '$' + (v[0] + tm + v[3] + '=' + f + tm + ' x') + '$') + '، پس ' + '$' + 'x=' + correct + '$' + '.</p>'; }, opts: numOpts(correct, cands) };
       }
       function qDirect() {
         var dq = C.directQ(DIRECT.length), r = dq.r, x1 = dq.x1, x2 = dq.x2, y1 = dq.y1, correct = dq.correct;
         var cands = [[y1 * x1 / x2, 'این کمیت‌ها هم‌جهت‌اند (یکی زیاد شود، دیگری هم زیاد می‌شود)؛ پس تناسب مستقیم است، نه وارون.'], [y1 + (x2 - x1), 'با جمع نمی‌شود؛ باید نرخ را در تعداد جدید ضرب کنی.'], [r, 'این فقط نرخِ یک واحد است؛ باید آن را در تعداد جدید ضرب کنی.'], [y1 * x2, 'باید بر ' + fa(x1) + ' هم تقسیم کنی.']];
-        return { ask: DIRECT[dq.ti](x1, y1, x2), expl: function () { return '<p>' + M('\\frac{' + x1 + '}{' + y1 + '}=\\frac{' + x2 + '}{x}') + '</p><p>' + M(y1 + '\\div' + x1 + '=' + r + '\\Rightarrow ' + r + tm + x2 + '=' + correct) + '</p>'; }, opts: numOpts(correct, cands) };
+        return { ask: DIRECT[dq.ti](x1, y1, x2), expl: function () { return '<p>' + '$' + '\\frac{' + x1 + '}{' + y1 + '}=\\frac{' + x2 + '}{x}' + '$' + '</p><p>' + '$' + (y1 + '\\div' + x1 + '=' + r + '\\Rightarrow ' + r + tm + x2 + '=' + correct) + '$' + '</p>'; }, opts: numOpts(correct, cands) };
       }
       function qInverse() {
         var iq = C.inverseQ(INVERSE.length), T0 = iq.T0, x1 = iq.x1, x2 = iq.x2, y1 = iq.y1, correct = iq.correct;
         var cands = [[y1 * x2 / x1, 'این کمیت‌ها خلاف‌جهت‌اند (یکی زیاد شود، دیگری کم می‌شود)؛ پس تناسب وارون است، نه مستقیم.'], [y1 - (x2 - x1), 'با تفریق نمی‌شود؛ حاصل‌ضرب دو کمیت ثابت است.'], [T0, 'این همان حاصل‌ضرب (کار کل) است؛ باید آن را بر تعداد جدید تقسیم کنی.'], [y1 * x2, 'در تناسب وارون باید حاصل‌ضرب ثابت بماند و بر تعداد جدید تقسیم شود.']];
-        return { ask: INVERSE[iq.ti](x1, y1, x2), expl: function () { return '<p>' + M(x1 + tm + y1 + '=' + T0) + '، پس ' + M(T0 + dv + x2 + '=' + correct) + '.</p>'; }, opts: numOpts(correct, cands) };
+        return { ask: INVERSE[iq.ti](x1, y1, x2), expl: function () { return '<p>' + '$' + (x1 + tm + y1 + '=' + T0) + '$' + '، پس ' + '$' + (T0 + dv + x2 + '=' + correct) + '$' + '.</p>'; }, opts: numOpts(correct, cands) };
       }
       function qClass() {
         var g = genTable();
-        return { ask: 'جدول زیر چه رابطه‌ای بین x و y دارد؟', fig: tableHtml(g, false, false), expl: function () { return tableExplain(g); }, opts: [{ h: 'تناسب مستقیم', ok: g.kind === 'd', m: 'در تناسب مستقیم ' + M(T`\frac{y}{x}`) + ' ثابت است؛ این‌جا ثابت نیست.' }, { h: 'تناسب وارون', ok: g.kind === 'i', m: 'در تناسب وارون ' + M(T`x\times y`) + ' ثابت است؛ این‌جا ثابت نیست.' }, { h: 'هیچ‌کدام', ok: g.kind === 'n', m: 'یکی از این دو مقدار ثابت است؛ آن را پیدا کن.' }, { h: 'هم مستقیم، هم وارون', m: 'در یک جدول، نسبت و حاصل‌ضرب با هم ثابت نمی‌مانند؛ فقط یکی از آن‌ها می‌تواند ثابت باشد.' }] };
+        return { ask: 'جدول زیر چه رابطه‌ای بین x و y دارد؟', fig: tableHtml(g, false, false), expl: function () { return tableExplain(g); }, opts: [{ h: 'تناسب مستقیم', ok: g.kind === 'd', m: 'در تناسب مستقیم ' + '$' + (T`\frac{y}{x}`) + '$' + ' ثابت است؛ این‌جا ثابت نیست.' }, { h: 'تناسب وارون', ok: g.kind === 'i', m: 'در تناسب وارون ' + '$' + (T`x\times y`) + '$' + ' ثابت است؛ این‌جا ثابت نیست.' }, { h: 'هیچ‌کدام', ok: g.kind === 'n', m: 'یکی از این دو مقدار ثابت است؛ آن را پیدا کن.' }, { h: 'هم مستقیم، هم وارون', m: 'در یک جدول، نسبت و حاصل‌ضرب با هم ثابت نمی‌مانند؛ فقط یکی از آن‌ها می‌تواند ثابت باشد.' }] };
       }
-      H.final(host, [qSimp, qProp, qDirect, qInverse, qClass].map(function (f) { return function () { var q = f(); if (q.opts.length > 3 || q.opts[0].h.indexOf('$') === 0) { q.opts = shuffle(q.opts); } return H.fixQ(q); }; }));
+      H.final(host, [qSimp, qProp, qDirect, qInverse, qClass].map(function (f) { return function () { var q = f(); if (q.opts.length > 3 || q.opts[0].h.indexOf('$') === 0) { q.opts = shuffle(q.opts); } return (q); }; }));
     };
 
     /* ---------- محتوای دیالوگ‌های i ---------- */
-    var RATIO_TIP = '<p>نسبتِ $a$ به $b$ را «$a$ به $b$» می‌خوانیم و به‌صورت $a:b$ یا $\\frac{a}{b}$ می‌نویسیم. نسبت در واقع همان تقسیمِ $a$ بر $b$ است.</p><p>مثال: نسبتِ ۲ به ۳ را $2:3$ می‌نویسیم و برابر با کسر $\\frac{2}{3}$ است.</p>';
+    var RATIO_TIP = '<p>نسبتِ $a$ به $b$ را «$a$ به $b$» می‌خوانیم و به‌صورت $a:b$ یا $\\frac{a}{b}$ می‌نویسیم. نسبت در واقع همان تقسیمِ $a$ بر $b$ است.</p><p>مثال: نسبتِ 2 به 3 را $2:3$ می‌نویسیم و برابر با کسر $\\frac{2}{3}$ است.</p>';
     var TERMS_TIP = '<p>در تناسبِ $a:b=c:d$ دو جملهٔ <b style="color:blue">بیرونی</b> را «طرفین» و دو جملهٔ <b style="color:green">درونی</b> را «وسطین» می‌نامیم:</p>' +
       '<div class="dm">$' + T`{\color{blue}a}:{\color{green}b}={\color{green}c}:{\color{blue}d}` + '$</div><p>حاصل‌ضربِ طرفین برابر حاصل‌ضربِ وسطین است:</p><div class="dm">$' + T`{\color{blue}a}\times{\color{blue}d}={\color{green}b}\times{\color{green}c}` + '$</div>';
 
@@ -244,19 +244,19 @@ window.LESSONS.N09 = { css: true,
       html: function () {
         tipBtn('n9-ratio', 'نسبت را چطور بخوانیم و بنویسیم؟', RATIO_TIP); tipBtn('n9-terms', 'طرفین و وسطین', TERMS_TIP);
         var host = function (id) { return '<div class="cover n9-w" id="' + id + '" style="animation:none"></div>'; };
-        return fix([
+        return ([
           '<div class="lesson-bridge"><span class="lesson-bridge-title">از کسر تا نسبت؛ از نسبت تا تناسب</span><p>در درس کسرها با تقسیم و کسرهای معادل کار کردی. این بار همان ابزارها را برای مقایسهٔ <b>دو مقدار</b> به کار می‌بریم. نسبت ممکن است به شکل کسر نوشته شود، اما باید روشن باشد چه چیزی را با چه چیزی مقایسه می‌کنیم؛ سپس می‌فهمیم چه زمانی دو نسبت با هم تناسب دارند.</p><div class="lesson-bridge-route" aria-label="مسیر این درس"><span>مقایسهٔ دو مقدار</span><i aria-hidden="true">←</i><span>نسبت‌های هم‌ارز</span><i aria-hidden="true">←</i><span>تناسب</span><i aria-hidden="true">←</i><span>کاربردها</span></div></div>',
           /* ───────── ۱ ───────── */
-          K.sn('۱', 'نسبت: مقایسه با تقسیم'),
-          '<p>در یک غرفهٔ لیموناد، دستور تهیه این است: ۲ لیوان آب‌لیمو و ۳ لیوان آب. برای مقایسهٔ این دو مقدار، یکی را بر دیگری تقسیم می‌کنیم و نتیجه را «نسبت» می‌نامیم.</p>',
-          T`<p>نسبتِ آب‌لیمو به آب را «۲ به ۳» می‌خوانیم و به‌صورت $2:3$ یا $\frac{2}{3}$ می‌نویسیم ${tipBtn('n9-ratio', 'نسبت را چطور بخوانیم و بنویسیم؟', RATIO_TIP)}.</p>`,
+          K.sn('1', 'نسبت: مقایسه با تقسیم'),
+          '<p>در یک غرفهٔ لیموناد، دستور تهیه این است: 2 لیوان آب‌لیمو و 3 لیوان آب. برای مقایسهٔ این دو مقدار، یکی را بر دیگری تقسیم می‌کنیم و نتیجه را «نسبت» می‌نامیم.</p>',
+          T`<p>نسبتِ آب‌لیمو به آب را «2 به 3» می‌خوانیم و به‌صورت $2:3$ یا $\frac{2}{3}$ می‌نویسیم ${tipBtn('n9-ratio', 'نسبت را چطور بخوانیم و بنویسیم؟', RATIO_TIP)}.</p>`,
           K.box('note', 'سه نکتهٔ مهم', T`<ul><li><b>ترتیب مهم است:</b> $2:3$ و $3:2$ یکی نیستند.</li><li><b>واحدها یکی باشند:</b> هر دو مقدار «لیوان» یا هر دو «لیتر».</li><li><b>نسبت واحد ندارد:</b> یک عدد خالص است.</li></ul>`),
-          '<h4>نسبتِ جزء به کل</h4><p>کلِ مخلوط ' + M(T`2+3=5`) + ' لیوان است. پس نسبتِ آب‌لیمو به <em>کل مخلوط</em> برابر ۲ به ۵ است:</p>', K.dm(T`2:(2+3)\ \ =\ \ 2:5`),
+          '<h4>نسبتِ جزء به کل</h4><p>کلِ مخلوط ' + '$' + (T`2+3=5`) + '$' + ' لیوان است. پس نسبتِ آب‌لیمو به <em>کل مخلوط</em> برابر 2 به 5 است:</p>', K.dm(T`2:(2+3)\ \ =\ \ 2:5`),
           K.box('err', '⚠ اشتباه رایج', T`<p>اگر بپرسند «نسبتِ آب به آب‌لیمو» چقدر است، جواب $3:2$ است، نه $2:3$. هم ترتیبِ کلمه‌ها در سؤال مهم است و هم اینکه «جزء به جزء» می‌پرسند یا «جزء به کل».</p>`),
 
           /* ───────── ۲ ───────── */
-          K.sn('۲', 'نسبت‌های هم‌ارز'),
-          '<p>برای دو نفر باید دستور را دو برابر کنی: ۴ لیوان آب‌لیمو و ۶ لیوان آب. مزهٔ لیموناد عوض نمی‌شود؛ چون هر دو مقدار را در یک عدد ضرب کرده‌ایم (عدد ضرب‌شده قرمز است):</p>',
+          K.sn('2', 'نسبت‌های هم‌ارز'),
+          '<p>برای دو نفر باید دستور را دو برابر کنی: 4 لیوان آب‌لیمو و 6 لیوان آب. مزهٔ لیموناد عوض نمی‌شود؛ چون هر دو مقدار را در یک عدد ضرب کرده‌ایم (عدد ضرب‌شده قرمز است):</p>',
           AL([T`${RC(2, 3, tm, 2)}&=4${CL}6`, T`${RC(2, 3, tm, 3)}&=6${CL}9`]),
           '<p>نسبت‌هایی که با ضربِ هر دو جمله در یک عدد از هم به دست می‌آیند «هم‌ارز»اند و مقدارِ یکسانی دارند:</p>', K.dm(T`2:3\ \ =\ \ 4:6\ \ =\ \ 6:9\ \ =\ \ 8:12`),
           '<h4>ساده‌کردن نسبت</h4><p>برعکسش هم درست است: هر دو جمله را بر یک عدد تقسیم کنیم. وقتی دو جمله عاملِ مشترکی نداشته باشند، نسبت به ساده‌ترین شکل رسیده است (درست مثل ساده‌کردن کسر در درس کسرها):</p>',
@@ -264,51 +264,51 @@ window.LESSONS.N09 = { css: true,
           '<h4>رنگ‌ساز</h4><p>دو رنگِ آبی و زرد را مثل لیموناد با یک نسبتِ معین مخلوط می‌کنیم. قانون ساده است: نسبت‌های هم‌ارز، رنگِ یکسان می‌دهند. تو هم ثابتش کن:</p>', host('n9a'),
 
           /* ───────── ۳ ───────── */
-          K.sn('۳', 'تناسب: وقتی دو نسبت برابرند'),
+          K.sn('3', 'تناسب: وقتی دو نسبت برابرند'),
           '<p>اگر دو نسبت برابر باشند، برابریِ آن‌ها را «تناسب» می‌نامیم:</p>', K.dm(T`2${CL}3\ \ =\ \ 8${CL}12\qquad\left(\frac{2}{3}\ \ =\ \ \frac{8}{12}\right)`),
           T`<p>در تناسبِ $a:b=c:d$ دو جملهٔ بیرونی «طرفین» و دو جملهٔ درونی «وسطین» نام دارند ${tipBtn('n9-terms', 'طرفین و وسطین', TERMS_TIP)}. قانونِ مهمِ تناسب:</p>`,
           K.dm(T`${BL('a')}\times${BL('d')}=${GR('b')}\times${GR('c')}`),
           T`<p class="n9-proof-intro">یعنی <b>حاصل‌ضرب طرفین برابر حاصل‌ضرب وسطین</b> است. دلیلش ساده است: دو طرفِ $\frac{a}{b}=\frac{c}{d}$ را در $b\times d$ ضرب کن:</p>`,
           '<div class="n9-responsive-proof"><div class="n9-proof-desktop">' + K.dm(T`\dfrac{a}{b}=\dfrac{c}{d}\;\Rightarrow\;\dfrac{a\times b\times d}{b}=\dfrac{c\times b\times d}{d}\;\Rightarrow\;ad=bc`) + '</div><div class="n9-proof-mobile">' + K.dm(T`\dfrac{a}{b}=\dfrac{c}{d}`) + K.dm(T`\Rightarrow\;\dfrac{a\times b\times d}{b}=\dfrac{c\times b\times d}{d}`) + K.dm(T`\Rightarrow\;ad=bc`) + '</div></div>',
-          '<h4>آیا این دو نسبت برابرند؟</h4><p>برای آزمودن، حاصل‌ضرب‌های ضربدری را مقایسه کن. مثلاً ببین ۳ به ۴ و ۹ به ۱۲ تناسب هستند یا نه:</p>', AL([T`3\times12&=36`, T`4\times9&=36`]),
-          '<p>برابرند؛ پس تناسب است. اما ۲ به ۳ و ۵ به ۸:</p>', AL([T`2\times8&=16`, T`3\times5&=15`]), '<p>برابر نیستند؛ پس تناسب نیست.</p>',
+          '<h4>آیا این دو نسبت برابرند؟</h4><p>برای آزمودن، حاصل‌ضرب‌های ضربدری را مقایسه کن. مثلاً ببین 3 به 4 و 9 به 12 تناسب هستند یا نه:</p>', AL([T`3\times12&=36`, T`4\times9&=36`]),
+          '<p>برابرند؛ پس تناسب است. اما 2 به 3 و 5 به 8:</p>', AL([T`2\times8&=16`, T`3\times5&=15`]), '<p>برابر نیستند؛ پس تناسب نیست.</p>',
           '<h4>پیدا کردن مجهول</h4>', T`<p>در تناسب $\frac{2}{3}=\frac{x}{12}$ مقدار $x$ را به دو روش پیدا می‌کنیم.</p><p><b>روش اول: ضرب ضربدری.</b></p>`,
           AL([T`2\times12&=3\times x`, T`24&=3x`, T`x&=\frac{24{\color{crimson}\scriptsize\div3}}{3{\color{crimson}\scriptsize\div3}}=8`]),
-          '<p><b>روش دوم: ضریب تبدیل.</b> مخرج از ۳ به ۱۲ رسیده است؛ یعنی در ۴ ضرب شده. پس صورت را هم باید در ۴ ضرب کنیم:</p>', K.dm(T`${RC(2, 3, tm, 4)}=8${CL}12\;\Rightarrow\;x=8`),
+          '<p><b>روش دوم: ضریب تبدیل.</b> مخرج از 3 به 12 رسیده است؛ یعنی در 4 ضرب شده. پس صورت را هم باید در 4 ضرب کنیم:</p>', K.dm(T`${RC(2, 3, tm, 4)}=8${CL}12\;\Rightarrow\;x=8`),
           '<p>مجهول می‌تواند هر جای تناسب باشد؛ روشِ کار همان است.</p>',
           '<h4>ترازوی تناسب</h4><p>ترازو، حاصل‌ضرب‌های ضربدری را مقایسه می‌کند. مجهول را طوری تنظیم کن که تعادل برقرار شود:</p>', host('n9b'),
 
           /* ───────── ۴ ───────── */
-          K.sn('۴', 'تناسب مستقیم'),
-          '<p>دفتر می‌خریم و هر دفتر ۵ هزار تومان است. ببین وقتی تعداد دفتر چند برابر می‌شود، قیمت چه می‌شود:</p>',
-          K.tbl(['تعداد دفتر', 'قیمت (هزار تومان)'], [['۱', '۵'], ['۲', '۱۰'], ['۳', '۱۵'], ['۴', '۲۰']]),
+          K.sn('4', 'تناسب مستقیم'),
+          '<p>دفتر می‌خریم و هر دفتر 5 هزار تومان است. ببین وقتی تعداد دفتر چند برابر می‌شود، قیمت چه می‌شود:</p>',
+          K.tbl(['تعداد دفتر', 'قیمت (هزار تومان)'], [['1', '5'], ['2', '10'], ['3', '15'], ['4', '20']]),
           '<p>تعداد دو برابر شد، قیمت هم دو برابر شد؛ تعداد سه برابر شد، قیمت هم سه برابر. دو کمیتی که این‌طور با هم تغییر می‌کنند «متناسب مستقیم»‌اند. در این حالت <b>خارج‌قسمت</b> قیمت بر تعداد همیشه ثابت است:</p>',
-          '<div class="n9-price-eq" dir="ltr"><span class="n9-fa-frac" dir="rtl"><span>قیمت</span><span>تعداد</span></span><span class="n9-price-colon">:</span>' + M(T`\frac{5}{1}=\frac{10}{2}=\frac{15}{3}=5`) + '</div>',
-          '<h4>مسئله</h4><p>اگر ۳ دفتر ۱۲ هزار تومان باشد، ۷ دفتر چند هزار تومان است؟ تعداد را در بالا و قیمت را در پایین می‌نویسیم:</p>',
+          '<div class="n9-price-eq" dir="ltr"><span class="n9-fa-frac" dir="rtl"><span>قیمت</span><span>تعداد</span></span><span class="n9-price-colon">:</span>' + '$' + (T`\frac{5}{1}=\frac{10}{2}=\frac{15}{3}=5`) + '$' + '</div>',
+          '<h4>مسئله</h4><p>اگر 3 دفتر 12 هزار تومان باشد، 7 دفتر چند هزار تومان است؟ تعداد را در بالا و قیمت را در پایین می‌نویسیم:</p>',
           K.dm(T`\frac{3}{12}=\frac{7}{x}`), AL([T`3\times x&=12\times7`, T`3x&=84`, T`x&=\frac{84{\color{crimson}\scriptsize\div3}}{3{\color{crimson}\scriptsize\div3}}=28`]),
           '<p>روش دیگر، پیدا کردن قیمتِ یک دفتر است:</p>', AL([T`12\div3&=4`, T`4\times7&=28`]),
-          K.box('err', '⚠ اشتباه رایج', '<p>اگر ۳ دفتر ۱۲ هزار تومان است، ۶ دفتر ' + M(T`12+3=15`) + ' هزار تومان نیست! وقتی تعداد دو برابر می‌شود، قیمت هم باید دو برابر شود: ۲۴ هزار تومان. تناسب را با <b>ضرب</b> حفظ می‌کنیم، نه با جمع.</p>'),
+          K.box('err', '⚠ اشتباه رایج', '<p>اگر 3 دفتر 12 هزار تومان است، 6 دفتر ' + '$' + (T`12+3=15`) + '$' + ' هزار تومان نیست! وقتی تعداد دو برابر می‌شود، قیمت هم باید دو برابر شود: 24 هزار تومان. تناسب را با <b>ضرب</b> حفظ می‌کنیم، نه با جمع.</p>'),
 
           /* ───────── ۵ ───────── */
-          K.sn('۵', 'تناسب وارون'),
-          '<p>حالا ماجرا برعکس است. ۶ کارگر یک دیوار را در ۱۰ روز می‌سازند. کارگرها که بیشتر شوند، دیوار زودتر تمام می‌شود:</p>',
-          K.tbl(['تعداد کارگر', 'تعداد روز', 'تعداد کارگر × تعداد روز'], [['۳', '۲۰', M(T`3\times20=60`)], ['۶', '۱۰', M(T`6\times10=60`)], ['۱۲', '۵', M(T`12\times5=60`)]]),
+          K.sn('5', 'تناسب وارون'),
+          '<p>حالا ماجرا برعکس است. 6 کارگر یک دیوار را در 10 روز می‌سازند. کارگرها که بیشتر شوند، دیوار زودتر تمام می‌شود:</p>',
+          K.tbl(['تعداد کارگر', 'تعداد روز', 'تعداد کارگر × تعداد روز'], [['3', '20', '$' + (T`3\times20=60`) + '$'], ['6', '10', '$' + (T`6\times10=60`) + '$'], ['12', '5', '$' + (T`12\times5=60`) + '$']]),
           '<p>کارگرها دو برابر شدند، روزها نصف شد. دو کمیتی که این‌طور تغییر می‌کنند «متناسب وارون»اند. این‌جا <b>حاصل‌ضرب</b> همیشه ثابت است؛ همان کار کلِ دیوار:</p>', K.dm(T`3\times20=6\times10=12\times5=60`),
           K.dm(T`x_{1}\times y_{1}=x_{2}\times y_{2}`),
-          '<h4>مسئله</h4><p>اگر ۶ کارگر دیواری را در ۱۰ روز بسازند، ۱۵ کارگر همان دیوار را در چند روز می‌سازند؟</p>',
+          '<h4>مسئله</h4><p>اگر 6 کارگر دیواری را در 10 روز بسازند، 15 کارگر همان دیوار را در چند روز می‌سازند؟</p>',
           AL([T`6\times10&=15\times x`, T`60&=15x`, T`x&=\frac{60{\color{crimson}\scriptsize\div15}}{15{\color{crimson}\scriptsize\div15}}=4`]),
-          K.box('err', '⚠ اشتباه رایج', T`<p>اگر این مسئله را مثل تناسب مستقیم حل کنی، به ۲۵ روز می‌رسی؛ یعنی «کارگر بیشتر، زمانِ بیشتر»: </p>` + K.dm(T`\frac{6}{10}=\frac{15}{x}\;\Rightarrow\;6x=150\;\Rightarrow\;x=25`) + T`<p>قبل از حل بپرس: وقتی یکی زیاد می‌شود، دیگری هم زیاد می‌شود یا کم؟</p>`),
+          K.box('err', '⚠ اشتباه رایج', T`<p>اگر این مسئله را مثل تناسب مستقیم حل کنی، به 25 روز می‌رسی؛ یعنی «کارگر بیشتر، زمانِ بیشتر»: </p>` + K.dm(T`\frac{6}{10}=\frac{15}{x}\;\Rightarrow\;6x=150\;\Rightarrow\;x=25`) + T`<p>قبل از حل بپرس: وقتی یکی زیاد می‌شود، دیگری هم زیاد می‌شود یا کم؟</p>`),
           '<h4>تقویم کار</h4><p>هر ردیف یک کارگر و هر ستون یک روز است. شکلِ تقویم را عوض کن و ببین تعداد خانه‌ها (کار کل) ثابت می‌ماند:</p>', host('n9c'),
 
           /* ───────── ۶ ───────── */
-          K.sn('۶', 'مستقیم، وارون یا هیچ‌کدام؟'),
+          K.sn('6', 'مستقیم، وارون یا هیچ‌کدام؟'),
           '<p>برای تشخیص نوع رابطه از روی یک جدول، دو آزمون داریم:</p>',
-          K.tbl(['', 'تناسب مستقیم', 'تناسب وارون'], [['چه چیزی ثابت است؟', M(T`\frac{y}{x}`), M(T`x\times y`)], ['x دو برابر شود', 'y هم دو برابر می‌شود', 'y نصف می‌شود'], ['مثال', 'تعداد دفتر و قیمت', 'تعداد کارگر و روز']]),
+          K.tbl(['', 'تناسب مستقیم', 'تناسب وارون'], [['چه چیزی ثابت است؟', '$' + (T`\frac{y}{x}`) + '$', '$' + (T`x\times y`) + '$'], ['x دو برابر شود', 'y هم دو برابر می‌شود', 'y نصف می‌شود'], ['مثال', 'تعداد دفتر و قیمت', 'تعداد کارگر و روز']]),
           T`<p>اگر هیچ‌کدام ثابت نبود، رابطه نه مستقیم است و نه وارون. مثلاً در $y=x+3$ هر دو کمیت با هم بزرگ می‌شوند، اما $y\div x$ ثابت نیست. «با هم زیاد شدن» برای تناسب مستقیم کافی نیست.</p>`,
           '<h4>آزمایشگاه ثابت‌ها</h4><p>ابزارها را بزن، ثابت را پیدا کن و نوع رابطه را تعیین کن:</p>', host('n9d'),
 
           /* ───────── ۷ ───────── */
-          K.sn('۷', 'آزمون پایانی'),
+          K.sn('7', 'آزمون پایانی'),
           '<p>پنج سؤال با عددهای تصادفی. هر بار که از اول شروع کنی، سؤال‌ها عوض می‌شوند.</p>', host('n9e'),
           K.box('sum', 'جمع‌بندی', T`<ul><li>نسبتِ $a$ به $b$ همان $\frac{a}{b}$ است؛ ترتیب و واحدها مهم‌اند.</li><li>نسبت‌های هم‌ارز با ضرب یا تقسیمِ هر دو جمله در یک عدد ساخته می‌شوند.</li><li>تناسب: از $a:b=c:d$ نتیجه می‌شود $a\times d=b\times c$.</li><li>تناسب مستقیم: $y\div x$ ثابت است. تناسب وارون: $x\times y$ ثابت است.</li></ul><p>در درس تشابه مثلث‌ها (فصل هندسه) هم از تناسب استفاده می‌کنیم.</p>`)
         ].join(''));

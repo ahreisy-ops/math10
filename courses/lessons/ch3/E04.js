@@ -5,11 +5,11 @@ window.LESSONS.E04 = {
   calc: true,   /* منطق محاسبه در E04.calc.js (window.CALC.E04) */
   needs: ['utils', 'exsteps', 'kit'],
   setup: function (K0) {
-    var ML = window.MathLite, F = ML.fa, rr = ML.renderRich, abs = Math.abs, _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
+    var ML = window.MathLite, F = ML.fa, rr = ML.renderRich, abs = Math.abs, _u = K0._u, R = _u.R, shuffle = _u.shuffle;
     var K = Object.create(K0), H = K0.lk(K), T = String.raw;
     var REFRESH = H.REFRESH, intro = H.intro, head = H.head, mark = H.mark, activity = H.activity;   /* قالب مشترک: lessonkit.js */
     var ltr = function (h) { return '<bdi style="direction:ltr;unicode-bidi:isolate">' + h + '</bdi>'; };
-    var C = window.CALC.E04({ R: R, M: M, shuffle: shuffle, mc: _u.mc, uniqBy: _u.uniqBy, fa: F });   /* فقط نمایش اینجا؛ محاسبه در E04.calc.js */
+    var C = window.CALC.E04({ R: R, shuffle: shuffle, mc: _u.mc, uniqBy: _u.uniqBy, fa: F });   /* فقط نمایش اینجا؛ محاسبه در E04.calc.js */
     var REL = C.REL, RELS = C.RELS, interval = C.interval, relTex = C.relTex, iq4 = C.iq4, genFull = C.genFull;
     var uniqBy = _u.uniqBy, mc = _u.mc;
 
@@ -32,7 +32,7 @@ window.LESSONS.E04 = {
       }
       function paint() {
         var h = head(p.tex), j, s;
-        h += '<div class="e3-log"><b>مسیر ساخته‌شده</b><ol>' + (log.length ? log.map(function (l, i) { return '<li><span class="n">' + F(i + 1) + '</span><span class="tx">' + M(l) + '</span></li>'; }).join('') : '<li style="justify-content:center"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5h17l8 8v29H12z"/><path d="M29 5v9h8M17 21h15M17 27h11M17 33h11"/></svg><span style="color:var(--ink-soft);font-size:.88rem">هنوز گامی انجام نشده است.</span></li>') + '</ol></div>';
+        h += '<div class="e3-log"><b>مسیر ساخته‌شده</b><ol>' + (log.length ? log.map(function (l, i) { return '<li><span class="n">' + F(i + 1) + '</span><span class="tx">' + '$' + l + '$' + '</span></li>'; }).join('') : '<li style="justify-content:center"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5h17l8 8v29H12z"/><path d="M29 5v9h8M17 21h15M17 27h11M17 33h11"/></svg><span style="color:var(--ink-soft);font-size:.88rem">هنوز گامی انجام نشده است.</span></li>') + '</ol></div>';
         for (j = 0; j <= si; j++) {
           s = p.steps[j];
           h += '<p class="ask e3-ask' + (j ? ' e3-sep' : '') + '">' + F(j + 1) + '. ' + s.ask + '</p><div class="e01-answer-grid">' + s.opts.map(function (op, i) { var cl = okIdx[j] !== undefined ? (op.ok ? ' e01-right' : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : '')) : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : ''); return '<button type="button" class="btn e01-answer' + cl + '" data-pick="' + i + '"' + (okIdx[j] !== undefined || tries[j].indexOf(i) > -1 ? ' disabled' : '') + '>' + op.h + '</button>'; }).join('') + '</div>';
@@ -76,20 +76,20 @@ window.LESSONS.E04 = {
     /* ---------- کارگاه ۱: مترجم سه‌زبانه ---------- */
     function transLab(root) {
       var st = root.querySelector('[data-stage]'), rel = 'ge', v = -3, ticks = '<div class="graduated-ticks" aria-hidden="true">', t;
-      for (t = -4; t <= 4; t++) { ticks += '<span' + (t === 0 ? ' class="zero"' : '') + ' style="--gr-step:' + (t + 4) + ';--gr-total:8"><i></i>' + M(String(t)) + '</span>'; }
+      for (t = -4; t <= 4; t++) { ticks += '<span' + (t === 0 ? ' class="zero"' : '') + ' style="--gr-step:' + (t + 4) + ';--gr-total:8"><i></i>' + '$' + String(t) + '$' + '</span>'; }
       ticks += '</div>';
       function row(lab, key) { return '<div class="e3-tri-row"><span class="e3-tri-lab">' + lab + '</span><div class="e3-tri-val" data-' + key + '></div></div>'; }
-      st.innerHTML = rr('<div class="e3-row">' + RELS.map(function (r) { return '<button type="button" class="e3-op" data-rel="' + r + '">' + M('x' + REL[r] + 'a') + '</button>'; }).join('') + '</div>' +
+      st.innerHTML = rr('<div class="e3-row">' + RELS.map(function (r) { return '<button type="button" class="e3-op" data-rel="' + r + '">' + '$' + 'x' + REL[r] + 'a' + '$' + '</button>'; }).join('') + '</div>' +
         '<div class="e3-slider graduated-range"><div class="lab"><span data-lab></span></div><input type="range" id="tr-v" min="-4" max="4" step="1" value="' + v + '" aria-label="عدد مرزی">' + ticks + '</div>' +
         '<div class="e3-tri">' + row('نامعادله', 'ineq') + row('محور', 'axis') + row('بازه', 'iv') + '</div><div class="e3-row" data-pill></div>');
       function put(sel, html) { st.querySelector(sel).innerHTML = rr(html); }
       function upd() {
         var closed = rel === 'ge' || rel === 'le';
         st.querySelectorAll('[data-rel]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.rel === rel); });
-        put('[data-lab]', 'عدد مرزی ' + M('a=' + v));
-        put('[data-ineq]', M(relTex(rel, v)));
+        put('[data-lab]', 'عدد مرزی ' + '$' + 'a=' + v + '$');
+        put('[data-ineq]', '$' + relTex(rel, v) + '$');
         put('[data-axis]', ray({ min: -5, max: 5, v: v, rel: rel }));
-        put('[data-iv]', M(interval(rel, v)));
+        put('[data-iv]', '$' + interval(rel, v) + '$');
         put('[data-pill]', '<span class="e3-pill ' + (closed ? 'ok' : 'y') + '">' + (closed ? 'دایرهٔ توپر ← کروشه [ ] ← عدد مرزی جزو جواب است' : 'دایرهٔ توخالی ← پرانتز ( ) ← عدد مرزی جزو جواب نیست') + '</span>');
       }
       root.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && b.hasAttribute('data-rel')) { rel = b.dataset.rel; upd(); } });
@@ -108,10 +108,10 @@ window.LESSONS.E04 = {
       function paint() {
         if (!A) { build(); }
         var h = '<p>محور زیر را بخوان:</p>' + ray({ min: -5, max: 5, v: q.v, rel: q.rel });
-        h += '<p class="ask e3-ask">۱. جواب نشان‌داده‌شده کدام نامعادله است؟</p>' + grid(A, tries1, ok1, 'data-a');
-        if (ok1 !== null) { h += mark(true, '✓ درست است: ' + (q.rel === 'ge' || q.rel === 'le' ? 'دایرهٔ توپر یعنی عدد مرزی جزو جواب است.' : 'دایرهٔ توخالی یعنی عدد مرزی جزو جواب نیست.')) + '<p class="ask e3-ask e3-sep">۲. همین جواب را به‌صورت بازه بنویس.</p>' + grid(B, tries2, ok2, 'data-b'); }
+        h += '<p class="ask e3-ask">1. جواب نشان‌داده‌شده کدام نامعادله است؟</p>' + grid(A, tries1, ok1, 'data-a');
+        if (ok1 !== null) { h += mark(true, '✓ درست است: ' + (q.rel === 'ge' || q.rel === 'le' ? 'دایرهٔ توپر یعنی عدد مرزی جزو جواب است.' : 'دایرهٔ توخالی یعنی عدد مرزی جزو جواب نیست.')) + '<p class="ask e3-ask e3-sep">2. همین جواب را به‌صورت بازه بنویس.</p>' + grid(B, tries2, ok2, 'data-b'); }
         else if (tries1.length) { h += mark(false, A[tries1[tries1.length - 1]].m); }
-        if (ok2 !== null) { h += mark(true, '✓ درست است: ' + M(q.iv) + '. بی‌نهایت همیشه پرانتز دارد.'); }
+        if (ok2 !== null) { h += mark(true, '✓ درست است: ' + '$' + q.iv + '$' + '. بی‌نهایت همیشه پرانتز دارد.'); }
         else if (tries2.length) { h += mark(false, B[tries2[tries2.length - 1]].m); }
         st.innerHTML = rr(h + more('محور دیگر', '.e4-svg-draw'));
       }
@@ -131,7 +131,7 @@ window.LESSONS.E04 = {
         opts = C.drawOpts(q);
       }
       function paint() {
-        var h = '<p class="ask e3-ask">کدام محور، بازهٔ ' + M(q.iv) + ' را نشان می‌دهد؟</p><div class="e01-answer-grid e3-svgopts">';
+        var h = '<p class="ask e3-ask">کدام محور، بازهٔ ' + '$' + q.iv + '$' + ' را نشان می‌دهد؟</p><div class="e01-answer-grid e3-svgopts">';
         opts.forEach(function (o, i) { var cl = done ? (o.ok ? ' e01-right' : (picked.indexOf(i) > -1 ? ' e01-wrong' : '')) : (picked.indexOf(i) > -1 ? ' e01-wrong' : ''); h += '<button type="button" class="btn e01-answer' + cl + '" data-o="' + i + '"' + (done || picked.indexOf(i) > -1 ? ' disabled' : '') + ' aria-label="گزینه ' + F(i + 1) + '">' + ray({ min: -5, max: 5, v: o.v, rel: o.rel, W: 300, H: 62, mini: 1 }) + '</button>'; });
         h += '</div>';
         if (picked.length) { var lo = opts[picked[picked.length - 1]]; h += mark(!!lo.ok, lo.ok ? '✓ درست است: کروشه یعنی دایرهٔ توپر، پرانتز یعنی دایرهٔ توخالی، و بی‌نهایت جهت ادامه را نشان می‌دهد.' : lo.m); }
@@ -162,8 +162,8 @@ window.LESSONS.E04 = {
       return g + '</svg>';
     }
     function swap(a, b) { return '<span class="e4-sw"><span class="e4-sa">' + a + '</span><span class="e4-sb">' + b + '</span></span>'; }
-    function ineqCell(h) { return ltr(M('x') + ' ' + (h === 'num' ? M('\\geq') : h === 'flip' ? hl(swap(M('\\geq'), M('>'))) : hl(M('\\geq'))) + ' ' + (h === 'num' ? hl(M('-3')) : M('-3'))); }
-    function ivCell(h) { return ltr((h === 'flip' ? hl(swap(M('['), M('('))) : h === 'br' ? hl(M('[')) : M('[')) + (h === 'num' ? hl(M('-3')) : M('-3')) + M(',') + ' ' + (h === 'inf' ? hl(M('+\\infty')) : M('+\\infty')) + M(')')); }
+    function ineqCell(h) { return ltr('$x$ ' + (h === 'num' ? '$\\geq$' : h === 'flip' ? hl(swap('$\\geq$', '$>$')) : hl('$\\geq$')) + ' ' + (h === 'num' ? hl('$-3$') : '$-3$')); }
+    function ivCell(h) { return ltr((h === 'flip' ? hl(swap('$[$', '$($')) : h === 'br' ? hl('$[$') : '$[$') + (h === 'num' ? hl('$-3$') : '$-3$') + '$,$ ' + (h === 'inf' ? hl('$+\\infty$') : '$+\\infty$') + '$)$'); }
     function rosetta() {
       var rows = [['نامعادله', ineqCell('num'), ineqCell('flip'), ineqCell('sign')], ['محور', mini('num'), mini('flip'), mini('dir')], ['بازه', ivCell('num'), ivCell('flip'), ivCell('inf')]],
         h = '<div class="e4-ros"><span></span>';
@@ -186,25 +186,25 @@ window.LESSONS.E04 = {
     return {
       html: function () {
         var h = '<div class="e01-lesson e02-lesson e3x">';
-        h += intro('یک جواب، سه زبان', 'نامعادلهٔ ' + M('3-2x\\leq 9') + ' را که حل کنی، به ' + M('x\\geq -3') + ' می‌رسی. این جواب فقط یک عدد نیست؛ <b>مجموعه‌ای از عددهاست</b> و همین مجموعه را می‌شود روی محور هم نشان داد و با نمادی کوتاه به نام بازه هم نوشت. در این درس بین این سه نوشته ترجمه می‌کنی و در پایان، همین نامعادله را از اول تا بازه حل می‌کنی.', ['نامعادله', 'محور', 'بازه', 'حل تا بازه']);
-        h += K.sn('۱', 'سه زبانِ یک جواب');
-        h += '<p>جوابِ ' + M('x\\geq -3') + ' را در هر سه زبان کنار هم ببین. هر ردیف یک زبان است و هر ستون یکی از سه اطلاعاتی که در هر سه زبان به شکلی دیگر نوشته می‌شود.</p>' + rosetta();
+        h += intro('یک جواب، سه زبان', 'نامعادلهٔ $3-2x\\leq 9$ را که حل کنی، به $x\\geq -3$ می‌رسی. این جواب فقط یک عدد نیست؛ <b>مجموعه‌ای از عددهاست</b> و همین مجموعه را می‌شود روی محور هم نشان داد و با نمادی کوتاه به نام بازه هم نوشت. در این درس بین این سه نوشته ترجمه می‌کنی و در پایان، همین نامعادله را از اول تا بازه حل می‌کنی.', ['نامعادله', 'محور', 'بازه', 'حل تا بازه']);
+        h += K.sn('1', 'سه زبانِ یک جواب');
+        h += '<p>جوابِ $x\\geq -3$ را در هر سه زبان کنار هم ببین. هر ردیف یک زبان است و هر ستون یکی از سه اطلاعاتی که در هر سه زبان به شکلی دیگر نوشته می‌شود.</p>' + rosetta();
         h += activity('کارگاه مترجم سه‌زبانه', 'e04-trans', 'علامت را عوض کن و عدد مرزی را با نوار بلغزان؛ هر سه نوشته با هم تغییر می‌کنند.');
         h += '<p>با علامت‌های مختلف دیدی که توپر یا توخالی‌بودنِ دایره همیشه با کروشه یا پرانتز‌بودنِ بازه هم‌راه است. قاعده‌اش را کنار هم بگذاریم:</p>';
-        h += K.box('note', 'قاعدهٔ دایره و پرانتز', '<ul><li>' + M('\\leq') + ' و ' + M('\\geq') + ': دایرهٔ <b>توپر</b> و <b>کروشه</b> ' + M('[\\ ]') + '؛ عدد مرزی جزو جواب است.</li><li>' + M('\\lt') + ' و ' + M('\\gt') + ': دایرهٔ <b>توخالی</b> و <b>پرانتز</b> ' + M('(\\ )') + '؛ عدد مرزی جزو جواب نیست.</li><li>بی‌نهایت (' + M('\\infty') + ') هرگز با کروشه نوشته نمی‌شود.</li></ul>');
-        h += K.sn('۲', 'از محور به نامعادله و بازه');
+        h += K.box('note', 'قاعدهٔ دایره و پرانتز', '<ul><li>$\\leq$ و $\\geq$: دایرهٔ <b>توپر</b> و <b>کروشه</b> $[\\ ]$؛ عدد مرزی جزو جواب است.</li><li>$\\lt$ و $\\gt$: دایرهٔ <b>توخالی</b> و <b>پرانتز</b> $(\\ )$؛ عدد مرزی جزو جواب نیست.</li><li>بی‌نهایت ($\\infty$) هرگز با کروشه نوشته نمی‌شود.</li></ul>');
+        h += K.sn('2', 'از محور به نامعادله و بازه');
         h += '<p>وقتی فقط محور را داری، سه پرسش از آن بپرس؛ جوابشان همان سه ستونِ جدول بالاست و با آن‌ها نامعادله و بازه نوشته می‌شود:</p>' + decoder();
         h += activity('کارگاه محورخوانی', 'e04-read', 'محور را بخوان؛ نخست نامعادله را و بعد بازه را انتخاب کن. اگر اشتباه کنی، دلیلش را می‌بینی.');
-        h += K.box('err', '⚠ سه خطای رایج', '<ol><li>توخالی را با توپر قاطی‌کردن (و برعکس).</li><li>نوشتنِ ' + M('+\\infty') + ' با کروشه، مثل ' + M('[-3,\\ +\\infty]') + '؛ این درست نیست.</li><li>برعکس‌گرفتنِ جهت: ' + M('x\\lt -3') + ' به چپ می‌رود، نه راست.</li></ol>');
-        h += K.sn('۳', 'از بازه به محور');
-        h += '<p>گاهی هم عکسش لازم است: بازه را می‌بینی و باید محورِ درست را از میان چند شکل انتخاب کنی. سه نشانه کافی است:</p><ul><li>کروشه ← دایرهٔ توپر</li><li>پرانتز ← دایرهٔ توخالی</li><li>' + M('-\\infty') + ' سمت چپ و ' + M('+\\infty') + ' سمت راست</li></ul>';
+        h += K.box('err', '⚠ سه خطای رایج', '<ol><li>توخالی را با توپر قاطی‌کردن (و برعکس).</li><li>نوشتنِ $+\\infty$ با کروشه، مثل $[-3,\\ +\\infty]$؛ این درست نیست.</li><li>برعکس‌گرفتنِ جهت: $x\\lt -3$ به چپ می‌رود، نه راست.</li></ol>');
+        h += K.sn('3', 'از بازه به محور');
+        h += '<p>گاهی هم عکسش لازم است: بازه را می‌بینی و باید محورِ درست را از میان چند شکل انتخاب کنی. سه نشانه کافی است:</p><ul><li>کروشه ← دایرهٔ توپر</li><li>پرانتز ← دایرهٔ توخالی</li><li>$-\\infty$ سمت چپ و $+\\infty$ سمت راست</li></ul>';
         h += activity('کارگاه از بازه به محور', 'e04-draw', 'بازه را می‌بینی؛ از بین چهار محور، درستش را انتخاب کن. اگر اشتباه بود، پیام راهنما می‌بینی و می‌توانی دوباره انتخاب کنی.');
-        h += K.sn('۴', 'حل تا بازه');
-        h += '<p>به نامعادلهٔ اول درس برگردیم: ' + M('3-2x\\leq 9') + '. حلِ آن را از درس قبل داری (تقسیم بر عدد منفی جهت علامت را برمی‌گرداند)؛ بعد از حل، همان سه اطلاعات جدول جواب را به بازه می‌رسانند.</p>';
+        h += K.sn('4', 'حل تا بازه');
+        h += '<p>به نامعادلهٔ اول درس برگردیم: $3-2x\\leq 9$. حلِ آن را از درس قبل داری (تقسیم بر عدد منفی جهت علامت را برمی‌گرداند)؛ بعد از حل، همان سه اطلاعات جدول جواب را به بازه می‌رسانند.</p>';
         h += K.exampleSteps.html('e04-example-steps', 3, 'حل کامل تا بازه', null, 'steps');
         h += activity('کارگاه حل تا بازه', 'e04-full', 'در هر گام یک خط یا ترجمهٔ درست را انتخاب کن. آخرین گام نوشتن جواب با بازه است. با دکمهٔ چرخان مسئلهٔ تازه بگیر.');
-        h += K.box('err', '⚠ خطای رایج: جهت پس از ضریب منفی', '<p>اگر در تقسیم بر عدد منفی جهت را برعکس نکنی، بازه به سمت اشتباه می‌رود؛ مثلاً به‌جای ' + M('[-3,\\ +\\infty)') + ' می‌نویسی ' + M('(-\\infty,\\ -3]') + '.</p>');
-        h += K.sn('۵', 'آزمون پایانی');
+        h += K.box('err', '⚠ خطای رایج: جهت پس از ضریب منفی', '<p>اگر در تقسیم بر عدد منفی جهت را برعکس نکنی، بازه به سمت اشتباه می‌رود؛ مثلاً به‌جای $[-3,\\ +\\infty)$ می‌نویسی $(-\\infty,\\ -3]$.</p>');
+        h += K.sn('5', 'آزمون پایانی');
         h += '<p>در آزمون پایانی، خواندن محور و ساختن آن از روی بازه، آزمایش عدد، خطایابی و حل تا بازه سنجیده می‌شود. شش سؤال در قالب‌های گوناگون، با عددهای تازه در هر دور.</p>';
         h += '<div id="e04-final" class="e01-interaction e01-final" aria-label="آزمون پایانی" data-activity></div>';
         h += K.box('sum', 'بعد از این درس باید بتوانی', '<ul><li>نامعادله را با محور و با بازه بنویسی و بین این سه زبان ترجمه کنی.</li><li>از روی محور، نامعادله و بازه را بخوانی و از روی بازه، محور را بسازی.</li><li>دایرهٔ توپر و توخالی و کروشه و پرانتز را درست به کار ببری.</li><li>بدانی بی‌نهایت همیشه با پرانتز نوشته می‌شود.</li><li>نامعادلهٔ خطی را حل کنی و جواب را مستقیم با بازه بنویسی.</li></ul>');
@@ -218,9 +218,9 @@ window.LESSONS.E04 = {
         var $ = function (id) { return document.getElementById(id); };
         transLab($('e04-trans')); readLab($('e04-read')); drawLab($('e04-draw')); K.guide($('e04-full'), genFull);
         K.exampleSteps.bind('e04-example-steps', [
-          { title: 'حل نامعادله', lines: ['3-2x\\leq 9', '-2x\\leq 6', 'x\\geq -3'], note: 'اول ' + M('3') + ' را کم می‌کنیم؛ بعد بر ' + M('-2') + ' تقسیم می‌کنیم و چون عدد منفی است، جهت ' + M('\\leq') + ' به ' + M('\\geq') + ' برمی‌گردد.' },
-          { title: 'خواندن نوع علامت', lines: ['x\\geq -3', '@دایرهٔ توپر در ' + M('-3'), '@ناحیهٔ سبز به سمت راست'], note: 'علامت ' + M('\\geq') + ' یعنی عدد مرزی ' + M('-3') + ' جزو جواب است (دایرهٔ توپر) و جواب از ' + M('-3') + ' به سمت راست می‌رود.' },
-          { title: 'نوشتن بازه', lines: ['[-3,\\ +\\infty)'], note: 'کروشه برای ' + M('-3') + ' چون جزو جواب است؛ پرانتز برای بی‌نهایت چون بی‌نهایت هرگز جزو جواب نیست.' }
+          { title: 'حل نامعادله', lines: ['3-2x\\leq 9', '-2x\\leq 6', 'x\\geq -3'], note: 'اول $3$ را کم می‌کنیم؛ بعد بر $-2$ تقسیم می‌کنیم و چون عدد منفی است، جهت $\\leq$ به $\\geq$ برمی‌گردد.' },
+          { title: 'خواندن نوع علامت', lines: ['x\\geq -3', '@دایرهٔ توپر در $-3$', '@ناحیهٔ سبز به سمت راست'], note: 'علامت $\\geq$ یعنی عدد مرزی $-3$ جزو جواب است (دایرهٔ توپر) و جواب از $-3$ به سمت راست می‌رود.' },
+          { title: 'نوشتن بازه', lines: ['[-3,\\ +\\infty)'], note: 'کروشه برای $-3$ چون جزو جواب است؛ پرانتز برای بی‌نهایت چون بی‌نهایت هرگز جزو جواب نیست.' }
         ], 'steps');
         H.final($('e04-final'), [mkF1, mkF2, mkF3, mkF4, mkF5, mkF6]);
       }

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var K0 = window.CourseKit, ML = window.MathLite, fa = ML.fa, esc = ML.esc, rr = ML.renderRich, abs = Math.abs, df = K0.df, NS = 'http://www.w3.org/2000/svg', $ = function (id) { return document.getElementById(id); };
-  var _u = K0._u, R = _u.R, M = _u.M, parse = _u.parse;
+  var _u = K0._u, R = _u.R, parse = _u.parse;
     /* ======================= کسرها: ابزارهای درس‌های کسر ======================= */
     var gcd = function (a, b) { a = abs(a); b = abs(b); while (b) { var t = a % b; a = b; b = t; } return a; };
     var lcm = function (a, b) { return a / gcd(a, b) * b; };
@@ -51,7 +51,7 @@
         p = mul ? fmul(B, C2) : fdiv(B, C2); var ans = fadd(A, p), wr = mul ? fmul(fadd(A, B), C2) : fdiv(fadd(A, B), C2);
         o = {
           tex: ft(A) + '+' + fp(B) + sgn + fp(C2), ans: ans, errs: [{ f: wr, m: 'جمع را زودتر از ' + (mul ? 'ضرب' : 'تقسیم') + ' انجام دادی؛ ضرب و تقسیم مقدم‌اند.' }, { f: fadd(A, fneg(p)), m: 'در مرحلهٔ آخر، جمع را تفریق کردی.' }],
-          expl: 'اول ' + (mul ? 'ضرب' : 'تقسیم') + ': ' + M(fp(B) + sgn + fp(C2) + '=' + ft(p)) + '، بعد جمع: ' + M(ft(A) + '+' + fp(p) + '=' + ft(ans))
+          expl: 'اول ' + (mul ? 'ضرب' : 'تقسیم') + ': ' + '$' + (fp(B) + sgn + fp(C2) + '=' + ft(p)) + '$' + '، بعد جمع: ' + '$' + (ft(A) + '+' + fp(p) + '=' + ft(ans)) + '$'
         };
       } else {
         x = xplain(kind, A, B); L = lcm(A.d, B.d);

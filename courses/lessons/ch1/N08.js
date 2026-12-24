@@ -6,7 +6,7 @@ window.LESSONS.N08 = { css: true,
   needs: ['utils', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
-    var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
+    var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
     var K = Object.create(K0), H = K0.lk(K);
     var AX = H.axisKit({}), ax = AX.ax, axisHTML = AX.axisHTML, lab = H.axLab, CL = H.CL;   /* محور اعداد: lessonkit.js */   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس؛ H = ابزار مشترک (kit)
     var refs = H.refs;  /* ابزارهای مشترک: lessonkit.js */
@@ -35,7 +35,7 @@ window.LESSONS.N08 = { css: true,
       function layerL() {
         var h = '<i class="ax"></i>', k;
         for (k = -W; k <= 0; k++) { h += '<i class="tk' + (k === 0 ? ' z' : '') + '" style="left:' + (k + W) / W * 100 + '%"></i><span class="tn" dir="ltr" style="left:' + (k + W) / W * 100 + '%">' + lab(k) + '</span>'; }
-        h += '<i class="dot" style="left:' + (X + W) / W * 100 + '%;--c:' + CL[1] + '"></i><span class="tip" style="left:' + (X + W) / W * 100 + '%">' + M(tx(X)) + '</span>';
+        h += '<i class="dot" style="left:' + (X + W) / W * 100 + '%;--c:' + CL[1] + '"></i><span class="tip" style="left:' + (X + W) / W * 100 + '%">' + '$' + tx(X) + '$' + '</span>';
         return h;
       }
       function layerR() {
@@ -47,11 +47,11 @@ window.LESSONS.N08 = { css: true,
       function layerB() {
         var h = '<i class="ax"></i>', k;
         for (k = 0; k <= W; k++) { h += '<i class="tk' + (k === 0 ? ' z' : '') + '" style="left:' + k / W * 100 + '%"></i>'; }
-        h += '<i class="dot" style="left:' + abs(X) / W * 100 + '%;--c:' + CL[1] + '"></i><span class="tip" style="left:' + abs(X) / W * 100 + '%">' + M(AB(tx(X)) + '=' + abs(X)) + '</span>';
+        h += '<i class="dot" style="left:' + abs(X) / W * 100 + '%;--c:' + CL[1] + '"></i><span class="tip" style="left:' + abs(X) / W * 100 + '%">' + '$' + (AB(tx(X)) + '=' + abs(X)) + '$' + '</span>';
         return h;
       }
       function build() {
-        var h = '<div class="chips" id="fc">' + [-6, -5, -4, -3, -2, -1].map(function (v) { return '<button type="button" class="chip' + (v === X ? ' on' : '') + '" data-x="' + v + '">' + M(tx(v)) + '</button>'; }).join('') + '</div>';
+        var h = '<div class="chips" id="fc">' + [-6, -5, -4, -3, -2, -1].map(function (v) { return '<button type="button" class="chip' + (v === X ? ' on' : '') + '" data-x="' + v + '">' + '$' + tx(v) + '$' + '</button>'; }).join('') + '</div>';
         h += '<div class="fold"><div class="ghost"></div><div class="layer fr">' + layerR() + '</div><div class="layer fl">' + layerL() + '</div><div class="layer fb">' + layerB() + '</div></div>';
         h += '<div class="rng"><span>عدد منفی</span><input type="range" min="0" max="100" value="' + Math.round(t * 100) + '" aria-label="تاکردن"><span>تاشده</span></div><div class="opts n8-foldbtns"><button type="button" class="btn" data-play="1">▶ تا کن</button><button type="button" class="btn" data-back="1">◀ برگردان</button></div><div class="fcap"></div>';
         host.innerHTML = rr(h); upd();
@@ -60,8 +60,8 @@ window.LESSONS.N08 = { css: true,
         var fl = host.querySelector('.fl'), fb = host.querySelector('.fb'), c = host.querySelector('.fcap'), s;
         if (t <= 0.5) { fl.style.transform = 'scaleX(' + (1 - 2 * t) + ')'; fb.style.transform = 'scaleX(0)'; fl.style.opacity = 1; }
         else { fl.style.transform = 'scaleX(0)'; fb.style.transform = 'scaleX(' + (2 * t - 1) + ')'; }
-        if (t < 0.03) { s = '<p class="legend" style="font-size:.95rem;color:var(--ink)">عدد ' + M(tx(X)) + ' در سمت چپ صفر است و ' + fa(abs(X)) + ' واحد از آن فاصله دارد. دکمهٔ «تا کن» را بزن.</p>'; }
-        else if (t > 0.97) { s = K.dm(AB(tx(X)) + '=' + abs(X) + '=' + AB(String(abs(X)))) + '<p class="legend" style="font-size:.95rem;color:var(--ink)">نیمهٔ منفی روی نیمهٔ مثبت افتاد: ' + M(tx(X)) + ' و ' + M(String(abs(X))) + ' هر دو ' + fa(abs(X)) + ' واحد از صفر فاصله دارند.</p>'; }
+        if (t < 0.03) { s = '<p class="legend" style="font-size:.95rem;color:var(--ink)">عدد ' + '$' + tx(X) + '$' + ' در سمت چپ صفر است و ' + fa(abs(X)) + ' واحد از آن فاصله دارد. دکمهٔ «تا کن» را بزن.</p>'; }
+        else if (t > 0.97) { s = K.dm(AB(tx(X)) + '=' + abs(X) + '=' + AB(String(abs(X)))) + '<p class="legend" style="font-size:.95rem;color:var(--ink)">نیمهٔ منفی روی نیمهٔ مثبت افتاد: ' + '$' + tx(X) + '$' + ' و ' + '$' + String(abs(X)) + '$' + ' هر دو ' + fa(abs(X)) + ' واحد از صفر فاصله دارند.</p>'; }
         else { s = '<p class="legend">در حال تاشدن…</p>'; }
         c.innerHTML = rr(s);
       }
@@ -86,9 +86,9 @@ window.LESSONS.N08 = { css: true,
         var d = abs(a - b), h, arcs = [];
         if (d > 0) { arcs.push({ a: Math.min(a, b), b: Math.max(a, b), t: fa(d) + ' واحد', g: 1 }); }
         h = '<div class="n8-distance-choices"><button type="button" class="btn opt' + (act === 0 ? ' on' : '') + '" data-a="0"><span style="color:var(--accent)">●</span> نقطهٔ اول</button><button type="button" class="btn opt' + (act === 1 ? ' on' : '') + '" data-a="1"><span style="color:var(--pink)">●</span> نقطهٔ دوم</button></div>';
-        h += axisHTML({ min: MIN - .5, max: MAX + .5, ticks: ticks, hits: hits, hw: 1, arcs: arcs }, [{ v: a, c: CL[0], h: M(tx(a)), lv: 1 }, { v: b, c: CL[1], h: M(tx(b)), lv: 1 }]);
+        h += axisHTML({ min: MIN - .5, max: MAX + .5, ticks: ticks, hits: hits, hw: 1, arcs: arcs }, [{ v: a, c: CL[0], h: '$' + tx(a) + '$', lv: 1 }, { v: b, c: CL[1], h: '$' + tx(b) + '$', lv: 1 }]);
         h += AL(['|' + pn(a) + '-' + pn(b) + '|&=|' + tx(a - b) + '|=' + d, '|' + pn(b) + '-' + pn(a) + '|&=|' + tx(b - a) + '|=' + d]).replace(/\|/g, '|');
-        h += '<p class="legend" style="font-size:.92rem;color:var(--ink)">تفاضل ' + M(pn(b) + '-' + pn(a) + '=' + tx(b - a)) + ' می‌تواند منفی شود، اما فاصله هیچ‌وقت منفی نیست و به ترتیب دو نقطه بستگی ندارد.</p>';
+        h += '<p class="legend" style="font-size:.92rem;color:var(--ink)">تفاضل ' + '$' + (pn(b) + '-' + pn(a) + '=' + tx(b - a)) + '$' + ' می‌تواند منفی شود، اما فاصله هیچ‌وقت منفی نیست و به ترتیب دو نقطه بستگی ندارد.</p>';
         h += '<div class="n8-distance-action"><button type="button" class="btn" data-sw="1">جابه‌جا کردن دو نقطه</button></div><p class="legend">یک نقطه را انتخاب کن و روی عددی از محور بزن.</p>';
         host.innerHTML = rr(h);
       }
@@ -106,15 +106,15 @@ window.LESSONS.N08 = { css: true,
       function sol() { return none ? [] : [c - d, c + d]; }
       function paint() {
         var s = sol(), chosen = Object.keys(sel).filter(function (k) { return sel[k]; }).map(Number).sort(function (x, y) { return x - y; }), h, marks = [], arcs = [], ok, i, hx = [];
-        chosen.forEach(function (x) { marks.push({ v: x, c: CL[1], h: done ? M(tx(x)) : '', lv: 0 }); });
-        if (c !== undefined) { marks.push({ v: c, c: CL[4], h: M(tx(c)), lv: 1 }); }
+        chosen.forEach(function (x) { marks.push({ v: x, c: CL[1], h: done ? '$' + tx(x) + '$' : '', lv: 0 }); });
+        if (c !== undefined) { marks.push({ v: c, c: CL[4], h: '$' + tx(c) + '$', lv: 1 }); }
         if (done && !none) { s.forEach(function (x) { arcs.push({ a: Math.min(c, x), b: Math.max(c, x), t: fa(d) + ' واحد', g: 1 }); }); }
         hits.forEach(function (x, k) { hx.push({ v: x.v, k: done ? (s.indexOf(x.v) > -1 ? 'ok' : sel[x.v] ? 'no' : '') : '' }); });
-        h = '<p class="ask">همهٔ نقطه‌هایی را علامت بزن که فاصله‌شان از نقطهٔ زرد برابر ' + M(tx(none ? d : d)) + ' است. (اگر هیچ نقطه‌ای نیست، چیزی علامت نزن.)</p><div class="cq">' + M(c === 0 ? '|x|=' + tx(d) : '|x-' + pn(c) + '|=' + tx(d)) + '</div>';
+        h = '<p class="ask">همهٔ نقطه‌هایی را علامت بزن که فاصله‌شان از نقطهٔ زرد برابر ' + '$' + tx(none ? d : d) + '$' + ' است. (اگر هیچ نقطه‌ای نیست، چیزی علامت نزن.)</p><div class="cq">' + '$' + (c === 0 ? '|x|=' + tx(d) : '|x-' + pn(c) + '|=' + tx(d)) + '$' + '</div>';
         h += axisHTML({ min: MIN - .5, max: MAX + .5, ticks: ticks, hits: done != true ? hx : [], hw: 1, arcs: arcs }, marks);
         if (done) {
           ok = chosen.length === s.length && chosen.every(function (x, k) { return x === s[k]; });
-          h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ درست است!' : 'درست نبود.') + '</div><div class="ex">' + (none ? '<p>فاصله هیچ‌وقت منفی نیست؛ پس هیچ نقطه‌ای با فاصلهٔ ' + M(tx(d)) + ' از ' + M(tx(c)) + ' وجود ندارد.</p>' : '<p>از ' + M(tx(c)) + ' به هر دو سمت ' + fa(d) + ' واحد می‌رویم:</p>' + AL([tx(c) + '-' + d + '&=' + tx(c - d), tx(c) + '+' + d + '&=' + tx(c + d)]) + '<div class="nleq vd"><i class="dpill is-accent">$' + tx(c - d) + '$</i><span class="or">و</span><i class="dpill is-pink">$' + tx(c + d) + '$</i></div>') + '</div>';
+          h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ درست است!' : 'درست نبود.') + '</div><div class="ex">' + (none ? '<p>فاصله هیچ‌وقت منفی نیست؛ پس هیچ نقطه‌ای با فاصلهٔ ' + '$' + tx(d) + '$' + ' از ' + '$' + tx(c) + '$' + ' وجود ندارد.</p>' : '<p>از ' + '$' + tx(c) + '$' + ' به هر دو سمت ' + fa(d) + ' واحد می‌رویم:</p>' + AL([tx(c) + '-' + d + '&=' + tx(c - d), tx(c) + '+' + d + '&=' + tx(c + d)]) + '<div class="nleq vd"><i class="dpill is-accent">$' + tx(c - d) + '$</i><span class="or">و</span><i class="dpill is-pink">$' + tx(c + d) + '$</i></div>') + '</div>';
         }
         h += '<div class="opts n8-radar-new">' + (done ? '' : '<button type="button" class="btn" data-go="1">بررسی</button>') + '<button type="button" class="btn primary" data-nw="1" data-scroll>' + (done ? 'مسئلهٔ بعدی' : 'مسئلهٔ دیگر') + '</button></div>';
         host.innerHTML = rr(h);
@@ -132,7 +132,7 @@ window.LESSONS.N08 = { css: true,
     function genA1() {   // قدرمطلق یک عدد
       var d = C.genA1(), x = d.x, neg = d.neg, outer = d.outer;
       var MSG = { negc: outer ? 'منفی بیرونِ قدرمطلق می‌ماند؛ اول قدرمطلق را حساب کن و بعد منفی را بگذار.' : 'قدرمطلق هیچ‌وقت منفی نیست.', a: 'قدرمطلق علامت منفیِ داخلش را برمی‌دارد.', '': 'این گزینه درست نیست.' };
-      return { q: (outer ? '-' : '') + AB(sg(x, neg)), x: x, neg: neg, outer: outer, c: d.c, a: d.a, opts: d.opts.map(function (z) { return { h: M(valTex(z.v)), ok: z.ok, m: z.ok ? '' : MSG[z.k] }; }) };
+      return { q: (outer ? '-' : '') + AB(sg(x, neg)), x: x, neg: neg, outer: outer, c: d.c, a: d.a, opts: d.opts.map(function (z) { return { h: '$' + valTex(z.v) + '$', ok: z.ok, m: z.ok ? '' : MSG[z.k] }; }) };
     }
     function exA1(g) {
       var a = g.a, lo = Math.min(0, Math.ceil(a) - 1), hi = Math.max(0, Math.floor(a) + 1), h;
@@ -149,16 +149,16 @@ window.LESSONS.N08 = { css: true,
       else if (f === 1) { q = AB(tx(a)) + '+' + AB(tx(b)); steps = [q + '&=' + abs(a) + '+' + abs(b) + '=' + (abs(a) + abs(b))]; }
       else if (f === 2) { q = AB(tx(a)) + '-' + AB(pn(b)); steps = [q + '&=' + abs(a) + '-' + abs(b) + '=' + (abs(a) - abs(b))]; }
       else { q = AB(a + '+' + b); steps = [AB(a + '+' + b) + '&=' + AB(tx(a + b)) + '=' + abs(a + b)]; }
-      return { q: q, c: c, steps: steps, opts: d.opts.map(function (z) { return { h: M(tx(z.v)), ok: z.ok, m: z.ok ? '' : z.k === 'w0' ? W[0] : z.k === 'w1' ? W[1] : 'این گزینه درست نیست.' }; }) };
+      return { q: q, c: c, steps: steps, opts: d.opts.map(function (z) { return { h: '$' + tx(z.v) + '$', ok: z.ok, m: z.ok ? '' : z.k === 'w0' ? W[0] : z.k === 'w1' ? W[1] : 'این گزینه درست نیست.' }; }) };
     }
     function exA2(g) { return '<p>اول داخل را حساب می‌کنیم، بعد قدرمطلق می‌گیریم (یا قدرمطلق هر عدد را جدا می‌گیریم):</p>' + AL(g.steps) + verdict([['a', g.q], ['b', '='], ['m', tx(g.c)]]); }
     function figDist(a, b) {
       var lo = Math.min(a, b, 0) - 1, hi = Math.max(a, b, 0) + 1, n = hi - lo, labs = [0 - lo, a - lo, b - lo];
-      return ax({ lo: lo, step: 1, n: n, lab: labs, pts: [{ i: a - lo, c: CL[0], h: M(tx(a)), lv: 1 }, { i: b - lo, c: CL[1], h: M(tx(b)), lv: 1 }], arcs: [{ a: Math.min(a, b) - lo, b: Math.max(a, b) - lo, t: fa(abs(a - b)) + ' واحد', g: 1 }] });
+      return ax({ lo: lo, step: 1, n: n, lab: labs, pts: [{ i: a - lo, c: CL[0], h: '$' + tx(a) + '$', lv: 1 }, { i: b - lo, c: CL[1], h: '$' + tx(b) + '$', lv: 1 }], arcs: [{ a: Math.min(a, b) - lo, b: Math.max(a, b) - lo, t: fa(abs(a - b)) + ' واحد', g: 1 }] });
     }
     function genA3() {   // فاصلهٔ دو نقطه
-      var d = C.genA3(), MSG = { diff: 'تفاضل می‌تواند منفی شود، اما فاصله نامنفی است.', sumabs: 'این روش فقط وقتی درست است که دو نقطه دو طرف صفر باشند؛ قاعدهٔ کلی ' + M('|a-b|') + ' است.', sum: 'فاصله را با جمع حساب نمی‌کنیم؛ باید تفاضل را بگیری.', absabs: 'این روش فقط وقتی درست است که دو نقطه یک طرف صفر باشند؛ قاعدهٔ کلی ' + M('|a-b|') + ' است.', '': 'این گزینه درست نیست.' };
-      return { a: d.a, b: d.b, c: d.c, opts: d.opts.map(function (z) { return { h: M(tx(z.v)), ok: z.ok, m: z.ok ? '' : MSG[z.k] }; }) };
+      var d = C.genA3(), MSG = { diff: 'تفاضل می‌تواند منفی شود، اما فاصله نامنفی است.', sumabs: 'این روش فقط وقتی درست است که دو نقطه دو طرف صفر باشند؛ قاعدهٔ کلی $|a-b|$ است.', sum: 'فاصله را با جمع حساب نمی‌کنیم؛ باید تفاضل را بگیری.', absabs: 'این روش فقط وقتی درست است که دو نقطه یک طرف صفر باشند؛ قاعدهٔ کلی $|a-b|$ است.', '': 'این گزینه درست نیست.' };
+      return { a: d.a, b: d.b, c: d.c, opts: d.opts.map(function (z) { return { h: '$' + tx(z.v) + '$', ok: z.ok, m: z.ok ? '' : MSG[z.k] }; }) };
     }
     function exA3(g) { return '<p>فاصلهٔ دو نقطه برابر قدرمطلق تفاضل آن‌هاست:</p>' + AL(['|' + pn(g.a) + '-' + pn(g.b) + '|&=|' + tx(g.a - g.b) + '|=' + g.c]) + figDist(g.a, g.b); }
 
@@ -167,9 +167,9 @@ window.LESSONS.N08 = { css: true,
       H.stages(host, {
         names: ['قدرمطلق یک عدد', 'قدرمطلق عبارت', 'فاصلهٔ دو نقطه'],
         make: function (si) {
-        if (si === 0) { var g = genA1(); return { cont: 'mc m2 n8-steps-options', ask: 'حاصل را پیدا کن:', cq: M(g.q), opts: g.opts, fig: '', expl: function () { return exA1(g); } }; }
-        else if (si === 1) { var s = genA2(); return { cont: 'mc m2 n8-steps-options', ask: 'حاصل را پیدا کن:', cq: M(s.q), opts: s.opts, fig: '', expl: function () { return exA2(s); } }; }
-        else { var t = genA3(); return { cont: 'mc m2 n8-steps-options', ask: 'فاصلهٔ دو نقطهٔ ' + M(tx(t.a)) + ' و ' + M(tx(t.b)) + ' روی محور چقدر است؟', cq: '', opts: t.opts, fig: figDist(t.a, t.b).replace(/<span class="arc[^>]*>.*?<\/span>/, ''), expl: function () { return exA3(t); } }; }
+        if (si === 0) { var g = genA1(); return { cont: 'mc m2 n8-steps-options', ask: 'حاصل را پیدا کن:', cq: '$' + g.q + '$', opts: g.opts, fig: '', expl: function () { return exA1(g); } }; }
+        else if (si === 1) { var s = genA2(); return { cont: 'mc m2 n8-steps-options', ask: 'حاصل را پیدا کن:', cq: '$' + s.q + '$', opts: s.opts, fig: '', expl: function () { return exA2(s); } }; }
+        else { var t = genA3(); return { cont: 'mc m2 n8-steps-options', ask: 'فاصلهٔ دو نقطهٔ ' + '$' + tx(t.a) + '$' + ' و ' + '$' + tx(t.b) + '$' + ' روی محور چقدر است؟', cq: '', opts: t.opts, fig: figDist(t.a, t.b).replace(/<span class="arc[^>]*>.*?<\/span>/, ''), expl: function () { return exA3(t); } }; }
         },
         after: fixK
       });
@@ -177,31 +177,31 @@ window.LESSONS.N08 = { css: true,
 
     /* ---- درست یا نادرست؟ ---- */
     var TF = [
-      { h: M('|-7|=7'), ok: 1, e: '<p>فاصلهٔ ' + M('-7') + ' از صفر برابر ' + M('7') + ' است.</p>' },
-      { h: M('|-7|=-7'), ok: 0, e: '<p>قدرمطلق فاصله است و فاصله منفی نمی‌شود: ' + M('|-7|=7') + '.</p>' },
-      { h: M('-|-7|=-7'), ok: 1, e: '<p>اول قدرمطلق: ' + M('|-7|=7') + '؛ بعد منفیِ بیرونی: ' + M('-7') + '.</p>' },
-      { h: M('-|5|=5'), ok: 0, e: '<p>' + M('|5|=5') + ' است و منفیِ بیرونی آن را ' + M('-5') + ' می‌کند.</p>' },
-      { h: M('|3-8|=|3|-|8|'), ok: 0, e: '<p>سمت چپ ' + M('|-5|=5') + ' و سمت راست ' + M('3-8=-5') + ' است. قدرمطلق روی تفریق پخش نمی‌شود.</p>' },
-      { h: M('|2|+|-5|=|2+(-5)|'), ok: 0, e: '<p>سمت چپ ' + M('2+5=7') + ' و سمت راست ' + M('|-3|=3') + ' است.</p>' },
-      { h: M('|-2|+|-3|=|-2+(-3)|'), ok: 1, e: '<p>هر دو طرف ۵ است؛ وقتی دو عدد هم‌علامت‌اند این تساوی برقرار است.</p>' },
-      { h: M('|-4|\\times|3|=|-4\\times3|'), ok: 1, e: '<p>هر دو طرف ۱۲ است؛ قدرمطلق روی ضرب پخش می‌شود.</p>' },
-      { h: M('|-5|\\lt|3|'), ok: 0, e: '<p>' + M('|-5|=5') + ' و ' + M('|3|=3') + ' است؛ پس ' + M('|-5|\\gt|3|') + '، هرچند ' + M('-5\\lt3') + '.</p>' },
-      { h: M('|0|=0'), ok: 1, e: '<p>صفر فاصله‌ای از خودش ندارد.</p>' },
-      { h: 'فاصلهٔ ' + M('-3') + ' و ' + M('4') + ' روی محور برابر ' + M('1') + ' است', ok: 0, e: '<p>' + M('|-3-4|=|-7|=7') + '؛ باید از ' + M('-3') + ' تا ' + M('4') + ' را بشماری.</p>' },
-      { h: 'فاصلهٔ ' + M('-5') + ' و ' + M('-2') + ' روی محور برابر ' + M('3') + ' است', ok: 1, e: '<p>' + M('|-5-(-2)|=|-3|=3') + '.</p>' },
-      { h: M('|a-b|=|b-a|') + ' برای هر دو عدد ' + M('a') + ' و ' + M('b'), ok: 1, e: '<p>فاصله به ترتیب دو نقطه بستگی ندارد.</p>' },
-      { h: 'اگر ' + M('|x|=4') + ' آنگاه حتماً ' + M('x=4'), ok: 0, e: '<p>هم ' + M('4') + ' و هم ' + M('-4') + ' فاصلهٔ ' + M('4') + ' از صفر دارند.</p>' },
-      { h: 'عددی مثل ' + M('x') + ' هست که ' + M('|x|=-3'), ok: 0, e: '<p>قدرمطلق نامنفی است؛ پس هیچ عددی نیست.</p>' }
+      { h: '$|-7|=7$', ok: 1, e: '<p>فاصلهٔ $-7$ از صفر برابر $7$ است.</p>' },
+      { h: '$|-7|=-7$', ok: 0, e: '<p>قدرمطلق فاصله است و فاصله منفی نمی‌شود: $|-7|=7$.</p>' },
+      { h: '$-|-7|=-7$', ok: 1, e: '<p>اول قدرمطلق: $|-7|=7$؛ بعد منفیِ بیرونی: $-7$.</p>' },
+      { h: '$-|5|=5$', ok: 0, e: '<p>$|5|=5$ است و منفیِ بیرونی آن را $-5$ می‌کند.</p>' },
+      { h: '$|3-8|=|3|-|8|$', ok: 0, e: '<p>سمت چپ $|-5|=5$ و سمت راست $3-8=-5$ است. قدرمطلق روی تفریق پخش نمی‌شود.</p>' },
+      { h: '$|2|+|-5|=|2+(-5)|$', ok: 0, e: '<p>سمت چپ $2+5=7$ و سمت راست $|-3|=3$ است.</p>' },
+      { h: '$|-2|+|-3|=|-2+(-3)|$', ok: 1, e: '<p>هر دو طرف 5 است؛ وقتی دو عدد هم‌علامت‌اند این تساوی برقرار است.</p>' },
+      { h: '$|-4|\\times|3|=|-4\\times3|$', ok: 1, e: '<p>هر دو طرف 12 است؛ قدرمطلق روی ضرب پخش می‌شود.</p>' },
+      { h: '$|-5|\\lt|3|$', ok: 0, e: '<p>$|-5|=5$ و $|3|=3$ است؛ پس $|-5|\\gt|3|$، هرچند $-5\\lt3$.</p>' },
+      { h: '$|0|=0$', ok: 1, e: '<p>صفر فاصله‌ای از خودش ندارد.</p>' },
+      { h: 'فاصلهٔ $-3$ و $4$ روی محور برابر $1$ است', ok: 0, e: '<p>$|-3-4|=|-7|=7$؛ باید از $-3$ تا $4$ را بشماری.</p>' },
+      { h: 'فاصلهٔ $-5$ و $-2$ روی محور برابر $3$ است', ok: 1, e: '<p>$|-5-(-2)|=|-3|=3$.</p>' },
+      { h: '$|a-b|=|b-a|$ برای هر دو عدد $a$ و $b$', ok: 1, e: '<p>فاصله به ترتیب دو نقطه بستگی ندارد.</p>' },
+      { h: 'اگر $|x|=4$ آنگاه حتماً $x=4$', ok: 0, e: '<p>هم $4$ و هم $-4$ فاصلهٔ $4$ از صفر دارند.</p>' },
+      { h: 'عددی مثل $x$ هست که $|x|=-3$', ok: 0, e: '<p>قدرمطلق نامنفی است؛ پس هیچ عددی نیست.</p>' }
     ];
     K.tfAbs = function (host) { H.tf(host, TF); };
 
     /* ---- آزمون پایانی ---- */
     function qSet() {
-      var q0 = C.qSet(), c = q0.c, d = q0.d, MSG = { one: 'فاصله به هر دو طرفِ مرکز اندازه می‌شود؛ یک نقطه کم است.', zero: 'مرکز ' + M(tx(c)) + ' است، نه صفر.', center: 'خودِ مرکز فاصله‌اش از مرکز صفر است.', '': '' }, f = function (a) { return a.map(function (x) { return tx(x); }).join('\\ \\text{،}\\ ').replace(/\\ \\text\{،\}\\ /g, ',\\ '); };
+      var q0 = C.qSet(), c = q0.c, d = q0.d, MSG = { one: 'فاصله به هر دو طرفِ مرکز اندازه می‌شود؛ یک نقطه کم است.', zero: 'مرکز ' + '$' + tx(c) + '$' + ' است، نه صفر.', center: 'خودِ مرکز فاصله‌اش از مرکز صفر است.', '': '' }, f = function (a) { return a.map(function (x) { return tx(x); }).join('\\ \\text{،}\\ ').replace(/\\ \\text\{،\}\\ /g, ',\\ '); };
       return {
-        ask: 'همهٔ نقطه‌هایی را پیدا کن که فاصله‌شان از ' + M(tx(c)) + ' برابر ' + fa(d) + ' است:', cls: 'm2', cq: M('|x-' + pn(c) + '|=' + d),
-        opts: q0.opts.map(function (z) { return { h: M(f(z.s)), ok: z.ok, m: z.ok ? '' : MSG[z.k] }; }),
-        expl: function () { return '<p>از ' + M(tx(c)) + ' به هر دو سمت ' + fa(d) + ' واحد می‌رویم:</p>' + AL([tx(c) + '-' + d + '&=' + tx(c - d), tx(c) + '+' + d + '&=' + tx(c + d)]); }
+        ask: 'همهٔ نقطه‌هایی را پیدا کن که فاصله‌شان از ' + '$' + tx(c) + '$' + ' برابر ' + fa(d) + ' است:', cls: 'm2', cq: '$' + '|x-' + pn(c) + '|=' + d + '$',
+        opts: q0.opts.map(function (z) { return { h: '$' + f(z.s) + '$', ok: z.ok, m: z.ok ? '' : MSG[z.k] }; }),
+        expl: function () { return '<p>از ' + '$' + tx(c) + '$' + ' به هر دو سمت ' + fa(d) + ' واحد می‌رویم:</p>' + AL([tx(c) + '-' + d + '&=' + tx(c - d), tx(c) + '+' + d + '&=' + tx(c + d)]); }
       };
     }
     function qTrue() {
@@ -210,9 +210,9 @@ window.LESSONS.N08 = { css: true,
       return { ask: 'کدام جمله درست است؟', cls: 'm1', opts: all.map(function (x) { return { h: '<span class="snt">' + x.h + '</span>', ok: x === t, m: 'این جمله درست نیست.' }; }), expl: function () { return all.map(function (x) { return '<div class="trow"><span class="tm ' + (x === t ? 'oky' : 'nox') + '">' + (x === t ? '✓' : '✗') + '</span><span class="snt">' + x.h + '</span></div>'; }).join('') + t.e; } };
     }
     K.absFinal = function (host) {
-      function m1() { var g = genA1(); return { ask: 'حاصل را پیدا کن:', cls: 'm2', cq: M(g.q), opts: g.opts, expl: function () { return exA1(g); } }; }
-      function m2() { var g = genA2(); return { ask: 'حاصل را پیدا کن:', cls: 'm2', cq: M(g.q), opts: g.opts, expl: function () { return exA2(g); } }; }
-      function m3() { var t = genA3(); return { ask: 'فاصلهٔ دو نقطهٔ ' + M(tx(t.a)) + ' و ' + M(tx(t.b)) + ' چقدر است؟', cls: 'm2', cq: '', opts: t.opts, expl: function () { return exA3(t); } }; }
+      function m1() { var g = genA1(); return { ask: 'حاصل را پیدا کن:', cls: 'm2', cq: '$' + g.q + '$', opts: g.opts, expl: function () { return exA1(g); } }; }
+      function m2() { var g = genA2(); return { ask: 'حاصل را پیدا کن:', cls: 'm2', cq: '$' + g.q + '$', opts: g.opts, expl: function () { return exA2(g); } }; }
+      function m3() { var t = genA3(); return { ask: 'فاصلهٔ دو نقطهٔ ' + '$' + tx(t.a) + '$' + ' و ' + '$' + tx(t.b) + '$' + ' چقدر است؟', cls: 'm2', cq: '', opts: t.opts, expl: function () { return exA3(t); } }; }
       H.final(host, [m1, m2, m3, qSet, qTrue], fixK);
     };
     var cards3 = H.cards3;
@@ -223,55 +223,55 @@ window.LESSONS.N08 = { css: true,
       html: function () {
         var T = String.raw;
         return [
-          K.sn('۱', 'چقدر از صفر دورم؟'),
-          '<p>یک غواص ' + M('30') + ' متر زیر سطح دریا است و یک پرنده ' + M('30') + ' متر بالای آن. جای آن‌ها با ' + M('-30') + ' و ' + M('+30') + ' نشان داده می‌شود، اما هر دو دقیقاً به یک اندازه از سطح دریا (یعنی صفر) فاصله دارند: ' + fa(30) + ' متر.</p>',
-          cards2([{ c: 'n', t: 'غواص', r: 'زیر صفر؛ فاصله ۳۰ متر', e: '|-30|=30' }, { c: 'p', t: 'پرنده', r: 'بالای صفر؛ فاصله ۳۰ متر', e: '|30|=30' }]),
+          K.sn('1', 'چقدر از صفر دورم؟'),
+          '<p>یک غواص $30$ متر زیر سطح دریا است و یک پرنده $30$ متر بالای آن. جای آن‌ها با $-30$ و $+30$ نشان داده می‌شود، اما هر دو دقیقاً به یک اندازه از سطح دریا (یعنی صفر) فاصله دارند: ' + fa(30) + ' متر.</p>',
+          cards2([{ c: 'n', t: 'غواص', r: 'زیر صفر؛ فاصله 30 متر', e: '|-30|=30' }, { c: 'p', t: 'پرنده', r: 'بالای صفر؛ فاصله 30 متر', e: '|30|=30' }]),
           T`<p>«فاصلهٔ یک عدد از صفر» را <b>قدرمطلق</b> آن عدد می‌نامیم و با $|\ \ |$ نشان می‌دهیم. برای دیدن اینکه چرا $-4$ و $4$ قدرمطلق یکسانی دارند، محور را از صفر تا کن:</p><div class="cover" id="af" style="animation:none"></div>`,
           K.box('note', 'نکته', '<p>قدرمطلق یعنی «فاصله». فاصله هیچ‌وقت منفی نیست؛ پس قدرمطلق هر عدد صفر یا مثبت است.</p>'),
 
-          K.sn('۲', 'قدرمطلق یک عدد'),
+          K.sn('2', 'قدرمطلق یک عدد'),
           '<p>برای هر عدد، سه حالت داریم:</p>',
-          cards3([{ c: 'p', h: M('|5|=5'), t: 'عدد مثبت: خودش' }, { c: 'r3', h: M('|0|=0'), t: 'صفر: صفر' }, { c: 'n', h: M('|-5|=5'), t: 'عدد منفی: قرینه‌اش' }]),
+          cards3([{ c: 'p', h: '$|5|=5$', t: 'عدد مثبت: خودش' }, { c: 'r3', h: '$|0|=0$', t: 'صفر: صفر' }, { c: 'n', h: '$|-5|=5$', t: 'عدد منفی: قرینه‌اش' }]),
           '<p>پس قدرمطلق، علامتِ منفیِ خودِ عدد را برمی‌دارد. این برای هر نوع عددی (اعشاری، کسر و ...) درست است:</p>', AL(['|-3.5|&=3.5', '\\left|-\\dfrac{2}{3}\\right|&=\\dfrac{2}{3}', '|7|&=7']),
-          K.box('err', '⚠ خطای رایج', '<p>«قدرمطلق یعنی علامت منفی را بردار» فقط برای خودِ یک عدد درست است. اگر داخل قدرمطلق عبارت باشد، اول باید حسابش کنی:</p>' + AL(['|3-8|&=|-5|=5', '|3-8|&\\neq3-8']) + '<p>اگر علامت منفیِ ' + M('3-8') + ' را «حذف» کنی، چیز اشتباهی می‌گیری.</p>'),
+          K.box('err', '⚠ خطای رایج', '<p>«قدرمطلق یعنی علامت منفی را بردار» فقط برای خودِ یک عدد درست است. اگر داخل قدرمطلق عبارت باشد، اول باید حسابش کنی:</p>' + AL(['|3-8|&=|-5|=5', '|3-8|&\\neq3-8']) + '<p>اگر علامت منفیِ $3-8$ را «حذف» کنی، چیز اشتباهی می‌گیری.</p>'),
 
-          K.sn('۳', 'حساب با قدرمطلق'),
+          K.sn('3', 'حساب با قدرمطلق'),
           '<p>برای محاسبه سه قدم را به ترتیب بردار:</p><ol><li>داخل قدرمطلق را حساب کن.</li><li>قدرمطلق بگیر (فاصله از صفر).</li><li>بقیهٔ عملیات را انجام بده.</li></ol>',
           '<h4>مثال اول</h4>', AL(['|3-8|&=|-5|=5', '|-2|+|3|&=2+3=5']),
           '<h4>مثال دوم: منفیِ بیرون</h4><p>علامت منفیِ بیرونِ قدرمطلق بعد از گرفتن قدرمطلق می‌آید:</p>', K.dm('-|-4|=-4'),
           '<h4>مثال سوم: قدرمطلق روی جمع پخش نمی‌شود</h4><p>این دو را مقایسه کن:</p>', AL(['|2|+|-5|&=2+5=7', '|2+(-5)|&=|-3|=3']), '<p>پس داریم:</p>', K.dm('\\lvert2\\rvert+\\lvert-5\\rvert\\neq\\lvert2+(-5)\\rvert'),
           K.box('note', 'چرا فرق دارند؟', T`<p>$|a+b|$ و $|a|+|b|$ فقط وقتی برابرند که $a$ و $b$ هم‌علامت باشند. اگر یکی مثبت و دیگری منفی باشد، آن دو یکدیگر را «خنثی» می‌کنند و $|a+b|$ کوچک‌تر می‌شود.</p>`),
 
-          K.sn('۴', 'فاصله روی محور'),
+          K.sn('4', 'فاصله روی محور'),
           T`<p>فاصلهٔ دو نقطه روی محور هم همان «قدرمطلق» است؛ ولی این بار فاصله از صفر نیست، فاصله از نقطهٔ دیگر است. قاعده این است:</p>`,
-          K.box('note', 'قاعدهٔ فاصله', '<p>فاصلهٔ دو نقطهٔ ' + M('a') + ' و ' + M('b') + ' برابر ' + M('|a-b|') + ' است، که با ' + M('|b-a|') + ' یکی است.</p>'),
-          '<h4>مثال اول: دو نقطهٔ مثبت</h4>', one(1, 10, [2, 7], { pts: [{ i: 2, c: CL[0], h: M('3'), lv: 1 }, { i: 7, c: CL[1], h: M('8'), lv: 1 }], arcs: [{ a: 2, b: 7, t: '۵ واحد', g: 1 }] }), K.dm('|3-8|=|-5|=5'),
-          '<h4>مثال دوم: دو طرف صفر</h4>', ax({ lo: -5, step: 1, n: 9, lab: [0, 1, 5, 8], pts: [{ i: 1, c: CL[0], h: M('-4'), lv: 1 }, { i: 8, c: CL[1], h: M('3'), lv: 1 }], arcs: [{ a: 1, b: 8, t: '۷ واحد', g: 1 }] }), K.dm('|-4-3|=|-7|=7'),
-          '<h4>مثال سوم: دو نقطهٔ منفی</h4>', ax({ lo: -7, step: 1, n: 7, lab: [0, 1, 5, 7], pts: [{ i: 1, c: CL[0], h: M('-6'), lv: 1 }, { i: 5, c: CL[1], h: M('-2'), lv: 1 }], arcs: [{ a: 1, b: 5, t: '۴ واحد', g: 1 }] }), K.dm('|-6-(-2)|=|-4|=4'),
-          K.box('err', '⚠ خطای رایج', '<p>جمعِ قدرمطلق‌ها فقط وقتی فاصله می‌دهد که دو نقطه دو طرف صفر باشند. در مثال سوم دو نقطه در یک طرف‌اند و ' + M('|-6|+|-2|=8') + ' جواب غلطی است؛ فاصله ' + M('4') + ' بود. قاعدهٔ کلی ' + M('|a-b|') + ' همیشه درست است.</p>'),
+          K.box('note', 'قاعدهٔ فاصله', '<p>فاصلهٔ دو نقطهٔ $a$ و $b$ برابر $|a-b|$ است، که با $|b-a|$ یکی است.</p>'),
+          '<h4>مثال اول: دو نقطهٔ مثبت</h4>', one(1, 10, [2, 7], { pts: [{ i: 2, c: CL[0], h: '$3$', lv: 1 }, { i: 7, c: CL[1], h: '$8$', lv: 1 }], arcs: [{ a: 2, b: 7, t: '5 واحد', g: 1 }] }), K.dm('|3-8|=|-5|=5'),
+          '<h4>مثال دوم: دو طرف صفر</h4>', ax({ lo: -5, step: 1, n: 9, lab: [0, 1, 5, 8], pts: [{ i: 1, c: CL[0], h: '$-4$', lv: 1 }, { i: 8, c: CL[1], h: '$3$', lv: 1 }], arcs: [{ a: 1, b: 8, t: '7 واحد', g: 1 }] }), K.dm('|-4-3|=|-7|=7'),
+          '<h4>مثال سوم: دو نقطهٔ منفی</h4>', ax({ lo: -7, step: 1, n: 7, lab: [0, 1, 5, 7], pts: [{ i: 1, c: CL[0], h: '$-6$', lv: 1 }, { i: 5, c: CL[1], h: '$-2$', lv: 1 }], arcs: [{ a: 1, b: 5, t: '4 واحد', g: 1 }] }), K.dm('|-6-(-2)|=|-4|=4'),
+          K.box('err', '⚠ خطای رایج', '<p>جمعِ قدرمطلق‌ها فقط وقتی فاصله می‌دهد که دو نقطه دو طرف صفر باشند. در مثال سوم دو نقطه در یک طرف‌اند و $|-6|+|-2|=8$ جواب غلطی است؛ فاصله $4$ بود. قاعدهٔ کلی $|a-b|$ همیشه درست است.</p>'),
           '<p>خودت امتحان کن. دو نقطه را جابه‌جا کن و فاصله را بسنج:</p><div class="cover" id="dm" style="animation:none"></div>',
 
-          K.sn('۵', 'نقطه‌هایی با فاصلهٔ معین'),
-          T`<p>گاهی فاصله را می‌دانیم و دنبال نقطه‌ها می‌گردیم. مثلاً $|x|=4$ یعنی «فاصلهٔ $x$ از صفر برابر ۴ است». هم $4$ و هم $-4$ همین‌طورند:</p>`,
-          ax({ lo: -6, step: 1, n: 12, lab: [0, 2, 6, 10, 12], pts: [{ i: 2, c: CL[1], h: M('-4'), lv: 1 }, { i: 10, c: CL[0], h: M('4'), lv: 1 }], arcs: [{ a: 2, b: 6, t: '۴', g: 1 }, { a: 6, b: 10, t: '۴', g: 1 }] }),
-          T`<p>و $|x-2|=3$ یعنی «فاصلهٔ $x$ از ۲ برابر ۳ است». از ۲ به هر دو سمت، ۳ واحد می‌رویم:</p>`, AL(['2-3&=-1', '2+3&=5']),
-          ax({ lo: -2, step: 1, n: 8, lab: [0, 2, 4, 7], pts: [{ i: 1, c: CL[1], h: M('-1'), lv: 1 }, { i: 7, c: CL[0], h: M('5'), lv: 1 }, { i: 4, c: CL[4], h: M('2'), lv: 0 }], arcs: [{ a: 1, b: 4, t: '۳', g: 1 }, { a: 4, b: 7, t: '۳', g: 1 }] }),
+          K.sn('5', 'نقطه‌هایی با فاصلهٔ معین'),
+          T`<p>گاهی فاصله را می‌دانیم و دنبال نقطه‌ها می‌گردیم. مثلاً $|x|=4$ یعنی «فاصلهٔ $x$ از صفر برابر 4 است». هم $4$ و هم $-4$ همین‌طورند:</p>`,
+          ax({ lo: -6, step: 1, n: 12, lab: [0, 2, 6, 10, 12], pts: [{ i: 2, c: CL[1], h: '$-4$', lv: 1 }, { i: 10, c: CL[0], h: '$4$', lv: 1 }], arcs: [{ a: 2, b: 6, t: '4', g: 1 }, { a: 6, b: 10, t: '4', g: 1 }] }),
+          T`<p>و $|x-2|=3$ یعنی «فاصلهٔ $x$ از 2 برابر 3 است». از 2 به هر دو سمت، 3 واحد می‌رویم:</p>`, AL(['2-3&=-1', '2+3&=5']),
+          ax({ lo: -2, step: 1, n: 8, lab: [0, 2, 4, 7], pts: [{ i: 1, c: CL[1], h: '$-1$', lv: 1 }, { i: 7, c: CL[0], h: '$5$', lv: 1 }, { i: 4, c: CL[4], h: '$2$', lv: 0 }], arcs: [{ a: 1, b: 4, t: '3', g: 1 }, { a: 4, b: 7, t: '3', g: 1 }] }),
           K.box('note', 'دو حالت خاص', T`<ul><li>$|x|=0$ فقط یک جواب دارد: خودِ صفر.</li><li>$|x|=-2$ هیچ جوابی ندارد؛ چون فاصله منفی نمی‌شود.</li></ul>`),
 
-          K.sn('۶', 'قدرمطلق و مقایسه'),
+          K.sn('6', 'قدرمطلق و مقایسه'),
           '<p>ترتیبِ عددها با ترتیبِ قدرمطلق‌شان فرق دارد:</p>', K.dm('-5\\lt3\\qquad\\text{اما}\\qquad|-5|\\gt|3|').replace('\\text{اما}', '\\text{ }'),
-          '<p>برای مرتب‌کردن عددها بر اساس «دوری از صفر» ' + K.info('n8-distance-order', 'تفاوت ترتیب عددها و دوری از صفر', '<p>مرتب‌کردن بر اساس بزرگیِ عددها یعنی از کوچک‌ترین عدد روی محور به بزرگ‌ترین برویم. اما مرتب‌کردن بر اساس دوری از صفر یعنی مقدار قدرمطلق را مقایسه کنیم؛ علامت عدد تعیین‌کننده نیست.</p><p>مثلاً در ترتیب عددی، ' + M('-5\\lt2') + ' است، ولی از نظر فاصله از صفر، ' + M('\\lvert-5\\rvert=5\\gt2=\\lvert2\\rvert') + '؛ پس ۲ به صفر نزدیک‌تر است.</p>') + '، قدرمطلق هر کدام را بنویس:</p>', AL(['|-2|&=2', '|3|&=3', '|5|&=5', '|-7|&=7']), '<p>پس از نزدیک‌ترین به دورترین نسبت به صفر:</p>', verdict([['n', '-2'], ['b', ','], ['n', '3'], ['b', ','], ['n', '5'], ['b', ','], ['n', '-7']], 'sm'),
+          '<p>برای مرتب‌کردن عددها بر اساس «دوری از صفر» ' + K.info('n8-distance-order', 'تفاوت ترتیب عددها و دوری از صفر', '<p>مرتب‌کردن بر اساس بزرگیِ عددها یعنی از کوچک‌ترین عدد روی محور به بزرگ‌ترین برویم. اما مرتب‌کردن بر اساس دوری از صفر یعنی مقدار قدرمطلق را مقایسه کنیم؛ علامت عدد تعیین‌کننده نیست.</p><p>مثلاً در ترتیب عددی، $-5\\lt2$ است، ولی از نظر فاصله از صفر، $\\lvert-5\\rvert=5\\gt2=\\lvert2\\rvert$؛ پس 2 به صفر نزدیک‌تر است.</p>') + '، قدرمطلق هر کدام را بنویس:</p>', AL(['|-2|&=2', '|3|&=3', '|5|&=5', '|-7|&=7']), '<p>پس از نزدیک‌ترین به دورترین نسبت به صفر:</p>', verdict([['n', '-2'], ['b', ','], ['n', '3'], ['b', ','], ['n', '5'], ['b', ','], ['n', '-7']], 'sm'),
 
-          K.sn('۷', 'راهنمای سریع قدرمطلق و فاصله روی محور'),
+          K.sn('7', 'راهنمای سریع قدرمطلق و فاصله روی محور'),
           refs([{ c: 'r1', t: 'قدرمطلق', r: 'فاصلهٔ عدد از صفر؛ همیشه نامنفی.', e: '|-5|=5' }, { c: 'r2', t: 'عبارت', r: 'اول داخل را حساب کن، بعد قدرمطلق بگیر.', e: '|3-8|=5' }, { c: 'r3', t: 'منفیِ بیرون', r: 'بعد از گرفتن قدرمطلق می‌آید.', e: '-|-4|=-4' }, { c: 'r4', t: 'فاصلهٔ دو نقطه', r: 'قدرمطلق تفاضل.', e: '|a-b|=|b-a|' }, { c: 'r1', t: 'جواب‌های |x−c|=d', r: 'از c به دو سمت d واحد برو (اگر d منفی بود، هیچ).', e: 'c-d,\\ c+d' }, { c: 'r3', t: 'تلهٔ جمع', r: 'قدرمطلق روی جمع پخش نمی‌شود.', e: '|2+(-5)|\\neq|2|+|-5|' }]),
 
-          K.sn('۸', 'فاصله‌یاب'),
+          K.sn('8', 'فاصله‌یاب'),
           '<p>هر مرحله با دو پاسخ درست تمام می‌شود. بعد از هر پاسخ، دلیلش را قدم‌به‌قدم می‌بینی.</p><div class="cover" id="as" style="animation:none"></div>',
-          K.sn('۹', 'رادار'),
+          K.sn('9', 'رادار'),
           '<p>یک مرکز و یک فاصله داده می‌شود؛ همهٔ نقطه‌هایی را که آن فاصله را دارند روی محور علامت بزن.</p><div class="cover" id="rf" style="animation:none"></div>',
-          K.sn('۱۰', 'درست یا نادرست؟'),
+          K.sn('10', 'درست یا نادرست؟'),
           '<p>شش جمله را بسنج. به تله‌ها دقت کن.</p><div class="cover" id="tf" style="animation:none"></div>',
-          K.sn('۱۱', 'آزمون پایانی'),
+          K.sn('11', 'آزمون پایانی'),
           '<p>پنج سؤال با عددهای تصادفی. هر بار که دوباره شروع کنی، سؤال‌ها فرق می‌کنند.</p><div class="cover" id="fz" style="animation:none"></div>',
           K.box('sum', 'بعد از این درس باید بتوانی', T`<ul><li>بدانی قدرمطلق یعنی فاصلهٔ عدد از صفر و همیشه نامنفی است.</li><li>عبارت‌هایی مثل $|3-8|$ و $-|-4|$ را درست حساب کنی.</li><li>فاصلهٔ دو نقطه را با $|a-b|$ پیدا کنی.</li><li>نقطه‌هایی با فاصلهٔ معین از یک مرکز را روی محور بیابی.</li><li>از خطای $|a+b|=|a|+|b|$ دوری کنی.</li></ul><p>این مهارت پایهٔ کار با فاصله روی محور و در دستگاه مختصات است.</p>`)
         ].join('');

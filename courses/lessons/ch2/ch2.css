@@ -299,10 +299,6 @@
   margin-bottom: 6px;
 }
 
-#A01-quiz .mc .opt {
-  font-weight: normal;
-}
-
 #A01-quiz ol.steps.a01-expression-list {
   list-style: none;
   counter-reset: a01-steps;

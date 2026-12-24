@@ -29,7 +29,7 @@ window.CALC.A01 = function (u) {
       const target = nz(-9, 9), coeff = nz(-8, 8), x = nz(-6, 6), y = nz(-6, 6);
       const fixed = [{ tex: term(nz(-5, 5), 'x') + sign(target), constant: target }, { tex: term(nz(-5, 5), 'x') + sign(-target), constant: -target }, { tex: term(target, 'x^2') + sign(nz(-6, 6)) + 'xy^2', constant: 0 }, { tex: term(nz(-5, 5), 'x^2') + sign(target) + 'xy^2', constant: 0 }];
       const selected = shuffle(fixed).slice(0, 3), found = selected.findIndex(z => z.constant === target);
-      const answers = ['عبارت ۱', 'عبارت ۲', 'عبارت ۳', 'هیچ‌کدام'];
+      const answers = ['عبارت 1', 'عبارت 2', 'عبارت 3', 'هیچ‌کدام'];
       const q1 = { kind: 'choice', label: 'در کدام یک از عبارت‌های زیر، جملهٔ ثابت برابر $' + target + '$ است؟', expressions: selected, options: answers, answer: found < 0 ? 3 : found, correct: 'آفرین، درست تشخیص دادی.', wrong: found < 0 ? 'هیچ‌کدام از عبارت‌ها جملهٔ ثابت $' + target + '$ ندارند؛ چون جمله‌های ثابتِ آن‌ها به‌ترتیب $' + selected.map(o => o.constant).join('$, $') + '$ هستند.' : 'جملهٔ ثابتِ عبارت ' + fa(found + 1) + ' برابر $' + selected[found].constant + '$ است؛ زیرا آن عدد بدون متغیر آمده است.' };
       const sq = 'x^2', other = nz(-7, 7);
       // One target, three displayed expressions: -2*x², +2*x², -2*x, or constant -2.
@@ -39,7 +39,7 @@ window.CALC.A01 = function (u) {
         type: type
       }));
       const found2 = expressions.findIndex(z => z.type === 'target');
-      const q2 = { kind: 'choice', label: 'در کدام یک از عبارت‌های زیر، ضریب عددیِ جملهٔ $x^2$ برابر $-2$ است؟', expressions: expressions, options: ['عبارت ۱', 'عبارت ۲', 'عبارت ۳', 'هیچ‌کدام'], answer: found2 < 0 ? 3 : found2, correct: 'آفرین، ضریب جملهٔ $x^2$ را درست تشخیص دادی.', wrong: 'ضریب جملهٔ $x^2$ را از ضریب جملهٔ $x$ و جملهٔ ثابت جدا کن.' };
+      const q2 = { kind: 'choice', label: 'در کدام یک از عبارت‌های زیر، ضریب عددیِ جملهٔ $x^2$ برابر $-2$ است؟', expressions: expressions, options: ['عبارت 1', 'عبارت 2', 'عبارت 3', 'هیچ‌کدام'], answer: found2 < 0 ? 3 : found2, correct: 'آفرین، ضریب جملهٔ $x^2$ را درست تشخیص دادی.', wrong: 'ضریب جملهٔ $x^2$ را از ضریب جملهٔ $x$ و جملهٔ ثابت جدا کن.' };
       const out = [q1, q2]; for (let k = 0; k < 3; k++) { const q = make(k), bad = distract(q.answer); out.push(opts({ kind: 'choice', label: 'مقدار عبارت $' + notation(q) + '$ را حساب کن:', tex: null, solution: notation(q) + '=' + q.calc, calc: q.calc, answer: q.answer, correct: 'آفرین، درست محاسبه کردی.', wrong: 'محاسبهٔ درست: $' + notation(q) + '=' + q.calc + '$.' }, bad)); } return out;
     }
   /* پنج سؤال آزمون پایانی */

@@ -40,7 +40,7 @@
     return t.replace(/√\(([^()]*)\)/g, '\\sqrt{$1}').replace(/√\s*(\d+(?:\.\d+)?|[A-Za-z])/g, '\\sqrt{$1}');
   }
   function persianTex(t) {
-    return t.replace(/\d+/g, function (m) {
+    return t.replace(/[\d۰-۹]+/g, function (m) {
       return '\\text{' + m.replace(/\d/g, function (d) { return FA[d]; }) + '}\\vphantom{A}';
     });
   }
@@ -133,8 +133,16 @@
     return out.replace(/\uE000/g, '<sup>').replace(/\uE001/g, '</sup>').replace(/\uE002/g, '<sub>').replace(/\uE003/g, '</sub>');
   }
   /* نمایش کامل یک متن: فرمول‌ها با KaTeX و بقیهٔ متن با رقم فارسی */
+  /* «$x=1 \text{یا} x=2$» دو فرمول جدا با «یا/و» بینشان نمایش داده می‌شود */
+  function splitOr(html) {
+    return String(html).replace(/\$([^$]*\\text\{(?:یا|و)\}[^$]*)\$/g, function (m, body) {
+      var parts = body.split(/\\ ?\\text\{(یا|و)\}\\ ?/);
+      if (parts.length < 2) { return m; }
+      return '<bdi style="direction:ltr;unicode-bidi:isolate">' + parts.map(function (p, i) { return i % 2 ? ' ' + p + ' ' : '$' + p + '$'; }).join('') + '</bdi>';
+    });
+  }
   function renderRich(html) {
-    return autoMath(html).split(/(\$[^$]*\$)/).map(function (p) {
+    return autoMath(splitOr(html)).split(/(\$[^$]*\$)/).map(function (p) {
       return (p.length > 1 && p.charAt(0) === '$' && p.charAt(p.length - 1) === '$') ? renderTex(p.slice(1, -1)) : faHtml(p);
     }).join('');
   }
@@ -188,8 +196,38 @@
   }
   function enhanceAll(root) { (root.querySelectorAll ? root.querySelectorAll('input.numin') : []).forEach(enhanceNum); if (root.matches && root.matches('input.numin')) { enhanceNum(root); } }
   var busy = false;
-  new MutationObserver(function (ms) { if (busy) { return; } busy = true; ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { enhanceAll(n); } }); }); busy = false; }).observe(document.documentElement, { childList: true, subtree: true });
-  document.addEventListener('DOMContentLoaded', function () { enhanceAll(document); });
+  /* جاهایی که از renderRich رد نمی‌شوند (متن ساده، placeholder، aria-label، عنوان صفحه):
+     اگر متن فارسی باشد، رقم لاتینِ آن هم خودکار فارسی می‌شود. */
+  var FA_LETTER = /[\u0622-\u063A\u0641-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]/, ATTRS = ['placeholder', 'title', 'aria-label'];
+  function needsFa(v) { return !!v && /\d/.test(v) && FA_LETTER.test(v) && !/[A-Za-z]\d/.test(v); }
+  function fixAttr(el, a) {
+    var v = el.getAttribute(a);
+    if (!v || v.charAt(0) === '\u2067') { return; }
+    var out = needsFa(v) ? plainRich(v) : v;
+    /* کادرهای ورودی چپ‌به‌راست‌اند؛ placeholder فارسی باید راست‌به‌چپ چیده شود */
+    if (a === 'placeholder' && FA_LETTER.test(v)) { out = '\u2067' + out + '\u2069'; }
+    if (out !== v) { el.setAttribute(a, out); }
+  }
+  function localize(node) {
+    if (node.nodeType === 3) {
+      var p = node.parentElement;
+      if (p && needsFa(node.nodeValue) && !p.closest('.katex, script, style, textarea, code, noscript')) { node.nodeValue = plainRich(node.nodeValue); }
+      return;
+    }
+    if (node.nodeType !== 1) { return; }
+    ATTRS.forEach(function (a) { fixAttr(node, a); });
+    Array.prototype.forEach.call(node.childNodes || [], localize);
+  }
+  new MutationObserver(function (ms) {
+    if (busy) { return; }
+    busy = true;
+    ms.forEach(function (m) {
+      if (m.type === 'attributes') { fixAttr(m.target, m.attributeName); return; }
+      m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { enhanceAll(n); } localize(n); });
+    });
+    busy = false;
+  }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ATTRS });
+  document.addEventListener('DOMContentLoaded', function () { enhanceAll(document); localize(document.documentElement); });
   NUM.enhance = enhanceAll;
 
   window.MathLite = {

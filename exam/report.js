@@ -33,7 +33,7 @@
 
   function buildReport(A, when) {
     var h = '<div class="rp">';
-    h += '<header><h1>' + esc(META.title) + '</h1><p class="sub">' + dateText(when) + '</p></header>';
+    h += '<header><h1>' + esc(window.MathLite.plainRich(META.title)) + '</h1><p class="sub">' + dateText(when) + '</p></header>';
 
     h += '<section class="rp-stats">' +
       stat(A.tot.n, 'تعداد سؤال‌ها') +
@@ -49,11 +49,11 @@
       fa(A.tot.n) + ' سؤال پاسخ دادی: ' + fa(A.tot.correct) + ' درست، ' + fa(A.tot.wrong) + ' غلط و ' + fa(A.tot.unsure) +
       ' بار «نمی‌دانم / مطمئن نیستم». از ' + fa(A.skills.length) + ' مهارت، در ' + fa(cnt.mastered) + ' مورد مسلط هستی، ' +
       fa(cnt.practice) + ' مورد نیاز به مطالعه و تمرین بیشتر دارد و ' + fa(cnt.weak) + ' مورد بهتر است از پایه شروع شود. ' + strengthText(A) +
-      'این یک غربالگری آموزشی است، نه نمرهٔ رسمی؛ هدفش پیداکردن بهترین نقطهٔ شروع برای ریاضی ۱ دهم است.</p></div>';
+      'این یک غربالگری آموزشی است، نه نمرهٔ رسمی؛ هدفش پیداکردن بهترین نقطهٔ شروع برای ریاضی ' + window.MathLite.fa(1) + ' دهم است.</p></div>';
 
     h += '<h2>نقطهٔ شروع پیشنهادی</h2><div class="rp-start">';
     if (!A.starts.length) {
-      h += esc(META.allDone || 'همهٔ مهارت‌های این بخش در حد قابل قبول است؛ از نظر این بخش می‌توانی ریاضی ۱ دهم را شروع کنی.');
+      h += esc(META.allDone || 'همهٔ مهارت‌های این بخش در حد قابل قبول است؛ از نظر این بخش می‌توانی ریاضی 1 دهم را شروع کنی.');
     } else {
       h += 'منطقی‌ترین نقطهٔ شروع: ' + A.starts.map(function (id) { return '<b>«' + esc(SK[id].name) + '»</b>'; }).join(' و ') +
         '. پیش‌نیازهای آن‌ها در همین بخش را داری، ولی خودشان هنوز کامل نیستند؛ بهتر است اول از همین‌ها شروع کنی و بعد سراغ مهارت‌هایی بروی که به آن‌ها تکیه دارند.';
@@ -172,7 +172,7 @@
     try { reportHtml = buildReport(A, when); } finally { C.mathMode = prevMode; }
     return '<!DOCTYPE html>\n<html lang="fa" dir="rtl"><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width, initial-scale=1">' +
-      '<title>' + esc(META.title) + '</title><style>' + REPORT_CSS + KATEX_CSS + '</style></head><body>' +
+      '<title>' + esc(window.MathLite.plainRich(META.title)) + '</title><style>' + REPORT_CSS + KATEX_CSS + '</style></head><body>' +
       reportHtml +
       '<script>(' + initTips.toString() + ')(document);<\/script>' +
       '<script type="application/json" id="result-data">' + json + '<\/script></body></html>';

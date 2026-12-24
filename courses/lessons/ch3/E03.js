@@ -4,7 +4,7 @@ window.LESSONS.E03 = { css: true,
   calc: true,   /* منطق محاسبه در E03.calc.js (window.CALC.E03) */
   needs: ['utils', 'exsteps', 'kit'],
   setup: function (K0) {
-    var ML = window.MathLite, F = ML.fa, rr = ML.renderRich, abs = Math.abs, _u = K0._u, M = _u.M;
+    var ML = window.MathLite, F = ML.fa, rr = ML.renderRich, abs = Math.abs, _u = K0._u;
     var K = Object.create(K0), H = K0.lk(K), T = String.raw;
     var C = window.CALC.E03(_u);   /* فقط نمایش اینجا؛ محاسبه در E03.calc.js */
     var REFRESH = H.REFRESH, intro = H.intro, head = H.head, mark = H.mark, activity = H.activity;   /* قالب مشترک: lessonkit.js */
@@ -25,7 +25,7 @@ window.LESSONS.E03 = { css: true,
       function nw() { p = gen(); si = 0; tries = []; okIdx = undefined; last = undefined; wrong = 0; log = []; done = false; }
       function paint() {
         var h = head(p.tex), s;
-        h += '<div class="e3-log"><b>مسیر ساخته‌شده</b><ol>' + (log.length ? log.map(function (l, i) { return '<li><span class="n">' + F(i + 1) + '</span><span class="tx">' + M(l) + '</span></li>'; }).join('') : '<li style="justify-content:center"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5h17l8 8v29H12z"/><path d="M29 5v9h8M17 21h15M17 27h11M17 33h11"/></svg><span style="color:var(--ink-soft);font-size:.88rem">هنوز گامی انجام نشده است.</span></li>') + '</ol></div>';
+        h += '<div class="e3-log"><b>مسیر ساخته‌شده</b><ol>' + (log.length ? log.map(function (l, i) { return '<li><span class="n">' + F(i + 1) + '</span><span class="tx">' + '$' + l + '$' + '</span></li>'; }).join('') : '<li style="justify-content:center"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5h17l8 8v29H12z"/><path d="M29 5v9h8M17 21h15M17 27h11M17 33h11"/></svg><span style="color:var(--ink-soft);font-size:.88rem">هنوز گامی انجام نشده است.</span></li>') + '</ol></div>';
         if (done) { st.innerHTML = rr(h + mark(true, '✓ درست است. ' + p.steps[si].why + '<br><b>حل کامل شد' + (wrong ? '' : ' (بدون خطا)') + '.</b> ' + (p.end || ''))); return; }
         s = p.steps[si];
         h += '<p class="ask e3-ask">' + F(si + 1) + '. ' + s.ask + '</p><div class="e01-answer-grid">' + s.opts.map(function (op, i) { var cl = okIdx !== undefined ? (op.ok ? ' e01-right' : (tries.indexOf(i) > -1 ? ' e01-wrong' : '')) : (tries.indexOf(i) > -1 ? ' e01-wrong' : ''); return '<button type="button" class="btn e01-answer' + cl + '" data-pick="' + i + '"' + (okIdx !== undefined || tries.indexOf(i) > -1 ? ' disabled' : '') + '>' + op.h + '</button>'; }).join('') + '</div>';
@@ -63,9 +63,9 @@ window.LESSONS.E03 = { css: true,
       function nw() { var p = C.tiltPair(); a = p[0]; b = p[1]; hist = [{ a: a, b: b, op: null }]; note = NOTE0; }
       function paint() {
         var cur = hist[hist.length - 1], rel = cur.a < cur.b ? '\\lt ' : '\\gt ', last = hist.length > 1 ? cur.op : -1, tail = hist.slice(1), from = Math.max(0, tail.length - 2), show = tail.slice(from);
-        st.innerHTML = rr('<div class="e3-eq">' + M(fm(cur.a) + rel + fm(cur.b)) + '</div>' + beam(cur.a, cur.b) + '<p class="e3-note">' + note + '</p>' +
-          '<div class="e3-groups">' + OPG.map(function (g) { return '<div class="e3-grp"><span class="cap">' + g.c + '</span>' + g.ix.map(function (i) { var o = OPS[i], dis = o.d && (cur.a % o.d !== 0 || cur.b % o.d !== 0); return '<button type="button" class="e3-op' + (i === last ? ' is-on' : '') + '" data-op="' + i + '"' + (dis ? ' disabled title="هر دو عدد بر ' + o.d + ' بخش‌پذیر نیستند"' : '') + '>' + M(o.l) + '</button>'; }).join('') + '</div>'; }).join('') + '</div>' +
-          (show.length ? '<div class="e3-log"><b>' + (tail.length > 2 ? 'دو گام آخر' : 'گام‌ها') + '</b><ol>' + show.map(function (h, i) { return '<li><span class="n">' + F(from + i + 1) + '</span><span class="tx">' + M(fm(h.a) + (h.a < h.b ? '\\lt ' : '\\gt ') + fm(h.b)) + '</span><span class="e3-pill ' + (h.flip ? 'bad' : 'ok') + '">' + (h.flip ? 'جهت برعکس شد' : 'جهت ماند') + '</span></li>'; }).join('') + '</ol></div>' : '') +
+        st.innerHTML = rr('<div class="e3-eq">' + '$' + (fm(cur.a) + rel + fm(cur.b)) + '$' + '</div>' + beam(cur.a, cur.b) + '<p class="e3-note">' + note + '</p>' +
+          '<div class="e3-groups">' + OPG.map(function (g) { return '<div class="e3-grp"><span class="cap">' + g.c + '</span>' + g.ix.map(function (i) { var o = OPS[i], dis = o.d && (cur.a % o.d !== 0 || cur.b % o.d !== 0); return '<button type="button" class="e3-op' + (i === last ? ' is-on' : '') + '" data-op="' + i + '"' + (dis ? ' disabled title="هر دو عدد بر ' + o.d + ' بخش‌پذیر نیستند"' : '') + '>' + '$' + o.l + '$' + '</button>'; }).join('') + '</div>'; }).join('') + '</div>' +
+          (show.length ? '<div class="e3-log"><b>' + (tail.length > 2 ? 'دو گام آخر' : 'گام‌ها') + '</b><ol>' + show.map(function (h, i) { return '<li><span class="n">' + F(from + i + 1) + '</span><span class="tx">' + '$' + (fm(h.a) + (h.a < h.b ? '\\lt ' : '\\gt ') + fm(h.b)) + '$' + '</span><span class="e3-pill ' + (h.flip ? 'bad' : 'ok') + '">' + (h.flip ? 'جهت برعکس شد' : 'جهت ماند') + '</span></li>'; }).join('') + '</ol></div>' : '') +
           '<div class="opts g-ops"><button type="button" class="btn" data-back' + (hist.length < 2 ? ' disabled' : '') + '>برگشت یک گام</button><button type="button" class="btn primary" data-fresh data-scroll=".e3-eq" data-scroll-offset="100">عددهای دیگر</button></div>');
       }
       root.addEventListener('click', function (e) {
@@ -93,7 +93,7 @@ window.LESSONS.E03 = { css: true,
         var svg = '<svg class="e3-svg mir" viewBox="0 0 340 215" role="img" aria-hidden="true"><line x1="' + X(0) + '" y1="22" x2="' + X(0) + '" y2="190" stroke="#d6457a" stroke-width="2" stroke-dasharray="4 4"/><text x="' + X(0) + '" y="14" text-anchor="middle" font-size="13" fill="#d6457a" font-family="Vazirmatn,sans-serif">آیینه (صفر)</text>' + axis(62) + axis(158) +
           '<line x1="' + X(a) + '" y1="70" x2="' + X(ka) + '" y2="150" stroke="#d6457a" stroke-width="2.2" stroke-dasharray="5 4"/><line x1="' + X(b) + '" y1="70" x2="' + X(kb) + '" y2="150" stroke="#4c5fd5" stroke-width="2.2" stroke-dasharray="5 4"/>' + pt(a, 62, '#d6457a', fa(a)) + pt(b, 62, '#4c5fd5', fa(b)) + pt(ka, 158, '#d6457a', fa(ka)) + pt(kb, 158, '#4c5fd5', fa(kb)) + '</svg>';
         function fa(v) { return (v < 0 ? '−' : '') + F(abs(v)); }
-        st.innerHTML = rr('<div class="e3-klab">هر دو عدد را در این عدد ضرب کن:</div><div class="e3-krow">' + KS.map(function (v) { return '<button type="button" class="e3-op e3-kb' + (v === k ? ' is-on' : '') + '" data-k="' + v + '" title="ضرب در ' + (v < 0 ? '−' : '') + F(abs(v)) + '">' + M(String(v)) + '</button>'; }).join('') + '</div>' + svg + '<div class="e3-eq e3-eqm"><span>' + M(fm(a) + rel0 + fm(b)) + '</span><span>' + M('\\xrightarrow{\\ \\times' + fm(k) + '\\ }') + '</span><span>' + M(fm(ka) + rel1 + fm(kb)) + '</span></div><div class="e3-row"><span class="e3-pill ' + (flip ? 'bad' : 'ok') + '">' + (flip ? 'ضریب منفی بود: ترتیب برعکس شد (خط‌ها یکدیگر را قطع کردند)' : 'ضریب مثبت بود: ترتیب ماند (خط‌ها یکدیگر را قطع نکردند)') + '</span></div><div class="opts g-ops"><button type="button" class="btn primary" data-fresh data-scroll=".e3-klab" data-scroll-offset="100">عددهای دیگر</button></div>');
+        st.innerHTML = rr('<div class="e3-klab">هر دو عدد را در این عدد ضرب کن:</div><div class="e3-krow">' + KS.map(function (v) { return '<button type="button" class="e3-op e3-kb' + (v === k ? ' is-on' : '') + '" data-k="' + v + '" title="ضرب در ' + (v < 0 ? '−' : '') + F(abs(v)) + '">' + '$' + String(v) + '$' + '</button>'; }).join('') + '</div>' + svg + '<div class="e3-eq e3-eqm"><span>' + '$' + (fm(a) + rel0 + fm(b)) + '$' + '</span><span>' + '$' + '\\xrightarrow{\\ \\times' + fm(k) + '\\ }' + '$' + '</span><span>' + '$' + (fm(ka) + rel1 + fm(kb)) + '$' + '</span></div><div class="e3-row"><span class="e3-pill ' + (flip ? 'bad' : 'ok') + '">' + (flip ? 'ضریب منفی بود: ترتیب برعکس شد (خط‌ها یکدیگر را قطع کردند)' : 'ضریب مثبت بود: ترتیب ماند (خط‌ها یکدیگر را قطع نکردند)') + '</span></div><div class="opts g-ops"><button type="button" class="btn primary" data-fresh data-scroll=".e3-klab" data-scroll-offset="100">عددهای دیگر</button></div>');
       }
       root.addEventListener('click', function (e) { var b2 = e.target.closest('button'); if (!b2 || b2.disabled) { return; } if (b2.hasAttribute('data-fresh')) { nw(); paint(); } else if (b2.hasAttribute('data-k')) { k = +b2.dataset.k; paint(); } });
       nw(); paint();
@@ -113,12 +113,12 @@ window.LESSONS.E03 = { css: true,
         o += '<path d="M' + X(cur) + ' 22 l-7 -11 h14 z" fill="#ffc233" stroke="#14213d" stroke-width="1.8"/>';
         return o + '</svg>';
       }
-      function live(cur) { var v = q.a * cur + q.b, ok = inSol(q, cur); return '<div class="e3-eq">' + M(lin(q.a, q.b).replace(/x/g, '\\times ' + fm(cur)).replace(/^\\times /, '') + '=' + v + '\\ ' + REL[q.rel] + '\\ ' + q.c) + '</div><div class="e3-row"><span class="e3-pill ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'برقرار است: ' : 'برقرار نیست: ') + M(v + '\\ ' + REL[q.rel] + '\\ ' + q.c) + '</span></div>'; }
+      function live(cur) { var v = q.a * cur + q.b, ok = inSol(q, cur); return '<div class="e3-eq">' + '$' + (lin(q.a, q.b).replace(/x/g, '\\times ' + fm(cur)).replace(/^\\times /, '') + '=' + v + '\\ ' + REL[q.rel] + '\\ ' + q.c) + '$' + '</div><div class="e3-row"><span class="e3-pill ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'برقرار است: ' : 'برقرار نیست: ') + '$' + (v + '\\ ' + REL[q.rel] + '\\ ' + q.c) + '$' + '</span></div>'; }
       function draw() {
-        st.innerHTML = rr(head(q.tex) + '<div id="t-live"></div><div id="t-svg"></div><div class="e3-slider graduated-range"><div class="lab"><span>عدد آزمایشی ' + M('x') + '</span></div><input type="range" id="t-x" min="-10" max="10" step="1" value="-10" aria-label="عدد آزمایشی">' + (function () { var o = '<div class="graduated-ticks" aria-hidden="true">', v; for (v = -10; v <= 10; v++) { o += '<span class="' + (v % 5 ? 'mn' : '') + '" style="--gr-step:' + (v + 10) + ';--gr-total:20"><i></i>' + M(String(v)) + '</span>'; } return o + '</div>'; })() + '</div><div class="e3-row"><button type="button" class="e3-op" data-mark>ثبت روی محور</button><button type="button" class="e3-op" data-clear>پاک‌کردن نقطه‌ها</button><button type="button" class="e3-op' + (reveal ? ' is-on' : '') + '" data-reveal>' + (reveal ? 'پنهان‌کردن جواب' : 'نمایش جواب') + '</button></div><div id="t-note" class="e3-note"></div>');
+        st.innerHTML = rr(head(q.tex) + '<div id="t-live"></div><div id="t-svg"></div><div class="e3-slider graduated-range"><div class="lab"><span>عدد آزمایشی $x$</span></div><input type="range" id="t-x" min="-10" max="10" step="1" value="-10" aria-label="عدد آزمایشی">' + (function () { var o = '<div class="graduated-ticks" aria-hidden="true">', v; for (v = -10; v <= 10; v++) { o += '<span class="' + (v % 5 ? 'mn' : '') + '" style="--gr-step:' + (v + 10) + ';--gr-total:20"><i></i>' + '$' + String(v) + '$' + '</span>'; } return o + '</div>'; })() + '</div><div class="e3-row"><button type="button" class="e3-op" data-mark>ثبت روی محور</button><button type="button" class="e3-op" data-clear>پاک‌کردن نقطه‌ها</button><button type="button" class="e3-op' + (reveal ? ' is-on' : '') + '" data-reveal>' + (reveal ? 'پنهان‌کردن جواب' : 'نمایش جواب') + '</button></div><div id="t-note" class="e3-note"></div>');
         upd();
       }
-      function upd() { var cur = +st.querySelector('#t-x').value; st.querySelector('#t-live').innerHTML = rr(live(cur)); st.querySelector('#t-svg').innerHTML = svg(cur); st.querySelector('#t-note').innerHTML = rr(reveal ? 'جواب نامعادله ' + M(sol(q)) + ' است' + (q.rel2 === 'ge' || q.rel2 === 'le' ? '؛ عددِ مرزی ' + M(String(q.x0)) + ' هم جزو جواب است (دایرهٔ توپر).' : '؛ عددِ مرزی ' + M(String(q.x0)) + ' جزو جواب نیست (دایرهٔ توخالی).') : 'چند عدد را بسنج؛ نقطه‌های سبز برقرار و قرمز برقرار نیستند. مرز را حدس بزن، بعد «نمایش جواب» را بزن.'); }
+      function upd() { var cur = +st.querySelector('#t-x').value; st.querySelector('#t-live').innerHTML = rr(live(cur)); st.querySelector('#t-svg').innerHTML = svg(cur); st.querySelector('#t-note').innerHTML = rr(reveal ? 'جواب نامعادله ' + '$' + sol(q) + '$' + ' است' + (q.rel2 === 'ge' || q.rel2 === 'le' ? '؛ عددِ مرزی ' + '$' + String(q.x0) + '$' + ' هم جزو جواب است (دایرهٔ توپر).' : '؛ عددِ مرزی ' + '$' + String(q.x0) + '$' + ' جزو جواب نیست (دایرهٔ توخالی).') : 'چند عدد را بسنج؛ نقطه‌های سبز برقرار و قرمز برقرار نیستند. مرز را حدس بزن، بعد «نمایش جواب» را بزن.'); }
       root.addEventListener('input', function (e) { if (e.target.id === 't-x') { upd(); } });
       root.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b || b.disabled) { return; }
@@ -137,9 +137,9 @@ window.LESSONS.E03 = { css: true,
       function nw() { p = C.genDetect(); picked = null; reason = null; }
       function paint() {
         var locked = reason !== null, ok = picked === p.bad, h = head(p.lines[0]);
-        h += '<div class="e02-detect-folder"><div class="e02-detect-spine">مراحل نوشته‌شدهٔ حل</div>' + p.lines.slice(1).map(function (l, j) { var i = j + 1; return '<button type="button" class="e02-detect-row' + (picked === i ? ' is-selected' : '') + (locked ? ' locked' : '') + '" data-line="' + i + '"' + (locked ? ' aria-disabled="true"' : '') + '><span class="e02-detect-num">' + F(i + 1) + '</span><span dir="ltr">' + M(l) + '</span></button>'; }).join('') + '</div>';
-        if (picked !== null && !ok) { h += mark(false, 'سطر ' + M(String(picked + 1)) + ' از سطر قبلی‌اش درست به دست آمده است. محاسبه‌ها را از اول دنبال کن و سطر دیگری را انتخاب کن.'); }
-        else if (picked !== null) { h += mark(true, '✓ درست است؛ سطر ' + M(String(picked + 1)) + ' نخستین خطاست.') + '<p class="ask e3-ask e3-sep">خطا چه بود؟</p><div class="e01-answer-grid">' + ['f', 'c', 'o', 'n'].map(function (k) { return '<button type="button" class="btn e01-answer' + (locked ? (k === p.why ? ' e01-right' : k === reason ? ' e01-wrong' : '') : '') + '" data-reason="' + k + '"' + (locked ? ' disabled' : '') + '>' + REASONS[k].replace('است.', 'است') + '</button>'; }).join('') + '</div>'; }
+        h += '<div class="e02-detect-folder"><div class="e02-detect-spine">مراحل نوشته‌شدهٔ حل</div>' + p.lines.slice(1).map(function (l, j) { var i = j + 1; return '<button type="button" class="e02-detect-row' + (picked === i ? ' is-selected' : '') + (locked ? ' locked' : '') + '" data-line="' + i + '"' + (locked ? ' aria-disabled="true"' : '') + '><span class="e02-detect-num">' + F(i + 1) + '</span><span dir="ltr">' + '$' + l + '$' + '</span></button>'; }).join('') + '</div>';
+        if (picked !== null && !ok) { h += mark(false, 'سطر ' + '$' + String(picked + 1) + '$' + ' از سطر قبلی‌اش درست به دست آمده است. محاسبه‌ها را از اول دنبال کن و سطر دیگری را انتخاب کن.'); }
+        else if (picked !== null) { h += mark(true, '✓ درست است؛ سطر ' + '$' + String(picked + 1) + '$' + ' نخستین خطاست.') + '<p class="ask e3-ask e3-sep">خطا چه بود؟</p><div class="e01-answer-grid">' + ['f', 'c', 'o', 'n'].map(function (k) { return '<button type="button" class="btn e01-answer' + (locked ? (k === p.why ? ' e01-right' : k === reason ? ' e01-wrong' : '') : '') + '" data-reason="' + k + '"' + (locked ? ' disabled' : '') + '>' + REASONS[k].replace('است.', 'است') + '</button>'; }).join('') + '</div>'; }
         if (locked) { h += mark(reason === p.why, reason === p.why ? '✓ درست است: ' + REASONS[p.why] : (reason === 'n' ? 'اشکالی ندارد. خطا این بود: ' : 'خطا این بود: ') + REASONS[p.why]); }
         st.innerHTML = rr(h);
       }
@@ -151,48 +151,48 @@ window.LESSONS.E03 = { css: true,
     }
     /* ================= آزمون پایانی ================= */
     var mkE1 = C.mkE1, mkE2 = C.mkE2, mkE3 = C.mkE3, mkE4 = C.mkE4, mkE5 = C.mkE5;
-    function mkE6() { var q = C.mkE6(); q.fig = '<ol class="e03-steps" aria-label="سطرهای راه‌حل">' + q.lines.map(function (l) { return '<li>' + M(l) + '</li>'; }).join('') + '</ol>'; return q; }
+    function mkE6() { var q = C.mkE6(); q.fig = '<ol class="e03-steps" aria-label="سطرهای راه‌حل">' + q.lines.map(function (l) { return '<li>' + '$' + l + '$' + '</li>'; }).join('') + '</ol>'; return q; }
 
     return {
       html: function () {
         var h = '<div class="e01-lesson e02-lesson e3x e3-v3">';
         h += intro('وقتی دو طرف دیگر مساوی نیستند', 'در معادله دو طرف برابرند و اگر روی هر دو طرف یک عملیات یکسان انجام دهیم، برابری حفظ می‌شود. در <b>نامعادله</b> یک طرف از دیگری بزرگ‌تر یا کوچک‌تر است. پرسش اصلی این درس: کدام عملیات این «بزرگ‌تر یا کوچک‌تر بودن» را نگه می‌دارد و کدام آن را برعکس می‌کند؟', ['ترازوی کج', 'آیینهٔ صفر', 'حل گام‌به‌گام', 'آزمایش جواب']);
 
-        h += K.sn('۱', 'ترازوی کج: چه چیزی را نگه می‌دارد؟');
-        h += '<p>نامعادله را مثل ترازویی ببین که تعادل ندارد. وقتی می‌نویسیم ' + M('3\\lt 7') + '، یعنی ترازو به سمت ' + M('7') + ' کج شده است: کفهٔ عددِ بزرگ‌تر پایین‌تر می‌آید. چهار نماد نامعادله را که در این درس زیاد می‌بینی، یک بار مرور کن:</p>';
-        h += '<div class="e3-row e3-syms">' + [['\\lt', 'کوچک‌تر از'], ['\\gt', 'بزرگ‌تر از'], ['\\leq', 'کوچک‌تر یا مساوی'], ['\\geq', 'بزرگ‌تر یا مساوی']].map(function (s) { return '<span class="e3-pill"><span>' + M(s[0]) + '</span><span>' + s[1] + '</span></span>'; }).join('') + '</div>';
-        h += '<p>حالا یک عمل ساده را امتحان کنیم: اگر به هر دو طرفِ ' + M('3\\lt 7') + ' عدد ' + M('2') + ' اضافه کنیم، به ' + M('5\\lt 9') + ' می‌رسیم و باز هم کفهٔ ' + M('9') + ' پایین‌تر است. آیا این اتفاق برای هر عملیاتی می‌افتد؟ مثلاً وقتی دو طرف را در یک عدد <b>منفی</b> ضرب می‌کنیم؟ اول حدس بزن؛ بعد با ده عملیات مختلف آزمایشش کن.</p>';
+        h += K.sn('1', 'ترازوی کج: چه چیزی را نگه می‌دارد؟');
+        h += '<p>نامعادله را مثل ترازویی ببین که تعادل ندارد. وقتی می‌نویسیم $3\\lt 7$، یعنی ترازو به سمت $7$ کج شده است: کفهٔ عددِ بزرگ‌تر پایین‌تر می‌آید. چهار نماد نامعادله را که در این درس زیاد می‌بینی، یک بار مرور کن:</p>';
+        h += '<div class="e3-row e3-syms">' + [['\\lt', 'کوچک‌تر از'], ['\\gt', 'بزرگ‌تر از'], ['\\leq', 'کوچک‌تر یا مساوی'], ['\\geq', 'بزرگ‌تر یا مساوی']].map(function (s) { return '<span class="e3-pill"><span>' + '$' + s[0] + '$' + '</span><span>' + s[1] + '</span></span>'; }).join('') + '</div>';
+        h += '<p>حالا یک عمل ساده را امتحان کنیم: اگر به هر دو طرفِ $3\\lt 7$ عدد $2$ اضافه کنیم، به $5\\lt 9$ می‌رسیم و باز هم کفهٔ $9$ پایین‌تر است. آیا این اتفاق برای هر عملیاتی می‌افتد؟ مثلاً وقتی دو طرف را در یک عدد <b>منفی</b> ضرب می‌کنیم؟ اول حدس بزن؛ بعد با ده عملیات مختلف آزمایشش کن.</p>';
         h += activity('کارگاه ترازوی کج', 'e03-tilt', 'یک عملیات را انتخاب کن تا روی هر دو عدد اجرا شود. زیر ترازو می‌بینی جهت علامت ماند یا برعکس شد. اگر عددها بر مقسوم‌علیه بخش‌پذیر نباشند، آن دکمه غیرفعال می‌شود. با «برگشت یک گام» می‌توانی عقب بروی.');
         h += '<p>نتیجهٔ کارگاه روشن است: <b>جمع و تفریق</b> و همین‌طور <b>ضرب و تقسیم در عددی مثبت</b> ترتیب را نگه می‌دارند، اما <b>ضرب و تقسیم در عددی منفی</b> کفه‌ها را جابه‌جا می‌کند. پرسش بعدی طبیعی است: چرا فقط عددهای منفی این کار را می‌کنند؟ جواب را روی محور عددها می‌بینیم.</p>';
 
-        h += K.sn('۲', 'آیینهٔ صفر: چرا برعکس می‌شود؟');
-        h += '<p>روی محور عددها، عددِ بزرگ‌تر همیشه سمت راست است. مثلاً در ' + M('2\\lt 5') + ' عدد ' + M('2') + ' سمت چپِ ' + M('5') + ' قرار دارد. ضرب در ' + M('-1') + ' هر عدد را به قرینه‌اش می‌برد، درست مثل آیینه‌ای که در صفر ایستاده است: ' + M('2') + ' به ' + M('-2') + ' و ' + M('5') + ' به ' + M('-5') + ' می‌رود. عددی که بیشتر به راست بود، حالا بیشتر به چپ افتاده است و ترتیب برعکس می‌شود:</p>';
-        h += '<div class="e3-disp">' + M('2\\lt 5\\ \\xrightarrow{\\ \\times(-1)\\ }\\ -2\\gt -5') + '</div>';
-        h += '<p>ضرب در ' + M('-2') + ' یا ' + M('-3') + ' علاوه بر آیینه‌کردن، فاصله‌ها را هم دو یا سه برابر می‌کند، اما چون عدد را به آن سوی صفر می‌برد، باز هم ترتیب برعکس می‌شود. تقسیم بر عددی منفی هم همین است؛ چون تقسیم بر ' + M('-2') + ' یعنی ضرب در ' + M('-\\dfrac{1}{2}') + ' که ضریبی منفی است. در مقابل، ضرب در عددی مثبت فقط فاصله‌ها را کم یا زیاد می‌کند و هیچ عددی را از یک سوی صفر به سوی دیگر نمی‌برد؛ پس ترتیب می‌ماند.</p>';
+        h += K.sn('2', 'آیینهٔ صفر: چرا برعکس می‌شود؟');
+        h += '<p>روی محور عددها، عددِ بزرگ‌تر همیشه سمت راست است. مثلاً در $2\\lt 5$ عدد $2$ سمت چپِ $5$ قرار دارد. ضرب در $-1$ هر عدد را به قرینه‌اش می‌برد، درست مثل آیینه‌ای که در صفر ایستاده است: $2$ به $-2$ و $5$ به $-5$ می‌رود. عددی که بیشتر به راست بود، حالا بیشتر به چپ افتاده است و ترتیب برعکس می‌شود:</p>';
+        h += '<div class="e3-disp">$2\\lt 5\\ \\xrightarrow{\\ \\times(-1)\\ }\\ -2\\gt -5$</div>';
+        h += '<p>ضرب در $-2$ یا $-3$ علاوه بر آیینه‌کردن، فاصله‌ها را هم دو یا سه برابر می‌کند، اما چون عدد را به آن سوی صفر می‌برد، باز هم ترتیب برعکس می‌شود. تقسیم بر عددی منفی هم همین است؛ چون تقسیم بر $-2$ یعنی ضرب در $-\\dfrac{1}{2}$ که ضریبی منفی است. در مقابل، ضرب در عددی مثبت فقط فاصله‌ها را کم یا زیاد می‌کند و هیچ عددی را از یک سوی صفر به سوی دیگر نمی‌برد؛ پس ترتیب می‌ماند.</p>';
         h += activity('کارگاه آیینهٔ صفر', 'e03-mirror', 'دو عدد را بالای محور و تصویر آن‌ها را بعد از ضرب پایین می‌بینی. خط‌های نقطه‌چین نشان می‌دهند هر عدد کجا می‌رود. اول چند ضریب مثبت را امتحان کن، بعد سراغ ضریب‌های منفی برو و ببین چه وقت خط‌ها یکدیگر را قطع می‌کنند.');
-        h += K.box('note', 'قاعدهٔ علامت', '<p>اگر دو طرف نامعادله را در عددی <b>منفی</b> ضرب کنیم یا بر عددی <b>منفی</b> تقسیم کنیم، جهت علامت برعکس می‌شود: ' + M('\\lt') + ' به ' + M('\\gt') + ' و ' + M('\\leq') + ' به ' + M('\\geq') + ' تبدیل می‌شود (و برعکس).</p>');
+        h += K.box('note', 'قاعدهٔ علامت', '<p>اگر دو طرف نامعادله را در عددی <b>منفی</b> ضرب کنیم یا بر عددی <b>منفی</b> تقسیم کنیم، جهت علامت برعکس می‌شود: $\\lt$ به $\\gt$ و $\\leq$ به $\\geq$ تبدیل می‌شود (و برعکس).</p>');
 
-        h += K.sn('۳', 'حل گام‌به‌گام');
+        h += K.sn('3', 'حل گام‌به‌گام');
         h += '<p>تا این‌جا فهمیدیم کدام عملیات جهت را نگه می‌دارد و کدام آن را برعکس می‌کند. حالا از همین دانسته‌ها برای حل کردن استفاده می‌کنیم.</p>';
         h += '<p>حل نامعادله هم مثل معادله با عملیات وارون پیش می‌رود، به‌علاوهٔ یک مراقبت:</p>';
         h += '<center>وقتی دو طرف را بر عددی منفی تقسیم می‌کنی، جهت را برعکس کن.</center>';
-        h += '<p>به عنوان مثال برای نامعادلهٔ ' + M('7-3x\\leq 13') + ': اول ' + M('7') + ' را حذف می‌کنیم و بعد بر ' + M('-3') + ' تقسیم می‌کنیم.</p>';
+        h += '<p>به عنوان مثال برای نامعادلهٔ $7-3x\\leq 13$: اول $7$ را حذف می‌کنیم و بعد بر $-3$ تقسیم می‌کنیم.</p>';
         h += K.exampleSteps.html('e03-example-steps', 3, 'حل کامل نامعادله', null, 'steps');
         h += '<p>در این مثال هر گام کار مشخصی کرد: حذف عدد ثابت جهت را نگه داشت، تقسیم بر ضریبِ منفی آن را برعکس کرد و در پایان جواب را با چند عدد سنجیدیم. حالا نوبت توست که جای حل‌کننده بنشینی.</p>';
         h += activity('کارگاه گام‌های حل', 'e03-solve', 'در هر گام، خطی را که بعد از آن عملیات به دست می‌آید انتخاب کن. اگر اشتباه کنی، دلیل اشتباه را می‌بینی و می‌توانی دوباره انتخاب کنی. با دکمهٔ چرخان، نمونهٔ تازه‌ای از یکی از چهار نوع نامعادله می‌گیری.');
-        h += K.box('err', '⚠ دو خطای رایج', '<p><b>برعکس نکردن جهت:</b> دو طرف را بر عددی <b>منفی</b> تقسیم می‌کنی ولی علامت را همان‌طور نگه می‌داری. مثلاً اگر از ' + M('-3x\\leq 6') + ' به ' + M('x\\leq -2') + ' برسی، اشتباه کرده‌ای؛ جواب درست ' + M('x\\geq -2') + ' است.</p><p><b>برعکس کردن بی‌دلیل جهت:</b> در جایی که عدد <b>مثبت</b> است یا فقط جمع و تفریق انجام داده‌ای، جهت را عوض می‌کنی. مثلاً اگر از ' + M('2x\\leq 6') + ' به ' + M('x\\geq 3') + ' برسی، اشتباه کرده‌ای؛ جواب درست ' + M('x\\leq 3') + ' است.</p>');
+        h += K.box('err', '⚠ دو خطای رایج', '<p><b>برعکس نکردن جهت:</b> دو طرف را بر عددی <b>منفی</b> تقسیم می‌کنی ولی علامت را همان‌طور نگه می‌داری. مثلاً اگر از $-3x\\leq 6$ به $x\\leq -2$ برسی، اشتباه کرده‌ای؛ جواب درست $x\\geq -2$ است.</p><p><b>برعکس کردن بی‌دلیل جهت:</b> در جایی که عدد <b>مثبت</b> است یا فقط جمع و تفریق انجام داده‌ای، جهت را عوض می‌کنی. مثلاً اگر از $2x\\leq 6$ به $x\\geq 3$ برسی، اشتباه کرده‌ای؛ جواب درست $x\\leq 3$ است.</p>');
 
-        h += K.sn('۴', 'جواب را با عدد آزمایش کن');
-        h += '<p>بعد از حل، یک پرسش می‌ماند: از کجا بدانیم جواب درست است؟ جوابِ ' + M('x\\geq -2') + ' فقط یک عدد نیست؛ <b>همهٔ عددهایی</b> است که نامعادله را برقرار می‌کنند، یعنی ' + M('-2') + '، ' + M('-1') + '، ' + M('0') + ' و هر عدد بزرگ‌تر. برای اطمینان، چند عدد را در نامعادلهٔ اصلی جایگذاری کن: عددی از ناحیهٔ جواب باید نامعادله را برقرار کند و عددی از طرف دیگر نه. حتی خودِ عدد مرزی را هم امتحان کن؛ در ' + M('\\leq') + ' و ' + M('\\geq') + ' جزو جواب است و در ' + M('\\lt') + ' و ' + M('\\gt') + ' نیست.</p>';
+        h += K.sn('4', 'جواب را با عدد آزمایش کن');
+        h += '<p>بعد از حل، یک پرسش می‌ماند: از کجا بدانیم جواب درست است؟ جوابِ $x\\geq -2$ فقط یک عدد نیست؛ <b>همهٔ عددهایی</b> است که نامعادله را برقرار می‌کنند، یعنی $-2$، $-1$، $0$ و هر عدد بزرگ‌تر. برای اطمینان، چند عدد را در نامعادلهٔ اصلی جایگذاری کن: عددی از ناحیهٔ جواب باید نامعادله را برقرار کند و عددی از طرف دیگر نه. حتی خودِ عدد مرزی را هم امتحان کن؛ در $\\leq$ و $\\geq$ جزو جواب است و در $\\lt$ و $\\gt$ نیست.</p>';
         h += activity('کارگاه سنجشگر عدد', 'e03-test', 'عدد آزمایشی را با نوار انتخاب کن و ببین نامعادله برقرار می‌شود یا نه. چند نقطه را روی محور ثبت کن، مرز جواب را حدس بزن و بعد «نمایش جواب» را بزن تا ناحیهٔ جواب روی محور سبز شود.');
-        h += '<p>به یاد داشته باش که بررسی عدد مرزی مهم‌ترین بخش این آزمایش است: اگر علامت ' + M('\\leq') + ' یا ' + M('\\geq') + ' باشد، مرز هم جواب است (دایرهٔ توپر)، و اگر ' + M('\\lt') + ' یا ' + M('\\gt') + ' باشد، نیست (دایرهٔ توخالی). اما اگر آزمایش نشان داد جواب نادرست است، باید بدانی خطا از کجا آمده.</p>';
+        h += '<p>به یاد داشته باش که بررسی عدد مرزی مهم‌ترین بخش این آزمایش است: اگر علامت $\\leq$ یا $\\geq$ باشد، مرز هم جواب است (دایرهٔ توپر)، و اگر $\\lt$ یا $\\gt$ باشد، نیست (دایرهٔ توخالی). اما اگر آزمایش نشان داد جواب نادرست است، باید بدانی خطا از کجا آمده.</p>';
 
-        h += K.sn('۵', 'خطا از کجا آمد؟');
+        h += K.sn('5', 'خطا از کجا آمد؟');
         h += '<p>وقتی جواب نادرست درمی‌آید، معمولاً فقط یک گام خراب شده و گام‌های بعدی خطا را با خود جلو برده‌اند. پس باید راه‌حل را از بالا بخوانی و <b>نخستین سطرِ نادرست</b> را پیدا کنی؛ یعنی اولین سطری که از سطر قبلی‌اش درست به دست نیامده است.</p>';
         h += activity('کارآگاه علامت', 'e03-detect', 'سه سطر از یک راه‌حل را می‌بینی. روی نخستین سطرِ نادرست بزن و بعد علت اشتباه را انتخاب کن.');
         h += '<p>خطاهایی که پیدا کردی، همان‌هایی هستند که در آزمون پایانی هم سراغت می‌آیند؛ پس وقت آن رسیده که همه چیز را با هم بسنجی.</p>';
 
-        h += K.sn('۶', 'آزمون پایانی');
+        h += K.sn('6', 'آزمون پایانی');
         h += '<p>در آزمون پایانی، حل نامعادله، تغییر جهت علامت، آزمایش عدد و خطایابی سنجیده می‌شود. شش سؤال در قالب‌های گوناگون، با عددهای تازه در هر دور.</p>';
         h += '<div id="e03-final" class="e01-interaction e01-final" aria-label="آزمون پایانی" data-activity></div>';
         h += K.box('sum', 'بعد از این درس باید بتوانی', '<ul><li>بگویی جمع و تفریق و ضرب یا تقسیم در عددِ مثبت جهتِ نامعادله را نگه می‌دارند و ضرب یا تقسیم در عددِ منفی آن را برعکس می‌کنند.</li><li>نامعادله‌های ساده، دارای ضریب منفی و دارای عدد ثابت را گام‌به‌گام حل کنی.</li><li>جواب را با جایگذاری چند عدد (از جمله عدد مرزی) بیازمایی.</li><li>نخستین سطر نادرست یک راه‌حل را پیدا کنی و نوع خطا را بگویی.</li></ul>');
@@ -202,9 +202,9 @@ window.LESSONS.E03 = { css: true,
         var $ = function (id) { return document.getElementById(id); }, ck = '\\ {\\color{teal}\\checkmark}', cx = '\\ {\\color{crimson}\\times}';
         tiltLab($('e03-tilt')); mirrorLab($('e03-mirror')); K.guide($('e03-solve'), C.genSolve); testLab($('e03-test')); detectLab($('e03-detect'));
         K.exampleSteps.bind('e03-example-steps', [
-          { title: 'حذف عدد ثابت', lines: ['7-3x\\leq 13', '7-3x-7\\leq 13-7', '-3x\\leq 6'], note: 'از هر دو طرف ' + M('7') + ' کم می‌کنیم؛ کم‌کردن جهت را عوض نمی‌کند.' },
-          { title: 'تقسیم بر ضریب منفی', lines: ['-3x\\leq 6', '\\dfrac{-3x}{-3}\\geq \\dfrac{6}{-3}', 'x\\geq -2'], note: 'دو طرف را بر ' + M('-3') + ' تقسیم می‌کنیم. چون عدد منفی است، جهت ' + M('\\leq') + ' به ' + M('\\geq') + ' برمی‌گردد.' },
-          { title: 'آزمایش جواب', lines: ['x=0:\\ 7-0=7\\leq 13' + ck, 'x=-2:\\ 7+6=13\\leq 13' + ck, 'x=-3:\\ 7+9=16\\leq 13' + cx], note: 'عدد ' + M('0') + ' و عدد مرزی ' + M('-2') + ' برقرارند؛ عدد ' + M('-3') + ' که در ناحیهٔ جواب نیست، برقرار نیست.' }
+          { title: 'حذف عدد ثابت', lines: ['7-3x\\leq 13', '7-3x-7\\leq 13-7', '-3x\\leq 6'], note: 'از هر دو طرف $7$ کم می‌کنیم؛ کم‌کردن جهت را عوض نمی‌کند.' },
+          { title: 'تقسیم بر ضریب منفی', lines: ['-3x\\leq 6', '\\dfrac{-3x}{-3}\\geq \\dfrac{6}{-3}', 'x\\geq -2'], note: 'دو طرف را بر $-3$ تقسیم می‌کنیم. چون عدد منفی است، جهت $\\leq$ به $\\geq$ برمی‌گردد.' },
+          { title: 'آزمایش جواب', lines: ['x=0:\\ 7-0=7\\leq 13' + ck, 'x=-2:\\ 7+6=13\\leq 13' + ck, 'x=-3:\\ 7+9=16\\leq 13' + cx], note: 'عدد $0$ و عدد مرزی $-2$ برقرارند؛ عدد $-3$ که در ناحیهٔ جواب نیست، برقرار نیست.' }
         ], 'steps');
         H.final($('e03-final'), [mkE1, mkE2, mkE3, mkE4, mkE5, mkE6]);
       }

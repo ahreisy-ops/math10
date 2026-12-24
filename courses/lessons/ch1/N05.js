@@ -6,7 +6,7 @@ window.LESSONS.N05 = { css: true,
   needs: ['utils', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
-    var _u = K0._u, R = _u.R, M = _u.M, shuffle = _u.shuffle;
+    var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
     var K = Object.create(K0), H = K0.lk(K);
     var AX = H.axisKit({ look: 'a', arcLabel: function (t) { return '<i>' + arcMathLabel(t) + '</i>'; } }), ax = AX.ax, axisHTML = AX.axisHTML, lab = H.axLab, CL = H.CL;   /* محور اعداد: lessonkit.js */   // K0 = هستهٔ مشترک؛ K = همان + ابزارهای اختصاصی این درس
     var refs = H.refs;  /* ابزارهای مشترک: lessonkit.js */
@@ -26,7 +26,7 @@ window.LESSONS.N05 = { css: true,
       var digits = '۰۱۲۳۴۵۶۷۸۹';
       var tex = String(t).replace(/[۰-۹]/g, function (d) { return String(digits.indexOf(d)); })
         .replace(/−/g, '-').replace(/٫/g, '.').replace(/¼/g, '\\frac{1}{4}');
-      return M(tex);
+      return '$' + tex + '$';
     }
     /* ---- محور افقی HTML ---- */
     /* o: {min,max,ticks:[{v,t,mn,z}], hits:[{v,c}] , hw, arcs:[{a,b,t,g}], cls}؛ marks: [{v,c,h,lv,gh}] */
@@ -47,9 +47,9 @@ window.LESSONS.N05 = { css: true,
     K.scaleDemo = function (host) {
       var S = [0.5, 1, 2, 5], k = 0;
       function paint() {
-        var s = S[k], h = '<div class="chips" style="direction:rtl">' + S.map(function (x, i) { return '<button type="button" class="chip' + (i === k ? ' on' : '') + '" data-k="' + i + '"><span dir="rtl">هر گام: ' + M(tx(x)) + '</span></button>'; }).join('') + '</div>';
-        h += ax({ lo: 0, step: s, n: 5, lab: 'all', pts: [{ i: 3, h: M(tx(3 * s)), c: CL[4] }] });
-        h += '<p class="legend" style="font-size:.95rem;color:var(--ink)">نقطه سه خانه بعد از صفر است؛ پس عددش ' + M('3\\times' + tx(s) + '=' + tx(3 * s)) + ' است.</p><p class="legend">یکی از گام‌ها را انتخاب کن؛ جای نقطه عوض نمی‌شود، اما عددش عوض می‌شود.</p>';
+        var s = S[k], h = '<div class="chips" style="direction:rtl">' + S.map(function (x, i) { return '<button type="button" class="chip' + (i === k ? ' on' : '') + '" data-k="' + i + '"><span dir="rtl">هر گام: ' + '$' + tx(x) + '$' + '</span></button>'; }).join('') + '</div>';
+        h += ax({ lo: 0, step: s, n: 5, lab: 'all', pts: [{ i: 3, h: '$' + tx(3 * s) + '$', c: CL[4] }] });
+        h += '<p class="legend" style="font-size:.95rem;color:var(--ink)">نقطه سه خانه بعد از صفر است؛ پس عددش ' + '$' + '3\\times' + tx(s) + '=' + tx(3 * s) + '$' + ' است.</p><p class="legend">یکی از گام‌ها را انتخاب کن؛ جای نقطه عوض نمی‌شود، اما عددش عوض می‌شود.</p>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) { k = +c.dataset.k; paint(); } }); paint();
@@ -57,20 +57,20 @@ window.LESSONS.N05 = { css: true,
 
     /* ---- تولید محور برای خواندن ---- */
     function readFig(g, o) {   // o: {show:true → نمایش مقدار نقطه، arcs:true}
-      var pt = o && o.nopt ? null : { i: g.p, c: CL[4], h: o && o.show ? M(tx(g.vp)) : '؟' }, arcs = [], i, lo, hi;
+      var pt = o && o.nopt ? null : { i: g.p, c: CL[4], h: o && o.show ? '$' + tx(g.vp) + '$' : '؟' }, arcs = [], i, lo, hi;
       if (o && o.arcs) { for (i = g.a; i < g.b; i++) { arcs.push({ a: i, b: i + 1, t: i === g.a ? '+' + lab(g.st) : '' }); } }
       if (o && o.arcsP) { lo = Math.min(g.a, g.p); hi = Math.max(g.a, g.p); for (i = lo; i < hi; i++) { arcs.push({ a: i, b: i + 1, g: 1, t: i === lo ? (g.p > g.a ? '+' : '\u2212') + lab(g.st) : '' }); } }
       if (g.vert) { return vax({ lo: g.lo, step: g.st, n: g.n, lab: [g.a, g.b], pt: pt }); }
       return ax({ lo: g.lo, step: g.st, n: g.n, lab: [g.a, g.b], pts: pt ? [pt] : [], arcs: arcs });
     }
     function readOpts(g, ask) {
-      return C.readOpts(g, ask).map(function (c) { return { h: M(tx(c.v)), ok: c.ok, m: c.m || 'این گزینه درست نیست.' }; });
+      return C.readOpts(g, ask).map(function (c) { return { h: '$' + tx(c.v) + '$', ok: c.ok, m: c.m || 'این گزینه درست نیست.' }; });
     }
     function readExpl(g, ask) {
       var h = '<p>ابتدا گام را پیدا می‌کنیم: بین دو عدد برچسب‌دار ' + fa(g.k) + ' فاصله است.</p>' + K.dm('\\dfrac{' + tx(g.vb) + '-' + (g.va < 0 ? '(' + tx(g.va) + ')' : tx(g.va)) + '}{' + g.k + '}=' + tx(g.st));
       if (ask === 'step') { return h + readFig(g, { arcs: 1, nopt: 1 }) + verdict([['a', tx(g.st)]]); }
       var cnt = g.p - g.a;
-      h += '<p>نقطه ' + fa(abs(cnt)) + ' خانه ' + (cnt > 0 ? 'بعد از' : 'قبل از') + ' عدد ' + M(tx(g.va)) + ' است:</p>' + AL([tx(g.va) + (cnt > 0 ? '+' : '-') + abs(cnt) + '\\times' + tx(g.st) + '&=' + tx(g.vp)]);
+      h += '<p>نقطه ' + fa(abs(cnt)) + ' خانه ' + (cnt > 0 ? 'بعد از' : 'قبل از') + ' عدد ' + '$' + tx(g.va) + '$' + ' است:</p>' + AL([tx(g.va) + (cnt > 0 ? '+' : '-') + abs(cnt) + '\\times' + tx(g.st) + '&=' + tx(g.vp)]);
       return h + readFig(g, { show: 1, arcsP: abs(cnt) <= 6 }) + verdict([['b', tx(g.vp)]]);
     }
 
@@ -93,14 +93,14 @@ window.LESSONS.N05 = { css: true,
     /* ---- جاگذاری: اول تقسیم‌بندی، بعد نقطه ---- */
     function genPlace(stage) { var q = C.genPlace(stage); q.tex = q.dc ? tx(q.v) : frT(q.num, q.den); return q; }
     K.placer = function (host) {
-      var ST = ['کسر بین ۰ و ۱', 'کسر منفی یا بزرگ‌تر از ۱', 'عدد اعشاری'], per = 2, S, i, touched = false;
+      var ST = ['کسر بین 0 و 1', 'کسر منفی یا بزرگ‌تر از 1', 'عدد اعشاری'], per = 2, S, i, touched = false;
       function start() { S = []; i = 0; ST.forEach(function (n, si) { for (var k = 0; k < per; k++) { S.push({ si: si, k: k, q: genPlace(si), np: null, phase: 'parts', mist: 0, msg: '', done: false }); } }); }
       function good(s) { return s.done && s.mist === 0; }
       function stageState(si) { var all = true, ok = true; S.forEach(function (s) { if (s.si === si) { if (!s.done) { all = false; } else if (!good(s)) { ok = false; } } }); return all ? (ok ? 'dn' : 'wr') : ''; }
       function axisFor(s) {
         var q = s.q, ticks = [], hits = [], k, v, n = s.np || 1, marks = [], arcs = [], tot = q.u * n, i0, i1;
         for (k = 0; k <= tot; k++) { v = q.lo + k / n; ticks.push({ v: v, mn: k % n !== 0, z: abs(v) < 1e-9, t: k % n === 0 ? lab(v) : '' }); if (s.phase === 'tap' && !s.done) { hits.push({ v: v, k: '' }); } }
-        if (s.done) { i0 = Math.round((0 - q.lo) * n); i1 = Math.round((q.v - q.lo) * n); for (k = Math.min(i0, i1); k < Math.max(i0, i1) && abs(i1 - i0) <= 12; k++) { arcs.push({ a: q.lo + k / n, b: q.lo + (k + 1) / n, g: 1 }); } marks.push({ v: q.v, c: CL[4], h: M(q.tex), lv: 0 }); }
+        if (s.done) { i0 = Math.round((0 - q.lo) * n); i1 = Math.round((q.v - q.lo) * n); for (k = Math.min(i0, i1); k < Math.max(i0, i1) && abs(i1 - i0) <= 12; k++) { arcs.push({ a: q.lo + k / n, b: q.lo + (k + 1) / n, g: 1 }); } marks.push({ v: q.v, c: CL[4], h: '$' + q.tex + '$', lv: 0 }); }
         return axisHTML({ min: q.lo - 0.08 * q.u, max: q.hi + 0.08 * q.u, ticks: ticks, hits: hits, hw: 1 / n, arcs: arcs, cls: 'lo' }, marks);
       }
       function paint() {
@@ -112,7 +112,7 @@ window.LESSONS.N05 = { css: true,
         }
         q = s.q;
         h = K.strip(ST.map(function (nm, k) { return k === s.si ? 'cu' : stageState(k); }), { names: ST }) + '';
-        h += '<p class="stage-progress-meta">مرحلهٔ ' + fa(s.si + 1) + ' — سؤال ' + fa(s.k + 1) + ' از ' + fa(per) + '</p><div class="cq">' + M('\\text{} ' + q.tex).replace('\\text{} ', '') + '</div>';
+        h += '<p class="stage-progress-meta">مرحلهٔ ' + fa(s.si + 1) + ' — سؤال ' + fa(s.k + 1) + ' از ' + fa(per) + '</p><div class="cq">' + ('$' + '\\text{} ' + q.tex + '$').replace('\\text{} ', '') + '</div>';
         h += '<p class="ask">' + (s.phase === 'parts' ? 'هر واحد را به چند قسمتِ مساوی تقسیم کنیم تا این عدد روی یکی از خط‌ها بیفتد؟' : s.done ? 'جای درست عدد روی محور:' : 'حالا روی جای درست عدد بزن.') + '</p>';
         h += axisFor(s);
         if (s.phase === 'parts' && !s.done) {
@@ -120,7 +120,7 @@ window.LESSONS.N05 = { css: true,
           h += '<div class="chips" style="direction:ltr">' + opts.map(function (x) { return '<button type="button" class="chip' + (x === s.np ? ' bad' : '') + '" data-parts="' + x + '"><span dir="rtl">' + fa(x) + ' قسمت</span></button>'; }).join('') + '</div>';
         }
         if (s.msg) { h += '<div class="fb ' + (s.done ? 'ok' : 'bad') + '">' + s.msg + '</div>'; }
-        if (s.done) { h += '<div class="ex"><p>مخرج ' + M(String(q.den)) + ' یعنی هر واحد را به ' + fa(q.den) + ' قسمت مساوی تقسیم کنیم؛ سپس ' + fa(abs(q.num)) + ' گام از صفر به ' + (q.v > 0 ? 'راست' : 'چپ') + ' می‌رویم:</p>' + K.dm(q.dc ? tx(q.v) + '=' + (q.v < 0 ? '-' : '') + tx(abs(q.v) * 10) + '\\times0.1' : q.tex + '=' + (q.num < 0 ? '-' : '') + abs(q.num) + '\\times\\dfrac{1}{' + q.den + '}') + '</div>'; }
+        if (s.done) { h += '<div class="ex"><p>مخرج ' + '$' + String(q.den) + '$' + ' یعنی هر واحد را به ' + fa(q.den) + ' قسمت مساوی تقسیم کنیم؛ سپس ' + fa(abs(q.num)) + ' گام از صفر به ' + (q.v > 0 ? 'راست' : 'چپ') + ' می‌رویم:</p>' + K.dm(q.dc ? tx(q.v) + '=' + (q.v < 0 ? '-' : '') + tx(abs(q.v) * 10) + '\\times0.1' : q.tex + '=' + (q.num < 0 ? '-' : '') + abs(q.num) + '\\times\\dfrac{1}{' + q.den + '}') + '</div>'; }
         h += K.nav({ first: !i, off: !s.done, last: i === n - 1 });
         host.innerHTML = rr(h);
       }
@@ -129,11 +129,11 @@ window.LESSONS.N05 = { css: true,
         touched = true;
         if (c && c.dataset.parts && s) {
           q = s.q; s.np = +c.dataset.parts;
-          if (s.np % q.den === 0) { s.phase = 'tap'; s.msg = ''; } else { s.mist++; s.msg = 'با ' + fa(s.np) + ' قسمت، این عدد روی هیچ خطی نمی‌افتد؛ مخرج عدد ' + M(String(q.den)) + ' است. تقسیم‌بندی دیگری انتخاب کن.'; }
+          if (s.np % q.den === 0) { s.phase = 'tap'; s.msg = ''; } else { s.mist++; s.msg = 'با ' + fa(s.np) + ' قسمت، این عدد روی هیچ خطی نمی‌افتد؛ مخرج عدد ' + '$' + String(q.den) + '$' + ' است. تقسیم‌بندی دیگری انتخاب کن.'; }
           paint();
         } else if (hit && s && s.phase === 'tap' && !s.done) {
           q = s.q; k = +hit.dataset.i; v = +(q.lo + k / s.np).toFixed(6);
-          if (abs(v - q.v) < 1e-6) { s.done = true; s.msg = 'درست است! ✓'; } else { s.mist++; s.msg = 'این نقطه عدد ' + M(q.dc ? tx(v) : frT(Math.round((v - q.lo) * s.np) + q.lo * s.np, s.np)) + ' را نشان می‌دهد. جای ' + M(q.tex) + ' را دوباره پیدا کن.'; }
+          if (abs(v - q.v) < 1e-6) { s.done = true; s.msg = 'درست است! ✓'; } else { s.mist++; s.msg = 'این نقطه عدد ' + '$' + (q.dc ? tx(v) : frT(Math.round((v - q.lo) * s.np) + q.lo * s.np, s.np)) + '$' + ' را نشان می‌دهد. جای ' + '$' + q.tex + '$' + ' را دوباره پیدا کن.'; }
           paint();
         } else if (b && !b.disabled) {
           if (b.dataset.nx) { i++; paint(); } else if (b.dataset.p) { i--; paint(); } else if (b.dataset.pv) { i = 0; paint(); } else if (b.dataset.r) { start(); paint(); }
@@ -148,17 +148,17 @@ window.LESSONS.N05 = { css: true,
       host.innerHTML = '<div class="chips" id="lc"></div><div class="lz"></div>';
       out = host.querySelector('.lz');
       function paint() {
-        var ticks = [], i, a, b, st, f, h, dg, tt = tx(t), marks = [], cap, names = ['نگاه کلی', 'ذره‌بین ×۱۰', 'نتیجه'];
+        var ticks = [], i, a, b, st, f, h, dg, tt = tx(t), marks = [], cap, names = ['نگاه کلی', 'ذره‌بین ×10', 'نتیجه'];
         host.querySelector('#lc').style.direction = 'rtl'; host.querySelector('#lc').innerHTML = names.map(function (n, k) { return '<button type="button" class="chip' + (k === lv ? ' on' : '') + '" data-l="' + k + '">' + n + '</button>'; }).join('') + '<button type="button" class="chip" data-nw="1">عدد جدید</button>';
         if (lv === 0) {
           for (i = 0; i <= 10; i++) { ticks.push({ v: lo + i / 10, mn: i % 5 !== 0, t: i % 5 === 0 ? lab(lo + i / 10) : '' }); }
           marks.push({ v: t, c: CL[4], h: '؟', lv: 0 }); a = lo; b = lo + 1;
-          cap = 'نقطه میان ' + M(String(lo)) + ' و ' + M(String(lo + 1)) + ' است و میان دو خط ریزتر افتاده. هر خانه یک دهم است. ذره‌بین را بزن.';
+          cap = 'نقطه میان ' + '$' + String(lo) + '$' + ' و ' + '$' + String(lo + 1) + '$' + ' است و میان دو خط ریزتر افتاده. هر خانه یک دهم است. ذره‌بین را بزن.';
         } else {
           a = +(lo + d1 / 10).toFixed(2); b = +(a + 0.1).toFixed(2);
           for (i = 0; i <= 10; i++) { ticks.push({ v: a + i / 100, mn: i % 5 !== 0, t: i % 5 === 0 ? lab(+(a + i / 100).toFixed(2)) : '' }); }
-          marks.push({ v: t, c: CL[4], h: lv === 2 ? M(tt) : '؟', lv: 0 });
-          cap = lv === 1 ? 'بین ' + M(String(a)) + ' و ' + M(String(b)) + ' را ده برابر بزرگ کردیم؛ هر خانه یک صدم است.' : 'نقطه روی خط ' + fa(d2) + 'ام بعد از ' + M(String(a)) + ' است؛ یعنی ' + M(tt) + '.';
+          marks.push({ v: t, c: CL[4], h: lv === 2 ? '$' + tt + '$' : '؟', lv: 0 });
+          cap = lv === 1 ? 'بین ' + '$' + String(a) + '$' + ' و ' + '$' + String(b) + '$' + ' را ده برابر بزرگ کردیم؛ هر خانه یک صدم است.' : 'نقطه روی خط ' + fa(d2) + 'ام بعد از ' + '$' + String(a) + '$' + ' است؛ یعنی ' + '$' + tt + '$' + '.';
         }
         dg = '<div class="dgs"><div><small>بخش صحیح</small><span class="t dn" style="display:grid">' + lo + '</span></div><span class="p">.</span><div><small>دهم</small><span class="t ' + (lv >= 1 ? 'dn' : 'on') + '" style="display:grid">' + (lv >= 1 ? d1 : '؟') + '</span></div><div><small>صدم</small><span class="t ' + (lv === 2 ? 'dn' : lv === 1 ? 'on' : '') + '" style="display:grid">' + (lv === 2 ? d2 : '؟') + '</span></div></div>';
         h = axisHTML({ min: a - .06 * (b - a), max: b + .06 * (b - a), ticks: ticks, cls: 'lo' }, marks) + dg + '<p class="legend" style="font-size:.92rem;color:var(--ink)">' + cap + '</p>';
@@ -171,23 +171,23 @@ window.LESSONS.N05 = { css: true,
     /* ---- انتخاب مقیاس مناسب ---- */
     function genPick() {
       var q = C.genPick();
-      q.opts.forEach(function (x) { x.h = M(tx(x.st)); x.m = x.fine ? 'این گام هم کار می‌کند، اما بزرگ‌ترین گام نیست؛ محور بی‌دلیل شلوغ می‌شود.' : 'با این گام بعضی عددها روی خط نمی‌افتند (بین دو خط می‌مانند).'; });
+      q.opts.forEach(function (x) { x.h = '$' + tx(x.st) + '$'; x.m = x.fine ? 'این گام هم کار می‌کند، اما بزرگ‌ترین گام نیست؛ محور بی‌دلیل شلوغ می‌شود.' : 'با این گام بعضی عددها روی خط نمی‌افتند (بین دو خط می‌مانند).'; });
       return q;
     }
     function pickFig(q) {
       var mn = Math.min.apply(null, q.num), mx = Math.max.apply(null, q.num), n = Math.round((mx - mn) / q.s) + 2, lo = mn - q.s, lab2 = [], pts = [];
-      q.num.forEach(function (x, i) { lab2.push(Math.round((x - lo) / q.s)); pts.push({ i: (x - lo) / q.s, c: CL[i], h: M(tx(x)), lv: i % 2 }); });
+      q.num.forEach(function (x, i) { lab2.push(Math.round((x - lo) / q.s)); pts.push({ i: (x - lo) / q.s, c: CL[i], h: '$' + tx(x) + '$', lv: i % 2 }); });
       return ax({ lo: +lo.toFixed(6), step: q.s, n: n, lab: lab2, pts: pts });
     }
     K.scalePick = function (host) {
       var q, pick = null;
       function nw() { q = genPick(); pick = null; }
       function paint() {
-        var h = '<p class="ask">می‌خواهیم این سه عدد را دقیقاً روی خط‌های یک محور بگذاریم. کدام «گام» مناسب‌ترین است؟</p><div class="cq">' + M(q.num.map(tx).join(',\\quad ')) + '</div><div class="mc m2" id="sp"></div>', oh = '', o;
+        var h = '<p class="ask">می‌خواهیم این سه عدد را دقیقاً روی خط‌های یک محور بگذاریم. کدام «گام» مناسب‌ترین است؟</p><div class="cq">' + '$' + q.num.map(tx).join(',\\quad ') + '$' + '</div><div class="mc m2" id="sp"></div>', oh = '', o;
         q.opts.forEach(function (x, k) { var c = pick === null ? '' : x.ok ? ' right' : k === pick ? ' wrong' : ''; oh += '<button type="button" class="btn opt' + c + '" data-o="' + k + '"' + (pick === null ? '' : ' disabled') + '>' + x.h + '</button>'; });
         if (pick !== null) {
           o = q.opts[pick];
-          h += '<div class="fb ' + (o.ok ? 'ok' : 'bad') + '">' + (o.ok ? 'درست است! ✓' : o.m) + '</div><div class="ex"><p>گام باید عددهای ' + q.num.map(function (x) { return M(tx(x)); }).join('، ') + ' را بشمارد؛ یعنی هر عدد باید مضرب صحیحی از گام باشد. بزرگ‌ترین گامِ ممکن:</p>' + AL(q.num.map(function (x) { return tx(x) + '&=' + Math.round(x / q.s) + '\\times' + tx(q.s); })) + pickFig(q) + '</div>';
+          h += '<div class="fb ' + (o.ok ? 'ok' : 'bad') + '">' + (o.ok ? 'درست است! ✓' : o.m) + '</div><div class="ex"><p>گام باید عددهای ' + q.num.map(function (x) { return '$' + tx(x) + '$'; }).join('، ') + ' را بشمارد؛ یعنی هر عدد باید مضرب صحیحی از گام باشد. بزرگ‌ترین گامِ ممکن:</p>' + AL(q.num.map(function (x) { return tx(x) + '&=' + Math.round(x / q.s) + '\\times' + tx(q.s); })) + pickFig(q) + '</div>';
         }
         h += '<div class="opts"><button type="button" class="btn primary" data-n="1" data-scroll>' + (pick === null ? 'مسئلهٔ دیگر' : 'مسئلهٔ بعدی') + '</button></div>';
         host.innerHTML = rr(h); host.querySelector('#sp').innerHTML = rr(oh);
@@ -202,9 +202,9 @@ window.LESSONS.N05 = { css: true,
       tex2 = d.asFrac ? fr : tx(v);
       idx.forEach(function (k, i) { pts.push({ i: k, c: CL[i], h: L[i], lv: i % 2 }); });
       return {
-        ask: 'کدام نقطه عدد ' + M(tex2) + ' را نشان می‌دهد؟', cls: 'm2', cq: ax({ lo: -1, step: 0.25, n: 8, lab: [0, 4, 8], pts: pts, cls: '' }),
-        opts: idx.map(function (k, i) { return { h: L[i], ok: i === tgt, m: 'هر خانهٔ این محور ' + M('\\dfrac{1}{4}') + ' است. جای ' + M(tex2) + ' را از صفر بشمار.' }; }),
-        expl: function () { return '<p>هر خانه ' + M('\\dfrac{1}{4}') + ' است. از صفر ' + fa(abs(Math.round(v * 4))) + ' خانه به ' + (v > 0 ? 'راست' : 'چپ') + ' می‌رویم؛ به نقطهٔ ' + L[tgt] + ' می‌رسیم.</p>' + verdict([['a', L[tgt]], ['b', '='], ['n', tex2]]); }
+        ask: 'کدام نقطه عدد ' + '$' + tex2 + '$' + ' را نشان می‌دهد؟', cls: 'm2', cq: ax({ lo: -1, step: 0.25, n: 8, lab: [0, 4, 8], pts: pts, cls: '' }),
+        opts: idx.map(function (k, i) { return { h: L[i], ok: i === tgt, m: 'هر خانهٔ این محور $\\dfrac{1}{4}$ است. جای ' + '$' + tex2 + '$' + ' را از صفر بشمار.' }; }),
+        expl: function () { return '<p>هر خانه $\\dfrac{1}{4}$ است. از صفر ' + fa(abs(Math.round(v * 4))) + ' خانه به ' + (v > 0 ? 'راست' : 'چپ') + ' می‌رویم؛ به نقطهٔ ' + L[tgt] + ' می‌رسیم.</p>' + verdict([['a', L[tgt]], ['b', '='], ['n', tex2]]); }
       };
     }
     function qRead(stage, vert, ask) {
@@ -214,7 +214,7 @@ window.LESSONS.N05 = { css: true,
     function qPick() {
       var q = genPick();
       return {
-        ask: 'کدام «گام» عددهای زیر را دقیقاً روی خط‌های محور می‌گذارد و بزرگ‌ترین است؟', cls: 'm2', cq: M(q.num.map(tx).join(',\\quad ')),
+        ask: 'کدام «گام» عددهای زیر را دقیقاً روی خط‌های محور می‌گذارد و بزرگ‌ترین است؟', cls: 'm2', cq: '$' + q.num.map(tx).join(',\\quad ') + '$',
         opts: q.opts.map(function (x) { return { h: x.h, ok: x.ok, m: x.m }; }),
         expl: function () { return AL(q.num.map(function (x) { return tx(x) + '&=' + Math.round(x / q.s) + '\\times' + tx(q.s); })) + pickFig(q); }
       };
@@ -230,79 +230,79 @@ window.LESSONS.N05 = { css: true,
       html: function () {
         var T = String.raw;
         return [
-          K.sn('۱', 'محور؛ یک خط‌کش با سه رکن'),
+          K.sn('1', 'محور؛ یک خط‌کش با سه رکن'),
           '<p>فرض کن فقط یک نقطه روی یک خط کشیده‌ام و می‌پرسم: «این نقطه چه عددی است؟» نمی‌توانی جواب بدهی؛ چون خطِ تنها اطلاعات کافی ندارد. محور اعداد سه چیز لازم دارد:</p>',
-          cards3([{ c: 'p', h: M('0'), t: 'مبدأ: جایی که صفر است و شمردن از آن شروع می‌شود.' }, { c: 'n', h: M('\\rightarrow'), t: 'جهت: به سمت راست عدد بزرگ‌تر می‌شود.' }, { c: 'r3', h: M('\\times'), t: 'مقیاس: هر خانه (گام) چند واحد است.' }]),
+          cards3([{ c: 'p', h: '$0$', t: 'مبدأ: جایی که صفر است و شمردن از آن شروع می‌شود.' }, { c: 'n', h: '$\\rightarrow$', t: 'جهت: به سمت راست عدد بزرگ‌تر می‌شود.' }, { c: 'r3', h: '$\\times$', t: 'مقیاس: هر خانه (گام) چند واحد است.' }]),
           '<p>مقیاس را امتحان کن. نقطه سه خانه بعد از صفر است و همان‌جا می‌ماند؛ اما عددش با گام عوض می‌شود:</p><div class="cover" id="sd" style="animation:none"></div>',
           K.box('note', 'این درس در ادامهٔ مقایسه است', '<p>در درس مقایسه دیدی که عدد راست‌تر بزرگ‌تر است. اینجا یاد می‌گیریم عددِ دقیقِ یک نقطه را از روی محور بخوانیم و عددی را که به ما داده‌اند دقیق روی محور بگذاریم.</p>'),
 
-          K.sn('۲', 'اندازهٔ هر گام روی محور را پیدا کن'),
+          K.sn('2', 'اندازهٔ هر گام روی محور را پیدا کن'),
           '<p>خط‌های محور با فاصلهٔ مساوی کشیده می‌شوند، ولی معمولاً فقط چند خط برچسب دارند. از روی دو برچسب می‌توانیم گام را حساب کنیم:</p>',
           K.box('note', 'قاعدهٔ گام', '<p>گام = (اختلاف دو عدد برچسب‌دار) ÷ (تعداد فاصله‌ها بین آن‌ها)</p>'),
-          '<h4>مثال اول</h4><p>بین ' + M('10') + ' و ' + M('20') + ' پنج فاصله می‌بینیم (فاصله‌ها را می‌شماریم، نه خط‌ها را):</p>', K.dm('\\dfrac{20-10}{5}=2'),
-          ax({ lo: 6, step: 2, n: 9, lab: [2, 7], arcs: arcsRange(2, 7, '+۲'), cap: 'هر خانه ۲ واحد است.' }),
-          '<h4>مثال دوم</h4><p>بین ' + M('0') + ' و ' + M('1') + ' چهار فاصله داریم:</p>', K.dm('\\dfrac{1-0}{4}=0.25'),
-          ax({ lo: -0.25, step: 0.25, n: 7, lab: [1, 5], arcs: arcsRange(1, 5, '+۰.۲۵'), cap: 'هر خانه ' + M('0.25') + ' است.' }),
-          '<h4>مثال سوم: با عدد منفی</h4><p>بین ' + M('-2') + ' و ' + M('1') + ' شش فاصله داریم:</p>', K.dm('\\dfrac{1-(-2)}{6}=\\dfrac{3}{6}=0.5'),
-          ax({ lo: -3, step: 0.5, n: 10, lab: [2, 8], arcs: arcsRange(2, 8, '+۰.۵'), cap: 'هر خانه ' + M('0.5') + ' است.' }),
-          K.box('err', '⚠ خطای رایج', T`<p>به‌جای فاصله‌ها، خط‌ها را می‌شمارند. بین ۱۰ و ۲۰ در مثال اول شش خط هست (با خودِ ۱۰ و ۲۰)، اما فقط پنج فاصله. اگر بر ۶ تقسیم کنی، گام $\dfrac{10}{6}$ می‌شود که با محور جور درنمی‌آید. همیشه «فاصله‌ها» را بشمار.</p>`),
+          '<h4>مثال اول</h4><p>بین $10$ و $20$ پنج فاصله می‌بینیم (فاصله‌ها را می‌شماریم، نه خط‌ها را):</p>', K.dm('\\dfrac{20-10}{5}=2'),
+          ax({ lo: 6, step: 2, n: 9, lab: [2, 7], arcs: arcsRange(2, 7, '+2'), cap: 'هر خانه 2 واحد است.' }),
+          '<h4>مثال دوم</h4><p>بین $0$ و $1$ چهار فاصله داریم:</p>', K.dm('\\dfrac{1-0}{4}=0.25'),
+          ax({ lo: -0.25, step: 0.25, n: 7, lab: [1, 5], arcs: arcsRange(1, 5, '+0.25'), cap: 'هر خانه $0.25$ است.' }),
+          '<h4>مثال سوم: با عدد منفی</h4><p>بین $-2$ و $1$ شش فاصله داریم:</p>', K.dm('\\dfrac{1-(-2)}{6}=\\dfrac{3}{6}=0.5'),
+          ax({ lo: -3, step: 0.5, n: 10, lab: [2, 8], arcs: arcsRange(2, 8, '+0.5'), cap: 'هر خانه $0.5$ است.' }),
+          K.box('err', '⚠ خطای رایج', T`<p>به‌جای فاصله‌ها، خط‌ها را می‌شمارند. بین 10 و 20 در مثال اول شش خط هست (با خودِ 10 و 20)، اما فقط پنج فاصله. اگر بر 6 تقسیم کنی، گام $\dfrac{10}{6}$ می‌شود که با محور جور درنمی‌آید. همیشه «فاصله‌ها» را بشمار.</p>`),
 
-          K.sn('۳', 'خواندن عدد از روی محور'),
+          K.sn('3', 'خواندن عدد از روی محور'),
           '<p>وقتی گام را داری، خواندن نقطه آسان است:</p><ol><li>گام را پیدا کن.</li><li>نزدیک‌ترین عدد برچسب‌دار را انتخاب کن.</li><li>از یک عددِ مشخص روی محور شروع کن و فاصله‌ها را تا نقطه بشمار. اگر به سمت راست می‌روی، اندازهٔ گام‌ها را جمع کن؛ اگر به سمت چپ می‌روی، آن‌ها را کم کن.</li></ol>',
-          '<h4>مثال اول</h4><p>گام ' + M('2') + ' است و نقطه سه خانه بعد از ' + M('10') + ' قرار دارد:</p>', K.dm('10+3\\times2=16'),
-          ax({ lo: 6, step: 2, n: 9, lab: [2, 7], pts: [{ i: 5, h: M('16'), c: CL[4] }], arcs: arcsRange(2, 5, '+۲', 1) }),
-          '<h4>مثال دوم: سمت راست صفر و چپ آن</h4><p>گام ' + M('0.5') + ' است. نقطه، دو خانه بعد از ' + M('-2') + ' قرار دارد:</p>', K.dm('-2+2\\times0.5=-1'),
-          ax({ lo: -3, step: 0.5, n: 10, lab: [2, 8], pts: [{ i: 4, h: M('-1'), c: CL[4] }], arcs: arcsRange(2, 4, '+۰.۵', 1) }),
-          '<p>و اگر نقطه، دو خانه قبل از ' + M('-2') + ' باشد، باید گام‌ها را کم کنیم:</p>', K.dm('-2-2\\times0.5=-3'),
-          ax({ lo: -3, step: 0.5, n: 10, lab: [2, 8], pts: [{ i: 0, h: M('-3'), c: CL[4] }], arcs: arcsRange(0, 2, '−۰.۵', 1) }),
-          K.box('err', '⚠ خطای رایج', '<p>در سمت چپ، با هر خانه که جلو می‌روی، عدد کوچک‌تر می‌شود. اگر نقطه‌ای را که دو خانه چپِ ' + M('-2') + ' است، ' + M('-1') + ' بخوانی، جهت را اشتباه رفته‌ای؛ ' + M('-1') + ' سمت راستِ ' + M('-2') + ' است.</p>'),
+          '<h4>مثال اول</h4><p>گام $2$ است و نقطه سه خانه بعد از $10$ قرار دارد:</p>', K.dm('10+3\\times2=16'),
+          ax({ lo: 6, step: 2, n: 9, lab: [2, 7], pts: [{ i: 5, h: '$16$', c: CL[4] }], arcs: arcsRange(2, 5, '+2', 1) }),
+          '<h4>مثال دوم: سمت راست صفر و چپ آن</h4><p>گام $0.5$ است. نقطه، دو خانه بعد از $-2$ قرار دارد:</p>', K.dm('-2+2\\times0.5=-1'),
+          ax({ lo: -3, step: 0.5, n: 10, lab: [2, 8], pts: [{ i: 4, h: '$-1$', c: CL[4] }], arcs: arcsRange(2, 4, '+0.5', 1) }),
+          '<p>و اگر نقطه، دو خانه قبل از $-2$ باشد، باید گام‌ها را کم کنیم:</p>', K.dm('-2-2\\times0.5=-3'),
+          ax({ lo: -3, step: 0.5, n: 10, lab: [2, 8], pts: [{ i: 0, h: '$-3$', c: CL[4] }], arcs: arcsRange(0, 2, '−0.5', 1) }),
+          K.box('err', '⚠ خطای رایج', '<p>در سمت چپ، با هر خانه که جلو می‌روی، عدد کوچک‌تر می‌شود. اگر نقطه‌ای را که دو خانه چپِ $-2$ است، $-1$ بخوانی، جهت را اشتباه رفته‌ای؛ $-1$ سمت راستِ $-2$ است.</p>'),
 
-          K.sn('۴', 'وقتی صفر دیده نمی‌شود: شروع دیگر و محور عمودی'),
-          '<p>محور لازم نیست از صفر شروع شود یا افقی باشد. قاعده‌ها همان است: گام را از دو برچسب بگیر و خانه‌ها را بشمار. در این محور، گام ' + M('10') + ' است:</p>',
-          ax({ lo: 90, step: 10, n: 8, lab: [1, 6], pts: [{ i: 4, h: M('130'), c: CL[4] }], cap: 'نقطه سه خانه بعد از ' + M('100') + ' است: ' + M('100+3\\times10=130') }),
+          K.sn('4', 'وقتی صفر دیده نمی‌شود: شروع دیگر و محور عمودی'),
+          '<p>محور لازم نیست از صفر شروع شود یا افقی باشد. قاعده‌ها همان است: گام را از دو برچسب بگیر و خانه‌ها را بشمار. در این محور، گام $10$ است:</p>',
+          ax({ lo: 90, step: 10, n: 8, lab: [1, 6], pts: [{ i: 4, h: '$130$', c: CL[4] }], cap: 'نقطه سه خانه بعد از $100$ است: $100+3\\times10=130$' }),
           '<p>روی محور عمودی، بالا یعنی بزرگ‌تر، مثل دماسنج:</p>',
-          fig1(vax({ lo: 0, step: 5, n: 8, lab: [0, 4, 8], pt: { i: 5, h: M('25'), c: CL[4] } }), 'گام ' + M('5') + ' است؛ نقطه پنج خانه بالاتر از صفر قرار دارد.'),
+          fig1(vax({ lo: 0, step: 5, n: 8, lab: [0, 4, 8], pt: { i: 5, h: '$25$', c: CL[4] } }), 'گام $5$ است؛ نقطه پنج خانه بالاتر از صفر قرار دارد.'),
           K.box('note', 'پیش‌نگاه', '<p>وقتی محور افقی و عمودی کنار هم قرار می‌گیرند (دستگاه مختصات)، هر محور مقیاس خودش را دارد؛ پس برای هر محور جداگانه گام را حساب کن.</p>'),
 
-          K.sn('۵', 'گذاشتن یک عدد روی محور'),
+          K.sn('5', 'گذاشتن یک عدد روی محور'),
           '<p>حالا برعکس: عدد را داده‌اند و باید جایش را پیدا کنیم. برای کسر دو مرحله داریم:</p>',
-          K.box('note', 'قاعدهٔ جاگذاری', '<p>برای عدد ' + M('\\dfrac{n}{d}') + ': هر واحد را به <b>d</b> قسمت مساوی تقسیم کن، بعد <b>n</b> گام از صفر برو؛ اگر عدد مثبت است به راست، اگر منفی است به چپ.</p>'),
-          '<h4>مثال اول</h4><p>جای ' + M('\\dfrac{3}{4}') + ' را پیدا کن. هر واحد را به چهار قسمت تقسیم می‌کنیم و سه گام می‌رویم:</p>',
-          ax({ lo: 0, step: 0.25, n: 4, lab: [0, 4], pts: [{ i: 3, h: M('\\dfrac{3}{4}'), c: CL[4], lv: 0 }], arcs: arcsRange(0, 3, '+¼', 1), cls: '', cap: 'سه گامِ یک‌چهارم از صفر.' }),
-          '<h4>مثال دوم: بزرگ‌تر از یک</h4><p>جای ' + M('\\dfrac{7}{4}') + ' را پیدا کن. هر گام ' + M('\\dfrac{1}{4}') + ' است و هفت گام لازم داریم. چون ' + M('7\\div4') + ' یعنی یک و سه‌چهارم، نقطه بین ' + M('1') + ' و ' + M('2') + ' می‌افتد:</p>',
-          ax({ lo: 0, step: 0.25, n: 8, lab: [0, 4, 8], pts: [{ i: 7, h: M('\\dfrac{7}{4}'), c: CL[4], lv: 0 }], cls: '', cap: 'هفتمین خط بعد از صفر.' }),
-          '<h4>مثال سوم: کسر منفی</h4><p>جای ' + M('-\\dfrac{5}{3}') + ' را پیدا کن. هر واحد را به سه قسمت تقسیم می‌کنیم و پنج گام به چپ می‌رویم:</p>',
-          ax({ lo: -2, step: 1 / 3, n: 6, lab: [0, 3, 6], f: function (v) { return lab(Math.round(v)); }, pts: [{ i: 1, h: M('-\\dfrac{5}{3}'), c: CL[4], lv: 0 }], arcs: arcsRange(1, 6, '', 1), cls: '', cap: 'پنج گام یک‌سوم به سمت چپِ صفر؛ بین ' + M('-2') + ' و ' + M('-1') + '.' }),
-          '<h4>مثال چهارم: عدد اعشاری</h4><p>جای ' + M('1.7') + ' را پیدا کن. اعشاری یعنی تقسیم هر واحد به ده قسمت؛ ' + M('1.7') + ' یعنی هفده دهم و باید هفده گام یک‌دهمی برویم:</p>',
-          ax({ lo: 0, step: 0.1, n: 20, lab: [0, 10, 20], pts: [{ i: 17, h: M('1.7'), c: CL[4], lv: 0 }], cls: '', cap: 'بین ' + M('1') + ' و ' + M('2') + '، هفتمین خط بعد از ' + M('1') + '.' }),
+          K.box('note', 'قاعدهٔ جاگذاری', '<p>برای عدد $\\dfrac{n}{d}$: هر واحد را به <b>d</b> قسمت مساوی تقسیم کن، بعد <b>n</b> گام از صفر برو؛ اگر عدد مثبت است به راست، اگر منفی است به چپ.</p>'),
+          '<h4>مثال اول</h4><p>جای $\\dfrac{3}{4}$ را پیدا کن. هر واحد را به چهار قسمت تقسیم می‌کنیم و سه گام می‌رویم:</p>',
+          ax({ lo: 0, step: 0.25, n: 4, lab: [0, 4], pts: [{ i: 3, h: '$\\dfrac{3}{4}$', c: CL[4], lv: 0 }], arcs: arcsRange(0, 3, '+¼', 1), cls: '', cap: 'سه گامِ یک‌چهارم از صفر.' }),
+          '<h4>مثال دوم: بزرگ‌تر از یک</h4><p>جای $\\dfrac{7}{4}$ را پیدا کن. هر گام $\\dfrac{1}{4}$ است و هفت گام لازم داریم. چون $7\\div4$ یعنی یک و سه‌چهارم، نقطه بین $1$ و $2$ می‌افتد:</p>',
+          ax({ lo: 0, step: 0.25, n: 8, lab: [0, 4, 8], pts: [{ i: 7, h: '$\\dfrac{7}{4}$', c: CL[4], lv: 0 }], cls: '', cap: 'هفتمین خط بعد از صفر.' }),
+          '<h4>مثال سوم: کسر منفی</h4><p>جای $-\\dfrac{5}{3}$ را پیدا کن. هر واحد را به سه قسمت تقسیم می‌کنیم و پنج گام به چپ می‌رویم:</p>',
+          ax({ lo: -2, step: 1 / 3, n: 6, lab: [0, 3, 6], f: function (v) { return lab(Math.round(v)); }, pts: [{ i: 1, h: '$-\\dfrac{5}{3}$', c: CL[4], lv: 0 }], arcs: arcsRange(1, 6, '', 1), cls: '', cap: 'پنج گام یک‌سوم به سمت چپِ صفر؛ بین $-2$ و $-1$.' }),
+          '<h4>مثال چهارم: عدد اعشاری</h4><p>جای $1.7$ را پیدا کن. اعشاری یعنی تقسیم هر واحد به ده قسمت؛ $1.7$ یعنی هفده دهم و باید هفده گام یک‌دهمی برویم:</p>',
+          ax({ lo: 0, step: 0.1, n: 20, lab: [0, 10, 20], pts: [{ i: 17, h: '$1.7$', c: CL[4], lv: 0 }], cls: '', cap: 'بین $1$ و $2$، هفتمین خط بعد از $1$.' }),
 
-          K.sn('۶', 'ذره‌بین: خواندن رقم‌به‌رقم'),
+          K.sn('6', 'ذره‌بین: خواندن رقم‌به‌رقم'),
           '<p>گاهی نقطه بین دو خط افتاده و برای خواندنش باید بزرگ‌نمایی کنیم. ابتدا بخش صحیح را از خط‌های بزرگ می‌خوانیم، بعد رقم دهم را، بعد با ذره‌بین رقم صدم را:</p><div class="cover" id="lr" style="animation:none"></div>',
-          '<p>این همان کاری است که در درس مقایسه دربارهٔ ' + M('\\pi') + ' کردیم: هر بار پنجره را ده برابر کوچک می‌کنیم و رقم بعدی پیدا می‌شود.</p>',
+          '<p>این همان کاری است که در درس مقایسه دربارهٔ $\\pi$ کردیم: هر بار پنجره را ده برابر کوچک می‌کنیم و رقم بعدی پیدا می‌شود.</p>',
 
-          K.sn('۷', 'انتخاب مقیاس مناسب'),
-          '<p>گاهی ما خودمان باید محور را بکشیم. گام را باید طوری انتخاب کنیم که همهٔ عددها دقیقاً روی خط‌ها بیفتند. اگر عددهای ' + M('-0.3,\\ 0.4,\\ 0.8') + ' را روی محور با گام ' + M('0.5') + ' بگذاریم، هر سه بین دو خط می‌مانند:</p>',
-          ax({ lo: -0.5, step: 0.5, n: 4, lab: [0, 1, 2, 3, 4], pts: [{ i: 0.4, h: M('-0.3'), c: CL[0], lv: 0 }, { i: 1.8, h: M('0.4'), c: CL[1], lv: 1 }, { i: 2.6, h: M('0.8'), c: CL[2], lv: 0 }], cls: '', cap: 'گام ' + M('0.5') + ': نقطه‌ها روی خط‌ها نمی‌افتند ✗' }),
-          '<p>با گام ' + M('0.1') + ' هر سه عدد دقیقاً روی خط می‌افتند:</p>',
-          ax({ lo: -0.4, step: 0.1, n: 13, lab: [1, 8, 12], pts: [{ i: 1, h: M('-0.3'), c: CL[0], lv: 0 }, { i: 8, h: M('0.4'), c: CL[1], lv: 1 }, { i: 12, h: M('0.8'), c: CL[2], lv: 0 }], cls: '', cap: 'گام ' + M('0.1') + ': هر سه عدد روی خط‌ها می‌نشینند ✓' }),
-          K.box('note', 'چطور گام را انتخاب کنیم؟', '<p>هر عدد باید مضرب صحیحی از گام باشد. از میان گام‌هایی که این شرط را دارند، بزرگ‌ترین را انتخاب می‌کنیم تا محور شلوغ نشود. برای کسرها هم از مخرج مشترک استفاده می‌کنیم: عددهای ' + M('\\dfrac{1}{4},\\ \\dfrac{3}{4},\\ -\\dfrac{1}{2}') + ' با گام ' + M('\\dfrac{1}{4}') + ' جا می‌شوند.</p>'),
+          K.sn('7', 'انتخاب مقیاس مناسب'),
+          '<p>گاهی ما خودمان باید محور را بکشیم. گام را باید طوری انتخاب کنیم که همهٔ عددها دقیقاً روی خط‌ها بیفتند. اگر عددهای $-0.3,\\ 0.4,\\ 0.8$ را روی محور با گام $0.5$ بگذاریم، هر سه بین دو خط می‌مانند:</p>',
+          ax({ lo: -0.5, step: 0.5, n: 4, lab: [0, 1, 2, 3, 4], pts: [{ i: 0.4, h: '$-0.3$', c: CL[0], lv: 0 }, { i: 1.8, h: '$0.4$', c: CL[1], lv: 1 }, { i: 2.6, h: '$0.8$', c: CL[2], lv: 0 }], cls: '', cap: 'گام $0.5$: نقطه‌ها روی خط‌ها نمی‌افتند ✗' }),
+          '<p>با گام $0.1$ هر سه عدد دقیقاً روی خط می‌افتند:</p>',
+          ax({ lo: -0.4, step: 0.1, n: 13, lab: [1, 8, 12], pts: [{ i: 1, h: '$-0.3$', c: CL[0], lv: 0 }, { i: 8, h: '$0.4$', c: CL[1], lv: 1 }, { i: 12, h: '$0.8$', c: CL[2], lv: 0 }], cls: '', cap: 'گام $0.1$: هر سه عدد روی خط‌ها می‌نشینند ✓' }),
+          K.box('note', 'چطور گام را انتخاب کنیم؟', '<p>هر عدد باید مضرب صحیحی از گام باشد. از میان گام‌هایی که این شرط را دارند، بزرگ‌ترین را انتخاب می‌کنیم تا محور شلوغ نشود. برای کسرها هم از مخرج مشترک استفاده می‌کنیم: عددهای $\\dfrac{1}{4},\\ \\dfrac{3}{4},\\ -\\dfrac{1}{2}$ با گام $\\dfrac{1}{4}$ جا می‌شوند.</p>'),
 
-          K.sn('۸', 'وقتی عدد روی خط نمی‌افتد: تخمین'),
-          '<p>بعضی عددها هرگز دقیقاً روی خط‌های یک محورِ معمولی نمی‌افتند، مثل ' + M('\\dfrac{2}{3}') + ' یا ' + M('\\pi') + '. برای پیداکردن جایشان آن‌ها را اعشاری می‌کنیم و می‌بینیم بین کدام دو خط هستند:</p>',
-          ax({ lo: 0, step: 0.1, n: 10, lab: [0, 5, 10], pts: [{ i: 20 / 3, h: M('\\dfrac{2}{3}'), c: CL[4], lv: 0 }], cls: '', cap: M('\\dfrac{2}{3}=0.666\\ldots') + ' است؛ بین ' + M('0.6') + ' و ' + M('0.7') + '، کمی نزدیک‌تر به ' + M('0.7') + '.' }),
-          ax({ lo: 3, step: 0.1, n: 4, lab: [0, 2, 4], pts: [{ i: 1.4159265, h: M('\\pi'), c: CL[1], lv: 0 }], cls: '', cap: M('\\pi=3.14159\\ldots') + ': بین ' + M('3.1') + ' و ' + M('3.2') + '، نزدیک‌تر به ' + M('3.1') + '.' }),
-          K.box('note', 'ترفند', '<p>اگر نقطه‌ای دقیقاً وسط دو خط بود، عدد آن برابر میانگین دو خط است. مثلاً وسطِ ' + M('2') + ' و ' + M('3') + ' عدد ' + M('2.5') + ' است.</p>'),
+          K.sn('8', 'وقتی عدد روی خط نمی‌افتد: تخمین'),
+          '<p>بعضی عددها هرگز دقیقاً روی خط‌های یک محورِ معمولی نمی‌افتند، مثل $\\dfrac{2}{3}$ یا $\\pi$. برای پیداکردن جایشان آن‌ها را اعشاری می‌کنیم و می‌بینیم بین کدام دو خط هستند:</p>',
+          ax({ lo: 0, step: 0.1, n: 10, lab: [0, 5, 10], pts: [{ i: 20 / 3, h: '$\\dfrac{2}{3}$', c: CL[4], lv: 0 }], cls: '', cap: '$\\dfrac{2}{3}=0.666\\ldots$ است؛ بین $0.6$ و $0.7$، کمی نزدیک‌تر به $0.7$.' }),
+          ax({ lo: 3, step: 0.1, n: 4, lab: [0, 2, 4], pts: [{ i: 1.4159265, h: '$\\pi$', c: CL[1], lv: 0 }], cls: '', cap: '$\\pi=3.14159\\ldots$: بین $3.1$ و $3.2$، نزدیک‌تر به $3.1$.' }),
+          K.box('note', 'ترفند', '<p>اگر نقطه‌ای دقیقاً وسط دو خط بود، عدد آن برابر میانگین دو خط است. مثلاً وسطِ $2$ و $3$ عدد $2.5$ است.</p>'),
 
-          K.sn('۹', 'راهنمای سریع خواندن و نمایش اعداد روی محور'),
+          K.sn('9', 'راهنمای سریع خواندن و نمایش اعداد روی محور'),
           refs([{ c: 'r1', t: 'گام محور', r: 'اختلاف دو برچسب را بر تعداد فاصله‌ها تقسیم کن.', e: '\\dfrac{20-10}{5}=2' }, { c: 'r2', t: 'خواندن نقطه', r: 'از یک برچسب شروع کن؛ به راست جمع کن، به چپ کم کن.', e: '10+3\\times2=16' }, { c: 'r3', t: 'گذاشتن کسر', r: 'هر واحد را به مخرج قسمت کن و صورت گام برو.', e: '\\dfrac{3}{4}=3\\times\\dfrac{1}{4}' }, { c: 'r4', t: 'عدد منفی', r: 'همان کار، ولی گام‌ها به چپ.', e: '-\\dfrac{5}{3}=-5\\times\\dfrac{1}{3}' }, { c: 'r1', t: 'ذره‌بین', r: 'بخش صحیح، دهم، صدم؛ هر بار ده برابر بزرگ‌تر.', e: '2.37=2+0.3+0.07' }, { c: 'r3', t: 'مقیاس مناسب', r: 'بزرگ‌ترین گامی که همهٔ عددها مضرب صحیحش باشند.', e: '0.3,\\ 0.4,\\ 0.8\\to0.1' }]),
 
-          K.sn('۱۰', 'گام و خواندن'),
+          K.sn('10', 'گام و خواندن'),
           '<p>هر مرحله با دو پاسخ درست تمام می‌شود. بعد از هر پاسخ، گام‌به‌گام می‌بینی چرا.</p><div class="cover" id="sr" style="animation:none"></div>',
-          K.sn('۱۱', 'جاگذاری دقیق'),
+          K.sn('11', 'جاگذاری دقیق'),
           '<p>اول تقسیم‌بندی هر واحد را انتخاب کن، بعد روی جای عدد بزن. اگر تقسیم‌بندی‌ات مناسب نباشد، می‌گوییم چرا.</p><div class="cover" id="pl" style="animation:none"></div>',
-          K.sn('۱۲', 'کدام مقیاس؟'),
+          K.sn('12', 'کدام مقیاس؟'),
           '<p>سه عدد داده می‌شود؛ بزرگ‌ترین گامی را که همه را دقیقاً روی خط‌ها می‌گذارد انتخاب کن.</p><div class="cover" id="pk" style="animation:none"></div>',
-          K.sn('۱۳', 'آزمون پایانی'),
+          K.sn('13', 'آزمون پایانی'),
           '<p>پنج سؤال با محورهای تصادفی. هر بار که دوباره شروع کنی، سؤال‌ها فرق می‌کنند.</p><div class="cover" id="fn" style="animation:none"></div>',
           K.box('sum', 'بعد از این درس باید بتوانی', T`<ul><li>سه رکن محور را بشناسی: مبدأ، جهت و مقیاس.</li><li>گام محور را از دو عدد برچسب‌دار و تعداد فاصله‌ها حساب کنی.</li><li>عدد یک نقطه را روی محور افقی یا عمودی، با هر شروع و هر گامی بخوانی.</li><li>کسر، عدد اعشاری و عدد منفی را دقیق روی محور بگذاری.</li><li>مقیاس مناسب را برای نمایش چند عدد انتخاب کنی.</li><li>جای عددهایی مثل $\dfrac{2}{3}$ و $\pi$ را تقریباً پیدا کنی.</li></ul><p>این مهارت پایهٔ درس‌های قدرمطلق و فاصله روی محور، دستگاه مختصات و نمایش جواب نامعادله روی محور است.</p>`)
         ].join('');

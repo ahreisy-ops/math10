@@ -7,7 +7,7 @@
    مستقل از فصل و بخش؛ ظاهر در course-shared-ch5.css (زیر کلاس بستهٔ .exs) */
 (function () {
   'use strict';
-  var K0 = window.CourseKit, ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, M = K0._u.M;
+  var K0 = window.CourseKit, ML = window.MathLite, fa = ML.fa, rr = ML.renderRich;
   var DEF = { title: 'سه مسئله، سه حل', label: '', unit: 'مثال', chip: false, prev: 'مثال قبلی', next: 'مثال بعدی', all: 'مشاهدهٔ همهٔ حل‌ها', scroll: ' data-scroll=".e02-example-top"', tall: false, act: ' data-activity' };
   var MODES = { steps: { title: 'مثال حل‌شده', label: 'حل گام‌به‌گام مثال', unit: 'گام', chip: true, prev: 'مرحلهٔ قبلی', next: 'مرحلهٔ بعدی', all: 'مشاهدهٔ حل کامل', scroll: ' data-scroll', tall: true, act: '' } };
   function cfg(mode) { var c = {}, m = MODES[mode] || {}, k; for (k in DEF) { c[k] = m[k] !== undefined ? m[k] : DEF[k]; } return c; }
@@ -15,7 +15,7 @@
   function dlgHtml(id, tid, dlgTitle) {
     return '<dialog class="e02-example-dialog" id="' + id + '" aria-labelledby="' + tid + '"><div class="e02-example-dialog-header"><strong id="' + tid + '">' + dlgTitle + '</strong><button type="button" class="btn primary" data-ex-close aria-label="بستن پنجره">بستن</button></div><div class="e02-example-dialog-content" data-ex-full></div></dialog>';
   }
-  function line(l) { return l.charAt(0) === '@' ? '<div class="e3-exline">' + l.slice(1) + '</div>' : '<div dir="ltr">' + M(l) + '</div>'; }
+  function line(l) { return l.charAt(0) === '@' ? '<div class="e3-exline">' + l.slice(1) + '</div>' : '<div dir="ltr">' + '$' + l + '$' + '</div>'; }
   function content(c, step, i) {
     var chip = step.chip !== undefined ? step.chip : (c.chip ? c.unit + ' ' + fa(i + 1) : '');
     return '<section class="e02-example-step"><div class="e02-example-heading">' + (chip ? '<span class="e02-example-chip">' + chip + '</span>' : '') + (step.title ? '<strong>' + step.title + '</strong>' : '') + '</div>' + (step.q ? '<p class="e02-example-note">' + step.q + '</p>' : '') + '<div class="e02-example-lines">' + step.lines.map(line).join('') + '</div>' + (step.note ? '<p class="e02-example-note">' + step.note + '</p>' : '') + '</section>';
@@ -28,7 +28,7 @@
   function html(id, EX, dlgTitle, title, mode) {
     var c = cfg(mode), n = typeof EX === 'number' ? EX : EX.length, dots = ''; title = title || c.title;
     for (var i = 0; i < n; i++) { dots += '<i' + (i === 0 ? ' class="current"' : '') + '></i>'; }
-    return '<div class="exs' + (c.tall ? ' exs-tall' : '') + '"><div class="ex e02-example-steps"' + c.act + ' id="' + id + '" aria-label="' + (c.label || title) + '"><div class="e02-example-top"><strong>' + title + '</strong><span data-ex-count>' + c.unit + ' ۱ از ' + fa(n) + '</span></div><div class="e02-example-progress" aria-hidden="true">' + dots + '</div><div class="e02-example-body" data-ex-body aria-live="polite"></div><div class="e02-example-actions end-actions"><button type="button" class="btn" data-ex-prev' + c.scroll + ' disabled>' + c.prev + '</button><button type="button" class="btn primary" data-ex-next' + c.scroll + '>' + c.next + '</button><button type="button" class="btn primary" data-ex-all hidden>' + c.all + '</button></div></div>' +
+    return '<div class="exs' + (c.tall ? ' exs-tall' : '') + '"><div class="ex e02-example-steps"' + c.act + ' id="' + id + '" aria-label="' + (c.label || title) + '"><div class="e02-example-top"><strong>' + title + '</strong><span data-ex-count>' + c.unit + ' 1 از ' + fa(n) + '</span></div><div class="e02-example-progress" aria-hidden="true">' + dots + '</div><div class="e02-example-body" data-ex-body aria-live="polite"></div><div class="e02-example-actions end-actions"><button type="button" class="btn" data-ex-prev' + c.scroll + ' disabled>' + c.prev + '</button><button type="button" class="btn primary" data-ex-next' + c.scroll + '>' + c.next + '</button><button type="button" class="btn primary" data-ex-all hidden>' + c.all + '</button></div></div>' +
       dlgHtml(id + '-dialog', id + '-dt', dlgTitle) + '</div>';
   }
 
