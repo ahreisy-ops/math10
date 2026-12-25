@@ -95,7 +95,7 @@ window.LESSONS.S01 = { css: true, calc: true,   /* منطق محاسبه در S0
       function paint() {
         var h = '<p class="ask">دو مجموعه را در نمودار ببین. کدام جمله درست است؟</p>' + K.dm('A=' + setTex(p.A) + ',\\qquad B=' + setTex(p.B));
         h += H.venn({ A: p.A, B: p.B, U: POOL, big: true, tok: function (x, r) { return show && r === 'a' ? { bg: 'blue', fg: '#fff' } : show && r === 'b' ? { bg: 'green', fg: '#fff' } : null; } });
-        h += '<div class="lk-line"><button type="button" class="btn' + (show ? ' on' : '') + '" data-sh="1">' + (show ? 'پنهان‌کردن' : 'بازرس: اعضای «بیرون‌زده» را نشان بده') + '</button></div>';
+        h += '<div class="opts ops-row ops-shadow"><button type="button" class="btn' + (show ? ' on' : '') + '" data-sh="1">' + (show ? 'پنهان‌کردن' : 'بازرس: اعضای «بیرون‌زده» را نشان بده') + '</button></div>';
         if (show) { h += '<p class="lk-cap">آبی: عضوِ $A$ که در $B$ نیست · سبز: عضوِ $B$ که در $A$ نیست</p>'; }
         var labels = ['A\\subseteq B', 'B\\subseteq A', null, null], keys = ['sub', 'sup', 'none'];
         h += '<div class="mc s1-mc"><button type="button" class="btn opt' + (ans ? (rel === 'sub' ? ' right' : ans === 'sub' ? ' wrong' : '') : '') + '" data-a="sub"' + (ans ? ' disabled' : '') + '>$A\\subseteq B$</button><button type="button" class="btn opt' + (ans ? (rel === 'sup' ? ' right' : ans === 'sup' ? ' wrong' : '') : '') + '" data-a="sup"' + (ans ? ' disabled' : '') + '>$B\\subseteq A$</button><button type="button" class="btn opt' + (ans ? (rel === 'none' ? ' right' : ans === 'none' ? ' wrong' : '') : '') + '" data-a="none"' + (ans ? ' disabled' : '') + '>هیچ‌کدام از این دو</button></div>';

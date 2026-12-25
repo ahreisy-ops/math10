@@ -1,8 +1,8 @@
 /* دکمه‌های کم و زیاد. رویداد کلیک با خودِ درس است.
    btn(ویژگی‌های data، متن، aria) یک دکمه می‌سازد؛ html(name, label, step) جفتِ کامل. */
 window.PmStep = {
-  btn: function (attrs, text, aria) {
-    return '<button type="button" class="btn pm-step" ' + attrs + (aria ? ' aria-label="' + aria + '"' : '') + '>' + text + '</button>';
+  btn: function (attrs, text, aria, cls) {
+    return '<button type="button" class="btn pm-step' + (cls ? ' ' + cls : '') + '" ' + attrs + (aria ? ' aria-label="' + aria + '"' : '') + '>' + text + '</button>';
   },
   html: function (name, label, step) {
     step = step || 1;

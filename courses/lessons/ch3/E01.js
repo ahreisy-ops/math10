@@ -2,10 +2,9 @@
 (function () {
   'use strict';
   window.LESSONS = window.LESSONS || {};
-  window.LESSONS.E01 = {
-    css: true,
+  window.LESSONS.E01 = { css: true,
     calc: true,   /* منطق محاسبه در E01.calc.js (window.CALC.E01) */
-    needs: ['linearvalues', 'gslider', 'kit'],
+    needs: ['linearvalues', 'gslider', 'kit', 'pmstep'],
     setup: function (K0) {
       var K = Object.create(K0), H = K0.lk(K), ML = window.MathLite;
       var C = window.CALC.E01();   /* فقط نمایش اینجا؛ محاسبه در E01.calc.js */
@@ -103,15 +102,11 @@
           ],
           paint: function (x) {
             var total = 3 + x, equal = total === 8, s = '3+' + (x < 0 ? '(' + x + ')' : String(x));
-            return {
-              cards: [
-                { ev: maths(s + '=' + total) },
-                {
-                  ev: maths(s + '=' + total + (equal ? '' : '\\ne 8')), state: equal ? 'ok' : '',
-                  status: equal ? 'دو طرف برابرند؛ این مقدار جواب معادله است.' : 'دو طرف برابر نیستند؛ این مقدار جواب معادله نیست.'
-                }
-              ]
-            };
+            return { cards: [
+              { ev: maths(s + '=' + total) },
+              { ev: maths(s + '=' + total + (equal ? '' : '\\ne 8')), state: equal ? 'ok' : '',
+                status: equal ? 'دو طرف برابرند؛ این مقدار جواب معادله است.' : 'دو طرف برابر نیستند؛ این مقدار جواب معادله نیست.' }
+            ] };
           }
         });
       }
@@ -128,18 +123,12 @@
           paint: function (x) {
             var l = (x + 2) * (x + 2), r = x * x + 4 * x + 4, eqLeft = x + 4, equal = eqLeft === 10;
             var shown = x < 0 ? '(' + x + ')' : String(x);
-            return {
-              cards: [
-                {
-                  ev: '<span class="gs-line"><small class="gs-side">سمت چپ</small>' + maths('(' + shown + '+2)^2=' + l) + '</span>' +
-                    '<span class="gs-line"><small class="gs-side">سمت راست</small>' + maths(shown + '^2+4\\times ' + shown + '+4=' + r) + '</span>'
-                },
-                {
-                  ev: maths(shown + '+4=' + eqLeft + (equal ? '=10' : '\\ne10')), state: equal ? 'ok' : '',
-                  status: equal ? 'دو طرف برابرند؛ این عدد جواب معادله است.' : 'دو طرف برابر نیستند؛ این عدد جواب معادله نیست.'
-                }
-              ]
-            };
+            return { cards: [
+              { ev: '<span class="gs-line"><small class="gs-side">سمت چپ</small>' + maths('(' + shown + '+2)^2=' + l) + '</span>' +
+                    '<span class="gs-line"><small class="gs-side">سمت راست</small>' + maths(shown + '^2+4\\times ' + shown + '+4=' + r) + '</span>' },
+              { ev: maths(shown + '+4=' + eqLeft + (equal ? '=10' : '\\ne10')), state: equal ? 'ok' : '',
+                status: equal ? 'دو طرف برابرند؛ این عدد جواب معادله است.' : 'دو طرف برابر نیستند؛ این عدد جواب معادله نیست.' }
+            ] };
           }
         });
       }
@@ -307,7 +296,7 @@
           root.innerHTML =
             '<div class="e01-values-question">آیا عدد ' + xMath + ' جواب معادلهٔ ' + equation + ' است؟</div>' +
             '<div class="e01-values-top">' +
-            '<div class="e01-values-controls"><span>مقدار آزمایشی</span><div class="e01-spinner" dir="ltr"><button type="button" class="btn btn-ic" data-minus ' + (x <= 0 ? 'disabled' : '') + ' aria-label="یک واحد کمتر">' + maths('-1') + '</button><output aria-label="مقدار x">' + xMath + '</output><button type="button" class="btn btn-ic" data-plus ' + (x >= 12 ? 'disabled' : '') + ' aria-label="یک واحد بیشتر">' + maths('+1') + '</button></div></div>' +
+            '<div class="e01-values-controls"><span>مقدار آزمایشی</span><div class="e01-spinner" dir="ltr">' + PmStep.btn('data-minus ' + (x <= 0 ? 'disabled' : ''), maths('-1'), 'یک واحد کمتر', 'btn-ic') + '<output aria-label="مقدار x">' + xMath + '</output>' + PmStep.btn('data-plus ' + (x >= 12 ? 'disabled' : ''), maths('+1'), 'یک واحد بیشتر', 'btn-ic') + '</div></div>' +
             '<div class="e01-values-equation"><span>معادله</span><div class="e01-values-equation-row"><strong>' + equation + '</strong><button type="button" class="btn btn-ic primary e01-equation-change" data-equation aria-label="تغییر معادله" title="معادلهٔ جدید"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg></button></div></div>' +
             '</div>' +
             '<div class="e01-values-sides">' +

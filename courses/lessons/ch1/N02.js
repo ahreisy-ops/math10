@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.N02 = {
-  needs: ['utils', 'inputs', 'frac', 'kit'],
+  needs: ['utils', 'inputs', 'frac', 'kit', 'pmstep'],
   calc: true,   /* منطق محاسبه در N02.calc.js (window.CALC.N02) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, esc = ML.esc, rr = ML.renderRich, abs = Math.abs, df = K0.df, NS = 'http://www.w3.org/2000/svg', $ = function (id) { return document.getElementById(id); };
@@ -20,7 +20,7 @@ window.LESSONS.N02 = {
         for (i = 0; i < 2; i++) {
           s = S[i]; svg = '<svg viewBox="0 0 600 56" role="img" aria-label="نوار کسری ' + (i + 1) + '">';
           for (k = 0; k < s.d; k++) { svg += '<rect class="seg" data-i="' + i + '" data-k="' + k + '" x="' + (2 + k * 596 / s.d) + '" y="2" width="' + (596 / s.d) + '" height="52" fill="' + (k < s.n ? s.c : '#fff') + '" stroke="#14213d" stroke-width="2.5"/>'; }
-          h += '<div class="fbrow"><div class="fctl" style="--c:' + s.c + '"><span><button type="button" class="st" data-i="' + i + '" data-a="n-" aria-label="کم‌کردن صورت">−</button><b>' + fa(s.n) + '</b><button type="button" class="st" data-i="' + i + '" data-a="n+" aria-label="زیاد‌کردن صورت">+</button></span><i></i><span><button type="button" class="st" data-i="' + i + '" data-a="d-" aria-label="کم‌کردن مخرج">−</button><b>' + fa(s.d) + '</b><button type="button" class="st" data-i="' + i + '" data-a="d+" aria-label="زیادکردن مخرج">+</button></span></div>' + svg + '</svg></div>';
+          h += '<div class="fbrow"><div class="fctl" style="--c:' + s.c + '"><span>' + PmStep.btn('data-i="' + i + '" data-a="n-"', '−', 'کم‌کردن صورت', 'sm') + '<b>' + fa(s.n) + '</b>' + PmStep.btn('data-i="' + i + '" data-a="n+"', '+', 'زیاد‌کردن صورت', 'sm') + '</span><i></i><span>' + PmStep.btn('data-i="' + i + '" data-a="d-"', '−', 'کم‌کردن مخرج', 'sm') + '<b>' + fa(s.d) + '</b>' + PmStep.btn('data-i="' + i + '" data-a="d+"', '+', 'زیادکردن مخرج', 'sm') + '</span></div>' + svg + '</svg></div>';
         }
         var rows = h;
         var cmp = Calc.compareBars(S[0], S[1]), a = cmp.a, b = cmp.b, eq = cmp.eq, f = cmp.factor;
@@ -28,7 +28,7 @@ window.LESSONS.N02 = {
         host.innerHTML = rows + rr(h) + '</div>';
       }
       host.addEventListener('click', function (e) {
-        var b = e.target.closest('.st, .seg'), s, a;
+        var b = e.target.closest('.st, .seg, .pm-step'), s, a;
         if (!b) { return; } s = S[+b.dataset.i];
         if (b.classList.contains('seg')) { var k = +b.dataset.k + 1; s.n = s.n === k ? k - 1 : k; }
         else { a = b.dataset.a; if (a === 'n+') { s.n = Math.min(s.d, s.n + 1); } else if (a === 'n-') { s.n = Math.max(0, s.n - 1); } else if (a === 'd+') { s.d = Math.min(12, s.d + 1); } else { s.d = Math.max(1, s.d - 1); s.n = Math.min(s.n, s.d); } }
@@ -40,7 +40,7 @@ window.LESSONS.N02 = {
     K.fracLab = function (host) {
       var op = 'add', X = [{ s: 1, n: 1, d: 2 }, { s: 1, n: 1, d: 3 }], res = null, touched = false;
       var val = function (z) { return { n: z.s * z.n, d: z.d }; };
-      function ed(i) { var z = X[i]; return '<div class="fed"><button type="button" class="st sgn" data-i="' + i + '" data-a="s">' + (z.s > 0 ? '+' : '\u2212') + '</button><div class="fcol"><span><button type="button" class="st" data-i="' + i + '" data-a="n-">−</button><b>' + fa(z.n) + '</b><button type="button" class="st" data-i="' + i + '" data-a="n+">+</button></span><i></i><span><button type="button" class="st" data-i="' + i + '" data-a="d-">−</button><b>' + fa(z.d) + '</b><button type="button" class="st" data-i="' + i + '" data-a="d+">+</button></span></div></div>'; }
+      function ed(i) { var z = X[i]; return '<div class="fed"><button type="button" class="st sgn" data-i="' + i + '" data-a="s">' + (z.s > 0 ? '+' : '\u2212') + '</button><div class="fcol"><span>' + PmStep.btn('data-i="' + i + '" data-a="n-"', '−', 'کم‌کردن صورت', 'sm') + '<b>' + fa(z.n) + '</b>' + PmStep.btn('data-i="' + i + '" data-a="n+"', '+', 'زیادکردن صورت', 'sm') + '</span><i></i><span>' + PmStep.btn('data-i="' + i + '" data-a="d-"', '−', 'کم‌کردن مخرج', 'sm') + '<b>' + fa(z.d) + '</b>' + PmStep.btn('data-i="' + i + '" data-a="d+"', '+', 'زیادکردن مخرج', 'sm') + '</span></div></div>'; }
       function paint() {
         var A = val(X[0]), B = val(X[1]), zero = op === 'div' && B.n === 0, h = '<div class="opseg">';
         Object.keys(OPS).forEach(function (k) { h += '<button type="button" class="btn press-effect' + (k === op ? ' on' : '') + '" style="box-shadow:2px 2px 0 var(--ink)" data-op="' + k + '">' + OPS[k][0] + '</button>'; });

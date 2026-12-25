@@ -4,7 +4,7 @@
   window.LESSONS = window.LESSONS || {};
   window.LESSONS.E02 = { css: true,
     calc: true,   /* منطق محاسبه در E02.calc.js (window.CALC.E02) */
-    needs: ['exsteps', 'kit', 'slotfill'], setup: function (K) {
+    needs: ['exsteps', 'kit', 'slotfill', 'pmstep'], setup: function (K) {
       var ML = window.MathLite, H = window.CourseKit.lk(K);
       function R(s) { return ML.renderRich(s); }
       function F(n) { return ML.fa(n); }
@@ -81,7 +81,7 @@
         var disabled = locked ? ' disabled' : '';
         return '<div class="e02-route-layout"><div class="e02-workspace">' + equation +
           '<div class="e02-route-control-row"><span class="e02-route-field-label">عملیات</span><div class="e02-operation-picker e02-route-group" role="group" aria-label="نوع عملیات">' + kind.map(function (k) { return '<button type="button" class="btn btn-ic e02-op ' + (s.op === k[0] ? 'is-current' : '') + '" data-op="' + k[0] + '" aria-pressed="' + (s.op === k[0]) + '"' + disabled + '>' + '$' + k[1] + '$' + '</button>'; }).join('') + '</div></div>' +
-          '<div class="e02-route-control-row"><label class="e02-route-field-label" for="e02-move-number">مقدار عملیات</label><div class="e02-number-control e02-route-group"><button type="button" class="btn btn-ic" data-delta="1" aria-label="افزایش مقدار"' + (locked || s.amount >= 12 ? ' disabled' : '') + '>' + '$+1$' + '</button><input class="numin" id="e02-move-number" type="number" step="1" min="' + (nonnegative ? '0' : '-12') + '" max="12" value="' + s.amount + '" inputmode="numeric"' + disabled + '><button type="button" class="btn btn-ic" data-delta="-1" aria-label="کاهش مقدار"' + (locked || s.amount <= (nonnegative ? 0 : -12) ? ' disabled' : '') + '>' + '$-1$' + '</button></div></div>' +
+          '<div class="e02-route-control-row"><label class="e02-route-field-label" for="e02-move-number">مقدار عملیات</label><div class="e02-number-control e02-route-group">' + PmStep.btn('data-delta="1"' + (locked || s.amount >= 12 ? ' disabled' : ''), '$+1$', 'افزایش مقدار', 'btn-ic') + '<input class="numin" id="e02-move-number" type="number" step="1" min="' + (nonnegative ? '0' : '-12') + '" max="12" value="' + s.amount + '" inputmode="numeric"' + disabled + '>' + PmStep.btn('data-delta="-1"' + (locked || s.amount <= (nonnegative ? 0 : -12) ? ' disabled' : ''), '$-1$', 'کاهش مقدار', 'btn-ic') + '</div></div>' +
           '<div class="e02-route-actions"><button type="button" class="btn e02-route-action" data-apply ' + (locked ? 'disabled' : '') + '>اجرای عملیات</button><button type="button" class="btn e02-route-action" data-undo ' + (!s.history.length ? 'disabled' : '') + '>بازگشت یک گام</button></div>' +
           '<div class="e02-route-message" aria-live="polite">' + (solved ? mark(true, 'مجهول تنها شد؛ مسیر کامل در سمت چپ ثبت شده است.') : (s.note ? (s.note.ok ? '<div class="e02-info">' + s.note.text + '</div>' : mark(false, s.note.text)) : '')) + '</div></div>' + path + '</div>';
       }

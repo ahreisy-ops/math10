@@ -3,7 +3,7 @@ window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.N07 = { css: true,
   calc: true,   /* منطق محاسبه در N07.calc.js (window.CALC.N07) */
-  needs: ['utils', 'kit'],
+  needs: ['utils', 'kit', 'pmstep'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -114,7 +114,7 @@ window.LESSONS.N07 = { css: true,
         h += '<span class="n7-hunt-radicand" style="grid-column:3;grid-row:3">' + '$' + '\\sqrt{' + N + '}' + '$' + '</span>';
         h += '<span class="n7-hunt-less" style="grid-column:4;grid-row:3">$\\lt$</span>';
         h += '<span style="grid-column:5;grid-row:3">' + box('high') + '</span></div></div>';
-        h += '<div class="n7-hunt-controls" dir="ltr"><button type="button" class="btn" data-d="-0.1">$-0.1$</button><button type="button" class="btn" data-d="0.1">$+0.1$</button><button type="button" class="btn" data-d="-1">$-1$</button><button type="button" class="btn" data-d="1">$+1$</button></div>';
+        h += '<div class="n7-hunt-controls" dir="ltr">' + PmStep.btn('data-d="-0.1"', '$-0.1$') + '' + PmStep.btn('data-d="0.1"', '$+0.1$') + '' + PmStep.btn('data-d="-1"', '$-1$') + '' + PmStep.btn('data-d="1"', '$+1$') + '</div>';
         if (touched && message) { h += '<div class="fb ' + (both || complete(selected) ? 'ok' : 'bad') + ' n7-hunt-feedback">' + message + '</div>'; }
         if (both) { h += '<div class="ex n7-hunt-result"><p>هر دو کران درست پیدا شدند:</p>' + K.dm(fmt(low) + '\\lt\\sqrt{' + N + '}\\lt' + fmt(high)) + '<p>' + '$' + fmt(square(low)) + '$' + ' از ' + '$' + String(N) + '$' + ' کوچک‌تر و ' + '$' + fmt(square(high)) + '$' + ' از آن بزرگ‌تر است.</p></div>'; }
         h += '<div class="n7-hunt-new"><button type="button" class="btn primary" data-nw="1" data-scroll=".n7-hunt-modes">عدد جدید</button></div>';
