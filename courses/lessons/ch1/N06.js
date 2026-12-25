@@ -35,9 +35,9 @@ window.LESSONS.N06 = { css: true,
       var b = -4, n = 3, par = true, BASES = [-4, -3, -2, 2, 3, 4];
       function paint() {
         var neg = b < 0, h = '', fac = [], i, ex, val, note;
-        h = '<div class="n6-line" style="direction:rtl;flex-wrap:wrap"><span>پایه:</span><span style="display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center;direction:ltr">'; BASES.forEach(function (x) { h += '<button type="button" class="n6-chip n6-base-btn' + (x === b ? ' sel' : '') + '" data-b="' + x + '">' + '$' + (x < 0 ? '(' + x + ')' : x) + '$' + '</button>'; });
+        h = '<div class="n6-line" style="direction:rtl;flex-wrap:wrap"><span>پایه:</span><span style="display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center;direction:ltr">'; BASES.forEach(function (x) { h += '<button type="button" class="chip num n6-base-btn' + (x === b ? ' on' : '') + '" data-b="' + x + '">' + '$' + (x < 0 ? '(' + x + ')' : x) + '$' + '</button>'; });
         h += '</span></div><div class="n6-line" style="direction:rtl"><span>توان:</span><span style="direction:ltr;display:inline-flex;gap:8px;align-items:center">' + PmStep.btn('data-n="-1"', '−', 'کم کن') + '<b>' + fa(n) + '</b>' + PmStep.btn('data-n="1"', '+', 'زیاد کن') + '</span></div>';
-        if (neg) { h += '<div class="n6-line" style="direction:rtl"><button type="button" class="n6-chip n6-mode-btn' + (par ? ' sel' : '') + '" data-p="1"><span>با پرانتز:</span><span dir="ltr">' + '$' + '(' + b + ')^{' + n + '}' + '$' + '</span></button><button type="button" class="n6-chip n6-mode-btn' + (!par ? ' sel' : '') + '" data-p="0"><span>بدون پرانتز:</span><span dir="ltr">' + '$' + (b + '^{' + n + '}') + '$' + '</span></button></div>'; }
+        if (neg) { h += '<div class="n6-line" style="direction:rtl"><button type="button" class="chip sm n6-mode-btn' + (par ? ' on' : '') + '" data-p="1"><span>با پرانتز:</span><span dir="ltr">' + '$' + '(' + b + ')^{' + n + '}' + '$' + '</span></button><button type="button" class="chip sm n6-mode-btn' + (!par ? ' on' : '') + '" data-p="0"><span>بدون پرانتز:</span><span dir="ltr">' + '$' + (b + '^{' + n + '}') + '$' + '</span></button></div>'; }
         if (!neg || par) {
           for (i = 0; i < n; i++) { fac.push(bt(Z(b))); }
           val = Math.pow(b, n);

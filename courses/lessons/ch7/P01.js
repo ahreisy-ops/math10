@@ -1,8 +1,7 @@
 /* درس مهارت P01 — احتمال ساده در حالت‌های هم‌شانس (فصل ۷) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.P01 = {
-  css: true, calc: true,   /* منطق محاسبه در P01.calc.js (window.CALC.P01) */
+window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P01.calc.js (window.CALC.P01) */
   needs: ['utils', 'exsteps', 'kit', 'pmstep'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;

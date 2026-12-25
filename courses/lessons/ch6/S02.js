@@ -66,7 +66,7 @@ window.LESSONS.S02 = {
       }
       function paint() {
         var h = '<p class="ask">حاصل ' + '$' + C.tex[ex] + '$' + ' را بساز: عددهایی را که عضو حاصل‌اند انتخاب کن (اگر حاصل تهی است، هیچ عددی انتخاب نکن).</p>' + K.dm(defTex(S, C.tex[ex].indexOf("'") >= 0));
-        h += '<div class="lk-line">' + S.U.map(function (x) { return '<button type="button" class="lk-chip' + (sel[x] ? ' sel' : '') + '" data-x="' + x + '"' + (solved ? ' disabled' : '') + '>' + fa(x) + '</button>'; }).join('') + '</div>';
+        h += '<div class="lk-line">' + S.U.map(function (x) { return '<button type="button" class="chip num' + (sel[x] ? ' on' : '') + '" data-x="' + x + '"' + (solved ? ' disabled' : '') + '>' + fa(x) + '</button>'; }).join('') + '</div>';
         h += '<div class="lk-cap">' + (solved ? '' : 'انتخابِ تو: ' + '$' + setTex(S.U.filter(function (x) { return sel[x]; })) + '$') + '</div>';
         if (solved) { h += fb(true, 'درست است! ✓') + K.dm(C.tex[ex] + '=' + setTex(res)); } else { h += '<div class="lk-cap">' + msg + '</div>'; }
         h += '<div class="opts"><button type="button" class="btn" data-ck="1">بررسی</button><button type="button" class="btn primary" data-nx="1" data-scroll>' + (solved ? 'مثال بعدی' : 'مثال دیگر') + '</button></div>';

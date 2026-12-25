@@ -11,11 +11,11 @@ window.LESSONS.E06 = {
     var C = window.CALC.E06({ R: R, shuffle: shuffle, mc: _u.mc });   /* فقط نمایش اینجا؛ محاسبه در E06.calc.js */
     var OR = C.OR, pv = C.pv, pairRoots = C.pairRoots, eqTex = C.eqTex, rootsTex = C.rootsTex, sorted2 = C.sorted2, genFact = C.genFact, genRoot = C.genRoot, mkH1 = C.mkH1, mkH2 = C.mkH2, mkH3 = C.mkH3, mkH4 = C.mkH4, mkH5 = C.mkH5, mkH6 = C.mkH6;
     var uniqBy = _u.uniqBy, mc = _u.mc;
-
-
-
-
-
+    
+    
+    
+    
+    
 
 
 

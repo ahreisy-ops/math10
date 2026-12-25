@@ -1803,6 +1803,24 @@
   outline-offset: 3px
 }
 
+/* اندازه‌های مشترک: num برای گزینهٔ عددی، sm برای گزینهٔ کوتاه متنی */
+.chip.num,
+.chip.sm {
+  min-width: 48px;
+  min-height: 48px;
+  height: auto;
+  padding: 2px 10px;
+  font-weight: 700
+}
+
+.chip.num {
+  font-size: 1.15rem
+}
+
+.chip.sm {
+  font-size: .95rem
+}
+
 .mc.m1 {
   grid-template-columns: 1fr
 }

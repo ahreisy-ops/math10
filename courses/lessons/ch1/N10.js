@@ -53,7 +53,7 @@ window.LESSONS.N10 = {
         }
         h += '</div>';
         if (!done) {
-          h += '<div class="pk">' + PR.slice(0, 5).map(function (p) { return '<button type="button" class="chip" data-p="' + p + '">' + '$' + String(p) + '$' + '</button>'; }).join('') + '</div>';
+          h += '<div class="pk">' + PR.slice(0, 5).map(function (p) { return '<button type="button" class="chip num" data-p="' + p + '">' + '$' + String(p) + '$' + '</button>'; }).join('') + '</div>';
           h += '<p class="legend" style="font-size:.92rem;color:var(--ink)">' + (msg || 'یک عدد اول انتخاب کن که ' + '$' + String(cur) + '$' + ' بر آن بخش‌پذیر باشد.') + '</p>';
         } else {
           h += '<div class="fb ok"><b>✓ درست تجزیه کردی!</b> تمام عامل‌های اولِ ' + '$' + String(n) + '$' + ' پیدا شدند.</div>' + '<div class="ex" style="border-style:dashed">' + K.dm(n + '=' + fprod(n) + '=' + fexp(n)) + '</div>';
@@ -77,7 +77,7 @@ window.LESSONS.N10 = {
         svg = '<svg viewBox="-4 -4 ' + (W + 8) + ' ' + (H + 8) + '" style="max-width:360px;width:100%" aria-hidden="true"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#fde7ef"/>';
         for (i = 0; i < Math.floor(a / s); i++) { for (j = 0; j < Math.floor(b / s); j++) { svg += '<rect x="' + j * s * unit + '" y="' + i * s * unit + '" width="' + s * unit + '" height="' + s * unit + '" fill="' + (ok ? '#bfe8e0' : '#ffe8a3') + '" stroke="#14213d" stroke-width="1.6"/>'; } }
         svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="none" stroke="#14213d" stroke-width="3"/></svg>';
-        for (i = 1; i <= Math.min(a, b, 12); i++) { opts.push('<button type="button" class="chip' + (i === s - 2 ? ' on' : '') + (i === g ? ' star' : '') + '" data-s="' + i + '">' + fa(i) + '</button>'); }
+        for (i = 1; i <= Math.min(a, b, 12); i++) { opts.push('<button type="button" class="chip num' + (i === s - 2 ? ' on' : '') + (i === g ? ' star' : '') + '" data-s="' + i + '">' + fa(i) + '</button>'); }
         h = '<p class="ask" style="text-align:center">ابعاد زمین را انتخاب کن:</p><div class="chips">' + P.map(function (p, k) { return '<button type="button" class="chip' + (k === pi ? ' on' : '') + '" data-p="' + k + '"><span dir="ltr">' + fa(p[0]) + '×' + fa(p[1]) + '</span></button>'; }).join('') + '</div>';
         h += '<div class="figs one"><figure>' + svg + '<figcaption>زمین ' + fa(a) + ' در ' + fa(b) + '</figcaption></figure></div><p class="ask" style="text-align:center;margin-top:16px">ضلع کاشی مربعی را انتخاب کن:</p><div class="chips">' + opts.join('') + '</div>';
         h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok
@@ -118,7 +118,7 @@ window.LESSONS.N10 = {
         var c = cur(), done = gcd(c[0], c[1]) === 1, h = '<p class="ask">یک عدد اول انتخاب کن که هر دو عدد بر آن بخش‌پذیر باشند. سپس هر دو را بر آن تقسیم کن.</p><div class="dv"><span class="p"></span><span class="vl"></span><span class="nn"><span>' + fa(a) + '</span><span>' + fa(b) + '</span></span>', g = 1, i;
         rows.forEach(function (r, k) { g *= used[k]; h += '<span class="ln"></span><span class="p">' + fa(used[k]) + '</span><span class="vl"></span><span class="nn"><span>' + fa(r[0]) + '</span><span>' + fa(r[1]) + '</span></span>'; });
         h += '</div>';
-        if (!done) { h += '<div class="pk">' + PR.slice(0, 6).map(function (p) { return '<button type="button" class="chip" data-p="' + p + '">' + fa(p) + '</button>'; }).join('') + '</div><p class="legend" style="font-size:.92rem;color:var(--ink)">' + (msg || 'عددهای ردیف آخر: ' + '$' + (c[0] + ',\\ ' + c[1]) + '$') + '</p>'; }
+        if (!done) { h += '<div class="pk">' + PR.slice(0, 6).map(function (p) { return '<button type="button" class="chip num" data-p="' + p + '">' + fa(p) + '</button>'; }).join('') + '</div><p class="legend" style="font-size:.92rem;color:var(--ink)">' + (msg || 'عددهای ردیف آخر: ' + '$' + (c[0] + ',\\ ' + c[1]) + '$') + '</p>'; }
         else {
           var redFactors = used.length ? used.map(function (x) { return '$' + '\\color{crimson}{' + x + '}' + '$'; }).join(' و ') : '$1$';
           h += '<div class="fb ok">✓ <b>درست انجام دادی!</b> دو عدد ردیف آخر دیگر عامل مشترکی ندارند.</div>';

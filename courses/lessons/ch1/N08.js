@@ -51,7 +51,7 @@ window.LESSONS.N08 = { css: true,
         return h;
       }
       function build() {
-        var h = '<div class="chips" id="fc">' + [-6, -5, -4, -3, -2, -1].map(function (v) { return '<button type="button" class="chip' + (v === X ? ' on' : '') + '" data-x="' + v + '">' + '$' + tx(v) + '$' + '</button>'; }).join('') + '</div>';
+        var h = '<div class="chip nums" id="fc">' + [-6, -5, -4, -3, -2, -1].map(function (v) { return '<button type="button" class="chip num' + (v === X ? ' on' : '') + '" data-x="' + v + '">' + '$' + tx(v) + '$' + '</button>'; }).join('') + '</div>';
         h += '<div class="fold"><div class="ghost"></div><div class="layer fr">' + layerR() + '</div><div class="layer fl">' + layerL() + '</div><div class="layer fb">' + layerB() + '</div></div>';
         h += '<div class="rng"><span>عدد منفی</span><input type="range" min="0" max="100" value="' + Math.round(t * 100) + '" aria-label="تاکردن"><span>تاشده</span></div><div class="opts n8-foldbtns"><button type="button" class="btn" data-play="1">▶ تا کن</button><button type="button" class="btn" data-back="1">◀ برگردان</button></div><div class="fcap"></div>';
         host.innerHTML = rr(h); upd();

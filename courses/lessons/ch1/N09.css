@@ -19,7 +19,7 @@
 :where(#p-N09) .n9-stp b{min-width:2.6em;text-align:center;font-size:1.15em}
 :where(#p-N09) .n9-cal{display:block;margin:6px auto;max-width:100%}
 :where(#p-N09) .n9-t tr.tool td{background:#eef7f2;font-size:.9rem}
-:where(#p-N09) .n9-chip{padding:2px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;font:inherit;font-size:.95rem;cursor:pointer}
+
 :where(#p-N09) .n9-mixer .n9-line{display:grid;grid-template-columns:110px 110px;gap:9px;align-items:start;direction:rtl}
 :where(#p-N09) .n9-mixer .n9-line>div{width:110px;min-width:110px;display:flex;flex-direction:column;align-items:center}
 :where(#p-N09) .n9-mixer .n9-sw{width:110px;height:78px;flex:0 0 78px}
@@ -59,9 +59,9 @@
 :where(#p-N09) .n9-w .n9-bal-products{display:flex;justify-content:center;gap:20px;align-items:center;flex-wrap:wrap}
 :where(#p-N09) .n9-w .n9-bal-products .dm{min-width:0;padding-bottom:30px}
 :where(#p-N09) .n9-w .n9-bal-svg{margin-top:8px}
-:where(#p-N09) .n9-chip.sel{background:var(--mark);box-shadow:2px 2px 0 var(--ink)}
-:where(#p-N09) .n9-crew .n9-chip{min-width:46px;min-height:36px;box-shadow:2px 2px 0 var(--ink);display:inline-flex;align-items:center;justify-content:center}
-:where(#p-N09) .n9-crew .n9-chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+
+
+
 :where(#p-N09) .n9-crew .opts .btn:not(.primary){box-shadow:2px 2px 0 var(--ink)}
 :where(#p-N09) .n9-crew .opts .btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
 :where(#p-N09) .n9-price-colon{display:inline-block;margin:0 2px;font-weight:bold;line-height:1}

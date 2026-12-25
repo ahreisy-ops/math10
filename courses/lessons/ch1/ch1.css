@@ -249,7 +249,6 @@
   direction: rtl;
 }
 
-#n6a .n6-chip,
 .n6-count-modes .n6-count-mode,
 .btn.press-effect[data-sw],
 .n8-radar-new .btn[data-nw]:not(.primary),
@@ -262,7 +261,6 @@
   transition: transform .10s ease, box-shadow .10s ease;
 }
 
-#n6a .n6-chip:active:not(:disabled),
 .n6-count-modes .n6-count-mode:active:not(:disabled),
 .btn.press-effect[data-sw]:active:not(:disabled),
 .n8-radar-new .btn[data-nw]:not(.primary):active:not(:disabled),
@@ -278,8 +276,7 @@
 }
 
 @media (prefers-reduced-motion:reduce) {
-  #n6a .n6-chip:active:not(:disabled),
-.n6-count-modes .n6-count-mode:active:not(:disabled),
+  .n6-count-modes .n6-count-mode:active:not(:disabled),
 .btn.press-effect[data-sw]:active:not(:disabled),
 .n8-radar-new .btn[data-nw]:not(.primary):active:not(:disabled),
 .n7-hunt-modes .chip:active:not(:disabled),

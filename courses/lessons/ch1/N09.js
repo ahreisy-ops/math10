@@ -1,8 +1,7 @@
 /* درس N09 — نسبت و تناسب
    تمام تمرین‌ها اعداد تصادفی می‌سازند و پاسخ را با محاسبهٔ دقیق (کسری) می‌سنجند. */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.N09 = {
-  css: true,
+window.LESSONS.N09 = { css: true,
   calc: true,   /* منطق محاسبه در N09.calc.js (window.CALC.N09) */
   needs: ['utils', 'inputs', 'frac', 'kit', 'pmstep'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
@@ -137,7 +136,7 @@ window.LESSONS.N09 = {
       function newQ() { var z = C.newCrew(); T0 = z.T0; ws = z.ws; tgt = z.tgt; w = 0; host.dataset.t = T0; host.dataset.tgt = tgt; paint(); }
       function paint() {
         var d = w ? T0 / w : 0, h = '<p class="ask">برای ساختن یک دیوار ' + fa(T0) + ' بخش کار لازم است و هر کارگر در هر روز 1 بخش می‌سازد. دیوار باید در <b>' + fa(tgt) + ' روز</b> تمام شود. تعداد کارگرها را انتخاب کن؛ هر ردیفِ تقویم یک کارگر و هر ستون یک روز است:</p>';
-        h += '<div class="n9-line">' + ws.map(function (x) { return '<button type="button" class="n9-chip' + (x === w ? ' sel' : '') + '" data-w="' + x + '">' + fa(x) + '</button>'; }).join('') + '</div>';
+        h += '<div class="n9-line">' + ws.map(function (x) { return '<button type="button" class="chip num' + (x === w ? ' on' : '') + '" data-w="' + x + '">' + fa(x) + '</button>'; }).join('') + '</div>';
         if (w) {
           h += cal(w, d) + '<p class="n9-cap" style="font-size:.95rem">' + fa(w) + ' کارگر ← ' + fa(d) + ' روز</p>';
           if (d === tgt) { h += fb(true, 'دیوار دقیقاً در ' + fa(tgt) + ' روز تمام می‌شود! ✓') + '<div class="ex">' + K.dm(w + tm + d + '=' + T0) + '<p>هر شکلی که تقویم بگیرد، تعداد خانه‌ها (کار کل) ثابت می‌ماند: کارگر بیشتر، روز کمتر.</p></div>'; }
