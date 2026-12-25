@@ -1,9 +1,8 @@
 /* درس C02 — خواندن، نوشتن و رسم نقطه با زوج مرتب (فصل ۴)
    تمام تمرین‌ها تصادفی‌اند و پاسخ را با محاسبهٔ دقیق می‌سنجند. ابزار صفحهٔ مختصات: shared/ui/coord.js */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.C02 = {
-  css: true, calc: true,   /* منطق محاسبه در C02.calc.js (window.CALC.C02) */
-  needs: ['utils', 'inputs', 'kit', 'coord', 'binsort'],
+window.LESSONS.C02 = { css: true, calc: true,   /* منطق محاسبه در C02.calc.js (window.CALC.C02) */
+  needs: ['utils', 'inputs', 'kit', 'coord', 'binsort', 'pmstep'],
   setup: function (K0) {
     var K = Object.create(K0), C = K0.cd(K), H = C.H;
     var fa = H.fa, R = H.R, shuffle = H.shuffle, fb = H.fb, T = H.T, rr = H.rr, pick = H.pick;
@@ -21,9 +20,9 @@ window.LESSONS.C02 = {
     /* ============ ۱) پیاده‌روی از مبدأ ============ */
     K.walk = function (host) {
       var x = 3, y = 2, swap = false;
-      host.innerHTML = rr('<div id="wpl"></div><div class="cd-grid cd-g2"><div class="lk-line" id="wx"></div><div class="lk-line" id="wy"></div></div><div class="cd-info" id="win"></div><div class="lk-line"><button type="button" class="btn cd-tgl" id="wsw" aria-pressed="false">ترتیب را عوض کن: نقطهٔ $(y,x)$ را هم نشان بده</button></div>');
+      host.innerHTML = rr('<div id="wpl"></div><div class="cd-grid cd-g2"><div class="lk-line" id="wx"></div><div class="lk-line" id="wy"></div></div><div class="cd-info" id="win"></div><div class="opts ops-row ops-shadow"><button type="button" class="btn cd-tgl" id="wsw" aria-pressed="false">ترتیب را عوض کن: نقطهٔ $(y,x)$ را هم نشان بده</button></div>');
       var pl = host.querySelector('#wpl'), info = host.querySelector('#win'), bsw = host.querySelector('#wsw');
-      function steppers(id, nm, v) { host.querySelector(id).style.direction = 'ltr'; host.querySelector(id).innerHTML = '<button type="button" class="btn btn-ic round cd-st" data-s="' + nm + '" data-d="-1" aria-label="کم کن">\u2212</button><span>' + rr('$' + (nm + '=' + v) + '$') + '</span><button type="button" class="btn btn-ic round cd-st" data-s="' + nm + '" data-d="1" aria-label="زیاد کن">+</button>'; }
+      function steppers(id, nm, v) { var el = host.querySelector(id); el.style.direction = 'ltr'; el.innerHTML = PmStep.html(nm, rr('$' + (nm + '=' + v) + '$')); }
       function draw() {
         var pts = [{ x: x, y: y, c: C.PINK, r: 7, l: 'P', pair: true, dy: -11 }], seg = [{ a: [0, 0], b: [x, 0], c: C.TEAL, w: 3.4 }, { a: [x, 0], b: [x, y], c: C.PINK, w: 3.4 }];
         if (swap && !(x === y)) {
@@ -62,7 +61,7 @@ window.LESSONS.C02 = {
       }
       function paint() {
         var bar = CAP.map(function (c, k) { return '<i' + (k <= step ? ' class="current"' : '') + '></i>'; }).join('');
-        host.innerHTML = rr('<div class="cd-ex-prog" aria-hidden="true">' + bar + '</div>' + fig() + '<div class="cd-info" aria-live="polite">' + CAP[step] + '</div><div class="lk-line"><button type="button" class="btn" data-a="1">' + (tm ? 'توقف و نمایش نتیجه' : started ? 'پخش دوباره' : 'شروع') + '</button></div>');
+        host.innerHTML = rr('<div class="cd-ex-prog" aria-hidden="true">' + bar + '</div>' + fig() + '<div class="cd-info" aria-live="polite">' + CAP[step] + '</div><div class="opts ops-row ops-shadow"><button type="button" class="btn" data-a="1">' + (tm ? 'توقف و نمایش نتیجه' : started ? 'پخش دوباره' : 'شروع') + '</button></div>');
       }
       function stop() { if (tm) { clearInterval(tm); tm = null; } step = N - 1; paint(); }
       function play() {
@@ -86,7 +85,7 @@ window.LESSONS.C02 = {
         make: function () { return CA.readItems().map(function (e) { return { p: e.p, g: false, vx: '', vy: '' }; }); },
         ask: function () { return 'مختصات نقطهٔ $P$ را بنویس (مؤلفهٔ اول، سپس مؤلفهٔ دوم):'; },
         fig: function (it, s) { var p = pairOf(it); return C.plane({ pts: [{ x: p[0], y: p[1], l: 'P', c: C.PINK, r: 7 }], guides: it.g || s.done ? [{ x: p[0], y: p[1] }] : [] }); },
-        ctl: function (it, s) { return (s.done ? '' : '<div class="lk-line"><button type="button" class="btn" data-g="1">' + (it.g ? 'پنهان‌کردن راهنما' : 'نمایش خط‌های راهنما') + '</button></div>') + '<div style="text-align:center">' + C.pairIn('x', 'y') + '</div>'; },
+        ctl: function (it, s) { return (s.done ? '' : '<div class="opts ops-row ops-shadow"><button type="button" class="btn cd-tgl' + (it.g ? ' on' : '') + '" aria-pressed="' + it.g + '" data-g="1">' + (it.g ? 'پنهان‌کردن راهنما' : 'نمایش خط‌های راهنما') + '</button></div>') + '<div style="text-align:center">' + C.pairIn('x', 'y') + '</div>'; },
         chk: function () { return true; },
         ready: function () { return true; },
         after: function (h, it, s) {
@@ -146,7 +145,7 @@ window.LESSONS.C02 = {
 
     /* ============ ۵) فاصله از محورها ============ */
     K.dist = function (host) {
-      C.probe(host, { plane: { pL: 56 }, hint: 'نقطه‌ای را لمس کن تا فاصله‌اش از دو محور را ببینی.', extra: function (x, y) { return { guides: [{ x: x, y: y, vc: C.TEAL, hc: C.PINK, vl: fa(abs(y)), hl: fa(abs(x)) }], pts: [{ x: x, y: y, c: C.RED, r: 6, l: '', pair: true, out: true }] }; } },
+      C.probe(host, { plane: {}, hint: 'نقطه‌ای را لمس کن تا فاصله‌اش از دو محور را ببینی.', extra: function (x, y) { return { guides: [{ x: x, y: y, vc: C.TEAL, hc: C.PINK, vl: fa(abs(y)), hl: fa(abs(x)) }], pts: [{ x: x, y: y, c: C.RED, r: 6, l: '', pair: true, dy: -10 }] }; } },
         function (x, y) {
           return C.pt(x, y) + '<br><span style="color:#0a6f61"><b>فاصله تا محور $x$:</b> ' + '$' + '|y|=|' + y + '|=' + abs(y) + '$' + '</span><br><span style="color:#d6457a"><b>فاصله تا محور $y$:</b> ' + '$' + '|x|=|' + x + '|=' + abs(x) + '$' + '</span>';
         });
@@ -269,7 +268,7 @@ window.LESSONS.C02 = {
           K.sn('5', 'فاصله از محورها'),
           '<p>فاصلهٔ نقطه تا محور $y$ را مؤلفهٔ اول و فاصلهٔ آن تا محور $x$ را مؤلفهٔ دوم می‌گوید؛ البته بدون علامت: $|x|$ و $|y|$ ' + H.tip('c2-abs', 'قدرمطلق و فاصله', TIP_ABS) + '. علامت فقط می‌گوید نقطه در کدام طرف است. نقطه‌ای را لمس کن و فاصله‌ها را ببین:</p>', host('c2e'),
           '<p><b>مثال:</b> می‌خواهیم نقطه‌ای در ناحیهٔ سوم پیدا کنیم که فاصله‌اش تا محور $y$ برابر 3 و فاصله‌اش تا محور $x$ برابر 2 باشد. ناحیهٔ سوم یعنی $x$ و $y$ منفی‌اند؛ اندازه‌ها 3 و 2 هستند؛ پس $(-3,-2)$.</p>',
-          C.plane({ shade: { 3: QF[3] }, pts: [{ x: -3, y: -2, c: C.PINK, r: 7, pair: true, out: true }], guides: [{ x: -3, y: -2, vl: fa(2), hl: fa(3) }] }),
+          C.plane({ shade: { 3: QF[3] }, pts: [{ x: -3, y: -2, c: C.PINK, r: 7, pair: true, dy: 18 }], guides: [{ x: -3, y: -2, vl: fa(2), hl: fa(3) }] }),
           K.box('err', '⚠ اشتباه رایج: جابه‌جا کردن دو فاصله', '<p>فاصله تا محور $x$ را مؤلفهٔ <b>دوم</b> می‌گوید و فاصله تا محور $y$ را مؤلفهٔ <b>اول</b>؛ ذهن معمولاً برعکس می‌رود. مثلاً برای $(4,-2)$:</p><ul><li>فاصله تا محور $x$ برابر $|-2|=2$ است (نه 4).</li><li>فاصله تا محور $y$ برابر $|4|=4$ است.</li></ul>'),
 
           K.sn('6', 'بازی: گنج‌یابی'),

@@ -155,6 +155,7 @@
     a06lab: { src: '../shared/ui/a06-lab.js', css: '../shared/ui/a06-lab.css' },
     a78lab: { src: '../shared/ui/a07a08-labs.js', css: '../shared/ui/a07a08-labs.css', needs: ['gslider'] },
     a05lab: { src: '../shared/ui/a05-lab.js', css: '../shared/ui/a05-lab.css' },
+    pmstep: { src: '../shared/ui/pmstep.js', css: '../shared/ui/pmstep.css' },
     gslider: { src: '../shared/ui/gslider.js', css: '../shared/ui/gslider.css' },
     binsort: { src: '../shared/ui/binsort.js', css: '../shared/ui/binsort.css', needs: ['kit'] },
     slotfill: { src: '../shared/ui/slotfill.js', css: '../shared/ui/slotfill.css' },

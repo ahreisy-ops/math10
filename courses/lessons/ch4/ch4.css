@@ -99,6 +99,17 @@
     color: var(--ink)
 }
 
+.cd-tray.rtl {
+  direction: rtl
+}
+
+.cd-tile.right {
+  background: var(--teal-line);
+  border-color: var(--accent);
+  box-shadow: none;
+  cursor: default
+}
+
 .cd-tile.sel {
   background: var(--mark)
 }
@@ -375,23 +386,7 @@
 
 .lesson .end-actions.cd-center {
   justify-content: center
-}.lesson .btn.cd-st {
-  width: 40px;
-    min-width: 40px;
-    height: 40px;
-    min-height: 40px;
-    font-size: 1.25rem;
-    line-height: 1;
-    box-shadow: 2px 2px 0 var(--ink);
-    transition: none
-}
-
-.lesson .btn.cd-st:active:not(:disabled) {
-  transform: translate(1px, 1px);
-    box-shadow: 1px 1px 0 var(--ink)
-}
-
-.lesson .btn.cd-tgl.on,
+}.lesson .btn.cd-tgl.on,
 .lesson .btn.cd-tgl.on:hover:not(:disabled) {
   background: var(--mark)
 }

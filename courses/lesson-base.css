@@ -398,18 +398,6 @@
   background: var(--white)
 }
 
-.dpill.is-solid {
-  outline: 2.5px solid var(--ink)
-}
-
-.dpill.is-dashed {
-  outline: 2.5px dashed var(--ink)
-}
-
-.dpill.is-dotted {
-  outline: 3.5px dotted var(--ink)
-}
-
 .dpill.is-accent {
   background: var(--accent);
   color: var(--white)
@@ -728,7 +716,8 @@
 }
 
 .mc .opt:disabled {
-  opacity: 1
+  opacity: 1;
+  box-shadow: none
 }
 
 @media(max-width:520px) {

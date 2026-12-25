@@ -156,8 +156,8 @@ window.LESSONS.C03 = { calc: true,   /* منطق محاسبه در C03.calc.js (
         labels = ms.all.map(function (q, k) { q.l = NM[k]; return q; }); rows = ms.ps; sel = -1; done = {}; msg = ''; paint();
       }
       function paint() {
-        var h = '<p class="ask">هر ردیف جدول را انتخاب کن و بعد روی نقطهٔ متناظرش در شکل بزن:</p><div class="cd-tray c3m">', n = Object.keys(done).length;
-        rows.forEach(function (p, k) { h += '<button type="button" class="cd-tile' + (sel === k ? ' sel' : '') + '" style="direction:rtl' + (done[k] ? ';background:#d9f2e3' : '') + '"' + (done[k] ? ' disabled' : '') + ' data-rw="' + k + '">' + RN[k] + ': ' + '$' + 'x=' + p[0] + '$' + ' ، ' + '$' + 'y=' + p[1] + '$' + '</button>'; });
+        var h = '<p class="ask">هر ردیف جدول را انتخاب کن و بعد روی نقطهٔ متناظرش در شکل بزن:</p><div class="cd-tray rtl">', n = Object.keys(done).length;
+        rows.forEach(function (p, k) { h += '<button type="button" class="cd-tile' + (sel === k ? ' sel' : '') + (done[k] ? ' right' : '') + '" style="direction:rtl"' + (done[k] ? ' disabled' : '') + ' data-rw="' + k + '">' + RN[k] + ': ' + '$' + 'x=' + p[0] + '$' + ' ، ' + '$' + 'y=' + p[1] + '$' + '</button>'; });
         h += '</div>' + C.plane({ x0: -4, x1: 4, y0: -4, y1: 4, pick: n < 3, pts: labels.map(function (q) { return { x: q.p[0], y: q.p[1], l: q.l, c: q.row >= 0 && done[q.row] ? C.GREEN : C.PINK, r: 6.5 }; }) });
         h += (n === 3 ? fb(true, 'همهٔ ردیف‌ها را درست جفت کردی!') + '<div class="end-actions cd-center"><button type="button" class="btn primary" data-r="1" data-scroll>بازی جدید</button></div>' : msg);
         host.innerHTML = rr(h);
