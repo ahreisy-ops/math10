@@ -4,10 +4,10 @@
 :where(#p-N06) .n6-w .opts{gap:6px}
 :where(#p-N06) #n6d,:where(#p-N06) #n6e{font-size:1em}
 :where(#p-N06) .n6-w .end-actions>.btn{min-width:120px;min-height:36px;padding:5px 12px;font-size:.9rem}
-:where(#p-N06) .n6-chip{padding:2px 12px;border:2px solid var(--ink);border-radius:99px;background:#fff;font:inherit;font-size:.95rem;cursor:pointer;direction:ltr}
+:where(#p-N06) .n6-chip{padding:2px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;font:inherit;font-size:.95rem;cursor:pointer;direction:ltr}
 :where(#p-N06) .n6-chip.sel{background:var(--mark)}
 :where(#p-N06) #n6a .n6-base-btn{min-width:73px;min-height:39px;display:inline-flex;justify-content:center;align-items:center}
-:where(#p-N06) #n6a .n6-sign-step{width:38px;height:38px;min-width:38px;min-height:38px;font-size:1.12rem;line-height:1;padding:0}
+
 :where(#p-N06) #n6a .n6-mode-btn{direction:rtl;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px}
 :where(#p-N06) .n6-line{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px 0}
 :where(#p-N06) .n6-in{font:inherit;}

@@ -104,7 +104,7 @@
         var t = (a.l || '') + (a.pair ? (a.l ? ' ' : '') + C.pairTxt(a.x, a.y) : '');
         if (t) {
           var end = a.out && a.x < 0;
-          s += '<text' + (end ? ' text-anchor="end"' : '') + ' x="' + (px(a.x) - 4 + (a.out ? (end ? -4 : 12) : a.dx === undefined ? 9 : a.dx)) +
+s += '<text' + (end ? ' text-anchor="end"' : '') + ' x="' + (px(a.x) - 4 + (a.out ? (end ? -4 : 12) : a.dx === undefined ? 9 : a.dx)) +
             '" y="' + (py(a.y) + (a.out ? (a.y < 0 ? 18 : -9) : a.dy === undefined ? -8 : a.dy)) +
             '" font-size="13" font-weight="700" fill="' + INK + '" paint-order="stroke" stroke="#fff" stroke-width="3" ' + F + '>' + t + '</text>';
         }

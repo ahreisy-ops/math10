@@ -1,8 +1,9 @@
 /* درس مهارت P01 — احتمال ساده در حالت‌های هم‌شانس (فصل ۷) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P01.calc.js (window.CALC.P01) */
-  needs: ['utils', 'exsteps', 'kit'],
+window.LESSONS.P01 = {
+  css: true, calc: true,   /* منطق محاسبه در P01.calc.js (window.CALC.P01) */
+  needs: ['utils', 'exsteps', 'kit', 'pmstep'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -98,11 +99,11 @@ window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P0
         ok = ms.ok(k);
         if (ok && m === MS.length - 1) { bdone = true; }
         h = '<p class="ask"><b>ماموریت ' + fa(m + 1) + ' از ' + fa(MS.length) + ':</b> ' + ms.ask + '</p>';
-        h += '<div class="stp"><button type="button" class="chip" data-t="-1" aria-label="کمتر کردن قسمت‌ها">−</button><b>قسمت‌ها: ' + fa(n) + '</b><button type="button" class="chip" data-t="1" aria-label="بیشتر کردن قسمت‌ها">+</button></div><div class="stp"><button type="button" class="chip" data-k="-1" aria-label="کمتر کردن قسمت‌های سبز">−</button><b>قسمت‌های سبز: ' + fa(k) + '</b><button type="button" class="chip" data-k="1" aria-label="بیشتر کردن قسمت‌های سبز">+</button></div>';
+        h += '<div class="stp">' + PmStep.btn('data-t="-1"', '−', 'کمتر کردن قسمت‌ها') + '<b>قسمت‌ها: ' + fa(n) + '</b>' + PmStep.btn('data-t="1"', '+', 'بیشتر کردن قسمت‌ها') + '</div><div class="stp">' + PmStep.btn('data-k="-1"', '−', 'کمتر کردن قسمت‌های سبز') + '<b>قسمت‌های سبز: ' + fa(k) + '</b>' + PmStep.btn('data-k="1"', '+', 'بیشتر کردن قسمت‌های سبز') + '</div>';
         h += wheelBox(sel, n, true);
         h += '<p class="legend">روی هر قسمتِ چرخ بزن تا سبز یا غیرسبز شود.</p>';
         h += K.dm('P=\\dfrac{' + k + '}{' + n + '}' + (k > 0 && g > 1 ? '=' + ps : ''));
-        h += '<div class="opts ops-row"><button type="button" class="btn" data-clr="1">بازنشانی</button></div>';
+        h += '<div class="opts ops-row ops-shadow"><button type="button" class="btn" data-clr="1">بازنشانی</button></div>';
         if (ok) { h += '<div class="fb ok">' + ms.win(k) + '</div><div class="opts pair-row"><button type="button" class="btn primary" data-nx="1" data-scroll>' + (m < MS.length - 1 ? 'ماموریت بعدی' : 'شروع بازی') + '</button></div>'; }
         else { h += '<p class="legend">' + ms.hint(k) + '</p>'; }
         return h;
@@ -181,7 +182,7 @@ window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P0
         for (i = 0; i < n; i++) { run += flips[i]; pts.push(x(i + 1).toFixed(1) + ',' + y(run / (i + 1)).toFixed(1)); }
         if (n) { s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#0e8f7e" stroke-width="1.8" stroke-linejoin="round"/><circle cx="' + x(n) + '" cy="' + y(up / n) + '" r="4.5" fill="#ffc233" stroke="#14213d" stroke-width="2"/>'; }
         s += '<text x="' + (W / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12" font-family="Vazirmatn" fill="#5a6a85">تعداد پرتاب‌ها: ' + fa(n) + '</text></svg>';
-        h = '<div class="opts ops-row"><button type="button" class="btn" data-c="1">1 پرتاب</button><button type="button" class="btn" data-c="10">10 پرتاب</button><button type="button" class="btn" data-c="100">100 پرتاب</button><button type="button" class="btn" data-clr="1">بازنشانی</button></div>' + s;
+        h = '<div class="opts ops-row ops-shadow"><button type="button" class="btn" data-c="1">1 پرتاب</button><button type="button" class="btn" data-c="10">10 پرتاب</button><button type="button" class="btn" data-c="100">100 پرتاب</button><button type="button" class="btn" data-clr="1">بازنشانی</button></div>' + s;
         h += '<div class="nleq vd"><i class="dpill is-accent">' + (n ? 'رو: ' + fa(up) : 'رو: 0') + '</i><i class="dpill is-pink">' + (n ? 'پشت: ' + fa(n - up) : 'پشت: 0') + '</i></div>';
         h += '<p class="legend" style="font-size:.92rem;color:var(--ink)">' + (n ? 'نسبت «رو» تا اینجا: ' + '$' + '\\dfrac{' + up + '}{' + n + '}=' + nf(up / n) + '$' + (last === null ? '' : ' — آخرین پرتاب: ' + (last ? 'رو' : 'پشت')) : 'چند بار سکه بینداز و ببین نسبت «رو» به کجا نزدیک می‌شود.') + '</p>';
         host.innerHTML = rr(h);

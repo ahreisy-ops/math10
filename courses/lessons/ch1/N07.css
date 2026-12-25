@@ -122,7 +122,7 @@
     background: #4c5fd5;
     color: #fff;
     font: bold .84rem Vazirmatn, sans-serif;
-    box-shadow: 1px 1px 0 var(--ink)
+    /* box-shadow: 1px 1px 0 var(--ink) */
 }
 
 :where(#p-N07) .n7-bet .tag .katex {

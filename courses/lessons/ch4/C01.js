@@ -1,8 +1,7 @@
 /* درس C01 — دستگاه مختصات، محورها و ناحیه‌ها (فصل ۴)
    تمام تمرین‌ها تصادفی‌اند و پاسخ را با محاسبهٔ دقیق می‌سنجند. ابزار صفحهٔ مختصات: shared/ui/coord.js */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.C01 = {
-  css: true, calc: true,   /* منطق محاسبه در C01.calc.js (window.CALC.C01) */
+window.LESSONS.C01 = { css: true, calc: true,   /* منطق محاسبه در C01.calc.js (window.CALC.C01) */
   needs: ['utils', 'inputs', 'kit', 'coord'],
   setup: function (K0) {
     var K = Object.create(K0), C = K0.cd(K), H = C.H;

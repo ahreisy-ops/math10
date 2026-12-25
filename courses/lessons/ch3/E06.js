@@ -11,11 +11,11 @@ window.LESSONS.E06 = {
     var C = window.CALC.E06({ R: R, shuffle: shuffle, mc: _u.mc });   /* فقط نمایش اینجا؛ محاسبه در E06.calc.js */
     var OR = C.OR, pv = C.pv, pairRoots = C.pairRoots, eqTex = C.eqTex, rootsTex = C.rootsTex, sorted2 = C.sorted2, genFact = C.genFact, genRoot = C.genRoot, mkH1 = C.mkH1, mkH2 = C.mkH2, mkH3 = C.mkH3, mkH4 = C.mkH4, mkH5 = C.mkH5, mkH6 = C.mkH6;
     var uniqBy = _u.uniqBy, mc = _u.mc;
-    
-    
-    
-    
-    
+
+
+
+
+
 
 
 
@@ -74,7 +74,7 @@ window.LESSONS.E06 = {
       function nw() { p = pairRoots(false); tries = 0; done = false; fbh = ''; paint(); }
       function paint(v1, v2) {
         var ex = '<div class="ex"><p>هر عامل را جداگانه برابر صفر بگذار:</p>' + K.dm(p.f1 + '=0\\ \\Rightarrow\\ x=' + p.r1) + K.dm(p.f2 + '=0\\ \\Rightarrow\\ x=' + p.r2) + '</div>';
-        st.innerHTML = rr('<div class="e02-problem-head"><span class="e02-problem-chip">' + '$' + eqTex(p) + '$' + '</span><button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="معادلهٔ جدید" aria-label="معادلهٔ جدید">' + REFRESH + '</button></div><p class="ask e3-ask">دو جواب معادله را بنویس (به هر ترتیب).</p><div class="e3-numrow"><span class="lbl">$x_1=$</span><input class="numin" id="r-1" type="text" inputmode="numeric" autocomplete="off" aria-label="جواب اول"' + (done ? ' disabled' : '') + 'placeholder="؟"><span class="lbl">$x_2=$</span><input class="numin" id="r-2" type="text" inputmode="numeric" autocomplete="off" aria-label="جواب دوم"' + (done ? ' disabled' : '') + 'placeholder="؟"></div>' + fbh + (done ? ex + '' + more('مسئلهٔ دیگر') : '<div class="opts g-pair"><button type="button" class="btn" data-go>بررسی</button></div>'));
+        st.innerHTML = rr('<div class="e02-problem-head"><span class="e02-problem-chip">' + '$' + eqTex(p) + '$' + '</span><button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="معادلهٔ جدید" aria-label="معادلهٔ جدید">' + REFRESH + '</button></div><p class="ask e3-ask">دو جواب معادله را بنویس (به هر ترتیب).</p><div class="e3-numrow"><span class="lbl">$x_1=$</span><input class="numin" id="r-1" type="text" inputmode="numeric" autocomplete="off" aria-label="جواب اول"' + (done ? ' disabled' : '') + 'placeholder="؟"><span class="lbl">$x_2=$</span><input class="numin" id="r-2" type="text" inputmode="numeric" autocomplete="off" aria-label="جواب دوم"' + (done ? ' disabled' : '') + 'placeholder="؟"></div>' + fbh + (done ? ex + '' + more('مسئلهٔ دیگر') : '<div class="opts ops-row ops-shadow g-pair"><button type="button" class="btn" data-go>بررسی</button></div>'));
         if (v1 !== undefined) { st.querySelector('#r-1').value = v1; st.querySelector('#r-2').value = v2; }
       }
       function check() {

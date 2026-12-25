@@ -2517,9 +2517,8 @@
 }
 
 .e02-lesson .e02-fr-phase.is-current .e02-fr-phase-dot {
-  border: 2px solid var(--ink);
+  border: 1px solid var(--ink);
   background: var(--mark);
-  box-shadow: 1px 1px 0 var(--ink);
   color: var(--ink);
   font-weight: 800
 }
@@ -3372,7 +3371,7 @@
   width: clamp(34px, 11vw, 44px);
   height: clamp(34px, 11vw, 44px);
   padding: 0;
-  border-radius: 50%;
+  border-radius: 10px;
   display: grid;
   place-items: center;
   flex: none

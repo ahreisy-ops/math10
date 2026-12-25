@@ -1,8 +1,12 @@
-/* دکمه‌های کم و زیاد. رویداد کلیک با خودِ درس است (data-s نام، data-d گام). */
+/* دکمه‌های کم و زیاد. رویداد کلیک با خودِ درس است.
+   btn(ویژگی‌های data، متن، aria) یک دکمه می‌سازد؛ html(name, label, step) جفتِ کامل. */
 window.PmStep = {
+  btn: function (attrs, text, aria) {
+    return '<button type="button" class="btn pm-step" ' + attrs + (aria ? ' aria-label="' + aria + '"' : '') + '>' + text + '</button>';
+  },
   html: function (name, label, step) {
     step = step || 1;
-    function b(d, aria, sign) { return '<button type="button" class="btn btn-ic round pm-step" data-s="' + name + '" data-d="' + d + '" aria-label="' + aria + '">' + sign + (step === 1 ? '' : step) + '</button>'; }
-    return b(-step, 'کم کن', '\u2212') + '<span>' + label + '</span>' + b(step, 'زیاد کن', '+');
+    var n = step === 1 ? '' : step;
+    return this.btn('data-s="' + name + '" data-d="' + -step + '"', '\u2212' + n, 'کم کن') + '<span>' + label + '</span>' + this.btn('data-s="' + name + '" data-d="' + step + '"', '+' + n, 'زیاد کن');
   }
 };

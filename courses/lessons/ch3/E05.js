@@ -1,7 +1,6 @@
 /* درس مهارت E05 — معادله‌های دارای کسر و عبارت جبری (فصل ۳) */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.E05 = {
-  css: true,
+window.LESSONS.E05 = { css: true,
   calc: true,   /* منطق محاسبه در E05.calc.js (window.CALC.E05) */
   needs: ['utils', 'gslider', 'exsteps', 'kit'],
   setup: function (K0) {
@@ -12,11 +11,11 @@ window.LESSONS.E05 = {
     var C = window.CALC.E05({ R: R, shuffle: shuffle, mc: _u.mc, gcd: H.gcd });   /* فقط نمایش اینجا؛ محاسبه در E05.calc.js */
     var sgn = C.sgn, fm = C.fm, dfr = C.dfr, eqs = C.eqs, xs = C.xs, genFrac = C.genFrac, genMix = C.genMix, genMachine = C.genMachine, mkG1 = C.mkG1, mkG2 = C.mkG2, mkG3 = C.mkG3, mkG4 = C.mkG4, mkG5 = C.mkG5, mkG6 = C.mkG6;
     var uniqBy = _u.uniqBy, mc = _u.mc;
-
-
-
-
-
+    
+    
+    
+    
+    
 
 
 
@@ -69,16 +68,14 @@ window.LESSONS.E05 = {
           '<div class="fb bad" role="status">مخرج برابر صفر است؛ این عدد قابل‌قبول نیست.</div>' +
           '<div class="ex">اگر دو طرف را در ' + '$' + den + '$' + ' ضرب کنیم به ' + '$' + 'x=' + k + '$' + ' می‌رسیم، اما همین مقدار مخرج را صفر می‌کند؛ پس معادله <b>جواب ندارد</b>. همیشه بعد از حل، جواب را در مخرج‌ها بررسی کن.</div>'
         ) : rr('<div class="e3-row"><span class="e3-pill bad">سمت چپ و راست برابر نیستند؛ پس این عدد جواب نیست.</span></div>');
-        return {
-          cards: S.map(function (q) {
-            var nv = q.num(x2);
-            return {
-              ev: bad ? '<span class="gs-undef">تعریف‌نشده</span>' : rr('$' + (dfr(q.sub(x2), dn) + '=' + dfr(nv, d) + '=' + texNum(nv / d)) + '$'),
-              status: bad ? 'مخرج صفر است' : 'با جایگذاری ' + '$' + 'x=' + x2 + '$',
-              state: bad ? 'bad' : ''
-            };
-          })
-        };
+        return { cards: S.map(function (q) {
+          var nv = q.num(x2);
+          return {
+            ev: bad ? '<span class="gs-undef">تعریف‌نشده</span>' : rr('$' + (dfr(q.sub(x2), dn) + '=' + dfr(nv, d) + '=' + texNum(nv / d)) + '$'),
+            status: bad ? 'مخرج صفر است' : 'با جایگذاری ' + '$' + 'x=' + x2 + '$',
+            state: bad ? 'bad' : ''
+          };
+        }) };
       }
       root.addEventListener('click', function (e) {
         var b = e.target.closest('button');
@@ -151,7 +148,7 @@ window.LESSONS.E05 = {
         var h = '<div class="e01-lesson e02-lesson e3x">';
         h += intro('کسرها و پرانتزها را از سر راه برداریم', 'معادله‌ای که پرانتز یا کسر دارد، با چند حرکتِ مشخص به همان معادلهٔ خطیِ آشنا تبدیل می‌شود. فقط یک تله هست: جوابی که مخرج را صفر کند، جواب نیست.', ['باز کردن پرانتز', 'حذف مخرج', 'مخرج صفر', 'ماشین مرحله‌ها']);
         h += '<p>حل این معادله‌ها تا چهار گام دارد: باز کردن پرانتز، حذف مخرج، حل معادلهٔ خطی و سنجش جواب. نوارِ زیر عنوان بخش‌ها نشان می‌دهد در کدام گام هستی.</p>';
-        h += K.sn('1', 'باز کردن پرانتز') + stageTag(0);
+h += K.sn('1', 'باز کردن پرانتز') + stageTag(0);
         h += '<p>پرانتز مثل یک بسته است: عددی که جلوی آن ایستاده باید به همهٔ چیزهای داخلش برسد. تا بسته باز نشود، جمله‌های $x$ نمی‌توانند با هم جمع شوند؛ پس باز کردن پرانتز یعنی رساندنِ عددِ بیرون به تک‌تکِ جمله‌های داخل.</p>';
         h += K.exampleSteps.html('e05-example-dist', 3, 'حل کامل معادلهٔ پرانتزی', null, 'steps');
         h += '<p>در مثال دیدی عددِ بیرون به هر دو جمله رسید و منفیِ جلوی پرانتز علامت‌ها را برگرداند. حالا خودت با عبارت‌های تازه امتحانش کن.</p>';

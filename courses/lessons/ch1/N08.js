@@ -167,9 +167,9 @@ window.LESSONS.N08 = { css: true,
       H.stages(host, {
         names: ['قدرمطلق یک عدد', 'قدرمطلق عبارت', 'فاصلهٔ دو نقطه'],
         make: function (si) {
-        if (si === 0) { var g = genA1(); return { cont: 'mc m2 n8-steps-options', ask: 'حاصل را پیدا کن:', cq: '$' + g.q + '$', opts: g.opts, fig: '', expl: function () { return exA1(g); } }; }
-        else if (si === 1) { var s = genA2(); return { cont: 'mc m2 n8-steps-options', ask: 'حاصل را پیدا کن:', cq: '$' + s.q + '$', opts: s.opts, fig: '', expl: function () { return exA2(s); } }; }
-        else { var t = genA3(); return { cont: 'mc m2 n8-steps-options', ask: 'فاصلهٔ دو نقطهٔ ' + '$' + tx(t.a) + '$' + ' و ' + '$' + tx(t.b) + '$' + ' روی محور چقدر است؟', cq: '', opts: t.opts, fig: figDist(t.a, t.b).replace(/<span class="arc[^>]*>.*?<\/span>/, ''), expl: function () { return exA3(t); } }; }
+        if (si === 0) { var g = genA1(); return { cont: 'mc', ask: 'حاصل را پیدا کن:', cq: '$' + g.q + '$', opts: g.opts, fig: '', expl: function () { return exA1(g); } }; }
+        else if (si === 1) { var s = genA2(); return { cont: 'mc', ask: 'حاصل را پیدا کن:', cq: '$' + s.q + '$', opts: s.opts, fig: '', expl: function () { return exA2(s); } }; }
+        else { var t = genA3(); return { cont: 'mc', ask: 'فاصلهٔ دو نقطهٔ ' + '$' + tx(t.a) + '$' + ' و ' + '$' + tx(t.b) + '$' + ' روی محور چقدر است؟', cq: '', opts: t.opts, fig: figDist(t.a, t.b).replace(/<span class="arc[^>]*>.*?<\/span>/, ''), expl: function () { return exA3(t); } }; }
         },
         after: fixK
       });

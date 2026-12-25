@@ -1,9 +1,10 @@
 /* درس N09 — نسبت و تناسب
    تمام تمرین‌ها اعداد تصادفی می‌سازند و پاسخ را با محاسبهٔ دقیق (کسری) می‌سنجند. */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.N09 = { css: true,
+window.LESSONS.N09 = {
+  css: true,
   calc: true,   /* منطق محاسبه در N09.calc.js (window.CALC.N09) */
-  needs: ['utils', 'inputs', 'frac', 'kit'],
+  needs: ['utils', 'inputs', 'frac', 'kit', 'pmstep'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr0 = ML.renderRich;
@@ -45,7 +46,7 @@ window.LESSONS.N09 = { css: true,
         h += '<div class="n9-line" dir="rtl"><div><div class="n9-sw" style="background:' + mixColor(p, q) + '"></div><div class="n9-cap">رنگ هدف: ' + fa(p) + ' آبی<br>و ' + fa(q) + ' زرد</div></div><div><div class="n9-sw" style="background:' + mixColor(b, y) + '"></div><div class="n9-cap">رنگ تو: ' + fa(b) + ' آبی<br>و ' + fa(y) + ' زرد</div></div></div>';
         h += '<div class="n9-dots"><div class="n9-dotrow">' + dots(y, '#e8b800') + '</div><div class="n9-dotrow">' + dots(b, 'blue') + '</div></div>';
         h += '<div class="n9-cap" style="font-weight:bold;font-size:1rem;margin:6px 0">قطره‌های ' + (fixB ? 'زرد' : 'آبی') + ':</div>';
-        h += '<div class="n9-stp"><button type="button" class="btn" data-s="-5">$-5$</button><button type="button" class="btn" data-s="-1">$-$</button><b class="n9-cnt">' + '$' + String(adj) + '$' + '</b><button type="button" class="btn" data-s="1">$+$</button><button type="button" class="btn" data-s="5">$+5$</button></div>';
+        h += '<div class="n9-stp">' + PmStep.btn('data-s="-5"', '$-5$', 'کم کن') + '' + PmStep.btn('data-s="-1"', '$-1$', 'کم کن') + '<b class="n9-cnt">' + '$' + String(adj) + '$' + '</b>' + PmStep.btn('data-s="1"', '$+1$', 'زیاد کن') + '' + PmStep.btn('data-s="5"', '$+5$', 'زیاد کن') + '</div>';
         if (solved) { h += fb(true, 'رنگ‌ها یکی شد! ✓') + K.dm(RC(p, q, tm, k) + '=' + RT(p * k, q * k)) + '<div class="ex"><p>هر دو مقدار را در ' + fa(k) + ' ضرب کردیم؛ پس نسبت همان ماند و رنگ هم همان ماند.</p></div>'; }
         else if (hint) { h += '<p class="n9-cap" style="color:#9b2c2c;font-size:.9rem">' + hint + ' هنوز دقیقاً یکی نیست.</p>'; }
         h += '<div class="n9-next"><button type="button" class="btn primary" data-nx="1" data-scroll>' + (solved ? 'رنگ بعدی' : 'رنگ دیگر') + '</button></div></div>';
@@ -108,7 +109,7 @@ window.LESSONS.N09 = { css: true,
 
 
         h += scaleSvg(L, Rr, labL, labR, xl, bal);
-        h += '<div class="n9-line n9-bal-ctrl"><span class="n9-stp"><button type="button" class="btn" data-s="-5">$-5$</button><button type="button" class="btn" data-s="-1">$-1$</button><b>' + '$' + 'x=' + x + '$' + '</b><button type="button" class="btn" data-s="1">$+1$</button><button type="button" class="btn" data-s="5">$+5$</button></span></div>';
+        h += '<div class="n9-line n9-bal-ctrl"><span class="n9-stp">' + PmStep.btn('data-s="-5"', '$-5$', 'کم کن') + '' + PmStep.btn('data-s="-1"', '$-1$', 'کم کن') + '<b>' + '$' + 'x=' + x + '$' + '</b>' + PmStep.btn('data-s="1"', '$+1$', 'زیاد کن') + '' + PmStep.btn('data-s="5"', '$+5$', 'زیاد کن') + '</span></div>';
         if (bal) {
           P = xl ? Rr : L; X = x;
           h += fb(true, '✓ تعادل! ' + '$' + 'x=' + x + '$') + '<div class="ex"><p>حاصل‌ضرب‌های ضربدری باید برابر باشند:</p>' + AL([T`${other}\times x&=${P}`, T`x&=${P}${dv}${other}=${CR(X)}`]) + '</div>';

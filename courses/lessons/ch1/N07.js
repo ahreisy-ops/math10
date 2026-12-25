@@ -1,8 +1,7 @@
 /* درس مهارت N07 — جذر و ریشهٔ دوم (فصل ۱) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.N07 = {
-  css: true,
+window.LESSONS.N07 = { css: true,
   calc: true,   /* منطق محاسبه در N07.calc.js (window.CALC.N07) */
   needs: ['utils', 'kit'],
   setup: function (K0) {
@@ -25,8 +24,8 @@ window.LESSONS.N07 = {
     var isSq = C.isSq;
 
     /* ---- محور افقی HTML ---- */
-
-
+    
+    
     /* مربع‌شمار: n×n خانه */
     function grid(n, big) {
       var B = Math.min(250, Math.max(180, (document.documentElement.clientWidth || 360) - 100)), c = Math.max(10, Math.min(big ? 26 : 22, Math.floor(B / n) - 2)), h = '<div class="sqg" style="grid-template-columns:repeat(' + n + ',' + c + 'px);--c:' + c + 'px">', i;

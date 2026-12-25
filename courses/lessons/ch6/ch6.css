@@ -12,7 +12,9 @@
   background: var(--mark);
   color: var(--ink);
   border-color: var(--ink)
-}.lesson .mc .opt .katex {
+}
+
+.lesson .mc .opt .katex {
   font-size: 1.15em
 }
 
@@ -20,12 +22,15 @@
   grid-template-columns: 1fr;
   width: min(100%, 300px);
   margin-inline: auto;
-}@media(max-width:400px) {
+}
+
+@media(max-width:400px) {
+
   .lesson .opts:not(.end-actions) .btn,
-    .lesson .lk-line>.btn {
+  .lesson .lk-line>.btn {
     min-width: 0;
-      flex: 1 1 0;
-      padding: 5px 8px
+    flex: 1 1 0;
+    padding: 5px 8px
   }
 }
 
@@ -36,10 +41,10 @@
 }
 
 .s1-guest span {
-  width: 78px;
-  height: 78px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  border: 3px solid var(--ink);
+  border: 1px solid var(--ink);
   background: var(--mark);
   display: flex;
   align-items: center;
@@ -54,7 +59,9 @@
   gap: 8px;
   margin: 10px 0;
   direction: rtl
-}.s3-train {
+}
+
+.s3-train {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -108,7 +115,7 @@
 @media(max-width:600px) {
   .s2-vg {
     grid-template-columns: minmax(0, 1fr);
-      max-width: 480px
+    max-width: 480px
   }
 }
 
@@ -240,6 +247,7 @@
   #s3b .lk-line>.btn[data-v] {
     transition: none
   }
+
   #s3b .lk-line>.btn[data-v]:active:not(:disabled) {
     transform: none
   }
