@@ -1,7 +1,8 @@
 /* درس C01 — دستگاه مختصات، محورها و ناحیه‌ها (فصل ۴)
    تمام تمرین‌ها تصادفی‌اند و پاسخ را با محاسبهٔ دقیق می‌سنجند. ابزار صفحهٔ مختصات: shared/ui/coord.js */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.C01 = { css: true, calc: true,   /* منطق محاسبه در C01.calc.js (window.CALC.C01) */
+window.LESSONS.C01 = {
+  css: true, calc: true,   /* منطق محاسبه در C01.calc.js (window.CALC.C01) */
   needs: ['utils', 'inputs', 'kit', 'coord'],
   setup: function (K0) {
     var K = Object.create(K0), C = K0.cd(K), H = C.H;
@@ -24,7 +25,7 @@ window.LESSONS.C01 = { css: true, calc: true,   /* منطق محاسبه در C0
       ];
       function fig() {
         var base = { x0: -5, x1: 5, y0: -4, y1: 4, cell: 30 };
-        if (step === 0) { return C.plane({ x0: -5, x1: 5, y0: -3, y1: 3, bare: true, noY: true, nolab: true, klab: true, pts: [{ x: -3, y: 0, c: C.PINK, r: 7, l: '\u2212' + fa(3), dy: -14 }, { x: 2, y: 0, c: C.TEAL, r: 7, l: fa(2), dy: -14 }] }); }
+        if (step === 0) { return C.plane({ x0: -5, x1: 5, y0: -3, y1: 3, bare: true, noY: true, nolab: true, klab: true, pts: [{ x: -3, y: 0, c: C.PINK, r: 5.5, l: '\u2212' + fa(3), dy: -14 }, { x: 2, y: 0, c: C.TEAL, r: 5.5, l: fa(2), dy: -14 }] }); }
         if (step === 1) { return C.plane(Object.assign(base, { nolab: true })); }
         if (step === 2) { return C.plane(Object.assign(base, { nolab: true, part: 'o', notes: [{ x: 1.9, y: 0.75, t: 'مبدأ', c: C.PINK, fs: 14 }] })); }
         if (step === 3) { return C.plane(Object.assign(base, { notes: [{ x: 3.4, y: 1.0, t: 'مثبت +', c: C.TEAL }, { x: -3.4, y: 1.0, t: 'منفی −', c: C.RED }, { x: 1.9, y: 3.3, t: 'مثبت +', c: C.TEAL }, { x: 1.9, y: -3.4, t: 'منفی −', c: C.RED }] })); }
@@ -50,7 +51,7 @@ window.LESSONS.C01 = { css: true, calc: true,   /* منطق محاسبه در C0
       hunt(host, {
         make: function () { return CA.nameItems().map(function (e) { return { t: e.t, p: e.t === 'x' ? (e.alt ? 'محور $x$' : 'محور افقی') : e.t === 'y' ? (e.alt ? 'محور $y$' : 'محور عمودی') : e.t === 'o' ? 'مبدأ مختصات' : RE(+e.t.slice(1)) }; }); },
         ask: function (it) { return 'روی «' + it.p + '» بزن:'; },
-        fig: function (it, s) { return C.plane(s.done ? { part: it.t } : { pick: true, part: s.wr >= 2 ? it.t : '' }); },
+        fig: function (it, s) { return C.plane(s.done ? { part: it.t } : { pick: true }); },
         act: function (e, it) {
           var t = C.hit(e); if (!t) { return null; }
           return CA.classify(t.x, t.y) === it.t ? true : 'آنجا «' + WH(t.x, t.y) + '» است' + (t.x === 0 && t.y === 0 ? '؛ مبدأ روی هر دو محور است. نقطه‌ای دیگر روی محور بزن.' : '. دوباره امتحان کن.');

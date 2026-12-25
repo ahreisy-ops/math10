@@ -34,7 +34,7 @@
           pick:true (نقطه‌های شبکه کلیک‌پذیر؛ notip:true → بدون برچسب مختصات هنگام Hover) · quads:true (چهار ناحیه کلیک‌پذیر) · sel:[x,y] · xt,yt (نام محورها) · lab (هر چند عدد یک برچسب) */
     C.plane = function (o) {
       var c = o.cell || 30, x0 = o.x0 === undefined ? -5 : o.x0, x1 = o.x1 === undefined ? 5 : o.x1, y0 = o.y0 === undefined ? -4 : o.y0, y1 = o.y1 === undefined ? 4 : o.y1;
-      var pL = 30, pR = 36, pT = o.yt ? 34 : 30, pB = o.xt ? 44 : 26, W = (x1 - x0) * c + pL + pR + 20, Ht = (y1 - y0) * c + pT + pB, id = 'cdm' + (++uid), lab = o.lab || 1, i, s, p, q;
+      var pL = o.pL || 30, pR = 36, pT = o.yt ? 34 : 30, pB = o.xt ? 44 : 26, W = (x1 - x0) * c + pL + pR + 20, Ht = (y1 - y0) * c + pT + pB, id = 'cdm' + (++uid), lab = o.lab || 1, i, s, p, q;
       var px = function (x) { return pL + (x - x0) * c; }, py = function (y) { return pT + (y1 - y) * c; };
       var F = 'font-family="inherit"';
       s = '<svg class="cd-pl" viewBox="0 0 ' + W + ' ' + Ht + '" width="' + W + '" style="width:' + W + 'px" role="img" aria-label="صفحهٔ مختصات"><defs><marker id="' + id + 'a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="' + PINK + '"/></marker></defs>';
@@ -73,7 +73,7 @@
         s += '<polygon points="' + px(0) + ',' + (py(y1) - 16) + ' ' + (px(0) - 4.5) + ',' + (py(y1) - 7) + ' ' + (px(0) + 4.5) + ',' + (py(y1) - 7) + '" fill="' + axc(o.part === 'y') + '"/>';
       }
       /* عددهای روی محورها */
-      for (i = x0; i <= x1; i++) { if (i && i % lab === 0) { s += '<text x="' + px(i) + '" y="' + (py(0) + 15) + '" text-anchor="middle" font-size="10.5" fill="' + INK + '" ' + F + '>' + C.sg(i) + '</text>'; } }
+      for (i = x0; i <= x1; i++) { if (i && i % lab === 0) { s += '<text x="' + px(i) + '" y="' + (py(0) + (o.noY ? 19 : 15)) + '" text-anchor="middle" font-size="10.5" fill="' + INK + '" ' + F + '>' + C.sg(i) + '</text>'; } }
       for (i = y0; i <= y1 && !o.noY; i++) { if (i && i % lab === 0) { s += '<text x="' + (px(0) - 7) + '" y="' + (py(i) + 3.8) + '" text-anchor="end" font-size="10.5" fill="' + INK + '" ' + F + '>' + C.sg(i) + '</text>'; } }
       if (x0 <= 0 && y0 <= 0 && !o.noY) { s += '<text x="' + (px(0) - 7) + '" y="' + (py(0) + 15) + '" text-anchor="end" font-size="10.5" fill="' + INK + '" ' + F + '>' + fa(0) + '</text>'; }
       if (o.xt || o.yt) {
@@ -83,7 +83,7 @@
         s += '<text x="' + (px(x1) + 22) + '" y="' + (py(0) + 5) + '" font-size="16" font-style="italic" fill="' + INK + '" font-family="Times New Roman,serif">x</text>';
         if (!o.noY) { s += '<text x="' + (px(0) + 10) + '" y="' + (py(y1) - 10) + '" font-size="16" font-style="italic" fill="' + INK + '" font-family="Times New Roman,serif">y</text>'; }
       }
-      if (o.noY && x0 <= 0) { s += '<text x="' + px(0) + '" y="' + (py(0) + 15) + '" text-anchor="middle" font-size="10.5" fill="' + INK + '" ' + F + '>' + fa(0) + '</text>'; }
+      if (o.noY && x0 <= 0) { s += '<text x="' + px(0) + '" y="' + (py(0) + (o.noY ? 19 : 15)) + '" text-anchor="middle" font-size="10.5" fill="' + INK + '" ' + F + '>' + fa(0) + '</text>'; }
       if (o.klab) { s += '<foreignObject x="' + (px(x1) + 19) + '" y="' + (py(0) - 13) + '" width="18" height="26"><div class="cd-kl">' + '$x$' + '</div></foreignObject>'; }
       if (o.part === 'o') { s += '<circle cx="' + px(0) + '" cy="' + py(0) + '" r="14" fill="rgba(255,194,51,.55)" stroke="' + PINK + '" stroke-width="3"/><circle cx="' + px(0) + '" cy="' + py(0) + '" r="4.5" fill="' + INK + '"/>'; }
       /* خط و پاره‌خط‌ها */
@@ -94,7 +94,7 @@
         if (g.y !== 0) { s += '<line x1="' + px(g.x) + '" y1="' + py(g.y) + '" x2="' + px(g.x) + '" y2="' + py(0) + '" stroke="' + (g.vc || TEAL) + '" stroke-width="2.6" stroke-dasharray="6 4"/>'; }
         if (g.x !== 0) { s += '<line x1="' + px(g.x) + '" y1="' + py(g.y) + '" x2="' + px(0) + '" y2="' + py(g.y) + '" stroke="' + (g.hc || PINK) + '" stroke-width="2.6" stroke-dasharray="6 4"/>'; }
         if (g.vl && g.y !== 0) { s += '<text x="' + (px(g.x) + (g.x >= 0 ? 6 : -6)) + '" y="' + (py(g.y / 2) + 4) + '" text-anchor="' + (g.x >= 0 ? 'start' : 'end') + '" font-size="12" font-weight="700" fill="' + (g.vc || TEAL) + '" ' + F + '>' + g.vl + '</text>'; }
-        if (g.hl && g.x !== 0) { s += '<text x="' + px(g.x / 2) + '" y="' + (py(g.y) + (g.y >= 0 ? -6 : 15) - 20) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + (g.hc || PINK) + '" ' + F + '>' + g.hl + '</text>'; }
+        if (g.hl && g.x !== 0) { s += '<text x="' + px(g.x / 2) + '" y="' + (py(g.y) + (g.y >= 0 ? -6 : 15)) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + (g.hc || PINK) + '" ' + F + '>' + g.hl + '</text>'; }
       });
       /* نقطه‌ها */
       (o.pts || []).forEach(function (a) {
@@ -103,8 +103,9 @@
         s += '<circle cx="' + px(a.x) + '" cy="' + py(a.y) + '" r="' + rad + '" fill="' + (a.hollow ? '#fff' : (a.c || RED)) + '" stroke="' + INK + '" stroke-width="1.6"' + (a.hollow ? ' stroke-dasharray="3 2"' : '') + '/>';
         var t = (a.l || '') + (a.pair ? (a.l ? ' ' : '') + C.pairTxt(a.x, a.y) : '');
         if (t) {
-          s += '<text x="' + (px(a.x) - 4 + (a.dx === undefined ? 9 : a.dx)) +
-            '" y="' + (py(a.y) + (a.dy === undefined ? -8 : a.dy)) +
+          var end = a.out && a.x < 0;
+          s += '<text' + (end ? ' text-anchor="end"' : '') + ' x="' + (px(a.x) - 4 + (a.out ? (end ? -4 : 12) : a.dx === undefined ? 9 : a.dx)) +
+            '" y="' + (py(a.y) + (a.out ? (a.y < 0 ? 18 : -9) : a.dy === undefined ? -8 : a.dy)) +
             '" font-size="13" font-weight="700" fill="' + INK + '" paint-order="stroke" stroke="#fff" stroke-width="3" ' + F + '>' + t + '</text>';
         }
       });

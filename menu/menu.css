@@ -807,3 +807,7 @@ body.noscroll {
     border-color: var(--accent);
   }
 }
+
+.gl sup {
+    font: normal bold 1.1rem "Vazirmatn", sans-serif; 
+}

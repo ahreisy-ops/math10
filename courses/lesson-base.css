@@ -398,6 +398,18 @@
   background: var(--white)
 }
 
+.dpill.is-solid {
+  outline: 2.5px solid var(--ink)
+}
+
+.dpill.is-dashed {
+  outline: 2.5px dashed var(--ink)
+}
+
+.dpill.is-dotted {
+  outline: 3.5px dotted var(--ink)
+}
+
 .dpill.is-accent {
   background: var(--accent);
   color: var(--white)
@@ -1953,16 +1965,46 @@
   font: bold 1.1rem Vazirmatn;
   flex: none
 }
+
 /* آزمون پایانی: ظاهر یکسان در همهٔ درس‌ها (کلاس را H.final می‌گذارد) */
-.lesson .final-quiz.final-quiz .ask { font-size: 1rem; line-height: 1.85; text-align: justify; }
-.lesson .final-quiz.final-quiz .mc { display: grid; row-gap: 10px; }
-.lesson .final-quiz.final-quiz .mc .opt { font-size: 1rem; line-height: 1.7; min-height: 44px; padding: 5px 10px; text-align: center; }
-.lesson .final-quiz.final-quiz .stg span { font-size: .88rem; }
-.lesson .final-quiz.final-quiz .mc .opt .katex { font-size: 1.25rem; }
+.lesson .final-quiz.final-quiz .ask {
+  font-size: 1rem;
+  line-height: 1.85;
+  text-align: justify;
+}
+
+.lesson .final-quiz.final-quiz .mc {
+  display: grid;
+  row-gap: 10px;
+}
+
+.lesson .final-quiz.final-quiz .mc .opt {
+  font-size: 1rem;
+  line-height: 1.7;
+  min-height: 44px;
+  padding: 5px 10px;
+  text-align: center;
+}
+
+.lesson .final-quiz.final-quiz .stg span {
+  font-size: .88rem;
+}
+
+.lesson .final-quiz.final-quiz .mc .opt .katex {
+  font-size: 1.25rem;
+}
 
 /* درست و نادرست: ظاهر یکسان در همهٔ درس‌ها (کلاس را H.tf می‌گذارد) */
-.lesson .tf-quiz.tf-quiz .cq .katex { font-size: 1.1rem; }
-.lesson .tf-quiz.tf-quiz [data-a] { display: block; border-radius: 10px; }
+.lesson .tf-quiz.tf-quiz .cq .katex {
+  font-size: 1.1rem;
+}
+
+.lesson .tf-quiz.tf-quiz [data-a] {
+  display: block;
+  border-radius: 10px;
+}
 
 /* گزینه‌های پاسخ همه‌جا وزن معمولی */
-.lesson .btn.opt.opt { font-weight: 400; }
+.lesson .btn.opt.opt {
+  font-weight: 400;
+}

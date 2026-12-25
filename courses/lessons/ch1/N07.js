@@ -1,7 +1,8 @@
 /* درس مهارت N07 — جذر و ریشهٔ دوم (فصل ۱) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.N07 = { css: true,
+window.LESSONS.N07 = {
+  css: true,
   calc: true,   /* منطق محاسبه در N07.calc.js (window.CALC.N07) */
   needs: ['utils', 'kit'],
   setup: function (K0) {
@@ -24,8 +25,8 @@ window.LESSONS.N07 = { css: true,
     var isSq = C.isSq;
 
     /* ---- محور افقی HTML ---- */
-    
-    
+
+
     /* مربع‌شمار: n×n خانه */
     function grid(n, big) {
       var B = Math.min(250, Math.max(180, (document.documentElement.clientWidth || 360) - 100)), c = Math.max(10, Math.min(big ? 26 : 22, Math.floor(B / n) - 2)), h = '<div class="sqg" style="grid-template-columns:repeat(' + n + ',' + c + 'px);--c:' + c + 'px">', i;
@@ -36,15 +37,15 @@ window.LESSONS.N07 = { css: true,
     function nested(N) {
       var k = Math.floor(Math.sqrt(N)), S = 220, X = 10, Y = 10, sk = k / (k + 1) * S, sn = Math.sqrt(N) / (k + 1) * S, svg;
       svg = '<svg viewBox="0 0 ' + (S + 2 * X) + ' ' + (S + 2 * Y) + '" aria-hidden="true" style="max-width:260px">' +
-        '<rect x="' + X + '" y="' + Y + '" width="' + S + '" height="' + S + '" fill="var(--pink)" stroke="#14213d" stroke-width="2.5"/>' +
+        '<rect x="' + X + '" y="' + Y + '" width="' + S + '" height="' + S + '" fill="var(--pink)" stroke="#14213d" stroke-width="3.5" stroke-dasharray="0.1 6" stroke-linecap="round"/>' +
         '<rect x="' + X + '" y="' + Y + '" width="' + sn + '" height="' + sn + '" fill="var(--mark)" stroke="#14213d" stroke-width="2.5" stroke-dasharray="6 4"/>' +
         '<rect x="' + X + '" y="' + Y + '" width="' + sk + '" height="' + sk + '" fill="var(--accent)" stroke="#14213d" stroke-width="2.5"/></svg>';
       return '<div class="figs one"><figure>' + svg
-        + '<figcaption><div class="n7-rel"><i class="dpill is-accent">' + '$' + (String(k) + '^{2}=' + (k * k)) + '$' + '</i><i class="dpill">$\\lt$</i><i class="dpill is-mark">' + '$' + String(N) + '$' + '</i><i class="dpill">$\\lt$</i><i class="dpill is-pink">' + '$' + (String(k + 1) + '^{2}=' + ((k + 1) * (k + 1))) + '$' + '</i></div>'
-        + 'مربع سبز، مربع زردِ خط‌چین (مساحت ' + fa(N) + ') را در خود جا می‌دهد و خودش در مربع صورتی جا می‌شود.</figcaption></figure></div>';
+        + '<figcaption><div class="n7-rel"><i class="dpill is-accent is-solid">' + '$' + (String(k) + '^{2}=' + (k * k)) + '$' + '</i><i class="dpill">$\\lt$</i><i class="dpill is-mark is-dashed">' + '$' + String(N) + '$' + '</i><i class="dpill">$\\lt$</i><i class="dpill is-pink is-dotted">' + '$' + (String(k + 1) + '^{2}=' + ((k + 1) * (k + 1))) + '$' + '</i></div>'
+        + 'مربع سبز، مربع زردِ خط‌چین (مساحت ' + fa(N) + ') را در خود جا می‌دهد و خودش در مربع صورتیِ نقطه‌چین جا می‌شود.</figcaption></figure></div>';
     }
     function rootRange(n, a, b) {
-      return '<div class="n7-rel"><i class="dpill is-accent">' + '$' + String(a) + '$' + '</i><i class="dpill">$\\lt$</i><i class="dpill is-mark">' + '$' + '\\sqrt{' + n + '}' + '$' + '</i><i class="dpill">$\\lt$</i><i class="dpill is-pink">' + '$' + String(b) + '$' + '</i></div>';
+      return '<div class="n7-rel"><i class="dpill is-accent is-solid">' + '$' + String(a) + '$' + '</i><i class="dpill">$\\lt$</i><i class="dpill is-mark is-dashed">' + '$' + '\\sqrt{' + n + '}' + '$' + '</i><i class="dpill">$\\lt$</i><i class="dpill is-pink is-dotted">' + '$' + String(b) + '$' + '</i></div>';
     }
     function scaleSqrt() {
       var rows = [[36, 6], [3600, 60], [360000, 600]], h = '<div class="n7-scale">';

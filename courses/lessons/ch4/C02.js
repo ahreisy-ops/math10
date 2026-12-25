@@ -1,7 +1,8 @@
 /* درس C02 — خواندن، نوشتن و رسم نقطه با زوج مرتب (فصل ۴)
    تمام تمرین‌ها تصادفی‌اند و پاسخ را با محاسبهٔ دقیق می‌سنجند. ابزار صفحهٔ مختصات: shared/ui/coord.js */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.C02 = { css: true, calc: true,   /* منطق محاسبه در C02.calc.js (window.CALC.C02) */
+window.LESSONS.C02 = {
+  css: true, calc: true,   /* منطق محاسبه در C02.calc.js (window.CALC.C02) */
   needs: ['utils', 'inputs', 'kit', 'coord', 'binsort'],
   setup: function (K0) {
     var K = Object.create(K0), C = K0.cd(K), H = C.H;
@@ -145,7 +146,7 @@ window.LESSONS.C02 = { css: true, calc: true,   /* منطق محاسبه در C0
 
     /* ============ ۵) فاصله از محورها ============ */
     K.dist = function (host) {
-      C.probe(host, { plane: {}, hint: 'نقطه‌ای را لمس کن تا فاصله‌اش از دو محور را ببینی.', extra: function (x, y) { return { guides: [{ x: x, y: y, vc: C.TEAL, hc: C.PINK, vl: fa(abs(y)), hl: fa(abs(x)) }], pts: [{ x: x, y: y, c: C.RED, r: 6, l: '', pair: true, dy: -10 }] }; } },
+      C.probe(host, { plane: { pL: 56 }, hint: 'نقطه‌ای را لمس کن تا فاصله‌اش از دو محور را ببینی.', extra: function (x, y) { return { guides: [{ x: x, y: y, vc: C.TEAL, hc: C.PINK, vl: fa(abs(y)), hl: fa(abs(x)) }], pts: [{ x: x, y: y, c: C.RED, r: 6, l: '', pair: true, out: true }] }; } },
         function (x, y) {
           return C.pt(x, y) + '<br><span style="color:#0a6f61"><b>فاصله تا محور $x$:</b> ' + '$' + '|y|=|' + y + '|=' + abs(y) + '$' + '</span><br><span style="color:#d6457a"><b>فاصله تا محور $y$:</b> ' + '$' + '|x|=|' + x + '|=' + abs(x) + '$' + '</span>';
         });
@@ -268,7 +269,7 @@ window.LESSONS.C02 = { css: true, calc: true,   /* منطق محاسبه در C0
           K.sn('5', 'فاصله از محورها'),
           '<p>فاصلهٔ نقطه تا محور $y$ را مؤلفهٔ اول و فاصلهٔ آن تا محور $x$ را مؤلفهٔ دوم می‌گوید؛ البته بدون علامت: $|x|$ و $|y|$ ' + H.tip('c2-abs', 'قدرمطلق و فاصله', TIP_ABS) + '. علامت فقط می‌گوید نقطه در کدام طرف است. نقطه‌ای را لمس کن و فاصله‌ها را ببین:</p>', host('c2e'),
           '<p><b>مثال:</b> می‌خواهیم نقطه‌ای در ناحیهٔ سوم پیدا کنیم که فاصله‌اش تا محور $y$ برابر 3 و فاصله‌اش تا محور $x$ برابر 2 باشد. ناحیهٔ سوم یعنی $x$ و $y$ منفی‌اند؛ اندازه‌ها 3 و 2 هستند؛ پس $(-3,-2)$.</p>',
-          C.plane({ shade: { 3: QF[3] }, pts: [{ x: -3, y: -2, c: C.PINK, r: 7, pair: true, dy: 18 }], guides: [{ x: -3, y: -2, vl: fa(2), hl: fa(3) }] }),
+          C.plane({ shade: { 3: QF[3] }, pts: [{ x: -3, y: -2, c: C.PINK, r: 7, pair: true, out: true }], guides: [{ x: -3, y: -2, vl: fa(2), hl: fa(3) }] }),
           K.box('err', '⚠ اشتباه رایج: جابه‌جا کردن دو فاصله', '<p>فاصله تا محور $x$ را مؤلفهٔ <b>دوم</b> می‌گوید و فاصله تا محور $y$ را مؤلفهٔ <b>اول</b>؛ ذهن معمولاً برعکس می‌رود. مثلاً برای $(4,-2)$:</p><ul><li>فاصله تا محور $x$ برابر $|-2|=2$ است (نه 4).</li><li>فاصله تا محور $y$ برابر $|4|=4$ است.</li></ul>'),
 
           K.sn('6', 'بازی: گنج‌یابی'),

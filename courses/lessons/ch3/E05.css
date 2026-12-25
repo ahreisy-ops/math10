@@ -1,5 +1,5 @@
 /* E05.css — استایل اختصاصی درس E05 (هنگام باز شدن همین درس لود می‌شود). */
-:where(#p-E05) .e3x .e5-belt{
+:where(#p-E05) .e3x .e5-belt {
   margin: 12px 0;
   padding: 10px 12px;
   border: 1.5px solid var(--ink);
@@ -9,7 +9,16 @@
   gap: 8px
 }
 
-:where(#p-E05) .e3x .e5-belt-row{
+:where(#p-E05) .e3x .e5-belt-in {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 0 8px
+}
+
+:where(#p-E05) .e3x .e5-belt-row {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 2px 10px;
@@ -22,11 +31,11 @@
   position: relative
 }
 
-:where(#p-E05) .e3x .e5-belt-row b{
+:where(#p-E05) .e3x .e5-belt-row b {
   font-size: .9rem
 }
 
-:where(#p-E05) .e3x .e5-belt-row .eqs{
+:where(#p-E05) .e3x .e5-belt-row .eqs {
   grid-column: 2;
   text-align: center
 }
@@ -43,7 +52,7 @@
   }
 }
 
-:where(#p-E05) .e3x .e5-belt-row+.e5-belt-row::before{
+:where(#p-E05) .e3x .e5-belt-row+.e5-belt-row::before {
   content: "";
   position: absolute;
   inset-inline-end: 19px;
@@ -53,7 +62,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(#p-E05) .e3x .e5-belt-row{
+  :where(#p-E05) .e3x .e5-belt-row {
     animation: none
   }
 }

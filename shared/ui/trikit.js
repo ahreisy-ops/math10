@@ -73,7 +73,7 @@
       }
       (o.extra || []).forEach(function (e) { s += sln(S(e.a), S(e.b), e.c || INK, e.w || 2, e.d); });
       (o.dots || []).forEach(function (d) { var q = S(d.p), uu = unit(C, q); s += '<circle cx="' + f2(q[0]) + '" cy="' + f2(q[1]) + '" r="3.5" fill="' + INK + '"/>' + stx(d.n, q[0] + (d.dx === undefined ? uu[0] * 15 : d.dx), q[1] + (d.dy === undefined ? uu[1] * 15 : d.dy), { fs: 14, b: 1 }); if (d.rm) { s += rmark(q, S(d.rm[0]), S(d.rm[1]), 10, INK); } });
-      var far2 = o.hit && o.hitOff, no = far2 ? 26 : 15, so2 = far2 ? 24 : 14;
+      var far2 = o.hit && o.hitOff, no = o.hitOff ? 26 : 15, so2 = far2 ? 24 : 14;
       for (i = 0; i < 3; i++) {
         var u = unit(C, P[i]);
         s += stx(names[i], P[i][0] + u[0] * no, P[i][1] + u[1] * no, { fs: 14, b: 1 });

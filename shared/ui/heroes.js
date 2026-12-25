@@ -29,3 +29,10 @@ window.HEROES = {
   "svg": "<svg viewBox=\"0 0 260 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"direction:ltr\"> <rect x=\"20\" y=\"30\" width=\"90\" height=\"90\" rx=\"16\" class=\"dc-die\" /> <circle cx=\"46\" cy=\"56\" r=\"7\" class=\"dc-dot\" /> <circle cx=\"84\" cy=\"56\" r=\"7\" class=\"dc-dot\" /> <circle cx=\"65\" cy=\"75\" r=\"7\" class=\"dc-dot\" /> <circle cx=\"46\" cy=\"94\" r=\"7\" class=\"dc-dot\" /> <circle cx=\"84\" cy=\"94\" r=\"7\" class=\"dc-dot\" /> <line x1=\"135\" y1=\"125\" x2=\"245\" y2=\"125\" class=\"dc-axis\" /> <rect x=\"145\" y=\"85\" width=\"20\" height=\"40\" class=\"dc-bar\" /> <rect x=\"175\" y=\"55\" width=\"20\" height=\"70\" class=\"dc-bar2\" /> <rect x=\"205\" y=\"75\" width=\"20\" height=\"50\" class=\"dc-bar\" /> </svg>"
  }
 };
+/* رقم و توانِ متنِ تصویرها فارسی شود؛ ناظر صفحه متنِ بدون حرف فارسی را دست نمی‌زند */
+Object.keys(window.HEROES).forEach(function (k) {
+  window.HEROES[k].svg = window.HEROES[k].svg.replace(/(<text[^>]*>)([^<]*)<\/text>/g, function (m, open, t) {
+    var sq = '<tspan dy="-0.45em" font-size="65%">' + window.MathLite.fa(2) + '</tspan>';
+    return open + window.MathLite.fa(t).replace('²', sq) + '</text>';
+  });
+});

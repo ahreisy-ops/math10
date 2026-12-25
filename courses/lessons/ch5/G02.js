@@ -43,7 +43,7 @@ window.LESSONS.G02 = {
     /* ---------- گزینه‌ساز مشترک ---------- */
     /* correct/wrongs: {t, m} — t: عبارت TeX (یا HTML وقتی raw=true) */
     /* گزینه‌های عددی: ans عدد درست؛ wrongs: [{v, m}]؛ suf پسوند TeX مثل ^\circ */
-    
+
 
     var sideNm = function (nm, i) { return nm[i] + nm[(i + 1) % 3]; };
     var oppIdx = CA.opp;       // ضلعِ روبه‌رو به رأس v
@@ -124,7 +124,7 @@ window.LESSONS.G02 = {
       function paint() {
         var hy = oppIdx(q.r), col = [INK, INK, INK], ok = picked === hy, h = '<p class="ask">روی ضلعِ «وتر» بزن:</p>';
         if (picked !== null) { col[hy] = TEAL; if (!ok) { col[picked] = RED; } }
-        h += triSVG({ pts: q.P, fill: '#f2d6bb', names: q.nm, right: q.r, col: col, hit: picked === null, hl: picked !== null ? { side: hy, c: TEAL } : null, sl: picked !== null ? [0, 1, 2].map(function (i) { return sideNm(q.nm, i); }) : null });
+        h += triSVG({ pts: q.P, fill: '#f2d6bb', names: q.nm, right: q.r, col: col, hit: picked === null, hitOff: true, hl: picked !== null ? { side: hy, c: TEAL } : null, sl: picked !== null ? [0, 1, 2].map(function (i) { return sideNm(q.nm, i); }) : null });
         if (picked !== null) {
           h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ درست است!' : 'این ضلع وتر نیست.') + '</div><div class="ex"><p>وتر روبه‌روی زاویهٔ قائمه است؛ اینجا قائمه در رأس ' + q.nm[q.r] + ' است، پس وتر ' + '$' + sideNm(q.nm, hy) + '$' + ' است. دو ضلع دیگر «ضلع قائم» نام دارند.</p></div>';
         }
@@ -180,7 +180,7 @@ window.LESSONS.G02 = {
       }
       return {
         ask: 'در مثلث زیر، دو زاویهٔ ' + '$' + (a + '^\\circ') + '$' + ' و ' + '$' + (b + '^\\circ') + '$' + ' داده شده‌اند. زاویهٔ سوم چند درجه است؟', fig: fig, cq: '', cls: 'm2',
-        opts: numO(q.ans, WM(q.wrong, { sum: 'این مجموع دو زاویه است؛ باید آن را از 180 کم کنی.' , full: 'مجموع زاویه‌های مثلث 180 است، نه 360.' , right: 'مثلث لزوماً قائم‌الزاویه نیست؛ زاویهٔ سوم را حساب کن.' , half: 'مجموع را 180 بگیر، نه 90.' }), '^\\circ'),
+        opts: numO(q.ans, WM(q.wrong, { sum: 'این مجموع دو زاویه است؛ باید آن را از 180 کم کنی.', full: 'مجموع زاویه‌های مثلث 180 است، نه 360.', right: 'مثلث لزوماً قائم‌الزاویه نیست؛ زاویهٔ سوم را حساب کن.', half: 'مجموع را 180 بگیر، نه 90.' }), '^\\circ'),
         expl: function () { return '<p>مجموع زاویه‌های هر مثلث $180^\\circ$ است:</p>' + K.dm('180-' + a + '-' + b + '=' + c); }
       };
     }
