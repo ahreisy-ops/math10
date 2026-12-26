@@ -205,7 +205,7 @@ window.QUESTIONS = [
       { t: '$4x^{2}+10x+25$', err: 'concept' }
     ],
     answer: 1,
-    feedback: 'با اتحاد $(a+b)^2 = a^2+2ab+b^2$ و به ازای $a=2x$ و $b=5$ داریم: <div class="mathline">$(2x)^2=4x^2,\\quad 2\\cdot 2x\\cdot 5=20x,\\quad 5^2 = 25\\cdots$</div>جملهٔ وسط را فراموش نکن.'
+    feedback: 'با اتحاد $(a+b)^2 = a^2+2ab+b^2$ و به ازای $a=2x$ و $b=5$ داریم: <div class="mathline">$(2x)^2=4x^2,\\quad 2\\cdot 2x\\cdot 5=20x,\\quad 5^2 = 25\\cdot$</div>جملهٔ وسط را فراموش نکن.'
   },
   {
     id: 'Q15', skill: 'A05', secondary: [], difficulty: 'medium', topic: 'بسط و ساده‌سازی', type: 'mcq',
@@ -326,7 +326,7 @@ window.QUESTIONS = [
       { t: '$x+3$' }
     ],
     answer: 2,
-    feedback: 'مخرج باید بر هر دو جملهٔ صورت تقسیم شود. یا اول عامل‌گیری کن: 3(x + 2) / 3 = x + 2.'
+    feedback: 'مخرج باید بر هر دو جملهٔ صورت تقسیم شود. یا اول عامل‌گیری کن: $\\frac{3(x + 2)}{3} = x + 2$.'
   },
   {
     id: 'Q25', skill: 'A08', secondary: ['A06'], difficulty: 'medium', type: 'mcq',
@@ -338,7 +338,7 @@ window.QUESTIONS = [
       { t: '$x^{2}+3x$' }
     ],
     answer: 2,
-    feedback: 'اول x را از صورت بیرون بکش: x(x + 3) / x. بعد x را ساده کن: x + 3. نمی‌شود مخرج را فقط با یکی از جمله‌های صورت ساده کرد.'
+    feedback: 'اول x را از صورت بیرون بکش: $\\frac{x(x + 3)}{x}$. بعد x را ساده کن: x + 3. نمی‌شود مخرج را فقط با یکی از جمله‌های صورت ساده کرد.'
   },
   {
     id: 'Q26', skill: 'A08', secondary: ['A03'], difficulty: 'hard', type: 'mcq',
@@ -350,6 +350,6 @@ window.QUESTIONS = [
       { t: '$\\frac{2x+1}{6}$', err: 'method' }
     ],
     answer: 2,
-    feedback: 'مخرج مشترک 6 است: (x + 1)/2 = 3(x + 1)/6 و x/3 = 2x/6. صورت‌ها را هم باید در همان عددها ضرب کرد: <div class="mathline">$(3x + 3 + 2x)/6 = (5x + 3)/6\\cdots$</div>'
+    feedback: 'مخرج مشترک 6 است: $\\frac{x + 1}{2} = \\frac{3(x + 1)}{6}$ و $\\frac{x}{3} = \\frac{2x}{6}$. صورت‌ها را هم باید در همان عددها ضرب کرد: <div class="mathline">$\\frac{3x + 3 + 2x}{6} = \\frac{5x + 3}{6}\\cdot$</div>'
   }
 ];

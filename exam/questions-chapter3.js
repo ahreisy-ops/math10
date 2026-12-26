@@ -30,7 +30,7 @@ function RAY(o) {
   var W = 280, H = 62, pad = 20, y = 28, span = o.max - o.min, v, s;
   function px(t) { return pad + (t - o.min) / span * (W - 2 * pad); }
   s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" ' +
-    'style="direction:ltr;max-width:100%;height:auto" role="img">';
+    'style="direction:ltr;max-width:100%;height:auto;display:block;margin:6px auto" role="img">';
   s += '<line x1="' + (pad - 10) + '" y1="' + y + '" x2="' + (W - pad + 10) + '" y2="' + y + '" stroke="#14213d" stroke-width="2"/>';
   for (v = o.min; v <= o.max; v++) {
     s += '<line x1="' + px(v) + '" y1="' + (y - 6) + '" x2="' + px(v) + '" y2="' + (y + 6) + '" stroke="#14213d" stroke-width="1.6"/>';
@@ -238,7 +238,7 @@ window.QUESTIONS = [
     prompt: 'معادلهٔ زیر را حل کن:<div class="mathline">$\\frac{x}{4} + 2 = 5$</div>',
     answer: 12, answerHtml: '$x=12$',
     traps: [{ value: 3, err: 'method' }],
-    feedback: 'اول 2 را از دو طرف کم کن: x/4 = 3. بعد دو طرف را در 4 ضرب کن: x = 12.'
+    feedback: 'اول 2 را از دو طرف کم کن: $\\frac{x}{4} = 3$. بعد دو طرف را در 4 ضرب کن: x = 12.'
   },
   {
     id: 'Q17', skill: 'E05', secondary: [], difficulty: 'medium', type: 'mcq',

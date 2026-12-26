@@ -78,7 +78,7 @@
     '.steps li::before{content:counter(st,persian);flex:none;width:28px;height:28px;border-radius:50%;background:#14213d;color:#fff;' +
     'display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:bold;box-shadow:2px 2px 0 #0e8f7e}' +
     '.katex{font-size:1.1em;direction:ltr;unicode-bidi:isolate}' +
-    '.katex .mord.text{font-family:Vazirmatn,"Segoe UI",system-ui,sans-serif;font-style:normal}' +
+    '.katex .mord.text{font-family:Vazirmatn,"Segoe UI",system-ui,sans-serif;font-style:normal;font-size:.85em}' +
     'math{direction:ltr;unicode-bidi:isolate;font-size:1.1em}';
 
   var REPORT_CSS = MATH_CSS +
@@ -616,7 +616,7 @@
   function finish() {
     var when = new Date();
     var A = analyze();
-    var name = 'res' + META.code + '_' + stamp(when) + '.html';
+    var name = (META.course || 'pre-math10-tajrobi') + '_ch' + META.code + '_' + stamp(when) + '.html';
     var btn = $('btnFinish');
     btn.disabled = true;
     loadReport().then(function () {

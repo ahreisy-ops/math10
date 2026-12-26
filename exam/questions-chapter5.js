@@ -122,7 +122,7 @@ function ROW(a, b) { return '<div class="figrow">' + a + b + '</div>'; }
 function ANGS(list) {
   var cw = 200, h = 140, W = cw * list.length, s, i, a, vx, vy = 116, r1, r2, e1, e2, arc = 24;
   function f(n) { return Math.round(n * 100) / 100; }
-  s = '<svg viewBox="0 0 ' + W + ' ' + h + '" width="' + W + '" height="' + h + '" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:100%;height:auto" role="img">';
+  s = '<svg viewBox="0 0 ' + W + ' ' + h + '" width="' + W + '" height="' + h + '" xmlns="http://www.w3.org/2000/svg" style="direction:ltr;max-width:100%;height:auto;display:block;margin:6px auto" role="img">';
   for (i = 0; i < list.length; i++) {
     a = list[i]; vx = i * cw + cw / 2;
     r1 = (90 - a.deg / 2) * DEG; r2 = (90 + a.deg / 2) * DEG;
@@ -368,7 +368,7 @@ window.QUESTIONS = [
       { t: '$\\frac{AB}{BC} = \\frac{EF}{DE}$', err: 'concept' }
     ],
     answer: 1,
-    feedback: 'ضلع‌های متناظر: AB با DE و BC با EF. نسبت ضلع‌های متناظر برابر است: AB/DE = BC/EF. اگر جای یک کسر را وارونه بنویسی یا ضلع‌های نامتناظر را کنار هم بگذاری، تناسب نادرست می‌شود.'
+    feedback: 'ضلع‌های متناظر: AB با DE و BC با EF. نسبت ضلع‌های متناظر برابر است: $\\frac{AB}{DE}=\\frac{BC}{EF}$. اگر جای یک کسر را وارونه بنویسی یا ضلع‌های نامتناظر را کنار هم بگذاری، تناسب نادرست می‌شود.'
   },
   {
     id: 'Q14', skill: 'G04', secondary: ['N09'], difficulty: 'medium', type: 'numeric',

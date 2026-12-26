@@ -6,7 +6,7 @@
   var K0 = window.CourseKit, ML = window.MathLite, fa = ML.fa, rr0 = ML.renderRich;
   var _u = K0._u, R = _u.R, shuffle = _u.shuffle, fb = K0._i.fb;
   K0.lk = function (K) {
-    
+
     var T = String.raw, NL = '\\\\';
     var rr = rr0;
     var H = {
@@ -98,7 +98,7 @@
       host.addEventListener('click', function (e) {
         var b = e.target.closest('button'), q; if (!b || b.disabled) { return; } touched = true;
         q = qs[i] && qs[i].q;
-        if (b.dataset.o !== undefined) { if (ans[i] === undefined) { ans[i] = +b.dataset.o; paint(); } }
+        if (b.dataset.o !== undefined) { if (ans[i] === undefined) { var y = window.scrollY; ans[i] = +b.dataset.o; paint(); window.scrollTo({ top: y, behavior: 'instant' }); } }
         else if (b.dataset.nx) { if (q && q.input && ans[i] === undefined) { submit(); } else { note = ''; i++; paint(); } }
         else if (b.dataset.p) { note = ''; i--; paint(); }
         else if (b.dataset.pv) { note = ''; i = 0; paint(); } else if (b.dataset.r) { start(); paint(); }
@@ -314,7 +314,7 @@
     H.axisKit = function (cfg) {
       cfg = cfg || {};
       var G = cfg.look === 'a' ? { stem: 14, tip: 60, low: 4 } : { stem: 4, tip: 45, low: 6 }, zs = cfg.zero !== false, capCls = cfg.capCls || 'legend',
-          arcLabel = cfg.arcLabel || function (t) { return '<i dir="rtl">' + t + '</i>'; }, abs = Math.abs, lab = H.axLab, CL = H.CL;
+        arcLabel = cfg.arcLabel || function (t) { return '<i dir="rtl">' + t + '</i>'; }, abs = Math.abs, lab = H.axLab, CL = H.CL;
       function axisHTML(o, marks) {
         var sp = o.max - o.min, pc = function (v) { return (v - o.min) / sp * 100; }, h = '<div class="lv ' + (o.cls || '') + '"><i class="ax"></i>';
         (o.arcs || []).forEach(function (a) { h += '<span class="arc' + (a.g ? ' g' : '') + '" style="left:' + pc(a.a) + '%;width:' + (pc(a.b) - pc(a.a)) + '%">' + (a.t ? arcLabel(a.t) : '') + '</span>'; });
