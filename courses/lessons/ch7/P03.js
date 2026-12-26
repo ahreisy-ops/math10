@@ -1,7 +1,8 @@
 /* درس مهارت P03 — شناخت، سازمان‌دهی و نمایش داده‌ها (فصل ۷) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.P03 = { css: true, calc: true,   /* منطق محاسبه در P03.calc.js (window.CALC.P03) */
+window.LESSONS.P03 = {
+  css: true, calc: true,   /* منطق محاسبه در P03.calc.js (window.CALC.P03) */
   needs: ['utils', 'kit', 'binsort'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -151,7 +152,7 @@ window.LESSONS.P03 = { css: true, calc: true,   /* منطق محاسبه در P0
           K.sn('4', 'ساختن یک نمودار ستونی درست'),
           '<p>برای اینکه نمودار ستونی خوانا و درست باشد، این پنج چیز را رعایت کن:</p>',
           refs([{ c: 'r1', t: 'عنوان', r: 'نمودار دربارهٔ چیست؟', e: '\\text{?}' }, { c: 'r2', t: 'برچسب محورها', r: 'محور افقی و عمودی چه چیزی را نشان می‌دهند؟', e: 'x,\\ y' }, { c: 'r3', t: 'مقیاس برابر', r: 'فاصلهٔ همهٔ خط‌های محور عمودی یکی باشد.', e: '0,\\ 2,\\ 4,\\ 6' }, { c: 'r4', t: 'شروع از صفر', r: 'محور عمودی نمودار ستونی از 0 شروع شود.', e: '0\\to' }, { c: 'r1', t: 'ستون‌های برابر', r: 'عرض ستون‌ها و فاصله‌هایشان یکسان باشد.', e: '\\blacksquare\\ \\blacksquare\\ \\blacksquare' }]),
-          K.box('err', '⚠ تلهٔ محور عمودی', '<p>این دو نمودار داده‌های یکسانی دارند. در نمودار سمت چپ محور از ' + fa(0) + ' شروع شده و در سمت راست از ' + fa(40) + '. نمودار راست تفاوت را خیلی بزرگ‌تر از آنچه هست نشان می‌دهد:</p><div class="figs" style="direction: ltr;"><figure>' + barSVG({ labels: ['الف', 'ب'], vals: [42, 46], max: 50, step: 10, w: 190, h: 180, showVals: true, colors: ['#0e8f7e', '#d6457a'] }) + '<figcaption>از صفر: تفاوت کم</figcaption></figure><figure>' + barSVG({ labels: ['الف', 'ب'], vals: [2, 6], max: 10, step: 2, w: 190, h: 180, showVals: false, colors: ['#0e8f7e', '#d6457a'] }).replace(/>(۰|۲|۴|۶|۸|۱۰)</g, function (m, d) { var map = { '۰': '۴۰', '۲': '۴۲', '۴': '۴۴', '۶': '۴۶', '۸': '۴۸', '۱۰': '۵۰' }; return '>' + map[d] + '<'; }) + '<figcaption>از 40: تفاوت گمراه‌کننده</figcaption></figure></div>'),
+          K.box('err', '⚠ تلهٔ محور عمودی', '<p>این دو نمودار داده‌های یکسانی دارند. در نمودار ' + fa(1) + ' محور از ' + fa(0) + ' شروع شده و در نمودار ' + fa(2) + ' از ' + fa(40) + '. نمودار ' + fa(2) + ' تفاوت را خیلی بزرگ‌تر از آنچه هست نشان می‌دهد:</p><div class="figs" style="direction: ltr;"><figure>' + barSVG({ labels: ['الف', 'ب'], vals: [42, 46], max: 50, step: 10, w: 190, h: 180, showVals: true, colors: ['#0e8f7e', '#d6457a'] }) + '<figcaption>نمودار 1 (از صفر): تفاوت کم</figcaption></figure><figure>' + barSVG({ labels: ['الف', 'ب'], vals: [2, 6], max: 10, step: 2, w: 190, h: 180, showVals: false, colors: ['#0e8f7e', '#d6457a'] }).replace(/>(۰|۲|۴|۶|۸|۱۰)</g, function (m, d) { var map = { '۰': '۴۰', '۲': '۴۲', '۴': '۴۴', '۶': '۴۶', '۸': '۴۸', '۱۰': '۵۰' }; return '>' + map[d] + '<'; }) + '<figcaption>نمودار 2 (از 40): تفاوت گمراه‌کننده</figcaption></figure></div>'),
 
           K.sn('5', 'کارت مرجع'),
           refs([{ c: 'r1', t: 'نوع داده', r: 'جمع و میانگینش معنی دارد؟ عددی؛ وگرنه دسته‌ای.', e: '152,\\ 160' }, { c: 'r2', t: 'فراوانی', r: 'تعداد دفعاتِ یک مقدار؛ جمعشان برابر کل داده‌ها.', e: '8+5+4+3=20' }, { c: 'r3', t: 'علامت شمارش', r: 'چهار خط و یک خط مورب = 5.', e: '5=4+1' }, { c: 'r4', t: 'ستونی', r: 'مقایسهٔ چند دسته.', e: '\\square\\ \\blacksquare\\ \\square' }, { c: 'r1', t: 'دایره‌ای', r: 'سهم از کل.', e: '\\dfrac{8}{20}' }, { c: 'r3', t: 'خطی', r: 'تغییر در زمان.', e: '\\nearrow' }]),
