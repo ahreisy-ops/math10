@@ -127,10 +127,12 @@
     o = o || {};
     return '<div class="stg' + (o.cls ? ' ' + o.cls : '') + '">' + states.map(function (st, k) { return '<span class="' + st + '">' + (o.dots ? '' : o.names ? (st === 'dn' ? '✓ ' : '') + o.names[k] : fa(k + 1)) + '</span>'; }).join('') + '</div>';
   };
-  /* K.nav(o): دکمه‌های «سؤال قبلی» و «بعدی/بررسی/مشاهدهٔ نتیجه»؛ o: {first: قبلی غیرفعال، check: دکمهٔ اصلی «بررسی» (data-ck)، off: دکمهٔ اصلی غیرفعال، last: آخرین سؤال، label: متن دلخواه، nextScroll: صفتِ اسکرول دکمهٔ اصلی (پیش‌فرض ' data-scroll')} */
+  /* K.nav(o): دکمه‌های «سؤال قبلی» و «بعدی/بررسی/مشاهدهٔ نتیجه»؛ o: {first: قبلی غیرفعال، check: دکمهٔ اصلی «بررسی» (data-ck)، off: دکمهٔ اصلی غیرفعال، last: آخرین سؤال، label: متن دلخواه، nextScroll: صفتِ اسکرول دکمهٔ اصلی (پیش‌فرض ' data-scroll')، prevScroll: همان برای «قبلی»، noPrev: جای خالی به‌جای «قبلی»} */
   K.nav = function (o) {
     var ns = o.nextScroll !== undefined ? o.nextScroll : ' data-scroll';
-    return '<div class="opts nav-row"><button type="button" class="btn nav-prev" data-p="1"' + (o.first ? ' disabled' : '') + ' data-scroll>' + (o.prevLabel || 'سؤال قبلی') + '</button><button type="button" class="btn primary nav-next" ' + (o.check ? 'data-ck="1"' : 'data-nx="1"') + (o.off ? ' disabled' : '') + ns + '>' + (o.label || (o.check ? 'بررسی' : o.last ? 'مشاهدهٔ نتیجه' : 'سؤال بعدی')) + '</button></div>';
+    var ps = o.prevScroll !== undefined ? o.prevScroll : ' data-scroll';
+    var prev = o.noPrev ? '<span class="nav-prev" aria-hidden="true"></span>' : '<button type="button" class="btn nav-prev" data-p="1"' + (o.first ? ' disabled' : '') + ps + '>' + (o.prevLabel || 'سؤال قبلی') + '</button>';
+    return '<div class="opts nav-row">' + prev + '<button type="button" class="btn primary nav-next" ' + (o.check ? 'data-ck="1"' : 'data-nx="1"') + (o.off ? ' disabled' : '') + ns + '>' + (o.label || (o.check ? 'بررسی' : o.last ? 'مشاهدهٔ نتیجه' : 'سؤال بعدی')) + '</button></div>';
   };
   /* K.endActions(s, n, o): صفحهٔ نتیجه با «مرور سؤال‌ها» و «سؤال‌های جدید»؛ o.wrap: کلاس جعبهٔ دکمه‌ها (پیش‌فرض 'opts end-actions') */
   K.endActions = function (s, n, o) {

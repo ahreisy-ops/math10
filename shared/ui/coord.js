@@ -204,7 +204,9 @@ s += '<text' + (end ? ' text-anchor="end"' : '') + ' x="' + (px(a.x) - 4 + (a.ou
         chk = !s.done && o.chk && o.chk(it);
         h = K.strip(st.map(function (x, k) { return x.done ? (x.first ? 'dn' : 'wr') : k === i ? 'cu' : ''; })) + '';
         h += '<p class="ask"><b>' + o.ask(it) + '</b></p>' + o.fig(it, s) + (o.ctl ? o.ctl(it, s) : '') + s.msg;
-        h += '<div class="end-actions"><button type="button" class="btn" data-p="1" data-scroll=".stg" data-scroll-offset="20"' + (i ? '' : ' disabled') + '>سؤال قبلی</button><button type="button" class="btn primary" data-nx="1"' + (chk || i === n - 1 ? '' : ' data-scroll=".stg" data-scroll-offset="20"') + (s.done || (chk && o.ready(it)) ? '' : ' disabled') + '>' + (chk ? 'بررسی' : i === n - 1 ? 'مشاهدهٔ نتیجه' : 'سؤال بعدی') + '</button></div>';
+        h += K.nav({ first: !i, check: false, prevScroll: ' data-scroll=".stg" data-scroll-offset="20"',
+          nextScroll: chk || i === n - 1 ? '' : ' data-scroll=".stg" data-scroll-offset="20"',
+          off: !(s.done || (chk && o.ready(it))), label: chk ? 'بررسی' : i === n - 1 ? 'مشاهدهٔ نتیجه' : 'سؤال بعدی' });
         host.innerHTML = rr(h);
         if (o.after && !(i >= n)) { o.after(host, it, s); }
       }

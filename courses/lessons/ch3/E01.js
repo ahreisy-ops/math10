@@ -240,12 +240,9 @@
             (answered ? (r.timedOut ? feedback(false, 'زمان تمام شد؛ این سؤال بی‌پاسخ ماند.', 'پاسخ درست: <b>' + labels[q.a] + '</b>. ' + q.why) :
               feedback(r.choice === q.a, r.choice === q.a ? 'پاسخ درست است.' : 'پاسخ نادرست است.',
                 (r.choice === q.a ? '' : 'پاسخ درست: <b>' + labels[q.a] + '</b>. ') + q.why)) : '') +
-            '<div class="e01-navigation">' +
-            (reviewing ? '<button type="button" class="btn" data-type-prev ' + (current === 0 ? 'disabled' : '') + ' data-scroll>سؤال قبلی</button>' : '<span class="e01-speed-nav-placeholder" aria-hidden="true"></span>') +
-            '<button type="button" class="btn primary" data-type-next data-scroll ' +
-            (current === questions.length - 1 ? (reviewing ? 'data-scroll-offset="250"' : 'data-scroll-offset="250"') : 'سؤال بعدی') +
-            (!answered && !reviewing ? 'disabled' : '') + '>' +
-            (current === questions.length - 1 ? (reviewing ? 'بازگشت به نتیجه' : 'مشاهدهٔ نتیجه') : 'سؤال بعدی') + '</button></div></div>';
+            K.nav({ noPrev: !reviewing, first: current === 0, off: !answered && !reviewing,
+              nextScroll: current === questions.length - 1 ? ' data-scroll data-scroll-offset="250"' : ' data-scroll',
+              label: current === questions.length - 1 ? (reviewing ? 'بازگشت به نتیجه' : 'مشاهدهٔ نتیجه') : 'سؤال بعدی' }) + '</div>';
           root.innerHTML = quiz;
         }
         root.addEventListener('click', function (e) {
@@ -254,10 +251,10 @@
             state = 'playing'; current = 0; startClock(); scrollToContest(); return;
           }
           if (b.hasAttribute('data-type')) { choose(+b.dataset.type); return; }
-          if (b.hasAttribute('data-type-prev') && state === 'review') {
+          if (b.hasAttribute('data-p') && state === 'review') {
             current = Math.max(0, current - 1); render(); scrollToContest(); return;
           }
-          if (b.hasAttribute('data-type-next')) {
+          if (b.hasAttribute('data-nx')) {
             if (state === 'review') {
               if (current < questions.length - 1) { current++; render(); }
               else { state = 'result'; render(); }

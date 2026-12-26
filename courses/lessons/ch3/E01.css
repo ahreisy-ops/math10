@@ -165,15 +165,6 @@
   background: var(--amber-d);
 }
 
-:where(#p-E01) .e01-lesson .e01-speed-quiz .e01-navigation{
-  margin-top: 17px;
-  min-height: 40px;
-}
-
-:where(#p-E01) .e01-lesson .e01-speed-nav-placeholder{
-  flex: 0 0 1px;
-}
-
 :where(#p-E01) .e01-lesson .e01-type-progress>span.e01-missed{
   border-color: #aa7834;
   background: #fff2d9;
