@@ -127,6 +127,10 @@
     o = o || {};
     return '<div class="stg' + (o.cls ? ' ' + o.cls : '') + '">' + states.map(function (st, k) { return '<span class="' + st + '">' + (o.dots ? '' : o.names ? (st === 'dn' ? '✓ ' : '') + o.names[k] : fa(k + 1)) + '</span>'; }).join('') + '</div>';
   };
+  /* K.mark(ok, round): ✓ یا ✗ رنگی؛ round=true دورش دایرهٔ توپر می‌کشد. اندازه از متنِ کنارش می‌آید (ظاهر در lesson-base.css) */
+  K.mark = function (ok, round) {
+    return '<span class="vm ' + (ok ? 'vm-ok' : 'vm-bad') + (round ? ' vm-round' : '') + '">' + (ok ? '✓' : '✗') + '</span>';
+  };
   /* K.nav(o): دکمه‌های «سؤال قبلی» و «بعدی/بررسی/مشاهدهٔ نتیجه»؛ o: {first: قبلی غیرفعال، check: دکمهٔ اصلی «بررسی» (data-ck)، off: دکمهٔ اصلی غیرفعال، last: آخرین سؤال، label: متن دلخواه، nextScroll: صفتِ اسکرول دکمهٔ اصلی (پیش‌فرض ' data-scroll')، prevScroll: همان برای «قبلی»، noPrev: جای خالی به‌جای «قبلی»} */
   K.nav = function (o) {
     var ns = o.nextScroll !== undefined ? o.nextScroll : ' data-scroll';

@@ -31,7 +31,7 @@ window.LESSONS.E06 = {
     var SC = ['#d6457a', '#4c5fd5', '#0e8f7e'];
     /* ---------- کارت‌های قاعده: معادله به‌جای توصیف (رنگ: st برای کل کارت‌ها یا r[2] برای هر ردیف) ---------- */
     function rules(rows, st) { return '<div class="e5-rules" style="--sc:' + SC[st || 0] + '">' + rows.map(function (r) { return '<div class="e5-rule"' + (r[2] !== undefined ? ' style="--sc:' + SC[r[2]] + '"' : '') + '><div class="eq" dir="ltr">' + '$' + r[1] + '$' + '</div><p>' + r[0] + '</p></div>'; }).join('') + '</div>'; }
-    function errPair(w, wt, r, rt) { function row(c, mk, t, q) { return '<div class="e5-er ' + c + '"><div class="what">' + t + '</div><div class="line"><span class="mk">' + mk + '</span><div class="eq" dir="ltr">' + '$' + q + '$' + '</div></div></div>'; } return '<div class="e5-err">' + row('bad', '✗', w, wt) + row('ok', '✓', r, rt) + '</div>'; }
+    function errPair(w, wt, r, rt) { function row(c, mk, t, q) { return '<div class="e5-er ' + c + '"><div class="what">' + t + '</div><div class="line">' + K.mark(mk, true) + '<div class="eq" dir="ltr">' + '$' + q + '$' + '</div></div></div>'; } return '<div class="e5-err">' + row('bad', false, w, wt) + row('ok', true, r, rt) + '</div>'; }
     /* ================= ابزارهای معادلهٔ حاصل‌ضربی ================= */
     /* ---------- کارگاه ۱: قانون ضرب صفر ---------- */
     function zeroLab(root) {

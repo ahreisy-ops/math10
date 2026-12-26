@@ -104,7 +104,7 @@ window.LESSONS.E05 = { css: true,
     /* ---------- کارت‌های قاعده: معادله به‌جای توصیف ---------- */
     var SC = ['#d6457a', '#4c5fd5', '#0e8f7e', '#b8860b'];
     function rules(rows, st) { return '<div class="e5-rules" style="--sc:' + SC[st || 0] + '">' + rows.map(function (r) { return '<div class="e5-rule"><div class="eq" dir="ltr">' + '$' + r[1] + '$' + '</div><p>' + r[0] + '</p></div>'; }).join('') + '</div>'; }
-    function errPair(w, wt, r, rt) { function row(c, mk, t, q) { return '<div class="e5-er ' + c + '"><div class="what">' + t + '</div><div class="line"><span class="mk">' + mk + '</span><div class="eq" dir="ltr">' + '$' + q + '$' + '</div></div></div>'; } return '<div class="e5-err">' + row('bad', '✗', w, wt) + row('ok', '✓', r, rt) + '</div>'; }
+    function errPair(w, wt, r, rt) { function row(c, mk, t, q) { return '<div class="e5-er ' + c + '"><div class="what">' + t + '</div><div class="line">' + K.mark(mk, true) + '<div class="eq" dir="ltr">' + '$' + q + '$' + '</div></div></div>'; } return '<div class="e5-err">' + row('bad', false, w, wt) + row('ok', true, r, rt) + '</div>'; }
 
     /* ---------- ماشین مرحله‌ها: تشخیص بده معادله از کدام مرحله‌ها می‌گذرد ---------- */
     function machine(root) {

@@ -2050,3 +2050,40 @@
 
 
 /* ------ */
+/* نشان درست/نادرست: K.mark در core.js */
+.vm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  vertical-align: middle;
+  font-weight: 800;
+  line-height: 1
+}
+
+.vm-ok {
+  color: #0b7a5a
+}
+
+.vm-bad {
+  color: #c0392b
+}
+
+.vm-round {
+  box-sizing: border-box;
+  width: 1.65em;
+  height: 1.65em;
+  padding-top: .17em;
+  font-size: .85em;
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: .08em .08em 0 rgba(20, 33, 61, .25)
+}
+
+.vm-round.vm-ok {
+  background: #0b7a5a
+}
+
+.vm-round.vm-bad {
+  background: #c0392b
+}

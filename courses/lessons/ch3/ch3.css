@@ -3955,25 +3955,8 @@
   border-top: 1.5px dashed rgba(138, 90, 0, .45)
 }
 
-.e3x .e5-er .mk {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  color: var(--white);
-  font-weight: 800;
-  box-shadow: 2px 2px 0 rgba(20, 33, 61, .25);
-  flex: none
-}
-
-.e3x .e5-er.bad .mk {
-  background: #c0392b
-}
-
-.e3x .e5-er.ok .mk {
-  background: #0b7a5a
+.e3x .e5-er .vm {
+  font-size: 1.2rem
 }
 
 .e3x .e5-er .what {
