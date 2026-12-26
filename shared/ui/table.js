@@ -24,7 +24,10 @@
     '.tb.ltr{direction:ltr;unicode-bidi:isolate}' +
     '.tb.fixed{table-layout:fixed}' +
     '.tb.compact{width:auto;font-size:inherit}' +
-    '.tb.compact th,.tb.compact td{padding:2px 9px;min-width:34px;white-space:nowrap}';
+    '.tb.compact th,.tb.compact td{padding:2px 9px;min-width:34px;white-space:nowrap}' +
+    '.tb td.hv,.tb tr.pickr:hover>td{box-shadow:inset 0 0 0 99px rgba(15,143,125,.28)}' +
+    '.tb td.pk:hover{box-shadow:inset 0 0 0 2px #0f8f7d,inset 0 0 0 99px rgba(15,143,125,.32)}' +
+    '.tb.cd-tab td.pk.hv:hover{box-shadow:inset 0 0 0 99px rgba(15,143,125,.28)}';
 
   function build(rows, o) {
     o = o || {};

@@ -8,8 +8,8 @@
 @media(max-width:400px) {
   .lesson .opts:not(.end-actions)>.btn {
     min-width: 0;
-      flex: 1 1 auto;
-      padding: 5px 10px
+    flex: 1 1 auto;
+    padding: 5px 10px
   }
 }
 
@@ -93,8 +93,8 @@
   cursor: pointer;
 }
 
-#p-P05 .tw td.pk:hover {
-  background: #ffe08a;
+#p-P05 .tw td.hv {
+  background: #fff6d6;
 }
 
 #p-P05 .tw td.row {
@@ -127,14 +127,54 @@
 }
 
 /* ── قاعده‌های مشترکِ درس‌ها (از <id>.css منتقل شد؛ مستقل از ترتیب باز شدن درس‌ها) ── */
-.sg.sg3{grid-template-columns:repeat(3,1fr)}
-.sg.sg3>div{padding:8px 4px}
-.sg.sg3 b .katex{font-size:1.3em}
-.nleq.vd{margin:8px 0 12px}
-.sgnrow{justify-content:center;}
-.sgnrow .btn{font-size:1.1rem;font-weight:bold}
-.trow .tm.oky{color:var(--accent-dark)}
-.trow .tm.nox{color:#b23a3a}
-.ico{display:inline-block;vertical-align:middle}
-:where(#p-P01,#p-P04) .stp{direction:ltr;display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0}
-:where(#p-P01,#p-P04) .stp b{text-align:center;min-width:110px}
+.sg.sg3 {
+  grid-template-columns: repeat(3, 1fr)
+}
+
+.sg.sg3>div {
+  padding: 8px 4px
+}
+
+.sg.sg3 b .katex {
+  font-size: 1.3em
+}
+
+.nleq.vd {
+  margin: 8px 0 12px
+}
+
+.sgnrow {
+  justify-content: center;
+}
+
+.sgnrow .btn {
+  font-size: 1.1rem;
+  font-weight: bold
+}
+
+.trow .tm.oky {
+  color: var(--accent-dark)
+}
+
+.trow .tm.nox {
+  color: #b23a3a
+}
+
+.ico {
+  display: inline-block;
+  vertical-align: middle
+}
+
+:where(#p-P01, #p-P04) .stp {
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 6px 0
+}
+
+:where(#p-P01, #p-P04) .stp b {
+  text-align: center;
+  min-width: 110px
+}

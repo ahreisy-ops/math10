@@ -1,9 +1,10 @@
 /* درس N09 — نسبت و تناسب
    تمام تمرین‌ها اعداد تصادفی می‌سازند و پاسخ را با محاسبهٔ دقیق (کسری) می‌سنجند. */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.N09 = { css: true,
+window.LESSONS.N09 = {
+  css: true,
   calc: true,   /* منطق محاسبه در N09.calc.js (window.CALC.N09) */
-  needs: ['utils', 'inputs', 'frac', 'kit', 'pmstep'],
+  needs: ['utils', 'inputs', 'frac', 'kit', 'pmstep', 'exsteps'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr0 = ML.renderRich;
@@ -22,6 +23,12 @@ window.LESSONS.N09 = { css: true,
     /* ضرب/تقسیم هر دو جملهٔ نسبت در یک عدد: عدد قرمز و جدا کنار هر جمله (مثل درس کسرها) */
     var RC = function (a, b, op, k) { var c = '{\\color{crimson}\\scriptsize' + op + k + '}'; return a + c + CL + b + c; };
     var rt = function (r) { return r.d === 1 ? '' + r.n : (r.n < 0 ? '-' : '') + '\\frac{' + Math.abs(r.n) + '}{' + r.d + '}'; };
+
+    var EXP = [
+      { chip: 'مثال ۱', title: 'آیا این دو نسبت برابرند؟', q: '3 به 4 و 9 به 12؛ سپس 2 به 3 و 5 به 8', lines: [T`3\times12=36,\quad 4\times9=36`, T`2\times8=16,\quad 3\times5=15`], note: 'در جفت اول حاصل‌ضرب‌های ضربدری برابرند، پس تناسب است؛ در جفت دوم برابر نیستند، پس تناسب نیست.' },
+      { chip: 'مثال ۲', title: 'پیدا کردن مجهول با ضرب ضربدری', lines: [T`\frac{2}{3}=\frac{x}{12}`, T`2\times12=3\times x`, T`24=3x`, T`x=\frac{24{\color{crimson}\scriptsize\div3}}{3{\color{crimson}\scriptsize\div3}}=8`], note: 'طرفین و وسطین را ضرب می‌کنیم و معادله را حل می‌کنیم.' },
+      { chip: 'مثال ۳', title: 'همان مسئله با ضریب تبدیل', lines: [T`\frac{2}{3}=\frac{x}{12}`, T`${RC(2, 3, tm, 4)}=8${CL}12`, T`x=8`], note: 'مخرج از 3 به 12 رسیده، یعنی در 4 ضرب شده؛ پس صورت را هم در 4 ضرب می‌کنیم.' }
+    ];
 
     /* ---------- خواندن پاسخ دانش‌آموز (عدد صحیح، کسر یا اعشار) ---------- */
 
@@ -270,11 +277,8 @@ window.LESSONS.N09 = { css: true,
           K.dm(T`${BL('a')}\times${BL('d')}=${GR('b')}\times${GR('c')}`),
           T`<p class="n9-proof-intro">یعنی <b>حاصل‌ضرب طرفین برابر حاصل‌ضرب وسطین</b> است. دلیلش ساده است: دو طرفِ $\frac{a}{b}=\frac{c}{d}$ را در $b\times d$ ضرب کن:</p>`,
           '<div class="n9-responsive-proof"><div class="n9-proof-desktop">' + K.dm(T`\dfrac{a}{b}=\dfrac{c}{d}\;\Rightarrow\;\dfrac{a\times b\times d}{b}=\dfrac{c\times b\times d}{d}\;\Rightarrow\;ad=bc`) + '</div><div class="n9-proof-mobile">' + K.dm(T`\dfrac{a}{b}=\dfrac{c}{d}`) + K.dm(T`\Rightarrow\;\dfrac{a\times b\times d}{b}=\dfrac{c\times b\times d}{d}`) + K.dm(T`\Rightarrow\;ad=bc`) + '</div></div>',
-          '<h4>آیا این دو نسبت برابرند؟</h4><p>برای آزمودن، حاصل‌ضرب‌های ضربدری را مقایسه کن. مثلاً ببین 3 به 4 و 9 به 12 تناسب هستند یا نه:</p>', AL([T`3\times12&=36`, T`4\times9&=36`]),
-          '<p>برابرند؛ پس تناسب است. اما 2 به 3 و 5 به 8:</p>', AL([T`2\times8&=16`, T`3\times5&=15`]), '<p>برابر نیستند؛ پس تناسب نیست.</p>',
-          '<h4>پیدا کردن مجهول</h4>', T`<p>در تناسب $\frac{2}{3}=\frac{x}{12}$ مقدار $x$ را به دو روش پیدا می‌کنیم.</p><p><b>روش اول: ضرب ضربدری.</b></p>`,
-          AL([T`2\times12&=3\times x`, T`24&=3x`, T`x&=\frac{24{\color{crimson}\scriptsize\div3}}{3{\color{crimson}\scriptsize\div3}}=8`]),
-          '<p><b>روش دوم: ضریب تبدیل.</b> مخرج از 3 به 12 رسیده است؛ یعنی در 4 ضرب شده. پس صورت را هم باید در 4 ضرب کنیم:</p>', K.dm(T`${RC(2, 3, tm, 4)}=8${CL}12\;\Rightarrow\;x=8`),
+          '<h4>بررسی تناسب و پیدا کردن مجهول</h4><p>با همین قانون دو کار انجام می‌دهیم: می‌فهمیم دو نسبت برابرند یا نه، و جملهٔ مجهولِ یک تناسب را پیدا می‌کنیم. برای مجهول، دو روش می‌بینی.</p>',
+          K.exampleSteps.html('n9-ex', EXP, 'حل هر سه مثال', 'سه مثال از تناسب'),
           '<p>مجهول می‌تواند هر جای تناسب باشد؛ روشِ کار همان است.</p>',
           '<h4>ترازوی تناسب</h4><p>ترازو، حاصل‌ضرب‌های ضربدری را مقایسه می‌کند. مجهول را طوری تنظیم کن که تعادل برقرار شود:</p>', host('n9b'),
 
@@ -315,6 +319,7 @@ window.LESSONS.N09 = { css: true,
       },
       init: function (panel) {
         panel.classList.add('standard-n6-10');
+        K.exampleSteps.bind('n9-ex', EXP);
         K.mixer(panel.querySelector('#n9a')); K.balance(panel.querySelector('#n9b')); K.crew(panel.querySelector('#n9c'));
         K.constLab(panel.querySelector('#n9d')); K.finalN09(panel.querySelector('#n9e'));
       }

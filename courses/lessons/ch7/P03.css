@@ -1,21 +1,126 @@
 /* P03.css — استایل اختصاصی درس P03 (هنگام باز شدن همین درس لود می‌شود). */
 
-:where(#p-P03) .dcard{margin:10px auto;max-width:320px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;box-shadow:3px 3px 0 var(--ink);padding:14px 10px;text-align:center;font-size:1.25rem;font-weight:bold}
-:where(#p-P03) .dcard small{display:block;font-size:.8rem;color:var(--ink-soft);font-weight:normal;margin-top:4px}
-:where(#p-P03) .rawrow{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;direction:rtl;margin:8px 0}
-:where(#p-P03) .rawrow span{min-width:34px;font-size:.9rem;text-align:center}
-:where(#p-P03) .rawrow span.cur{background:var(--mark);font-weight:bold;box-shadow:2px 2px 0 var(--ink)}
-:where(#p-P03) .rawrow span.dn{background:#e6f6f3;outline-color:var(--accent);color:var(--ink-soft)}
-:where(#p-P03) .tally{font:bold 1.25rem Vazirmatn,sans-serif;letter-spacing:1px;direction:ltr;display:inline-block}
-:where(#p-P03) .tally .g5{position:relative;display:inline-block;margin-right:6px}
-:where(#p-P03) .tally .g5:after{content:"";position:absolute;left:-3px;right:-3px;top:50%;border-top:2.5px solid var(--pink);transform:rotate(-18deg)}
-:where(#p-P03) .ftt td{background:#fff;cursor:default}
-:where(#p-P03) .ftt tr.tot td{background:#e6f6f3;font-weight:bold}
-:where(#p-P03) .ftt tr.pickr td{cursor:pointer}
-:where(#p-P03) .ftt tr.pickr:hover td{background:#ffe08a}
-:where(#p-P03) .ftt tr.flash td{background:#d2f0e9}
-:where(#p-P03) .ftt tr.bad td{background:#fbd5d5}
-:where(#p-P03) .ftt td.tt{min-width:120px}
-:where(#p-P03) .mini{display:inline-block;vertical-align:middle;margin:0 6px}
-:where(#p-P03) .shake{animation:p03-shk .35s}
-@keyframes p03-shk{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+:where(#p-P03) .dcard {
+    margin: 10px auto;
+    max-width: 320px;
+    border: 2.5px solid var(--ink);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 3px 3px 0 var(--ink);
+    padding: 14px 10px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: bold
+}
+
+:where(#p-P03) .dcard small {
+    display: block;
+    font-size: .8rem;
+    color: var(--ink-soft);
+    font-weight: normal;
+    margin-top: 4px
+}
+
+:where(#p-P03) .rawrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+    direction: rtl;
+    margin: 8px 0
+}
+
+:where(#p-P03) .rawrow span {
+    min-width: 34px;
+    font-size: .9rem;
+    text-align: center
+}
+
+:where(#p-P03) .rawrow span.cur {
+    background: var(--mark);
+    font-weight: bold;
+    box-shadow: 2px 2px 0 var(--ink)
+}
+
+:where(#p-P03) .rawrow span.dn {
+    background: #e6f6f3;
+    outline-color: var(--accent);
+    color: var(--ink-soft)
+}
+
+:where(#p-P03) .tally {
+    font: bold 1.25rem Vazirmatn, sans-serif;
+    letter-spacing: 1px;
+    direction: ltr;
+    display: inline-block
+}
+
+:where(#p-P03) .tally .g5 {
+    position: relative;
+    display: inline-block;
+    margin-right: 6px
+}
+
+:where(#p-P03) .tally .g5:after {
+    content: "";
+    position: absolute;
+    left: -3px;
+    right: -3px;
+    top: 50%;
+    border-top: 2.5px solid var(--pink);
+    transform: rotate(-18deg)
+}
+
+:where(#p-P03) .ftt td {
+    background: #fff;
+    cursor: default
+}
+
+:where(#p-P03) .ftt tr.tot td {
+    background: #e6f6f3;
+    font-weight: bold
+}
+
+:where(#p-P03) .ftt tr.pickr td {
+    cursor: pointer
+}
+
+:where(#p-P03) .ftt tr.flash td {
+    background: #d2f0e9
+}
+
+:where(#p-P03) .ftt tr.bad td {
+    background: #fbd5d5
+}
+
+:where(#p-P03) .ftt td.tt {
+    min-width: 120px
+}
+
+:where(#p-P03) .mini {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 6px
+}
+
+:where(#p-P03) .shake {
+    animation: p03-shk .35s
+}
+
+@keyframes p03-shk {
+    20% {
+        transform: translateX(-5px)
+    }
+
+    40% {
+        transform: translateX(5px)
+    }
+
+    60% {
+        transform: translateX(-4px)
+    }
+
+    80% {
+        transform: translateX(3px)
+    }
+}
