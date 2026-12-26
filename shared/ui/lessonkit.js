@@ -1,5 +1,7 @@
 /* lessonkit.js — ابزارهای مشترک درس‌ها: نمایش ریاضی (rr/M/AL)، دیالوگ i، تشخیص عدد، رنگ‌ها و نمودار ون (venn). استفاده:  var H = K0.lk(K);  (K = ابزارِ محلیِ درس) */
 (function () {
+  /* متنِ ترکیبی (فارسی و فرمول) یک تکه بماند تا flex آن را ستون‌ستون نکند */
+  function mix(h) { return h.indexOf('<span class="katex') > 0 && /^[\u0600-\u06FF]/.test(h) ? '<span>' + h + '</span>' : h; }
   'use strict';
   var K0 = window.CourseKit, ML = window.MathLite, fa = ML.fa, rr0 = ML.renderRich;
   var _u = K0._u, R = _u.R, shuffle = _u.shuffle, fb = K0._i.fb;
@@ -79,7 +81,7 @@
         if (q.input) { h += q.input.html(); }
         else {
           h += '<div class="' + (q.cont || 'mc m2') + '" id="stx"></div>';
-          q.opts.forEach(function (op, k) { oh += '<button type="button" class="' + (q.optCls || 'btn opt') + (!pending ? (op.ok ? ' right' : k === a ? ' wrong' : '') : '') + '" data-o="' + k + '"' + (!pending ? ' disabled' : '') + '>' + op.h + '</button>'; });
+          q.opts.forEach(function (op, k) { oh += '<button type="button" class="' + (q.optCls || 'btn opt') + (!pending ? (op.ok ? ' right' : k === a ? ' wrong' : '') : '') + '" data-o="' + k + '"' + (!pending ? ' disabled' : '') + '>' + mix(op.h) + '</button>'; });
         }
         if (!pending) {
           if (q.input) { h += '<div class="fb ' + (a.ok ? 'ok' : 'bad') + '">' + (a.ok ? '✓ درست است!' : ((a.m ? a.m + ' ' : '') + (q.input.correct || ''))) + '</div>'; }
@@ -143,8 +145,8 @@
         }
         h = K0.strip(qs.map(function (x, k) { return res[k] !== undefined ? (res[k] ? 'dn' : 'wr') : k === i ? 'cu' : ''; })) + '<p class="ask">' + q.ask + '</p>' + (q.fig || '') + (q.cq ? '<div class="cq">' + q.cq + '</div>' : '') + (ty === 'mc' || ty === 'multi' ? '<div class="mc ' + (q.cls || 'm2') + '" id="mcx"></div>' : '<div class="lk-body" id="mcx"></div>');
         cur = done ? a : (ty === 'custom' ? sel[i] : (sel[i] || []));
-        if (ty === 'mc') { q.opts.forEach(function (op, k) { oh += '<button type="button" class="btn opt' + (done ? (op.ok ? ' right' : k === a ? ' wrong' : '') : '') + '" data-o="' + k + '"' + (done ? ' disabled' : '') + '>' + op.h + '</button>'; }); }
-        else if (ty === 'multi') { q.opts.forEach(function (op, k) { var on = cur.indexOf(k) > -1; oh += '<button type="button" class="btn opt' + (done ? (op.ok ? ' right' : on ? ' wrong' : '') : on ? ' sel' : '') + '" data-t="' + k + '"' + (done ? ' disabled' : '') + '>' + op.h + '</button>'; }); }
+        if (ty === 'mc') { q.opts.forEach(function (op, k) { oh += '<button type="button" class="btn opt' + (done ? (op.ok ? ' right' : k === a ? ' wrong' : '') : '') + '" data-o="' + k + '"' + (done ? ' disabled' : '') + '>' + mix(op.h) + '</button>'; }); }
+        else if (ty === 'multi') { q.opts.forEach(function (op, k) { var on = cur.indexOf(k) > -1; oh += '<button type="button" class="btn opt' + (done ? (op.ok ? ' right' : on ? ' wrong' : '') : on ? ' sel' : '') + '" data-t="' + k + '"' + (done ? ' disabled' : '') + '>' + mix(op.h) + '</button>'; }); }
         else if (ty === 'custom') { oh = q.body(a, cur); }
         else if (ty === 'num') { oh = '<div class="lk-numrow"><span class="lbl">' + '$' + (q.lbl || 'x=') + '$' + '</span><input class="numin lk-num" type="text" inputmode="decimal" autocomplete="off" aria-label="پاسخ"' + (done ? ' disabled value="' + (a < 0 ? '−' : '') + fa(Math.abs(a)) + '"' : '') + '></div>'; }
         else { oh = q.left.map(function (l, r) { return '<div class="lk-mrow' + (done ? (a[r] === q.key[r] ? ' right' : ' wrong') : '') + '"><span class="l">' + l + '</span><select data-row="' + r + '"' + (done ? ' disabled' : '') + '><option value="">انتخاب کن…</option>' + (q.rows ? q.rows[r].opts.map(function (rt) { return rt.t; }) : q.right).map(function (rt, k) { return '<option value="' + k + '"' + (cur[r] === k ? ' selected' : '') + '>' + rt + '</option>'; }).join('') + '</select></div>'; }).join(''); }
@@ -283,7 +285,7 @@
         for (j = 0; j <= si; j++) {
           s = p.steps[j];
           if (withLog && j) { h += '<div class="e3-sep"><div class="e5-cur"><span>معادلهٔ فعلی</span><div dir="ltr">' + '$' + (function () { for (var q = j - 1; q >= 0; q--) { if (p.steps[q].line.indexOf('=') > -1) { return p.steps[q].line; } } return p.tex; })() + '$' + '</div></div></div>'; }
-          h += '<p class="ask e3-ask' + (j && !withLog ? ' e3-sep' : '') + '">' + F(j + 1) + '. ' + s.ask + '</p><div class="e01-answer-grid">' + s.opts.map(function (op, i) { var cl = okIdx[j] !== undefined ? (op.ok ? ' e01-right' : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : '')) : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : ''); return '<button type="button" class="btn e01-answer' + cl + '" data-pick="' + i + '"' + (okIdx[j] !== undefined || tries[j].indexOf(i) > -1 ? ' disabled' : '') + '>' + op.h + '</button>'; }).join('') + '</div>';
+          h += '<p class="ask e3-ask' + (j && !withLog ? ' e3-sep' : '') + '">' + F(j + 1) + '. ' + s.ask + '</p><div class="e01-answer-grid">' + s.opts.map(function (op, i) { var cl = okIdx[j] !== undefined ? (op.ok ? ' e01-right' : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : '')) : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : ''); return '<button type="button" class="btn e01-answer' + cl + '" data-pick="' + i + '"' + (okIdx[j] !== undefined || tries[j].indexOf(i) > -1 ? ' disabled' : '') + '>' + mix(op.h) + '</button>'; }).join('') + '</div>';
           if (last[j] !== undefined) { var lo = s.opts[last[j]]; h += mark(lo.ok, lo.ok ? '✓ درست است. ' + s.why + (done && j === si ? '<br><b>حل کامل شد' + (wrong ? '' : ' (بدون خطا)') + '.</b> ' + (p.end || '') : '') : lo.m); }
         }
         if (done) { h += '<div class="opts g-ops"><button type="button" class="btn" data-solution>راه‌حل کامل را ببین</button><button type="button" class="btn primary" data-fresh data-scroll=".e02-problem-head" data-scroll-offset="100">مسئلهٔ دیگر</button></div>'; }

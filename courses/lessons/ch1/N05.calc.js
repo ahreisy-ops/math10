@@ -14,7 +14,7 @@ window.CALC.N05 = function (u) {
     }
   /* گزینه‌های سؤال خواندن محور (ask = 'step' | 'val')؛ [{v, m, ok}] درهم‌شده، ok فقط برای گزینهٔ درست */
   function readOpts(g, ask) {
-      var cand = [], seen = {}, out = [], add = function (v, m) { var s = nf(v), x; if (seen[s]) { return; } seen[s] = 1; cand.push({ v: v, m: m }); };
+      var cand = [], seen = {}, out = [], add = function (v, m) { var s = nf(v), x; if (Math.abs(v * 100 - Math.round(v * 100)) > 1e-6 || seen[s]) { return; } seen[s] = 1; cand.push({ v: v, m: m }); };
       if (ask === 'step') {
         add(g.st, '');
         add(g.k * g.st, 'این اختلاف دو عدد برچسب‌دار است؛ باید آن را بر تعداد فاصله‌ها تقسیم کنی.');
@@ -32,6 +32,8 @@ window.CALC.N05 = function (u) {
         add(g.vp - g.st, 'یک خانه جلوتر یا عقب‌تر خوانده‌ای؛ خانه‌ها را دوباره بشمار.');
         add(g.lo + g.p, 'شمارهٔ خط را عدد گرفتی؛ نه، باید گام را حساب کنی.');
       }
+      /* اگر گزینهٔ کافی نماند (اعشارِ بلند حذف شده)، گزینهٔ پشتیبان */
+      [2, -2, 3, 4, 5].forEach(function (m) { if (cand.length < 4) { add(ask === 'step' ? g.st * Math.abs(m) : g.vp + m * g.st, 'این گزینه درست نیست؛ خانه‌ها و گام را دوباره بشمار.'); } });
       out = [cand[0]].concat(shuffle(cand.slice(1)).slice(0, 3));
     return shuffle(out.map(function (c, i) { return { v: c.v, ok: i === 0, m: c.m }; }));
   }

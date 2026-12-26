@@ -79,7 +79,7 @@
 :where(#p-N03) .n3-pm-controls>[data-go]{width:100%}
 :where(#p-N03) .n3-pm-rnd{display:grid;place-items:center;color:#fff!important;background:#19a7a0!important;min-width:44px;height:auto;min-height:44px;padding:0;border-radius:9px;font-size:1rem;line-height:1}
 :where(#p-N03) .n3-pm-rnd svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-:where(#p-N03) .n3-actions-44{display:flex;direction:rtl;justify-content:center;gap:8px;flex-wrap:nowrap}
+:where(#p-N03) .n3-actions-44{display:flex;direction:rtl;justify-content:center;gap:8px;flex-wrap:wrap}
 :where(#p-N03) .n3-dv .b{border-bottom:2px solid var(--ink)}
 :where(#p-N03) .tipg{cursor:pointer}
 :where(#p-N03) .tipg:hover rect{fill:#f3f6fa}

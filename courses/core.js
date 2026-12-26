@@ -407,3 +407,17 @@
     if (/^#sk-/.test(location.hash)) { openSkill(location.hash.slice(4)); }
   }
 })();
+
+/* اگر فرمولِ یک گزینه در نیم‌ستون جا نشود، همهٔ گزینه‌های آن سؤال تک‌ستونی می‌شوند */
+(function () {
+  if (!window.ResizeObserver) { return; }
+  var ro = new ResizeObserver(function (list) {
+    list.forEach(function (e) {
+      var m = e.target, wide = [].some.call(m.querySelectorAll('.opt .katex-html'), function (k) { return k.offsetWidth > k.closest('.opt').clientWidth - 12; });
+      if (wide) { m.style.gridTemplateColumns = '1fr'; }
+    });
+  });
+  new MutationObserver(function () {
+    document.querySelectorAll('.mc:not([data-fit])').forEach(function (m) { m.dataset.fit = 1; ro.observe(m); });
+  }).observe(document.documentElement, { childList: true, subtree: true });
+}());

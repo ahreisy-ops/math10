@@ -969,7 +969,7 @@
 }
 
 .fcol b {
-  margin: 0 10px;
+  margin: 0 6px;
   min-width: 30px;
   text-align: center;
   font-size: 1.1rem
@@ -1150,6 +1150,7 @@
 }
 
 .mc .opt {
+  gap: .3em;
   justify-content: center;
   text-align: center;
   font-size: 1rem;
@@ -1207,6 +1208,7 @@
 }
 
 .lesson .nav-row .btn {
+  white-space: nowrap;
   min-width: 120px;
   min-height: 36px
 }
@@ -2009,6 +2011,12 @@
   font-size: 1.25rem;
 }
 
+@media (max-width: 400px) {
+  .lesson .final-quiz.final-quiz .mc .opt .katex {
+    font-size: 1.05rem;
+  }
+}
+
 /* درست و نادرست: ظاهر یکسان در همهٔ درس‌ها (کلاس را H.tf می‌گذارد) */
 .lesson .tf-quiz.tf-quiz .cq .katex {
   font-size: 1.1rem;
@@ -2023,3 +2031,22 @@
 .lesson .btn.opt.opt {
   font-weight: 400;
 }
+
+/* گزینهٔ فرمول‌دار: فرمول نمی‌شکند؛ اگر در نیم‌ستون جا نشود، تمام سطر را می‌گیرد */
+.mc.mc .opt .katex {
+  display: inline-block;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+/* گوشی خیلی باریک: نوار ارزش مکانی جا شود */
+@media (max-width: 360px) {
+  .lesson .scan.scan {
+    zoom: .72;
+  }
+}
+
+
+
+
+/* ------ */
