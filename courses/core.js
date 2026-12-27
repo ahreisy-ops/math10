@@ -148,6 +148,7 @@
 
   /* ---------- لودر اسکریپت‌ها: Loader مشترک پروژه (shared/core/loader.js) ---------- */
   var load = window.Loader.load;
+  window.Loader.css('../shared/ui/totop.css'); load('../shared/ui/totop.js');   /* دکمهٔ «برو بالا» در همهٔ فصل‌ها */
   /* ماژول‌های مشترک: برای افزودن ماژول جدید فقط یک خط اینجا اضافه کن */
   var MODULES = {
     utils: { src: '../shared/core/utils.js' },
@@ -159,7 +160,9 @@
     frac: { src: '../shared/ui/frac.js', css: '../shared/ui/frac.css', needs: ['utils'] },
     algebra2: { src: '../shared/ui/algebra2.js', css: '../shared/ui/algebra2.css' },
     linearvalues: { src: '../shared/ui/linear-values.js' },
-    a01lab: { src: '../shared/ui/a01-lab.js', css: '../shared/ui/a01-lab.css', needs: ['linearvalues'] },
+    a01lab: { src: '../shared/ui/a01-lab.js', css: '../shared/ui/a01-lab.css', needs: ['linearvalues', 'cardpick'] },
+    cardpick: { src: '../shared/ui/cardpick.js' },
+    barchart: { src: '../shared/ui/barchart.js' },
     a06lab: { src: '../shared/ui/a06-lab.js', css: '../shared/ui/a06-lab.css' },
     a78lab: { src: '../shared/ui/a07a08-labs.js', css: '../shared/ui/a07a08-labs.css', needs: ['gslider'] },
     a05lab: { src: '../shared/ui/a05-lab.js', css: '../shared/ui/a05-lab.css' },

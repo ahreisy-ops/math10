@@ -7,11 +7,11 @@
     const names = ['عبارت خطی', 'عبارت دو‌متغیره', 'عبارت توان‌دار'], desc = ['متغیر در آن فقط به توان یک است.', 'در آن دو متغیر مستقل داریم.', 'متغیر می‌تواند توانی بیشتر از یک داشته باشد.'];
     let kind = -1, q = null, done = false, answer = '';
     function tiles() {
-      host.innerHTML = window.MathLite.renderRich('<div class="cards"><div class="cgrid a01-three">' +
-        names.map((n, i) => '<button class="cd" type="button" data-kind="' + i +
-          '"><span class="cs">' + (i + 1) + '</span><b>' + n + '</b><small>' + desc[i] +
-          '</small></button>').join('') +
-        '</div><div class="cover a01-card-detail" hidden></div></div>');
+      window.CardPick(host, {
+        cards: names.map((n, i) => ({ k: i, mark: i + 1, title: n, desc: desc[i] })),
+        gridClass: 'a01-three', coverClass: 'a01-card-detail',
+        open: k => { kind = Number(k); fresh(); }, close: () => { kind = -1; }
+      });
     }
     function fresh() { q = C.make(kind); done = false; answer = ''; paint(); }
     function paint() {
@@ -25,9 +25,7 @@
     }
     host.addEventListener('click', e => {
       let b = e.target.closest('button'); if (!b || !host.contains(b)) return;
-      if (b.dataset.kind !== undefined) { kind = Number(b.dataset.kind); const grid = host.querySelector('.cgrid'); grid.dataset.height = grid.getBoundingClientRect().height; grid.hidden = true; const cover = host.querySelector('.a01-card-detail'); cover.style.minHeight = grid.dataset.height + 'px'; fresh(); return; }
       switch (b.dataset.act) {
-        case 'close': host.querySelector('.a01-card-detail').hidden = true; host.querySelector('.cgrid').hidden = false; kind = -1; break;
         case 'check': { let el = host.querySelector('#a01-lab-input'), v = C.parseAnswer(el.value); if (v === null) { el.focus(); return; } answer = v; done = true; paint(); break; }
         case 'new': fresh(); break; case 'retry': done = false; answer = ''; paint(); break; case 'easy': fresh(); break;
       }

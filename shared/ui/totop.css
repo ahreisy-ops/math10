@@ -1,0 +1,5 @@
+.totop{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:46px;height:46px;padding:0;display:grid;place-items:center;cursor:pointer;border-radius:50%;border:2px solid var(--ink);background:var(--white);color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.totop[hidden]{display:none}
+.totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.totop:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+@media print{.totop{display:none}}

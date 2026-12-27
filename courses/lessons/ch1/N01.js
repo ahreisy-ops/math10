@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.N01 = {
-  needs: ['utils', 'inputs', 'numberline', 'kit'],
+  needs: ['utils', 'inputs', 'numberline', 'kit', 'cardpick'],
   calc: true,   /* منطق محاسبه در N01.calc.js (window.CALC.N01) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, esc = ML.esc, rr = ML.renderRich, abs = Math.abs, df = K0.df, NS = 'http://www.w3.org/2000/svg', $ = function (id) { return document.getElementById(id); };
@@ -35,9 +35,13 @@ window.LESSONS.N01 = {
 
     /* ---- کارت‌های چهار عمل: پیش‌بینی علامت، بعد مقدار ---- */
     K.cards = function (host) {
-      var KS = [['add', 'جمع', '+'], ['sub', 'تفریق', '\u2212'], ['mul', 'ضرب', '\u00d7'], ['div', 'تقسیم', '\u00f7']], cur, q, step, pick, wrap, grid, cover;
-      host.innerHTML = '<div class="cards"><div class="cgrid">' + KS.map(function (k) { return '<button type="button" class="cd" data-scroll=".cards" data-k="' + k[0] + '"><span class="cs">' + k[2] + '</span><b>' + k[1] + '</b><small>یک مثال بیاور و پیش‌بینی کن</small></button>'; }).join('') + '</div><div class="cover" hidden></div></div>';
-      wrap = host.querySelector('.cards'); grid = wrap.querySelector('.cgrid'); cover = wrap.querySelector('.cover');
+      var KS = [['add', 'جمع', '+'], ['sub', 'تفریق', '\u2212'], ['mul', 'ضرب', '\u00d7'], ['div', 'تقسیم', '\u00f7']], cur, q, step, pick, wrap, cover;
+      var cp = window.CardPick(host, {
+        cards: KS.map(function (k) { return { k: k[0], mark: k[2], title: k[1], desc: 'یک مثال بیاور و پیش‌بینی کن' }; }),
+        scroll: '.cards', minHeight: 300,
+        open: function (k) { cur = k; fresh(false); }
+      });
+      wrap = cp.wrap; cover = cp.cover;
       function fresh(easy) {
         q = Calc.cardQ(cur, easy);
         step = 'sign'; pick = null; paint();
@@ -63,12 +67,9 @@ window.LESSONS.N01 = {
       }
       wrap.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) { return; }
-        if (b.classList.contains('cd')) { cur = b.dataset.k; grid.hidden = true; cover.hidden = false; cover.style.minHeight = grid.dataset.h + 'px'; fresh(false); return; }
-        if (b.classList.contains('x')) { cover.hidden = true; grid.hidden = false; return; }
         if (b.dataset.s) { pick = b.dataset.s; if (pick === 'U') { done(q.ans === 'U', q.ans === 'U', null); } else if (q.ans === 'U' || q.ans === 0) { done(false, false, null); } else { step = 'val'; paint(); } }
         else if (b.dataset.go) { check(); } else if (b.dataset.new) { fresh(false); } else if (b.dataset.easy) { fresh(true); } else if (b.dataset.again) { step = 'sign'; pick = null; paint(); }
       });
-      grid.dataset.h = Math.max(grid.offsetHeight, 300);
     };
 
 
