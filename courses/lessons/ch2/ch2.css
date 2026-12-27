@@ -1110,7 +1110,7 @@
 .chapter-one-frame.alg2-slot,
 .chapter-one-frame.a05-slot,
 .chapter-one-frame.a06-lab,
-#A06-practice.a06-lab.a2-final.cover {
+#A06-practice.a06-lab.practice-frame.cover {
   width: 100%;
   max-width: none;
   margin: 12px 0 22px;
@@ -1139,7 +1139,7 @@
   .chapter-one-frame.alg2-slot,
     .chapter-one-frame.a05-slot,
     .chapter-one-frame.a06-lab,
-    #A06-practice.a06-lab.a2-final.cover {
+    #A06-practice.a06-lab.practice-frame.cover {
     padding: 12px 12px 16px;
   }
 }
@@ -1198,7 +1198,7 @@
   color: #972b30;
 }
 
-.a2-final .alg2-options,
+.practice-frame .alg2-options,
 #A01-quiz .mc.a01-constant-choices {
   gap: 8px;
   margin-top: 10px;
@@ -1226,63 +1226,7 @@
   transform: translate(50%, -50%) rotate(-90deg) !important;
 }
 
-.a2-final.cover {
-  box-sizing: border-box;
-  margin: 12px 0 22px;
-  min-width: 0;
-}
-
-.a2-final .stg {
-  margin-bottom: 14px;
-}
-
-
-.a2-final .mc {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  direction: rtl;
-  margin: 12px 0;
-}
-
-.a2-final .mc .opt {
-  min-width: 0;
-  height: auto;
-}
-
-.a2-final .opts,
-.a2-final .a78-actions {
-  display: flex;
-  flex-direction: row;
-  direction: rtl;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 14px;
-}
-
-.a2-final .opts .btn,
-.a2-final .a78-actions .btn {
-  height: auto;
-}
-
-.a2-final .ex {
-  border: 1.5px dashed var(--line);
-}
-
-.a2-final .ask {
-  text-align: right;
-}
-
-@media(max-width:520px) {
-  .a2-final.cover {
-    padding: 12px 12px 16px
-  }
-  .a2-final .mc {
-    gap: 7px
-  }
-}
-
-.alg2-slot.a2-final.cover {
+.alg2-slot.practice-frame.cover {
   border: 2px solid var(--ink);
   background: var(--white);
   padding: 12px 16px 18px;

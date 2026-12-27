@@ -1393,7 +1393,7 @@
 }
 
 .cover:has(.stg) .ask,
-.a2-final:has(.stg) .a78-ask {
+.practice-frame:has(.stg) .a78-ask {
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.85
@@ -1404,7 +1404,7 @@
 }
 
 .cover:has(.stg) .stg span,
-.a2-final:has(.stg) .stg span {
+.practice-frame:has(.stg) .stg span {
   font-size: .88rem
 }
 
@@ -2049,3 +2049,60 @@
 .vm-round{box-sizing:border-box;width:1.65em;height:1.65em;padding-top:.17em;font-size:min(.85em,1.1rem);border-radius:50%;color:#fff;box-shadow:.08em .08em 0 rgba(20,33,61,.25)}
 .vm-round.vm-ok{background:#0b7a5a}
 .vm-round.vm-bad{background:#c0392b}
+
+/* قاب تمرین (مشترک): .practice-frame روی ظرف تمرین؛ مستقل از فصل */
+.practice-frame.cover {
+  box-sizing: border-box;
+  margin: 12px 0 22px;
+  min-width: 0;
+}
+
+.practice-frame .stg {
+  margin-bottom: 14px;
+}
+
+
+.practice-frame .mc {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  direction: rtl;
+  margin: 12px 0;
+}
+
+.practice-frame .mc .opt {
+  min-width: 0;
+  height: auto;
+}
+
+.practice-frame .opts,
+.practice-frame .a78-actions {
+  display: flex;
+  flex-direction: row;
+  direction: rtl;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.practice-frame .opts .btn,
+.practice-frame .a78-actions .btn {
+  height: auto;
+}
+
+.practice-frame .ex {
+  border: 1.5px dashed var(--line);
+}
+
+.practice-frame .ask {
+  text-align: right;
+}
+
+@media(max-width:520px) {
+  .practice-frame.cover {
+    padding: 12px 12px 16px
+  }
+  .practice-frame .mc {
+    gap: 7px
+  }
+}

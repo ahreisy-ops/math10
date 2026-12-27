@@ -1,4 +1,4 @@
-/* ماژول algebra2 (تمرین‌های گزینه‌ای A02 تا A04): alg2-options/actions/area/strip و a2-question؛ با needs: algebra2 لود می‌شود. .a2-final و .alg2-slot کلاس پوستهٔ خود درس‌اند و در هسته می‌مانند. */
+/* ماژول algebra2 (تمرین‌های گزینه‌ای A02 تا A04): alg2-options/actions/area/strip و a2-question؛ با needs: algebra2 لود می‌شود. .practice-frame و .alg2-slot کلاس پوستهٔ خود درس‌اند و در هسته می‌مانند. */
 .alg2-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -114,7 +114,7 @@
     }
 }
 
-.a2-final .alg2-options {
+.practice-frame .alg2-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
@@ -122,7 +122,7 @@
   margin: 12px 0;
 }
 
-.a2-final .alg2-options .btn {
+.practice-frame .alg2-options .btn {
   box-sizing: border-box;
   min-width: 0;
   width: 100%;
@@ -137,25 +137,25 @@
 }
 
 @media (max-width:520px) {
-  .a2-final .alg2-options {
+  .practice-frame .alg2-options {
     gap: 7px;
   }
 }
 
-.a2-final .a2-question {
+.practice-frame .a2-question {
   font-size: 1rem;
   font-weight: 700;
   text-align: right;
   margin: 10px 0;
 }
 
-.a2-final:has(.stg) .a2-question {
+.practice-frame:has(.stg) .a2-question {
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.85;
 }
 
-.a2-final:has(.stg) .alg2-options .btn {
+.practice-frame:has(.stg) .alg2-options .btn {
   font-size: 1rem;
   line-height: 1.7;
   font-weight: 400;

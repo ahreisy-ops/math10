@@ -87,9 +87,11 @@
     });
   }
   new MutationObserver(function (records) {
-    records.forEach(function (r) { r.addedNodes.forEach(normalizeFeedback);
+    records.forEach(function (r) {
+      r.addedNodes.forEach(normalizeFeedback);
       r.addedNodes.forEach(function (a) { if (a.nodeType === 1 && a.matches('.lesson')) { colorMarks(a); } });
-      if (r.target.isConnected && r.target.closest('.lesson') && !r.target.closest('.vm,button,.btn,.chip,.stg,.tm,.n6-mk,.katex,svg,script,style')) { colorMarks(r.target); } });
+      if (r.target.isConnected && r.target.closest('.lesson') && !r.target.closest('.vm,button,.btn,.chip,.stg,.tm,.n6-mk,.katex,svg,script,style')) { colorMarks(r.target); }
+    });
   }).observe(document.body, { childList: true, subtree: true });
   /* Follow the same dashed point and value bubble used on N01's number line. */
   var hoveredHit = null;
@@ -324,7 +326,7 @@
     function activityForButton(button) {
       // به جای نزدیک‌ترین id (که ممکن است متعلق به خود دکمه یا نوار گزینه‌ها باشد)،
       // نزدیک‌ترین ریشهٔ واقعی یک فعالیت را نگه می‌داریم.
-      var host = button.closest('.alg2-slot, .cover, .a2-final, [data-activity]');
+      var host = button.closest('.alg2-slot, .cover, .practice-frame, [data-activity]');
       if (host) { return host; }
       var el = button.parentElement;
       while (el && el !== box) {
@@ -424,7 +426,9 @@
   if (!window.ResizeObserver) { return; }
   var ro = new ResizeObserver(function (list) {
     list.forEach(function (e) {
-      var m = e.target, wide = [].some.call(m.querySelectorAll('.opt .katex-html'), function (k) { return k.offsetWidth > k.closest('.opt').clientWidth - 12; });
+      var m = e.target; if (!m.clientWidth) { return; }
+      m.style.gridTemplateColumns = '';
+      var wide = [].some.call(m.querySelectorAll('.opt .katex-html'), function (k) { return k.offsetWidth > k.closest('.opt').clientWidth - 12; });
       if (wide) { m.style.gridTemplateColumns = '1fr'; }
     });
   });

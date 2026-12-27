@@ -35,7 +35,7 @@ window.LESSONS.A03={calc:true,needs:['utils', 'algebra2','kit'],setup:function(K
  h+=K.sn('3','پخش‌کردن ضریب');
  h+='<p>ابتدا ضریب جملهٔ مشخص‌شده را پیش‌بینی کن و بعد پاسخ را بررسی کن. در هر دور، عبارت تازه‌ای ساخته می‌شود.</p><div id="A03-explore" class="alg2-slot chapter-one-frame"></div>';
  h+=K.sn('4','آزمون پایانی');
- h+='<p>پنج تمرین با اعداد تازه؛ پس از هر پاسخ، بازخورد را ببین و در پایان دور جدیدی شروع کن.</p><div id="A03-practice" class="alg2-slot cover a2-final"></div>';
+ h+='<p>پنج تمرین با اعداد تازه؛ پس از هر پاسخ، بازخورد را ببین و در پایان دور جدیدی شروع کن.</p><div id="A03-practice" class="alg2-slot cover practice-frame"></div>';
  h+=K.box('sum','بعد از این درس باید بتوانی','<ul><li>ضریب را در همهٔ جمله‌های داخل پرانتز ضرب کنی.</li><li>پرانتزِ دارای ضریب منفی را با علامت‌های درست باز کنی.</li><li>پس از توزیع، جمله‌های هم‌نوع را ترکیب کنی.</li></ul>');
  return h;},init:function(panel){window.Algebra2.init(panel,'A03',window.CALC.A03(K0._u));}};
 }};

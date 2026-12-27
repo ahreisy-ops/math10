@@ -31,7 +31,7 @@ window.LESSONS.A02={calc:true,needs:['utils', 'algebra2','kit'],setup:function(K
  h+=K.sn('3','دسته‌بندی جمله‌ها');
  h+='<p>جملهٔ هم‌نوع را پیدا کن. بعد از انتخاب، دلیلِ درست یا نادرست بودن پاسخ را ببین.</p><div id="A02-explore" class="alg2-slot chapter-one-frame"></div>';
  h+=K.sn('4','آزمون پایانی');
- h+='<p>پنج سؤال با اعداد و عبارت‌های تازه؛ پاسخ‌ها را بررسی کن و در پایان دور جدیدی شروع کن.</p><div id="A02-practice" class="alg2-slot cover a2-final"></div>';
+ h+='<p>پنج سؤال با اعداد و عبارت‌های تازه؛ پاسخ‌ها را بررسی کن و در پایان دور جدیدی شروع کن.</p><div id="A02-practice" class="alg2-slot cover practice-frame"></div>';
  h+=K.box('sum','بعد از این درس باید بتوانی','<ul><li>جمله‌های هم‌نوع را از روی حروف و توان‌هایشان بشناسی.</li><li>ضریب جمله‌های هم‌نوع را با رعایت علامت‌ها جمع کنی.</li><li>پرانتزِ دارای علامت منفی را درست باز کنی.</li></ul>');
  return h;},init:function(panel){window.Algebra2.init(panel,'A02',window.CALC.A02(K0._u));}};
 }};
