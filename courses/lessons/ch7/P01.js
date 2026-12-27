@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P01.calc.js (window.CALC.P01) */
-  needs: ['utils', 'exsteps', 'kit', 'pmstep'],
+  needs: ['utils', 'exsteps', 'kit', 'pmstep', 'wheel', 'chance'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -12,7 +12,7 @@ window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P0
     var T = String.raw;
     var HX = ['#0e8f7e', '#d6457a', '#4c5fd5', '#e08a00', '#ffc233'];
     var gcd = H.gcd;
-    var tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
+    var tg = H.tg;
     var cards3 = H.cards3;
     var C = window.CALC.P01({ R: R, pick: pick, shuffle: shuffle, uniqBy: uniqBy, gcd: gcd, fa: fa });
     var fr = C.fr, frU = C.frU;
@@ -21,28 +21,8 @@ window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P0
     /* نمودار ستونی SVG: o={labels,vals,max,step,w,h,hi(اندیس برجسته),showVals,ylab,title,interactive} */
 
     /* ---- شکل‌ها ---- */
-    function dieFace(n, sz, fill) {
-      var P = { 1: [[2, 2]], 2: [[1, 1], [3, 3]], 3: [[1, 1], [2, 2], [3, 3]], 4: [[1, 1], [3, 1], [1, 3], [3, 3]], 5: [[1, 1], [3, 1], [2, 2], [1, 3], [3, 3]], 6: [[1, 1], [3, 1], [1, 2], [3, 2], [1, 3], [3, 3]] }[n], s = '<svg class="ico die" viewBox="0 0 40 40" width="' + sz + '" height="' + sz + '"><rect x="2" y="2" width="36" height="36" rx="7" fill="' + (fill || '#fff') + '" stroke="#14213d" stroke-width="2.5"/>';
-      P.forEach(function (p) { s += '<circle cx="' + p[0] * 10 + '" cy="' + p[1] * 10 + '" r="3.6" fill="#14213d"/>'; });
-      return s + '</svg>';
-    }
-    var MCOL = { 'قرمز': '#d6457a', 'آبی': '#4c5fd5', 'سبز': '#0e8f7e', 'زرد': '#ffc233' };
-    function marbles(list) {   // list: [{c:'قرمز', n:3}, ...]
-      var all = [], s, i, per = 5;
-      list.forEach(function (x) { for (i = 0; i < x.n; i++) { all.push(MCOL[x.c]); } });
-      var rows = Math.ceil(all.length / per), W = per * 34 + 16, H = rows * 34 + 16;
-      s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="max-width:240px;display:block;margin:4px auto" aria-hidden="true"><rect x="2" y="2" width="' + (W - 4) + '" height="' + (H - 4) + '" rx="14" fill="#f3f6fa" stroke="#14213d" stroke-width="2.5"/>';
-      all.forEach(function (c, k) { s += '<circle cx="' + (24 + (k % per) * 34) + '" cy="' + (24 + Math.floor(k / per) * 34) + '" r="13" fill="' + c + '" stroke="#14213d" stroke-width="2"/>'; });
-      return s + '</svg>';
-    }
-    function wheelSVG(parts, cols) {   // parts: اندازهٔ نسبی هر قسمت؛ cols: رنگ هر قسمت
-      var tot = parts.reduce(function (a, b) { return a + b; }, 0), a0 = -Math.PI / 2, s = '<svg viewBox="0 0 240 240" aria-hidden="true">', i, a1, x0, y0, x1, y1, big;
-      if (parts.length === 1) { s += '<circle cx="120" cy="120" r="108" fill="' + cols[0] + '" stroke="#14213d" stroke-width="3"/>'; }
-      else {
-        parts.forEach(function (p, k) { a1 = a0 + p / tot * 2 * Math.PI; x0 = 120 + 108 * Math.cos(a0); y0 = 120 + 108 * Math.sin(a0); x1 = 120 + 108 * Math.cos(a1); y1 = 120 + 108 * Math.sin(a1); big = (a1 - a0) > Math.PI ? 1 : 0; s += '<path d="M120 120 L' + x0 + ' ' + y0 + ' A108 108 0 ' + big + ' 1 ' + x1 + ' ' + y1 + ' Z" fill="' + cols[k] + '" stroke="#14213d" stroke-width="3" stroke-linejoin="round"/>'; a0 = a1; });
-      }
-      return s + '<circle cx="120" cy="120" r="9" fill="#fff" stroke="#14213d" stroke-width="3"/></svg>';
-    }
+    var dieFace = window.Chance.die, marbles = window.Chance.marbles;  /* shared/ui/chance.js */
+    var wheelSVG = window.Wheel.parts;  /* shared/ui/wheel.js */
     var pbar = function (marks) {   // marks: [{p, h, c}]
       var h = '<div class="pbar"><span class="pe" style="left:-6px">0 ناممکن</span><span class="pe" style="left:50%;transform:translateX(-50%)">نصف‌نصف</span><span class="pe" style="right:-6px">1 قطعی</span>';
       marks.forEach(function (m) { h += '<i class="pd" style="left:' + m.p * 100 + '%;--c:' + (m.c || HX[4]) + '"></i><span class="pm" style="left:' + m.p * 100 + '%">' + m.h + '</span>'; });
@@ -80,16 +60,7 @@ window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P0
         return '<div class="chips p7-fa">' + t(0, 'بساز', bdone) + t(1, 'شرط‌بندی', false) + '</div>';
       }
       function f2(v) { return v.toFixed(2); }
-      function segWheel(arr, nn, inter) {
-        var a0 = -Math.PI / 2, s = '<svg viewBox="0 0 240 240" ' + (inter ? 'role="group" aria-label="چرخ شانس"' : 'aria-hidden="true"') + '>', i, a1, at;
-        for (i = 0; i < nn; i++) {
-          a1 = a0 + 2 * Math.PI / nn;
-          at = inter ? ' class="seg" data-i="' + i + '" tabindex="0" role="button" aria-pressed="' + (arr[i] ? 'true' : 'false') + '" aria-label="قسمت ' + fa(i + 1) + '"' : '';
-          s += '<path' + at + ' d="M120 120 L' + f2(120 + 108 * Math.cos(a0)) + ' ' + f2(120 + 108 * Math.sin(a0)) + ' A108 108 0 0 1 ' + f2(120 + 108 * Math.cos(a1)) + ' ' + f2(120 + 108 * Math.sin(a1)) + ' Z" fill="' + (arr[i] ? '#7fd0c3' : '#fde7ef') + '" stroke="#14213d" stroke-width="3" stroke-linejoin="round"/>';
-          a0 = a1;
-        }
-        return s + '<circle cx="120" cy="120" r="9" fill="#fff" stroke="#14213d" stroke-width="3" pointer-events="none"/></svg>';
-      }
+      var segWheel = window.Wheel.seg;
       function wheelBox(arr, nn, inter) { return '<div class="wheelw"><i class="ptr"></i><div id="wh" style="transform:rotate(' + rot + 'deg)">' + segWheel(arr, nn, inter) + '</div></div>'; }
       function newRound() { rd = C.newRound(rd); rot = 0; res = null; }
       function paintBuild() {
@@ -192,7 +163,7 @@ window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P0
 
     /* ================= تولید سؤال ================= */
     /* گزینه‌های محاسبه‌شده ({t: TeX} یا {x: متن}) ← گزینه‌های نمایشی */
-    function showOpts(a) { return a.map(function (o) { return { h: o.x !== undefined ? o.x : '$' + o.t + '$', ok: o.ok, m: o.m }; }); }
+    var showOpts = H.showOpts;
     function genB1() {   // مهره‌ها از روی شکل
       var d = C.qB1(), cs = d.cs, cnt = d.cnt, tot = d.tot, ti = d.ti, x = d.x;
       return {

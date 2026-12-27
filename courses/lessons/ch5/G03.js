@@ -40,23 +40,31 @@ window.LESSONS.G03 = {
     K.numLab = H.numLab;
 
     var X = function (s) { return '$' + s + '$'; };
+    /* ---------- رسم مشترک: مثلث و مربع روی هر ضلع ---------- */
+    var SQF = ['#e6f6f3', '#fde7ef', '#fff1bd'];
+    function ptsS(A) { return A.map(function (p) { return f2(p[0]) + ',' + f2(p[1]); }).join(' '); }
+    function sqPoly(q, fill) { return '<polygon points="' + ptsS(q) + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="2"/>'; }
+    function triPoly(q) { return '<polygon points="' + ptsS(q) + '" fill="#fff" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>'; }
+    /* P: رأس‌ها (مختصات ریاضی) → Q: مربع ضلع‌های 01، 02، 12 و PS: مثلث، وسط‌چین در کادر W×H */
+    function sqFig(P, W, H, pd) {
+      var all = P.slice(), sq = [[0, 1, 2], [0, 2, 1], [1, 2, 0]].map(function (z) {
+        var U = P[z[0]], V = P[z[1]], Wd = P[z[2]], n = [U[1] - V[1], V[0] - U[0]];
+        if ((Wd[0] - U[0]) * n[0] + (Wd[1] - U[1]) * n[1] > 0) { n = [-n[0], -n[1]]; }
+        var q = [U, V, [V[0] + n[0], V[1] + n[1]], [U[0] + n[0], U[1] + n[1]]]; all = all.concat(q); return q;
+      });
+      var xs = all.map(function (p) { return p[0]; }), ys = all.map(function (p) { return p[1]; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), k = Math.min((W - 2 * pd) / (x1 - x0), (H - 2 * pd) / (y1 - y0)), ox = (W - (x1 - x0) * k) / 2, oy = (H - (y1 - y0) * k) / 2;
+      var S = function (p) { return [ox + (p[0] - x0) * k, oy + (y1 - p[1]) * k]; };
+      return { k: k, Q: sq.map(function (q) { return q.map(S); }), PS: P.map(S) };
+    }
     /* ---------- آزمایشگاه ۱: مربع روی ضلع‌ها ---------- */
     K.sqLab = function (host) {
       var TR = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [4, 5, 6]], idx = 0;
       host.innerHTML = rr('<p class="ask">طول ضلع‌های مثلث را از بین گزینه‌ها انتخاب کن؛ عددِ داخل هر مربع، مساحتِ همان مربع است:</p><div class="chips" id="sqc"></div><div id="sqf"></div><div class="gval" id="sqv"></div><p class="legend" id="sql"></p>');
       function geom(t) { var a = t[0], b = t[1], c = t[2], x = (a * a + b * b - c * c) / (2 * a), y = Math.sqrt(Math.max(0, b * b - x * x)); return [[0, 0], [a, 0], [x, y]]; }
       function paint() {
-        var t = TR[idx], a = t[0], b = t[1], c = t[2], P = geom(t), sides = [[0, 1, 2], [0, 2, 1], [1, 2, 0]], fills = ['#e6f6f3', '#fde7ef', '#fff1bd'], lens = [a, b, c], sq = [], all = P.slice(), i;
-        sides.forEach(function (z) {
-          var U = P[z[0]], V = P[z[1]], Wd = P[z[2]], d = [V[0] - U[0], V[1] - U[1]], n = [-d[1], d[0]];
-          if ((Wd[0] - U[0]) * n[0] + (Wd[1] - U[1]) * n[1] > 0) { n = [-n[0], -n[1]]; }
-          var q = [U, V, [V[0] + n[0], V[1] + n[1]], [U[0] + n[0], U[1] + n[1]]]; sq.push(q); all = all.concat(q);
-        });
-        var xs = all.map(function (p) { return p[0]; }), ys = all.map(function (p) { return p[1]; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), W = 300, H = 270, pd = 12, k = Math.min((W - 2 * pd) / (x1 - x0), (H - 2 * pd) / (y1 - y0)), ox = (W - (x1 - x0) * k) / 2, oy = (H - (y1 - y0) * k) / 2;
-        var S = function (p) { return [ox + (p[0] - x0) * k, oy + (y1 - p[1]) * k]; }, s = sv(W, H), isR = a * a + b * b === c * c;
-        sq.forEach(function (q, j) {
-          var Q = q.map(S);
-          s += '<polygon points="' + Q.map(function (p) { return f2(p[0]) + ',' + f2(p[1]); }).join(' ') + '" fill="' + fills[j] + '" stroke="' + INK + '" stroke-width="2"/>';
+        var t = TR[idx], a = t[0], b = t[1], c = t[2], fills = SQF, lens = [a, b, c], F = sqFig(geom(t), 300, 270, 12), s = sv(300, 270), isR = a * a + b * b === c * c;
+        F.Q.forEach(function (Q, j) {
+          s += sqPoly(Q, fills[j]);
           if (c <= 6) {
             var m;
             for (m = 1; m < lens[j]; m++) {
@@ -67,8 +75,8 @@ window.LESSONS.G03 = {
           var cx = (Q[0][0] + Q[2][0]) / 2, cy = (Q[0][1] + Q[2][1]) / 2;
           s += '<rect x="' + f2(cx - 17) + '" y="' + f2(cy - 11) + '" width="34" height="22" rx="6" fill="#fff" stroke="' + INK + '" stroke-width="1.5"/>' + stx(fa(lens[j] * lens[j]), cx, cy, { fs: 13, b: 1 });
         });
-        var PS = P.map(S);
-        s += '<polygon points="' + PS.map(function (p) { return f2(p[0]) + ',' + f2(p[1]); }).join(' ') + '" fill="#fff" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
+        var PS = F.PS;
+        s += triPoly(PS);
         if (isR) { s += rmark(PS[0], PS[1], PS[2], 12, INK); }
         host.querySelector('#sqf').innerHTML = s + '</svg>';
         host.querySelector('#sqc').innerHTML = TR.map(function (z, j) {
@@ -84,14 +92,7 @@ window.LESSONS.G03 = {
     /* ---------- مربع‌ها گام‌به‌گام: mode 'c' وتر (۳ و ۴ ← ۵) · mode 'a' ضلع قائم (وتر ۱۰ و ضلع ۶ ← ۸) ---------- */
     K.pyAnim = function (host, mode) {
       var hyp = mode === 'c', a = hyp ? 3 : 6, b = hyp ? 4 : 8, c = hyp ? 5 : 10, lens = [a, b, c], uj = hyp ? 2 : 1, N = 4;
-      var P = [[0, 0], [a, 0], [0, b]], sides = [[0, 1, 2], [0, 2, 1], [1, 2, 0]], fills = ['#e6f6f3', '#fde7ef', '#fff1bd'], dark = ['#7fd0c3', '#f08cb0', '#ffc233'], sq = [], all = P.slice();
-      sides.forEach(function (z) {
-        var U = P[z[0]], V = P[z[1]], Wd = P[z[2]], d = [V[0] - U[0], V[1] - U[1]], n = [-d[1], d[0]];
-        if ((Wd[0] - U[0]) * n[0] + (Wd[1] - U[1]) * n[1] > 0) { n = [-n[0], -n[1]]; }
-        var q = [U, V, [V[0] + n[0], V[1] + n[1]], [U[0] + n[0], U[1] + n[1]]]; sq.push(q); all = all.concat(q);
-      });
-      var xs = all.map(function (p) { return p[0]; }), ys = all.map(function (p) { return p[1]; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), W = 230, H = 214, pd = 24, k = Math.min((W - 2 * pd) / (x1 - x0), (H - 2 * pd) / (y1 - y0)), ox = (W - (x1 - x0) * k) / 2, oy = (H - (y1 - y0) * k) / 2;
-      var S = function (p) { return [ox + (p[0] - x0) * k, oy + (y1 - p[1]) * k]; }, Q = sq.map(function (q) { return q.map(S); }), PS = P.map(S);
+      var fills = SQF, dark = ['#7fd0c3', '#f08cb0', '#ffc233'], F = sqFig([[0, 0], [a, 0], [0, b]], 230, 214, 24), k = F.k, Q = F.Q, PS = F.PS;
       function cells(j) {
         var q = Q[j], L = lens[j], U = q[0], V = q[1], Un = q[3], r = Math.atan2(V[1] - U[1], V[0] - U[0]) / D2R, out = [], i, m;
         for (m = 0; m < L; m++) { for (i = 0; i < L; i++) { out.push({ x: U[0] + (i + .5) / L * (V[0] - U[0]) + (m + .5) / L * (Un[0] - U[0]), y: U[1] + (i + .5) / L * (V[1] - U[1]) + (m + .5) / L * (Un[1] - U[1]), r: r }); } }
@@ -127,10 +128,10 @@ window.LESSONS.G03 = {
       ] : [
         [], ['10^2=100,\\ ' + T + '6^2=36}'], ['x^2=10^2-' + T + '6^2}=100-' + T + '36}=' + Pk + '64}'], ['x^2=64\\ \\Rightarrow\\ x=\\sqrt{64}=8']
       ];
-      var s = sv(W, H), pts = function (A) { return A.map(function (p) { return f2(p[0]) + ',' + f2(p[1]); }).join(' '); };
-      Q.forEach(function (q, j) { s += '<polygon points="' + pts(q) + '" fill="' + fills[j] + '" stroke="' + INK + '" stroke-width="2"/>'; });
+      var s = sv(230, 214), pts = ptsS;
+      Q.forEach(function (q, j) { s += sqPoly(q, fills[j]); });
       st.forEach(function (z) { s += '<rect x="' + f2(-k / 2) + '" y="' + f2(-k / 2) + '" width="' + f2(k) + '" height="' + f2(k) + '" rx="1" stroke="#fff" stroke-width="1" fill="' + dark[0] + '" transform="translate(' + f2(z.x) + ' ' + f2(z.y) + ') rotate(' + f2(z.r) + ')"/>'; });
-      s += '<polygon points="' + pts(PS) + '" fill="#fff" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>' + rmark(PS[0], PS[1], PS[2], 12, INK);
+      s += triPoly(PS) + rmark(PS[0], PS[1], PS[2], 12, INK);
       mv.forEach(function (m) { s += '<rect class="pyc" x="' + f2(-k / 2) + '" y="' + f2(-k / 2) + '" width="' + f2(k) + '" height="' + f2(k) + '" rx="1" stroke="#fff" stroke-width="1" style="fill:' + fillAt(m, 0) + ';transform:' + tf(posAt(m, 0).x, posAt(m, 0).y, posAt(m, 0).r) + '"/>'; });
       s += '<polygon class="pyo" points="' + pts(Q[uj]) + '" fill="none" stroke="' + AMB + '" stroke-width="4.5" stroke-linejoin="round"/>';
       Q.forEach(function (q, j) {

@@ -1,4 +1,4 @@
-/* نمودار ستونی SVG (مشترک): BarChart.svg(o, nf) — nf قالب‌بندی عددِ روی ستون‌ها */
+/* نمودارهای SVG مشترک (ماژول charts): Charts.bar(o, nf) · Charts.pie(vals, labs, cols, sz) · Charts.line(labels, vals, o) */
 (function () {
   'use strict';
   function svg(o, nf) {
@@ -19,5 +19,21 @@
       }
       return s + gs + '</svg>';
     }
-  window.BarChart = { svg: svg };
+      function pie(vals, labs, cols, sz) {
+      var tot = vals.reduce(function (a, b) { return a + b; }, 0), a0 = -Math.PI / 2, s = '<svg viewBox="0 0 220 220" style="max-width:' + (sz || 220) + 'px;display:block;margin:6px auto" aria-hidden="true">';
+      vals.forEach(function (v, k) { var a1 = a0 + v / tot * 2 * Math.PI, x0 = 110 + 96 * Math.cos(a0), y0 = 110 + 96 * Math.sin(a0), x1 = 110 + 96 * Math.cos(a1), y1 = 110 + 96 * Math.sin(a1), big = (a1 - a0) > Math.PI ? 1 : 0, am = (a0 + a1) / 2; s += '<path d="M110 110 L' + x0 + ' ' + y0 + ' A96 96 0 ' + big + ' 1 ' + x1 + ' ' + y1 + ' Z" fill="' + cols[k % cols.length] + '" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>' + (labs ? '<text x="' + (110 + 60 * Math.cos(am)) + '" y="' + (110 + 60 * Math.sin(am) + 4) + '" text-anchor="middle" font-size="12" font-weight="bold" font-family="Vazirmatn" fill="#14213d">' + labs[k] + '</text>' : ''); a0 = a1; });
+      return s + '</svg>';
+    }
+
+    function line(labels, vals, o) {
+      var fa = window.MathLite.fa; o = o || {}; var W = 340, H = 200, L = 40, Rr = 14, Tp = 18, B = 36, max = o.max, step = o.step, n = labels.length, x = function (i) { return L + (i + 0.5) / n * (W - L - Rr); }, y = function (v) { return Tp + (1 - v / max) * (H - Tp - B); }, s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="max-width:100%;display:block;margin:6px auto;direction:ltr" aria-hidden="true">', v, i, pts = [];
+      for (v = 0; v <= max + 1e-9; v += step) { s += '<line x1="' + L + '" y1="' + y(v) + '" x2="' + (W - Rr) + '" y2="' + y(v) + '" stroke="' + (v === 0 ? '#14213d' : '#d5dde8') + '" stroke-width="' + (v === 0 ? 2.2 : 1) + '"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="12" font-family="Vazirmatn" fill="#14213d">' + fa(v) + '</text>'; }
+      s += '<line x1="' + L + '" y1="' + Tp + '" x2="' + L + '" y2="' + y(0) + '" stroke="#14213d" stroke-width="2.2"/>';
+      vals.forEach(function (q, k) { pts.push(x(k) + ',' + y(q)); });
+      s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#d6457a" stroke-width="3" stroke-linejoin="round"/>';
+      vals.forEach(function (q, k) { s += '<circle cx="' + x(k) + '" cy="' + y(q) + '" r="4.5" fill="#ffc233" stroke="#14213d" stroke-width="2"/><text x="' + x(k) + '" y="' + (y(0) + 16) + '" text-anchor="middle" font-size="12" font-family="Vazirmatn" fill="#14213d">' + labels[k] + '</text>'; });
+      return s + '</svg>';
+    }
+
+  window.Charts = { bar: svg, pie: pie, line: line };
 })();

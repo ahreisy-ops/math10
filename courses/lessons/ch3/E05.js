@@ -1,8 +1,9 @@
 /* درس مهارت E05 — معادله‌های دارای کسر و عبارت جبری (فصل ۳) */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.E05 = { css: true,
+window.LESSONS.E05 = {
+  css: true,
   calc: true,   /* منطق محاسبه در E05.calc.js (window.CALC.E05) */
-  needs: ['utils', 'gslider', 'exsteps', 'kit'],
+  needs: ['utils', 'gslider', 'exsteps', 'kit', 'rulecards'],
   setup: function (K0) {
     var ML = window.MathLite, F = ML.fa, rr = ML.renderRich, abs = Math.abs, _u = K0._u, R = _u.R, shuffle = _u.shuffle;
     var K = Object.create(K0), H = K0.lk(K), T = String.raw;
@@ -11,11 +12,11 @@ window.LESSONS.E05 = { css: true,
     var C = window.CALC.E05({ R: R, shuffle: shuffle, mc: _u.mc, gcd: H.gcd });   /* فقط نمایش اینجا؛ محاسبه در E05.calc.js */
     var sgn = C.sgn, fm = C.fm, dfr = C.dfr, eqs = C.eqs, xs = C.xs, genFrac = C.genFrac, genMix = C.genMix, genMachine = C.genMachine, mkG1 = C.mkG1, mkG2 = C.mkG2, mkG3 = C.mkG3, mkG4 = C.mkG4, mkG5 = C.mkG5, mkG6 = C.mkG6;
     var uniqBy = _u.uniqBy, mc = _u.mc;
-    
-    
-    
-    
-    
+
+
+
+
+
 
 
 
@@ -57,7 +58,7 @@ window.LESSONS.E05 = { css: true,
         );
         GSlider.build(st.querySelector('#z-gs'), {
           min: MIN, max: MAX, value: x, target: k, label: 'عدد آزمایشی $x$', aria: 'عدد آزمایشی',
-          cards: [{ name: 'سمت چپ', tag: '$' + dfr(S[0].tag, den) + '$' }, { name: 'سمت راست', tag: '$' + dfr(S[1].tag, den) + '$' }],
+          cards: [{ name: 'طرف چپ', tag: '$' + dfr(S[0].tag, den) + '$' }, { name: 'طرف راست', tag: '$' + dfr(S[1].tag, den) + '$' }],
           paint: upd
         });
       }
@@ -68,14 +69,16 @@ window.LESSONS.E05 = { css: true,
           '<div class="fb bad" role="status">مخرج برابر صفر است؛ این عدد قابل‌قبول نیست.</div>' +
           '<div class="ex">اگر دو طرف را در ' + '$' + den + '$' + ' ضرب کنیم به ' + '$' + 'x=' + k + '$' + ' می‌رسیم، اما همین مقدار مخرج را صفر می‌کند؛ پس معادله <b>جواب ندارد</b>. همیشه بعد از حل، جواب را در مخرج‌ها بررسی کن.</div>'
         ) : rr('<div class="e3-row"><span class="e3-pill bad">سمت چپ و راست برابر نیستند؛ پس این عدد جواب نیست.</span></div>');
-        return { cards: S.map(function (q) {
-          var nv = q.num(x2);
-          return {
-            ev: bad ? '<span class="gs-undef">تعریف‌نشده</span>' : rr('$' + (dfr(q.sub(x2), dn) + '=' + dfr(nv, d) + '=' + texNum(nv / d)) + '$'),
-            status: bad ? 'مخرج صفر است' : 'با جایگذاری ' + '$' + 'x=' + x2 + '$',
-            state: bad ? 'bad' : ''
-          };
-        }) };
+        return {
+          cards: S.map(function (q) {
+            var nv = q.num(x2);
+            return {
+              ev: bad ? '<span class="gs-undef">تعریف‌نشده</span>' : rr('$' + (dfr(q.sub(x2), dn) + '=' + dfr(nv, d) + '=' + texNum(nv / d)) + '$'),
+              status: bad ? 'مخرج صفر است' : 'با جایگذاری ' + '$' + 'x=' + x2 + '$',
+              state: bad ? 'bad' : ''
+            };
+          })
+        };
       }
       root.addEventListener('click', function (e) {
         var b = e.target.closest('button');
@@ -103,7 +106,7 @@ window.LESSONS.E05 = { css: true,
     function stageTag(i) { return '<div class="e5-tag" style="--sc:' + SC[i] + '" aria-label="جایگاه این بخش در مسیر حل">' + STAGES.map(function (s, k) { return '<span class="' + (k === i ? 'on' : '') + '">' + F(k + 1) + '. ' + s + '</span>'; }).join('<i aria-hidden="true">←</i>') + '</div>'; }
     /* ---------- کارت‌های قاعده: معادله به‌جای توصیف ---------- */
     var SC = ['#d6457a', '#4c5fd5', '#0e8f7e', '#b8860b'];
-    function rules(rows, st) { return '<div class="e5-rules" style="--sc:' + SC[st || 0] + '">' + rows.map(function (r) { return '<div class="e5-rule"><div class="eq" dir="ltr">' + '$' + r[1] + '$' + '</div><p>' + r[0] + '</p></div>'; }).join('') + '</div>'; }
+    var rules = RuleCards.html;
     function errPair(w, wt, r, rt) { function row(c, mk, t, q) { return '<div class="e5-er ' + c + '"><div class="what">' + t + '</div><div class="line">' + K.mark(mk, true) + '<div class="eq" dir="ltr">' + '$' + q + '$' + '</div></div></div>'; } return '<div class="e5-err">' + row('bad', false, w, wt) + row('ok', true, r, rt) + '</div>'; }
 
     /* ---------- ماشین مرحله‌ها: تشخیص بده معادله از کدام مرحله‌ها می‌گذرد ---------- */
@@ -148,7 +151,7 @@ window.LESSONS.E05 = { css: true,
         var h = '<div class="e01-lesson e02-lesson e3x">';
         h += intro('کسرها و پرانتزها را از سر راه برداریم', 'معادله‌ای که پرانتز یا کسر دارد، با چند حرکتِ مشخص به همان معادلهٔ خطیِ آشنا تبدیل می‌شود. فقط یک تله هست: جوابی که مخرج را صفر کند، جواب نیست.', ['باز کردن پرانتز', 'حذف مخرج', 'مخرج صفر', 'ماشین مرحله‌ها']);
         h += '<p>حل این معادله‌ها تا چهار گام دارد: باز کردن پرانتز، حذف مخرج، حل معادلهٔ خطی و سنجش جواب. نوارِ زیر عنوان بخش‌ها نشان می‌دهد در کدام گام هستی.</p>';
-h += K.sn('1', 'باز کردن پرانتز') + stageTag(0);
+        h += K.sn('1', 'باز کردن پرانتز') + stageTag(0);
         h += '<p>پرانتز مثل یک بسته است: عددی که جلوی آن ایستاده باید به همهٔ چیزهای داخلش برسد. تا بسته باز نشود، جمله‌های $x$ نمی‌توانند با هم جمع شوند؛ پس باز کردن پرانتز یعنی رساندنِ عددِ بیرون به تک‌تکِ جمله‌های داخل.</p>';
         h += K.exampleSteps.html('e05-example-dist', 3, 'حل کامل معادلهٔ پرانتزی', null, 'steps');
         h += '<p>در مثال دیدی عددِ بیرون به هر دو جمله رسید و منفیِ جلوی پرانتز علامت‌ها را برگرداند. حالا خودت با عبارت‌های تازه امتحانش کن.</p>';
@@ -163,7 +166,7 @@ h += K.sn('1', 'باز کردن پرانتز') + stageTag(0);
         h += K.box('err', '⚠ خطای رایج: جا انداختنِ عددِ تنها', '<p>معادلهٔ اصلی: ' + ltr('$' + (dfr('x', 2) + '+' + dfr('x', 3) + '=5') + '$') + '</p>' + errPair('عددِ $5$ ضرب نشد', '5x=\\textcolor{firebrick}{5}\\ \\Rightarrow\\ x=1', 'همهٔ جمله‌ها ضرب می‌شوند', '5x=\\textcolor{seagreen}{30}\\ \\Rightarrow\\ x=6') + '<p><span>سنجش: با ' + ltr('$x=1$') + ' طرف چپ ' + ltr('$' + (dfr('1', 2) + '+' + dfr('1', 3) + '=' + dfr(5, 6)) + '$') + ' می‌شود ولی طرف راست $5$ است.</span></p>');
         h += K.sn('3', 'خطرِ مخرجِ صفر') + stageTag(3);
         h += '<p>کسرها که رفتند، یک نگرانی می‌ماند: ضرب در مخرج یعنی ضرب در عبارتی که ممکن است صفر شود. وقتی $x$ در مخرج است، جوابی که مخرج را صفر کند قابل‌قبول نیست.</p>';
-        h += rules([['ضرب در $x-3$', dfr('x', 'x-3') + '=' + dfr(3, 'x-3') + '\\ \\Rightarrow\\ x=3'], ['$x=3$ مخرج را صفر می‌کند؛ پس جواب نیست', 'x-3=3-3=0']], 3);
+        h += rules([['ضرب در $x-3$', dfr('x', 'x-3') + '=' + dfr(3, 'x-3') + '\\ \\Rightarrow\\ x=3'], ['$x=3$ مخرج را صفر می‌کند؛ پس جواب نیست', 'x-3=3-3=0']], 'gold');
         h += '<p>پس همیشه باید دید جواب، مخرج را صفر می‌کند یا نه.</p>';
         h += activity('کارگاه مخرج صفر', 'e05-zero', 'نوار را حرکت بده و مقدار دو طرف را ببین؛ عددی را پیدا کن که مخرج را صفر می‌کند. همان‌جا دو طرف «تعریف‌نشده» می‌شوند و دلیلش ظاهر می‌شود.');
         h += K.box('note', 'همیشه بسنج', '<p>پس از حل معادله‌ای که مخرجِ شاملِ $x$ دارد، جواب را در همهٔ مخرج‌ها بگذار. اگر مخرجی صفر شد، آن جواب قابل‌قبول نیست.</p>');

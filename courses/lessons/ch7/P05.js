@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.P05 = { css: true, calc: true,   /* منطق محاسبه در P05.calc.js (window.CALC.P05) */
-  needs: ['utils', 'barchart', 'exsteps', 'kit'],
+  needs: ['utils', 'charts', 'exsteps', 'kit'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -11,16 +11,13 @@ window.LESSONS.P05 = { css: true, calc: true,   /* منطق محاسبه در P0
     var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, fig1 = H.fig1;  /* ابزارهای مشترک: lessonkit.js */
     var T = String.raw;
     var AL = H.AL;
-    var tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
+    var tg = H.tg;
     var nf = H.numFmt(4);
     var CA = window.CALC.P05({ R: R, pick: pick, shuffle: shuffle, uniqBy: uniqBy, fa: fa });
     /* جدول فراوانی/داده جمع‌وجور؛ rows: آرایهٔ ردیف‌ها (ردیف اول سرستون) — hl: اندیس ستون برجسته */
-    function ftab(rows, o) {
-      o = o || {}; var rh = o.rowHead !== false;
-      return TableKit.build(rows.map(function (r, i) { return r.map(function (c, j) { return (i > 0 || o.noHead) && ((o.hl !== undefined && j === o.hl) || (o.cell && i === o.cell[0] && j === o.cell[1])) ? { h: c, c: 'hl' } : c; }); }), { head: o.noHead ? (rh ? 'row' : 'none') : (rh ? 'both' : 'col'), cls: 'ftt' });
-    }
+    var ftab = H.ftab;
     /* نمودار ستونی SVG: o={labels,vals,max,step,w,h,hi(اندیس برجسته),showVals,ylab,title,interactive} */
-    function barSVG(o) { o.guideEdge = true; return window.BarChart.svg(o, nf); }  /* shared/ui/barchart.js */
+    function barSVG(o) { o.guideEdge = true; return window.Charts.bar(o, nf); }
 
     var EX = [
       { title: 'مثال اول: ادعای مجموع', q: 'جمله: «مجموع بازدیدکنندگان شنبه و دوشنبه $20$ نفر است.»', lines: ['@ادعا یک مجموع است؛ مقدارِ شنبه و دوشنبه را بخوان:', '15,\\ 10', '@جمع کن:', '15+10=25', '@با عددِ جمله مقایسه کن:', '25\\ \\ne\\ 20'], note: 'نادرست است؛ مجموع $25$ است، نه $20$.' },
@@ -74,7 +71,7 @@ window.LESSONS.P05 = { css: true, calc: true,   /* منطق محاسبه در P0
 
     /* ================= تولید سؤال ================= */
     /* گزینه‌های محاسبه‌شده ({t: TeX} یا {x: متن}) ← گزینه‌های نمایشی */
-    function showOpts(a) { return a.map(function (o) { return { h: o.x !== undefined ? o.x : '$' + o.t + '$', ok: o.ok, m: o.m }; }); }
+    var showOpts = H.showOpts;
     function genF1() {
       var q = CA.qF1(), d = q.d, i = q.i, v = q.v, s = q.s;
       return { ask: 'ارتفاع ستون زردرنگ («' + d.labels[i] + '») چقدر است؟', fig: dsChart(d, { hi: i }), cq: '', cls: 'm2', opts: showOpts(q.opts), expl: function () { return '<p>ستون به خطِ ' + '$' + String(v) + '$' + ' می‌رسد (هر خطِ محور ' + '$' + String(s) + '$' + ' واحد است):</p>' + K.dm(v / s + '\\times' + s + '=' + v); } };

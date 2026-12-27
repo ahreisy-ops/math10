@@ -341,9 +341,9 @@
 
 .e01-gauge {
   min-width: 0;
-  padding: 12px 12px 10px;
-  background: var(--white);
-  border: 2px solid var(--ink);
+  padding: 12px 22px 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 12px;
 }
 
@@ -353,11 +353,12 @@
   align-items: center;
   gap: 7px;
   flex-wrap: wrap;
+  color: var(--accent-dark);
+  font-weight: 700;
 }
 
 .e01-gauge-title span {
   font-size: .92rem;
-  color: var(--ink)
 }
 
 .e01-gauge-track {
@@ -816,23 +817,16 @@
 
 .e01-lesson #e01-values .e01-values-side {
   min-width: 0;
-  border: 1.5px solid var(--line);
   background: var(--paper);
-}
-
-.e01-lesson #e01-values .e01-values-left {
-  background: #edf8f5;
-  border-color: #a4d5c6;
-}
-
-.e01-lesson #e01-values .e01-values-right {
-  background: #f1f6fc;
-  border-color: #b3cae5;
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 
 .e01-lesson #e01-values .e01-values-side h5 {
   text-align: center;
   margin: 0 0 10px;
+  color: var(--accent-dark);
+  font-weight: 700;
 }
 
 .e01-lesson #e01-values .e01-values-side-line {
@@ -928,11 +922,9 @@
 
 .e01-lesson #e01-values .e01-values-side {
   padding: 10px 16px;
-  border-radius: 12px;
 }
 
 .e01-lesson #e01-values .e01-values-side h5 {
-  color: var(--ink);
   margin-bottom: 7px;
   font-size: 1.02rem;
 }
@@ -1359,13 +1351,13 @@
 }
 
 .e02-lesson .e02-tile-side {
-  border: 2px solid var(--ink);
-  background: var(--surface);
-  border-radius: 11px;
   min-width: 0;
   text-align: center;
   padding: 10px 6px 13px;
-  direction: rtl
+  direction: rtl;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 
 .e02-lesson .e02-tile-equals {
@@ -2128,13 +2120,14 @@
 }
 
 .e02-lesson .e02-fr-side {
-  border: 1.5px solid var(--line);
   min-width: 0;
-  background: var(--white);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 
 .e02-lesson .e02-fr-equal {
@@ -2542,39 +2535,14 @@
   position: relative;
   overflow: hidden;
   min-height: 95px;
-  border-radius: 14px;
   padding: 14px 8px 12px;
   gap: 10px;
-  box-shadow: 0 2px 6px #15283d0b;
-}
-
-.e02-lesson .e02-fr-left {
-  background: linear-gradient(165deg, #f0fbf8, var(--white) 75%);
-  border-color: #a7d6cc
-}
-
-.e02-lesson .e02-fr-right {
-  background: linear-gradient(165deg, #eff5fd, var(--white) 75%);
-  border-color: #b9cee5
-}
-
-.e02-lesson .e02-fr-side:before {
-  content: "";
-  height: 4px;
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  background: #83c0b3
-}
-
-.e02-lesson .e02-fr-right:before {
-  background: #9cb9dc
 }
 
 .e02-lesson .e02-fr-side>span {
-  color: var(--ink-soft);
   font-size: .82rem;
+  color: var(--accent-dark);
+  font-weight: 700;
 }
 
 .e02-lesson .e02-fr-side>strong {
@@ -2670,7 +2638,7 @@
   .e02-lesson .e02-fr-side {
     padding: 10px 3px;
     min-height: 87px;
-    gap: 7px
+    gap: 7px;
   }
 
   .e02-lesson .e02-fr-equation-row {
@@ -3798,23 +3766,6 @@
   opacity: .5
 }
 
-.e3x .e5-rules {
-  display: grid;
-  gap: 12px;
-  margin: 12px 0
-}
-
-.e3x .e5-rule {
-  display: grid;
-  gap: 0;
-  padding: 0;
-  border: 1.5px solid var(--ink);
-  border-radius: 14px;
-  background: var(--white);
-  box-shadow: 3px 3px 0 var(--sc, var(--accent));
-  overflow: hidden
-}
-
 .e3x .e5-mach {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -3902,38 +3853,6 @@
 .e3x .e5-belt-row.off .n {
   background: var(--line);
   color: var(--ink-soft)
-}
-
-.e3x .e5-rule .eq {
-  padding: 12px 10px;
-  text-align: center;
-  font-size: clamp(.9rem, 4.2vw, 1.1rem);
-  overflow-x: auto;
-  overflow-y: hidden;
-  background: color-mix(in srgb, var(--sc, var(--accent)) 9%, var(--white));
-  border-bottom: 1.5px dashed color-mix(in srgb, var(--sc, var(--accent)) 55%, var(--white))
-}
-
-.e3x .e5-rule p {
-  display: flex;
-  gap: 9px;
-  align-items: baseline;
-  margin: 0;
-  padding: 8px 14px 9px;
-  font-size: .9rem;
-  line-height: 1.8;
-  color: var(--ink);
-  text-align: right
-}
-
-.e3x .e5-rule p::before {
-  content: "";
-  flex: none;
-  width: 9px;
-  height: 9px;
-  border-radius: 3px;
-  background: var(--sc, var(--accent));
-  transform: translateY(1px)
 }
 
 .e3x .e5-err {
@@ -4272,8 +4191,4 @@
     font-size: .8rem;
     padding-inline: 0;
   }
-}
-
-.e3x .e5-rule .eq .katex {
-  white-space: normal
 }

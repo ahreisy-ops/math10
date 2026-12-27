@@ -2,7 +2,7 @@
    استفاده در درس:  needs: [..., 'tri']  و داخل setup:
      var T3 = K0.tri({ fmin: 12, defaults: { hov: 1 } });   // هر دو گزینه اختیاری‌اند
      var sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP, triSVG = T3.triSVG;
-     // همچنین: T3.rotPts ، T3.triFromAng ، T3.triFromSides
+     // همچنین: T3.rotPts ، T3.triFromAng ، T3.triFromSides ، T3.angSVG (زاویهٔ تنها)
    cfg.fmin: کمترین اندازهٔ فونت متن‌های SVG (پیش‌فرض ۰) ؛ cfg.defaults: مقدار پیش‌فرض گزینه‌های triSVG برای آن درس.
    مثلث: o={pts:[A,B,C] مختصات ریاضی, names, sl:[برچسب AB,BC,CA] ('x' = x با KaTeX), so:[[dx,dy]×3 آفست برچسب ضلع], slc, al:[برچسب زاویه در A,B,C], alo(برچسب زاویه بیرون‌تر),
           right:اندیس رأس قائمه, arcs, arcAuto(شعاع کمان متناسب با ضلع‌ها), alt:{from,base,l,c}, hl:{side:i,c}, col:[رنگ ضلع‌ها], fill, dots, extra,
@@ -30,6 +30,22 @@
       var u1 = unit(V, A), u2 = unit(V, B), p1 = [V[0] + u1[0] * r, V[1] + u1[1] * r], p2 = [V[0] + u2[0] * r, V[1] + u2[1] * r], cr = u1[0] * u2[1] - u1[1] * u2[0], sw = cr > 0 ? 1 : 0;
       if (abs(cr) < 1e-6 && u1[0] * u2[0] + u1[1] * u2[1] < 0) { sw = 1; }
       return '<path d="' + (fill ? 'M' + f2(V[0]) + ' ' + f2(V[1]) + ' L' + f2(p1[0]) + ' ' + f2(p1[1]) : 'M' + f2(p1[0]) + ' ' + f2(p1[1])) + ' A' + r + ' ' + r + ' 0 0 ' + sw + ' ' + f2(p2[0]) + ' ' + f2(p2[1]) + (fill ? ' Z' : '') + '" fill="' + (fill || 'none') + '" stroke="' + (c || INK) + '" stroke-width="1.8"/>';
+    }
+
+    /* زاویه: o={deg, rot, l1, l2, lab, W, H, mark(قائمه), fill} — شکل با مختصات ریاضی ساخته و در کادر وسط‌چین می‌شود */
+    function angSVG(o) {
+      var W = o.W || 300, H = o.H || 170, rot = o.rot || 0, l1 = o.l1 || 110, l2 = o.l2 || 110, a2 = rot + o.deg, d1 = [Math.cos(rot * D2R), Math.sin(rot * D2R)], d2 = [Math.cos(a2 * D2R), Math.sin(a2 * D2R)];
+      var E1 = [d1[0] * l1, d1[1] * l1], E2 = [d2[0] * l2, d2[1] * l2], xs = [0, E1[0], E2[0]], ys = [0, E1[1], E2[1]], x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+      var ox = (W - (x1 - x0)) / 2 - x0, oy = (H - (y1 - y0)) / 2 + y1;
+      function S(p) { return [ox + p[0], oy - p[1]]; }
+      var V = S([0, 0]), A = S(E1), B = S(E2), s = sv(W, H), rad = Math.min(30, Math.min(l1, l2) * 0.4);
+      if (o.fill !== false) { s += arcP(V, A, B, rad + 6, 'none', o.fill || '#fde7ef'); }
+      s += sln(V, A, o.c1 || INK, 3) + sln(V, B, o.c2 || INK, 3) + '<circle cx="' + f2(V[0]) + '" cy="' + f2(V[1]) + '" r="4" fill="' + INK + '"/>';
+      if (o.deg === 90 && o.mark !== false) { s += rmark(V, A, B, 16, INK); }
+      else { s += arcP(V, A, B, rad, PINK); }
+      if (o.lab) { var mid = (rot + a2) / 2, lp = S([Math.cos(mid * D2R) * (rad + 22), Math.sin(mid * D2R) * (rad + 22)]); s += stx(o.lab, lp[0], lp[1], { fs: 13, b: 1, c: PINK }); }
+      if (o.nameA) { s += stx(o.nameA, A[0] + (A[0] > V[0] ? 10 : -10), A[1], { fs: 12 }); }
+      return s + '</svg>';
     }
 
     function triSVG(o0) {
@@ -106,6 +122,6 @@
     function triFromSides(a, b, c) { var x = (a * a + c * c - b * b) / (2 * a), y = Math.sqrt(Math.max(0, c * c - x * x)); return [[0, 0], [a, 0], [x, y]]; }
     function rotPts(pts, deg) { var c = Math.cos(deg * D2R), s = Math.sin(deg * D2R); return pts.map(function (p) { return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; }); }
 
-    return { sv: sv, stx: stx, sln: sln, unit: unit, rmark: rmark, arcP: arcP, triSVG: triSVG, triFromAng: triFromAng, triFromSides: triFromSides, rotPts: rotPts };
+    return { sv: sv, stx: stx, sln: sln, unit: unit, rmark: rmark, arcP: arcP, triSVG: triSVG, angSVG: angSVG, triFromAng: triFromAng, triFromSides: triFromSides, rotPts: rotPts };
   };
 })();

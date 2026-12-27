@@ -313,18 +313,30 @@
     H.axLab = function (v) { var s = H.numFmt(6)(Math.abs(v)); return (v < -1e-9 ? '\u2212' : '') + fa(s); };
     H.axisKit = function (cfg) {
       cfg = cfg || {};
-      var G = cfg.look === 'a' ? { stem: 14, tip: 60, low: 4 } : { stem: 4, tip: 45, low: 6 }, zs = cfg.zero !== false, capCls = cfg.capCls || 'legend',
+      var G = cfg.look === 'n04' ? { stem: 4, tip: 48, low: 0, up: 82, down: 14 } : cfg.look === 'a' ? { stem: 14, tip: 60, low: 4, up: 66, down: 10 } : { stem: 4, tip: 45, low: 6, up: 66, down: 10 }, zs = cfg.zero !== false, capCls = cfg.capCls || 'legend',
         arcLabel = cfg.arcLabel || function (t) { return '<i dir="rtl">' + t + '</i>'; }, abs = Math.abs, lab = H.axLab, CL = H.CL;
       function axisHTML(o, marks) {
-        var sp = o.max - o.min, pc = function (v) { return (v - o.min) / sp * 100; }, h = '<div class="lv ' + (o.cls || '') + '"><i class="ax"></i>';
+        var sp = o.max - o.min, pc = function (v) { return (v - o.min) / sp * 100; }, h = '<div class="lv ' + (o.cls || '') + (o.feedback ? ' has-feedback' : '') + '"><i class="ax"></i>';
         (o.arcs || []).forEach(function (a) { h += '<span class="arc' + (a.g ? ' g' : '') + '" style="left:' + pc(a.a) + '%;width:' + (pc(a.b) - pc(a.a)) + '%">' + (a.t ? arcLabel(a.t) : '') + '</span>'; });
         (o.ticks || []).forEach(function (t) { h += '<i class="tk' + (t.mn ? ' mn' : '') + (t.z ? ' z' : '') + '" style="left:' + pc(t.v) + '%"></i>' + (t.t ? '<span class="tn" dir="ltr" style="left:' + pc(t.v) + '%">' + t.t + '</span>' : ''); });
-        (o.hits || []).forEach(function (x, i) { h += '<b class="hit' + (x.k ? ' ' + x.k : '') + '" data-i="' + i + '" data-v="' + x.v + '" data-label="' + lab(x.v) + '" style="left:' + (pc(x.v) - 50 * o.hw / sp) + '%;width:' + (100 * o.hw / sp) + '%"></b>'; });
+        /* hits: عدد یا {v, k} */
+        (o.hits || []).forEach(function (x, i) {
+          var obj = typeof x === 'object', v = obj ? x.v : x;
+          h += '<b class="hit' + (x.k ? ' ' + x.k : '') + '"' + (obj ? ' data-i="' + i + '"' : '') + ' data-v="' + v + '" data-label="' + lab(obj ? v : +v.toFixed(1)) + '" style="left:' + (pc(v) - 50 * o.hw / sp) + '%;width:' + (100 * o.hw / sp) + '%"></b>';
+        });
+        /* marks اختیاری: id, tipCls, revealIdx, result ('ok'|'bad'), arrowFrom, arrowTo, arrowOk */
         (marks || []).forEach(function (m) {
-          var hs = m.lv ? 66 : 10, low = (o.cls || '').indexOf('lo') >= 0;
-          if (m.lv && m.h) { h += '<i class="stem" style="left:' + pc(m.v) + '%;height:' + (hs + G.stem) + 'px"></i>'; }
-          h += '<i class="dot' + (m.gh ? ' gh' : '') + '" style="left:' + pc(m.v) + '%;--c:' + m.c + '"></i>';
-          if (m.h) { h += '<span class="tip" style="left:' + pc(m.v) + '%;bottom:' + (G.tip + hs - (low ? G.low : 0)) + 'px">' + m.h + '</span>'; }
+          var hs = m.lv ? G.up : G.down, low = (o.cls || '').indexOf('lo') >= 0, d = m.id !== undefined ? ' data-m="' + m.id + '"' : '';
+          if (m.lv && m.h) { h += '<i class="stem"' + d + ' style="left:' + pc(m.v) + '%;height:' + (hs + G.stem) + 'px"></i>'; }
+          h += '<i class="dot' + (m.gh ? ' gh' : '') + '"' + d + ' style="left:' + pc(m.v) + '%;--c:' + m.c + '"></i>';
+          if (m.h) { h += '<span class="tip' + (m.tipCls ? ' ' + m.tipCls : '') + '"' + d + (m.revealIdx !== undefined ? ' data-reveal="' + m.revealIdx + '"' : '') + ' style="left:' + pc(m.v) + '%;bottom:' + (G.tip + hs - (low ? G.low : 0)) + 'px">' + m.h + '</span>'; }
+          if (m.result) {
+            var ok = m.result === 'ok';
+            h += '<span class="mark-result' + (o.feedback ? ' below' : '') + '" style="left:' + pc(m.v) + '%;' + (o.feedback ? '' : 'bottom:' + (55 + hs - 10 + 35) + 'px;') + 'color:' + (ok ? '#198754' : '#c53030') + '">' + (ok ? '✓' : '✗') + '</span>';
+          }
+          if (m.arrowFrom !== undefined && m.arrowTo !== undefined) {
+            h += '<span class="lv-arr ' + (m.result === 'ok' || m.arrowOk ? 'ok' : 'bad') + '" data-arr-from="' + pc(m.arrowFrom) + '" data-arr-to="' + pc(m.arrowTo) + '" style="left:' + pc(m.arrowFrom) + '%"></span>';
+          }
         });
         return h + '</div>';
       }
@@ -340,6 +352,13 @@
         return '<div class="nl">' + axisHTML({ min: o.lo - .5 * st, max: o.lo + (o.n + .5) * st, ticks: ticks, arcs: arcs, cls: o.cls !== undefined ? o.cls : (hasArc || (o.pts && o.pts.some(function (p) { return p.lv; })) ? '' : 'lo') }, marks) + (o.cap ? '<p class="' + capCls + '">' + o.cap + '</p>' : '') + '</div>';
       }
       return { axisHTML: axisHTML, ax: ax };
+    };
+    H.tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
+    H.showOpts = function (a) { return a.map(function (o) { return { h: o.x !== undefined ? o.x : '$' + o.t + '$', ok: o.ok, m: o.m }; }); };
+    /* جدول داده: o = {hl: ستون برجسته, cell: [ردیف, ستون], noHead, rowHead: false} */
+    H.ftab = function (rows, o) {
+      o = o || {}; var rh = o.rowHead !== false;
+      return TableKit.build(rows.map(function (r, i) { return r.map(function (c, j) { return (i > 0 || o.noHead) && ((o.hl !== undefined && j === o.hl) || (o.cell && i === o.cell[0] && j === o.cell[1])) ? { h: c, c: 'hl' } : c; }); }), { head: o.noHead ? (rh ? 'row' : 'none') : (rh ? 'both' : 'col'), cls: 'ftt' });
     };
     H.strip = K0.strip; H.nav = K0.nav; H.endActions = K0.endActions;   /* پوستهٔ مشترک تمرین‌ها (core.js) */
     H.venn = window.VennDraw;

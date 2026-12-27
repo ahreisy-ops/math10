@@ -14,7 +14,7 @@ window.LESSONS.P04 = {
     var gcd = H.gcd;
     var AL = H.AL;
     var verdict = H.verdict;
-    var tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
+    var tg = H.tg;
     var fr = function (n, d) { return window.MathLite.frac(n, d, true); };
     var nf = H.numFmt(4);
     var CA = window.CALC.P04({ R: R, pick: pick, shuffle: shuffle, uniqBy: uniqBy, fa: fa });
@@ -57,7 +57,7 @@ window.LESSONS.P04 = {
 
     /* ================= تولید سؤال ================= */
     /* گزینه‌های محاسبه‌شده ({t: TeX} یا {x: متن}) ← گزینه‌های نمایشی */
-    function showOpts(a) { return a.map(function (o) { return { h: o.x !== undefined ? o.x : '$' + o.t + '$', ok: o.ok, m: o.m }; }); }
+    var showOpts = H.showOpts;
     function genE1() {   // چند درصد؟ (بخش از کل)
       var q = CA.qE1(), tot = q.tot, p = q.p, part = q.part;
       return {

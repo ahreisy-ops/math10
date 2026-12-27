@@ -21,23 +21,7 @@ window.LESSONS.G01 = {
     var figs2 = function (a, ca, b, cb) { return '<div class="figs"><figure>' + a + '<figcaption>' + ca + '</figcaption></figure><figure>' + b + '<figcaption>' + cb + '</figcaption></figure></div>'; };
 
     /* ---------- ابزارهای SVG ---------- */
-    var T3 = K0.tri({ fmin: 12 }), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP;  /* ابزارهای مشترک رسم مثلث: shared/ui/trikit.js */
-    /* زاویه: o={deg, rot, l1, l2, lab, W, H, mark(قائمه), fill} — شکل با مختصات ریاضی ساخته و در کادر وسط‌چین می‌شود */
-    function angSVG(o) {
-      var W = o.W || 300, H = o.H || 170, rot = o.rot || 0, l1 = o.l1 || 110, l2 = o.l2 || 110, a2 = rot + o.deg, d1 = [Math.cos(rot * D2R), Math.sin(rot * D2R)], d2 = [Math.cos(a2 * D2R), Math.sin(a2 * D2R)];
-      var E1 = [d1[0] * l1, d1[1] * l1], E2 = [d2[0] * l2, d2[1] * l2], xs = [0, E1[0], E2[0]], ys = [0, E1[1], E2[1]], x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
-      var ox = (W - (x1 - x0)) / 2 - x0, oy = (H - (y1 - y0)) / 2 + y1;
-      function S(p) { return [ox + p[0], oy - p[1]]; }
-      var V = S([0, 0]), A = S(E1), B = S(E2), s = sv(W, H), rad = Math.min(30, Math.min(l1, l2) * 0.4);
-      if (o.fill !== false) { s += arcP(V, A, B, rad + 6, 'none', o.fill || '#fde7ef'); }
-      s += sln(V, A, o.c1 || INK, 3) + sln(V, B, o.c2 || INK, 3) + '<circle cx="' + f2(V[0]) + '" cy="' + f2(V[1]) + '" r="4" fill="' + INK + '"/>';
-      if (o.deg === 90 && o.mark !== false) { s += rmark(V, A, B, 16, INK); }
-      else if (o.deg >= 180) { s += arcP(V, A, B, rad, PINK); }
-      else { s += arcP(V, A, B, rad, PINK); }
-      if (o.lab) { var mid = (rot + a2) / 2, lp = S([Math.cos(mid * D2R) * (rad + 22), Math.sin(mid * D2R) * (rad + 22)]); s += stx(o.lab, lp[0], lp[1], { fs: 13, b: 1, c: PINK }); }
-      if (o.nameA) { s += stx(o.nameA, A[0] + (A[0] > V[0] ? 10 : -10), A[1], { fs: 12 }); }
-      return s + '</svg>';
-    }
+    var T3 = K0.tri({ fmin: 12 }), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP, angSVG = T3.angSVG;  /* ابزارهای مشترک رسم مثلث: shared/ui/trikit.js */
     /* نقاله: o={deg, base:'R'|'L', hi(true: مقیاس درست پررنگ)} — مقیاس بیرونی صفرش سمت راست، مقیاس درونی صفرش سمت چپ */
     function protSVG(o) {
       var W = 340, H = 196, cx = 170, cy = 170, r0 = 150, s = sv(W, H), t, i, a, p, q, base = o.base || 'R', th2 = base === 'R' ? o.deg : 180 - o.deg;

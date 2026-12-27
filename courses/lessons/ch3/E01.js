@@ -2,7 +2,8 @@
 (function () {
   'use strict';
   window.LESSONS = window.LESSONS || {};
-  window.LESSONS.E01 = { css: true,
+  window.LESSONS.E01 = {
+    css: true,
     calc: true,   /* منطق محاسبه در E01.calc.js (window.CALC.E01) */
     needs: ['linearvalues', 'gslider', 'kit', 'pmstep'],
     setup: function (K0) {
@@ -102,11 +103,15 @@
           ],
           paint: function (x) {
             var total = 3 + x, equal = total === 8, s = '3+' + (x < 0 ? '(' + x + ')' : String(x));
-            return { cards: [
-              { ev: maths(s + '=' + total) },
-              { ev: maths(s + '=' + total + (equal ? '' : '\\ne 8')), state: equal ? 'ok' : '',
-                status: equal ? 'دو طرف برابرند؛ این مقدار جواب معادله است.' : 'دو طرف برابر نیستند؛ این مقدار جواب معادله نیست.' }
-            ] };
+            return {
+              cards: [
+                { ev: maths(s + '=' + total) },
+                {
+                  ev: maths(s + '=' + total + (equal ? '' : '\\ne 8')), state: equal ? 'ok' : '',
+                  status: equal ? 'دو طرف برابرند؛ این مقدار جواب معادله است.' : 'دو طرف برابر نیستند؛ این مقدار جواب معادله نیست.'
+                }
+              ]
+            };
           }
         });
       }
@@ -123,12 +128,18 @@
           paint: function (x) {
             var l = (x + 2) * (x + 2), r = x * x + 4 * x + 4, eqLeft = x + 4, equal = eqLeft === 10;
             var shown = x < 0 ? '(' + x + ')' : String(x);
-            return { cards: [
-              { ev: '<span class="gs-line"><small class="gs-side">سمت چپ</small>' + maths('(' + shown + '+2)^2=' + l) + '</span>' +
-                    '<span class="gs-line"><small class="gs-side">سمت راست</small>' + maths(shown + '^2+4\\times ' + shown + '+4=' + r) + '</span>' },
-              { ev: maths(shown + '+4=' + eqLeft + (equal ? '=10' : '\\ne10')), state: equal ? 'ok' : '',
-                status: equal ? 'دو طرف برابرند؛ این عدد جواب معادله است.' : 'دو طرف برابر نیستند؛ این عدد جواب معادله نیست.' }
-            ] };
+            return {
+              cards: [
+                {
+                  ev: '<span class="gs-line"><small class="gs-side">طرف چپ</small>' + maths('(' + shown + '+2)^2=' + l) + '</span>' +
+                    '<span class="gs-line"><small class="gs-side">طرف راست</small>' + maths(shown + '^2+4\\times ' + shown + '+4=' + r) + '</span>'
+                },
+                {
+                  ev: maths(shown + '+4=' + eqLeft + (equal ? '=10' : '\\ne10')), state: equal ? 'ok' : '',
+                  status: equal ? 'دو طرف برابرند؛ این عدد جواب معادله است.' : 'دو طرف برابر نیستند؛ این عدد جواب معادله نیست.'
+                }
+              ]
+            };
           }
         });
       }
@@ -240,9 +251,11 @@
             (answered ? (r.timedOut ? feedback(false, 'زمان تمام شد؛ این سؤال بی‌پاسخ ماند.', 'پاسخ درست: <b>' + labels[q.a] + '</b>. ' + q.why) :
               feedback(r.choice === q.a, r.choice === q.a ? 'پاسخ درست است.' : 'پاسخ نادرست است.',
                 (r.choice === q.a ? '' : 'پاسخ درست: <b>' + labels[q.a] + '</b>. ') + q.why)) : '') +
-            K.nav({ noPrev: !reviewing, first: current === 0, off: !answered && !reviewing,
+            K.nav({
+              noPrev: !reviewing, first: current === 0, off: !answered && !reviewing,
               nextScroll: current === questions.length - 1 ? ' data-scroll data-scroll-offset="250"' : ' data-scroll',
-              label: current === questions.length - 1 ? (reviewing ? 'بازگشت به نتیجه' : 'مشاهدهٔ نتیجه') : 'سؤال بعدی' }) + '</div>';
+              label: current === questions.length - 1 ? (reviewing ? 'بازگشت به نتیجه' : 'مشاهدهٔ نتیجه') : 'سؤال بعدی'
+            }) + '</div>';
           root.innerHTML = quiz;
         }
         root.addEventListener('click', function (e) {

@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.P02 = { css: true, calc: true,   /* منطق محاسبه در P02.calc.js (window.CALC.P02) */
-  needs: ['utils', 'kit'],
+  needs: ['utils', 'kit', 'tree'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -10,7 +10,7 @@ window.LESSONS.P02 = { css: true, calc: true,   /* منطق محاسبه در P0
     var H = K0.lk(K);
     var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick;  /* ابزارهای مشترک: lessonkit.js */
     var T = String.raw;
-    var tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
+    var tg = H.tg;
     var cards3 = H.cards3;
     /* جدول فراوانی/داده جمع‌وجور؛ rows: آرایهٔ ردیف‌ها (ردیف اول سرستون) — hl: اندیس ستون برجسته */
     /* نمودار ستونی SVG: o={labels,vals,max,step,w,h,hi(اندیس برجسته),showVals,ylab,title,interactive} */
@@ -19,15 +19,12 @@ window.LESSONS.P02 = { css: true, calc: true,   /* منطق محاسبه در P0
     var SETS = CA.SETS;
     var fo = function (o) { return typeof o === 'number' ? fa(o) : o; };
     var setTxt = function (arr) { return '<span class="sx">$\\{$' + arr.map(function (o) { return '<span class="it">' + fo(o) + '</span>'; }).join('<span class="cm">،</span>') + '$\\}$</span>'; };
-    function treeSVG() {
-      var s = '<svg viewBox="0 0 300 200" style="max-width:320px;display:block;margin:6px auto;direction:ltr" aria-hidden="true">';
-      var L = function (x1, y1, x2, y2) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#14213d" stroke-width="2.4"/>'; };
-      var N = function (x, y, t, c) { return '<rect x="' + (x - 24) + '" y="' + (y - 13) + '" width="48" height="26" rx="8" fill="' + c + '" stroke="#14213d" stroke-width="2"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="12.5" font-weight="bold" font-family="Vazirmatn" fill="#14213d">' + t + '</text>'; };
-      s += L(150, 24, 80, 84) + L(150, 24, 220, 84) + L(80, 84, 40, 150) + L(80, 84, 120, 150) + L(220, 84, 180, 150) + L(220, 84, 260, 150);
-      s += N(150, 20, 'شروع', '#ffc233') + N(80, 84, 'رو', '#7fd0c3') + N(220, 84, 'پشت', '#f2a6c0');
-      s += N(40, 150, 'رو', '#bfe8e0') + N(120, 150, 'پشت', '#fde7ef') + N(180, 150, 'رو', '#bfe8e0') + N(260, 150, 'پشت', '#fde7ef');
-      s += '<text x="40" y="186" text-anchor="middle" font-size="12" font-family="Vazirmatn" fill="#14213d">رو-رو</text><text x="120" y="186" text-anchor="middle" font-size="12" font-family="Vazirmatn" fill="#14213d">رو-پشت</text><text x="180" y="186" text-anchor="middle" font-size="12" font-family="Vazirmatn" fill="#14213d">پشت-رو</text><text x="260" y="186" text-anchor="middle" font-size="12" font-family="Vazirmatn" fill="#14213d">پشت-پشت</text>';
-      return s + '</svg>';
+    function treeSVG() {   /* shared/ui/tree.js */
+      var leaf = function (t, x, label) { return { t: t, x: x, label: label, c: t === 'رو' ? '#bfe8e0' : '#fde7ef' }; };
+      return window.Tree.svg({ t: 'شروع', c: '#ffc233', kids: [
+        { t: 'رو', c: '#7fd0c3', kids: [leaf('رو', 40, 'رو-رو'), leaf('پشت', 120, 'رو-پشت')] },
+        { t: 'پشت', c: '#f2a6c0', kids: [leaf('رو', 180, 'پشت-رو'), leaf('پشت', 260, 'پشت-پشت')] }
+      ] });
     }
 
     /* ---- سازندهٔ فضای نمونه ---- */

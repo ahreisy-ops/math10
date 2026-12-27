@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.P03 = { css: true, calc: true,   /* منطق محاسبه در P03.calc.js (window.CALC.P03) */
-  needs: ['utils', 'barchart', 'kit', 'binsort'],
+  needs: ['utils', 'charts', 'kit', 'binsort'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -10,34 +10,18 @@ window.LESSONS.P03 = { css: true, calc: true,   /* منطق محاسبه در P0
     var H = K0.lk(K);
     var refs = H.refs, uniqBy = H.uniqBy, pick = H.pick, fig1 = H.fig1;  /* ابزارهای مشترک: lessonkit.js */
     var T = String.raw;
-    var tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
+    var tg = H.tg;
     var cards2 = H.cards2;
     var cards3 = H.cards3;
     var nf = H.numFmt(4);
     var CA = window.CALC.P03({ R: R, pick: pick, shuffle: shuffle, uniqBy: uniqBy, fa: fa });
     /* جدول فراوانی/داده جمع‌وجور؛ rows: آرایهٔ ردیف‌ها (ردیف اول سرستون) — hl: اندیس ستون برجسته */
-    function ftab(rows, o) {
-      o = o || {};
-      return TableKit.build(rows.map(function (r, i) { return r.map(function (c, j) { return o.hl !== undefined && j === o.hl && (i > 0 || o.noHead) ? { h: c, c: 'hl' } : c; }); }), { head: o.noHead ? 'none' : 'col', cls: 'ftt' });
-    }
+    function ftab(rows, o) { return H.ftab(rows, Object.assign({}, o, { rowHead: false })); }
     /* نمودار ستونی SVG: o={labels,vals,max,step,w,h,hi(اندیس برجسته),showVals,ylab,title,interactive} */
-    function barSVG(o) { return window.BarChart.svg(o, nf); }  /* shared/ui/barchart.js */
+    function barSVG(o) { return window.Charts.bar(o, nf); }
 
     /* ---- شکل‌های نمودار ---- */
-    function pieSVG(vals, labs, cols, sz) {
-      var tot = vals.reduce(function (a, b) { return a + b; }, 0), a0 = -Math.PI / 2, s = '<svg viewBox="0 0 220 220" style="max-width:' + (sz || 220) + 'px;display:block;margin:6px auto" aria-hidden="true">';
-      vals.forEach(function (v, k) { var a1 = a0 + v / tot * 2 * Math.PI, x0 = 110 + 96 * Math.cos(a0), y0 = 110 + 96 * Math.sin(a0), x1 = 110 + 96 * Math.cos(a1), y1 = 110 + 96 * Math.sin(a1), big = (a1 - a0) > Math.PI ? 1 : 0, am = (a0 + a1) / 2; s += '<path d="M110 110 L' + x0 + ' ' + y0 + ' A96 96 0 ' + big + ' 1 ' + x1 + ' ' + y1 + ' Z" fill="' + cols[k % cols.length] + '" stroke="#14213d" stroke-width="2.5" stroke-linejoin="round"/>' + (labs ? '<text x="' + (110 + 60 * Math.cos(am)) + '" y="' + (110 + 60 * Math.sin(am) + 4) + '" text-anchor="middle" font-size="12" font-weight="bold" font-family="Vazirmatn" fill="#14213d">' + labs[k] + '</text>' : ''); a0 = a1; });
-      return s + '</svg>';
-    }
-    function lineSVG(labels, vals, o) {
-      o = o || {}; var W = 340, H = 200, L = 40, Rr = 14, Tp = 18, B = 36, max = o.max, step = o.step, n = labels.length, x = function (i) { return L + (i + 0.5) / n * (W - L - Rr); }, y = function (v) { return Tp + (1 - v / max) * (H - Tp - B); }, s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="max-width:100%;display:block;margin:6px auto;direction:ltr" aria-hidden="true">', v, i, pts = [];
-      for (v = 0; v <= max + 1e-9; v += step) { s += '<line x1="' + L + '" y1="' + y(v) + '" x2="' + (W - Rr) + '" y2="' + y(v) + '" stroke="' + (v === 0 ? '#14213d' : '#d5dde8') + '" stroke-width="' + (v === 0 ? 2.2 : 1) + '"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="12" font-family="Vazirmatn" fill="#14213d">' + fa(v) + '</text>'; }
-      s += '<line x1="' + L + '" y1="' + Tp + '" x2="' + L + '" y2="' + y(0) + '" stroke="#14213d" stroke-width="2.2"/>';
-      vals.forEach(function (q, k) { pts.push(x(k) + ',' + y(q)); });
-      s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#d6457a" stroke-width="3" stroke-linejoin="round"/>';
-      vals.forEach(function (q, k) { s += '<circle cx="' + x(k) + '" cy="' + y(q) + '" r="4.5" fill="#ffc233" stroke="#14213d" stroke-width="2"/><text x="' + x(k) + '" y="' + (y(0) + 16) + '" text-anchor="middle" font-size="12" font-family="Vazirmatn" fill="#14213d">' + labels[k] + '</text>'; });
-      return s + '</svg>';
-    }
+    var pieSVG = window.Charts.pie, lineSVG = window.Charts.line;  /* shared/ui/charts.js */
     var tallyHTML = function (n) { var h = '', g = Math.floor(n / 5), r = n % 5, i; for (i = 0; i < g; i++) { h += '<span class="g5">||||</span>'; } return '<span class="tally">' + h + new Array(r + 1).join('|') + '</span>'; };
     var COLS5 = ['#7fd0c3', '#f2a6c0', '#9fb0ff', '#ffd27a', '#bfe8e0'];
 

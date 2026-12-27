@@ -1,0 +1,50 @@
+.rcards {
+    display: grid;
+    gap: 12px;
+    margin: 12px 0
+}
+
+.rcards .rcard {
+    display: grid;
+    border: 1.5px solid var(--ink);
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: 3px 3px 0 var(--sc);
+    overflow: hidden
+}
+
+.rcards .rcard .eq {
+    padding: 12px 10px;
+    text-align: center;
+    font-size: clamp(.9rem, 4.2vw, 1.1rem);
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: color-mix(in srgb, var(--sc) 9%, var(--white));
+    border-bottom: 1.5px dashed color-mix(in srgb, var(--sc) 55%, var(--white))
+}
+
+.rcards .rcard .eq .katex {
+    white-space: normal
+}
+
+.rcards .rcard p {
+    display: flex;
+    gap: 9px;
+    align-items: baseline;
+    margin: 0;
+    padding: 8px 14px 9px;
+    font-size: .9rem;
+    line-height: 1.8;
+    color: var(--ink);
+    text-align: right
+}
+
+.rcards .rcard p::before {
+    content: "";
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    background: var(--sc);
+    transform: translateY(1px)
+}

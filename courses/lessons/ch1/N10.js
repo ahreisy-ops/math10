@@ -21,7 +21,7 @@ window.LESSONS.N10 = {
     var pfm = function (n) { var m = {}; pf(n).forEach(function (p) { m[p] = (m[p] || 0) + 1; }); return m; };
     var fexp = function (n) { var m = pfm(n), k = Object.keys(m).map(Number).sort(function (a, b) { return a - b; }); return k.map(function (p) { return m[p] > 1 ? p + '^{' + m[p] + '}' : String(p); }).join('\\times'); };
     var fprod = function (n) { return pf(n).join('\\times'); };
-    var tg = function (label, inner) { return '<div class="nleq vd"><span class="tg">' + label + '</span>' + inner + '</div>'; };
+    var tg = H.tg;
     var gv = function (a, b, g) { return tg('ب.م.م', '<i class="dpill">$(' + a + ',\\,' + b + ')$</i><i class="dpill is-mark">$=$</i><i class="dpill is-accent">$' + g + '$</i>'); };
     var lv = function (a, b, l) { return tg('ک.م.م', '<i class="dpill">$[' + a + ',\\,' + b + ']$</i><i class="dpill is-mark">$=$</i><i class="dpill is-pink">$' + l + '$</i>'); };
     var genPair = C.genPair;

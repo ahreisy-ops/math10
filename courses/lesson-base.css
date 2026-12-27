@@ -1503,7 +1503,11 @@
   color: var(--accent-dark)
 }
 
-.e01-interaction {
+.e01-interaction,
+#e01-compare>.gs,
+#e01-identity-compare>.gs,
+#A08-domain-check>.gs,
+.nl[id] {
   width: 100%;
   min-width: 0;
   margin: 12px 0 22px;
@@ -1616,7 +1620,8 @@
 }
 
 .graduated-range .graduated-ticks .katex {
-  font-size: 1em;
+  font-size: 1.1em;
+  -webkit-text-stroke: .35px currentColor;
 }
 
 .graduated-range .graduated-ticks .zero,
@@ -1956,14 +1961,50 @@
 
 /* ------ */
 /* نشان درست/نادرست: K.mark در core.js */
-.vm{display:inline-flex;align-items:center;justify-content:center;flex:none;vertical-align:middle;font-weight:800;line-height:1}
-.vm-round{margin-inline:.15em .45em}
-.dm:has(.vm){padding-block:.35em}
-.vm-ok{color:#0b7a5a}
-.vm-bad{color:#c0392b}
-.vm-round{box-sizing:border-box;width:1.65em;height:1.65em;padding-top:.17em;font-size:min(.85em,1.1rem);border-radius:50%;color:#fff;box-shadow:.08em .08em 0 rgba(20,33,61,.25)}
-.vm-round.vm-ok{background:#0b7a5a}
-.vm-round.vm-bad{background:#c0392b}
+.vm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  vertical-align: middle;
+  font-weight: 800;
+  line-height: 1
+}
+
+.vm-round {
+  margin-inline: .15em .45em
+}
+
+.dm:has(.vm) {
+  padding-block: .35em
+}
+
+.vm-ok {
+  color: #0b7a5a
+}
+
+.vm-bad {
+  color: #c0392b
+}
+
+.vm-round {
+  box-sizing: border-box;
+  width: 1.65em;
+  height: 1.65em;
+  padding-top: .17em;
+  font-size: min(.85em, 1.1rem);
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: .08em .08em 0 rgba(20, 33, 61, .25)
+}
+
+.vm-round.vm-ok {
+  background: #0b7a5a
+}
+
+.vm-round.vm-bad {
+  background: #c0392b
+}
 
 /* قاب تمرین (مشترک): .practice-frame روی ظرف تمرین؛ مستقل از فصل */
 .practice-frame.cover {
@@ -2017,13 +2058,31 @@
   .practice-frame.cover {
     padding: 12px 12px 16px
   }
+
   .practice-frame .mc {
     gap: 7px
   }
 }
 
 /* ظرف تمرین فشرده (مشترک): فونت و دکمه‌های کوچک‌تر */
-.cover-compact{font-size:.95em}
-.cover-compact .btn{min-height:36px;min-width:0;padding:2px 14px;font-size:.88rem}
-.cover-compact .opts{gap:6px}
-.cover-compact .end-actions>.btn{min-width:120px;min-height:36px;padding:5px 12px;font-size:.9rem}
+.cover-compact {
+  font-size: .95em
+}
+
+.cover-compact .btn {
+  min-height: 36px;
+  min-width: 0;
+  padding: 2px 14px;
+  font-size: .88rem
+}
+
+.cover-compact .opts {
+  gap: 6px
+}
+
+.cover-compact .end-actions>.btn {
+  min-width: 120px;
+  min-height: 36px;
+  padding: 5px 12px;
+  font-size: .9rem
+}

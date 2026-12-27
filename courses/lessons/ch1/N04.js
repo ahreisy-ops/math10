@@ -31,32 +31,7 @@ window.LESSONS.N04 = {
     var scan = window.Scan.html, armScans = window.Scan.arm, wireReplay = window.Scan.wire;
 
     /* ================= محور HTML ================= */
-    /* o: {min,max,ticks:[{v,t,mn,z}], hits:[v...], hw, cls}؛ marks: [{v,c,h,lv,gh,id}] */
-    function axisHTML(o, marks) {
-      var sp = o.max - o.min, pc = function (v) { return (v - o.min) / sp * 100; }, h = '<div class="lv ' + (o.cls || '') + (o.feedback ? ' has-feedback' : '') + '"><i class="ax"></i>';
-      (o.ticks || []).forEach(function (t) { h += '<i class="tk' + (t.mn ? ' mn' : '') + (t.z ? ' z' : '') + '" style="left:' + pc(t.v) + '%"></i>' + (t.t ? '<span class="tn" dir="ltr" style="left:' + pc(t.v) + '%">' + t.t + '</span>' : ''); });
-      (o.hits || []).forEach(function (v) { h += '<b class="hit" data-v="' + v + '" data-label="' + lab(v, 1) + '" style="left:' + (pc(v) - 50 * o.hw / sp) + '%;width:' + (100 * o.hw / sp) + '%"></b>'; });
-      (marks || []).forEach(function (m, i) {
-        var hs = m.lv ? 82 : 14, d = m.id !== undefined ? ' data-m="' + m.id + '"' : '';
-        if (m.lv && m.h) { h += '<i class="stem"' + d + ' style="left:' + pc(m.v) + '%;height:' + (hs + 4) + 'px"></i>'; }
-        h += '<i class="dot' + (m.gh ? ' gh' : '') + '"' + d + ' style="left:' + pc(m.v) + '%;--c:' + m.c + '"></i>';
-        if (m.h) {
-          /* برچسبِ کوتاه کمی بالاتر از محور؛ برچسبِ ساقه‌دار با ساقهٔ بلندتر */
-          h += '<span class="tip' + (m.tipCls ? ' ' + m.tipCls : '') + '"' + d + (m.revealIdx !== undefined ? ' data-reveal="' + m.revealIdx + '"' : '') + ' style="left:' + pc(m.v) + '%;bottom:' + (58 + hs - 10) + 'px">' + m.h + '</span>';
-        }
-        if (m.result) {
-          if (o.feedback) {
-            h += '<span class="mark-result below" style="left:' + pc(m.v) + '%;color:' + (m.result === 'ok' ? '#198754' : '#c53030') + '">' + (m.result === 'ok' ? '✓' : '✗') + '</span>';
-          } else {
-            h += '<span class="mark-result" style="left:' + pc(m.v) + '%;bottom:' + (55 + hs - 10 + 35) + 'px;color:' + (m.result === 'ok' ? '#198754' : '#c53030') + '">' + (m.result === 'ok' ? '✓' : '✗') + '</span>';
-          }
-        }
-        if (m.arrowFrom !== undefined && m.arrowTo !== undefined) {
-          h += '<span class="lv-arr ' + (m.result === 'ok' || m.arrowOk ? 'ok' : 'bad') + '" data-arr-from="' + pc(m.arrowFrom) + '" data-arr-to="' + pc(m.arrowTo) + '" style="left:' + pc(m.arrowFrom) + '%"></span>';
-        }
-      });
-      return h + '</div>';
-    }
+    var axisHTML = H.axisKit({ look: 'n04' }).axisHTML;   /* محور اعداد: lessonkit.js */
     /* محور ثابت بزرگ‌نمایی‌شده */
     K.zoom = function (lo, hi, tks, pts, cap) {
       return '<div class="nl">' + axisHTML({ min: lo, max: hi, ticks: tks.map(function (v) { return { v: v, t: lab(v) }; }) }, pts.map(function (p) { return { v: p.v, h: p.h, c: p.c, lv: p.lv }; })) + (cap ? '<p class="legend">' + cap + '</p>' : '') + '</div>';

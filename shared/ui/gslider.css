@@ -44,6 +44,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 15px;
   margin: 10px 0 0;
+  direction: ltr;
 }
 
 .gs-card {
@@ -54,10 +55,10 @@
   gap: 8px;
   padding: 12px 10px;
   text-align: center;
+  direction: rtl;
   background: var(--paper);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  box-shadow: 2px 2px 0 var(--ink);
   transition: transform .75s ease, box-shadow .75s ease, border-color .75s ease, background-color .75s ease;
 }
 
@@ -156,23 +157,27 @@
   .gs-cards {
     grid-template-columns: 1fr;
   }
+
   .gs-sub {
     min-height: 0;
   }
+
   .gs-line .katex {
     font-size: .92em;
   }
+
   .gs-tag {
     font-size: .95rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .gs-card,
-    .gs-card.is-ok,
-    .gs-card.is-bad {
+  .gs-card.is-ok,
+  .gs-card.is-bad {
     transition: none;
-      transform: none;
+    transform: none;
   }
 }
 
