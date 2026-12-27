@@ -69,7 +69,12 @@
     var t = prepareTex(tex);
     if (window.katex && typeof window.katex.renderToString === 'function') {
       try {
-        var out = window.katex.renderToString(t, { throwOnError: false, strict: 'ignore', displayMode: false, output: MATH_MODE === 'mathml' ? 'mathml' : 'html' });
+        /* در درس‌ها \checkmark و ضربدرِ قرمز همان نشانِ گردِ K.mark می‌شوند */
+        if (window.CourseKit && MATH_MODE !== 'mathml') {
+          t = t.replace(/\{\\color\{\w+\}\s*\\checkmark\}|\\checkmark/g, '\\htmlClass{vm vm-round vm-ok}{\\text{✓}}')
+            .replace(/\{\\color\{crimson\}\s*\\times\}/g, '\\htmlClass{vm vm-round vm-bad}{\\text{✗}}');
+        }
+        var out = window.katex.renderToString(t, { trust: function (c) { return c.command === '\\htmlClass'; }, throwOnError: false, strict: 'ignore', displayMode: false, output: MATH_MODE === 'mathml' ? 'mathml' : 'html' });
         /* منبع TeX فرمول‌های بلندِ رابطه‌دار نگه داشته می‌شود تا courses/js/mathfit.js بتواند روی صفحهٔ باریک آن‌ها را چندخطی کند */
         if (tex.length > 12 && /[=<>≤≥≈⇒]|\\(?:le|ge|lt|gt|Rightarrow|approx)/.test(tex)) { out = out.replace('<span class="katex">', '<span class="katex" data-tex="' + esc(tex) + '">'); }
         return out;

@@ -71,8 +71,6 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  border: 2px solid var(--ink);
-  background: var(--white);
   font-weight: 700
 }
 

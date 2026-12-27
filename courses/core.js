@@ -37,15 +37,18 @@
     }
     modal.querySelector('h2').textContent = d.t; modal.querySelector('.infolist').innerHTML = rr(d.h); modal.hidden = false;
   }
-  /* تیک سبز تیره و ضربدر قرمز تیره در همهٔ متن‌های پیام و توضیح (روی زمینهٔ رنگی گم نمی‌شوند) */
+  /* هر ✓ و ✗ در متنِ درس به همان نشانِ گردِ K.mark تبدیل می‌شود (دکمه‌ها، فرمول و SVG دست نمی‌خورند) */
+  function markEl(ok) {
+    var sp = document.createElement('span'); sp.className = 'vm vm-round ' + (ok ? 'vm-ok' : 'vm-bad'); sp.textContent = ok ? '✓' : '✗'; return sp;
+  }
   function colorMarks(el) {
     var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), list = [], n;
-    while ((n = w.nextNode())) { if (/[✓✔✗✘✕]/.test(n.nodeValue) && !n.parentNode.closest('.quiz44-tick,.quiz44-cross,button,.btn,.chip,.stg,.tm,.n6-mk,.katex,svg,script,style')) { list.push(n); } }
+    while ((n = w.nextNode())) { if (/[✓✔✗✘✕]/.test(n.nodeValue) && !n.parentNode.closest('.vm,button,.btn,.chip,.stg,.tm,.n6-mk,.katex,svg,script,style')) { list.push(n); } }
     list.forEach(function (nd) {
       var t = nd.nodeValue, re = /[✓✔✗✘✕]/g, last = 0, m, f = document.createDocumentFragment(), sp;
       while ((m = re.exec(t))) {
         if (m.index > last) { f.appendChild(document.createTextNode(t.slice(last, m.index))); }
-        sp = document.createElement('span'); sp.className = /[✓✔]/.test(m[0]) ? 'quiz44-tick' : 'quiz44-cross'; sp.textContent = m[0]; f.appendChild(sp); last = m.index + 1;
+        sp = markEl(/[✓✔]/.test(m[0])); f.appendChild(sp); last = m.index + 1;
       }
       f.appendChild(document.createTextNode(t.slice(last))); nd.parentNode.replaceChild(f, nd);
     });
@@ -75,19 +78,18 @@
         var tw = document.createTreeWalker(fb, NodeFilter.SHOW_TEXT), f0, mt;
         while ((f0 = tw.nextNode()) && !f0.nodeValue.trim()) { /* اولین متن غیرخالی */ }
         mt = f0 && f0.nodeValue.match(/^\s*([✓✔])/);
-        if (mt && !f0.parentNode.classList.contains('quiz44-tick')) { var sp = document.createElement('span'); sp.className = 'quiz44-tick'; sp.textContent = mt[1]; f0.nodeValue = f0.nodeValue.slice(mt[0].length); f0.parentNode.insertBefore(sp, f0); }
+        if (mt && !f0.parentNode.classList.contains('vm')) { var sp = markEl(true); f0.nodeValue = f0.nodeValue.slice(mt[0].length); f0.parentNode.insertBefore(sp, f0); }
       }
       if (fb.classList.contains('ok') && !fb.hasAttribute('data-result') && !/^\s*نتیجه/.test(fb.textContent) && !/[✓✔]/.test(fb.textContent)) {
-        var tick = document.createElement('span'); tick.className = 'quiz44-tick';
-        tick.textContent = '✓ '; tick.setAttribute('aria-hidden', 'true'); fb.insertBefore(tick, fb.firstChild);
+        var tick = markEl(true); tick.setAttribute('aria-hidden', 'true'); fb.insertBefore(tick, fb.firstChild);
       }
       colorMarks(fb);
     });
-    if (root.nodeType === 1 && root.matches && root.matches('.lesson .ex')) { colorMarks(root); }
-    if (root.querySelectorAll) { [].slice.call(root.querySelectorAll('.lesson .ex')).forEach(colorMarks); }
   }
   new MutationObserver(function (records) {
-    records.forEach(function (r) { r.addedNodes.forEach(normalizeFeedback); });
+    records.forEach(function (r) { r.addedNodes.forEach(normalizeFeedback);
+      r.addedNodes.forEach(function (a) { if (a.nodeType === 1 && a.matches('.lesson')) { colorMarks(a); } });
+      if (r.target.isConnected && r.target.closest('.lesson') && !r.target.closest('.vm,button,.btn,.chip,.stg,.tm,.n6-mk,.katex,svg,script,style')) { colorMarks(r.target); } });
   }).observe(document.body, { childList: true, subtree: true });
   /* Follow the same dashed point and value bubble used on N01's number line. */
   var hoveredHit = null;

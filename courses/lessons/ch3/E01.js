@@ -364,7 +364,7 @@
             '<div class="e01-formula">' + maths(formula) + '</div>' +
             '</div>';
         }
-        function icon(ok) { return ok ? '✓' : '×'; }
+        function icon(ok) { return ok ? '✓' : '✗'; }
         function renderEquationLine(equal, tex) {
           return '<div class="e01-lab-equation-line ' + (equal ? 'is-equal' : 'is-notequal') + '">' +
             '<span class="e01-lab-equation-mark" aria-hidden="true">' + icon(equal) + '</span>' +
