@@ -4,7 +4,7 @@ window.LESSONS = window.LESSONS || {};
 window.LESSONS.N07 = {
   css: true,
   calc: true,   /* منطق محاسبه در N07.calc.js (window.CALC.N07) */
-  needs: ['utils', 'stepladder', 'kit', 'pmstep'],
+  needs: ['utils', 'stepladder', 'kit', 'pmstep', 'sqgrid'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -29,9 +29,8 @@ window.LESSONS.N07 = {
 
     /* مربع‌شمار: n×n خانه */
     function grid(n, big) {
-      var B = Math.min(250, Math.max(180, (document.documentElement.clientWidth || 360) - 100)), c = Math.max(10, Math.min(big ? 26 : 22, Math.floor(B / n) - 2)), h = '<div class="sqg" style="grid-template-columns:repeat(' + n + ',' + c + 'px);--c:' + c + 'px">', i;
-      for (i = 0; i < n * n; i++) { h += '<i></i>'; }
-      return h + '</div>';
+      var B = Math.min(250, Math.max(180, (document.documentElement.clientWidth || 360) - 100)), c = Math.max(10, Math.min(big ? 26 : 22, Math.floor(B / n) - 2));
+      return window.SqGrid.html(n, n * n, n * (c + 2) + 9);
     }
     /* سه مربع تو در تو: k × k، مربعِ مساحت N، (k+1)×(k+1) */
     function nested(N) {
@@ -69,10 +68,10 @@ window.LESSONS.N07 = {
       out = host.querySelector('.lz');
       function paint() {
         var a = n * n, h;
-        h = '<div class="sqw"><div class="sqs">ضلع ' + fa(n) + '</div>' + grid(n, true) + '</div>';
+        h = '<div class="sqw"><div class="sqs">ضلع ' + fa(n) + '</div>' + '<div style="height:' + (Math.min(250, Math.max(180, (document.documentElement.clientWidth || 360) - 100)) + 25) + 'px;display:flex;flex-direction:column;justify-content:center">' + grid(n, true) + '</div></div>';
         h += '<div class="nleq vd">' + (back ? '<i class="dpill is-pink">$' + a + '$</i><i class="dpill is-mark">$\\sqrt{\\ \\ }$</i><i class="dpill is-accent">$' + n + '$</i>' : '<i class="dpill is-accent">$' + n + '$</i><i class="dpill is-mark">$^2$</i><i class="dpill is-pink">$' + a + '$</i>') + '</div>';
         h += K.dm(back ? '\\sqrt{' + a + '}=' + n : n + '^2=' + a);
-        h += '<p class="legend" style="font-size:.95rem;color:var(--ink)">' + (back ? 'مساحت ' + fa(a) + ' است؛ ضلعی که در خودش ضرب شود و ' + fa(a) + ' بشود، ' + fa(n) + ' است.' : 'ضلع ' + fa(n) + ' را در خودش ضرب کردیم و مساحت ' + fa(a) + ' شد.') + '</p>';
+        h += '<p class="legend" style="font-size:.95rem;color:var(--ink);min-height:3.6em">' + (back ? 'مساحت ' + fa(a) + ' است؛ ضلعی که در خودش ضرب شود و ' + fa(a) + ' بشود، ' + fa(n) + ' است.' : 'ضلع ' + fa(n) + ' را در خودش ضرب کردیم و مساحت ' + fa(a) + ' شد.') + '</p>';
         out.innerHTML = rr(h);
         host.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', (+c.dataset.m === 1) === back); });
       }

@@ -1,14 +1,72 @@
 /* P04.css — استایل اختصاصی درس P04 (هنگام باز شدن همین درس لود می‌شود). */
 
-:where(#p-P04) .hg{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;max-width:280px;margin:8px auto;direction:ltr;border:2.5px solid var(--ink);padding:3px;border-radius:8px;background:#fff}
-:where(#p-P04) .hg i{aspect-ratio:1;border-radius:3px;background:#f3f6fa;border:1px solid var(--line)}
-:where(#p-P04) .hg i.on{background:#7fd0c3;border-color:var(--accent)}
-:where(#p-P04) .pdb{position:relative;direction:ltr;margin:46px 26px 52px}
-:where(#p-P04) .pdb .bar{height:26px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;position:relative;overflow:hidden}
-:where(#p-P04) .pdb .fill{position:absolute;left:0;top:0;bottom:0;background:#7fd0c3;border-right:2.5px solid var(--ink)}
-:where(#p-P04) .pdb .tk{position:absolute;top:30px;width:0;height:8px;border-left:2px solid var(--ink)}
-:where(#p-P04) .pdb .tn{position:absolute;top:40px;transform:translateX(-50%);font:bold .76rem Vazirmatn,sans-serif;white-space:nowrap}
-:where(#p-P04) .pdb .tu{position:absolute;top:-40px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:2px 9px;font-weight:bold;white-space:nowrap}
-:where(#p-P04) .pdb .tu:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
-:where(#p-P04) .pdb .lbl{position:absolute;right:-4px;top:-16px;font:.72rem Vazirmatn;color:var(--ink-soft)}
+:where(#p-P04) .pdb {
+    position: relative;
+    direction: ltr;
+    margin: 46px 26px 52px
+}
 
+:where(#p-P04) .pdb .bar {
+    height: 26px;
+    border: 2.5px solid var(--ink);
+    border-radius: 10px;
+    background: #fff;
+    position: relative;
+    overflow: hidden
+}
+
+:where(#p-P04) .pdb .fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: #7fd0c3;
+    border-right: 2.5px solid var(--ink)
+}
+
+:where(#p-P04) .pdb .tk {
+    position: absolute;
+    top: 30px;
+    width: 0;
+    height: 8px;
+    border-left: 2px solid var(--ink)
+}
+
+:where(#p-P04) .pdb .tn {
+    position: absolute;
+    top: 40px;
+    transform: translateX(-50%);
+    font: bold .76rem Vazirmatn, sans-serif;
+    white-space: nowrap
+}
+
+:where(#p-P04) .pdb .tu {
+    position: absolute;
+    top: -40px;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: #fff;
+    border-radius: 9px;
+    padding: 2px 9px;
+    font-weight: bold;
+    white-space: nowrap
+}
+
+:where(#p-P04) .pdb .tu:after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    margin-left: -6px;
+    border: 6px solid transparent;
+    border-top-color: var(--ink);
+    border-bottom: 0
+}
+
+:where(#p-P04) .pdb .lbl {
+    position: absolute;
+    right: -4px;
+    top: -16px;
+    font: .72rem Vazirmatn;
+    color: var(--ink-soft)
+}

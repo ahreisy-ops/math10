@@ -1,0 +1,23 @@
+.sqg {
+    display: grid;
+    gap: 2px;
+    direction: ltr;
+    margin: 8px auto;
+    padding: 3px;
+    border: 2.5px solid var(--ink);
+    border-radius: 8px;
+    background: #fff;
+    box-sizing: border-box
+}
+
+.sqg i {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    background: #f3f6fa;
+    border: 1px solid var(--line)
+}
+
+.sqg i.on {
+    background: #7fd0c3;
+    border-color: var(--accent)
+}

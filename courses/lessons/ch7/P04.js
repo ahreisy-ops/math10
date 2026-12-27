@@ -1,8 +1,9 @@
 /* درس مهارت P04 — محاسبه و تفسیر درصد (فصل ۷) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.P04 = { css: true, calc: true,   /* منطق محاسبه در P04.calc.js (window.CALC.P04) */
-  needs: ['utils', 'exsteps', 'kit'],
+window.LESSONS.P04 = {
+  css: true, calc: true,   /* منطق محاسبه در P04.calc.js (window.CALC.P04) */
+  needs: ['utils', 'exsteps', 'kit', 'sqgrid'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -26,9 +27,7 @@ window.LESSONS.P04 = { css: true, calc: true,   /* منطق محاسبه در P0
       host.innerHTML = '<div class="lz"></div><div class="rng" style="display:flex;align-items:center;gap:10px;direction:ltr;margin:18px 8px"><span>' + rr('$0\\%$') + '</span><input type="range" min="0" max="100" value="35" aria-label="درصد" style="flex:1;accent-color:#078b80;height:36px"><span>' + rr('$100\\%$') + '</span></div>';
       out = host.querySelector('.lz');
       function paint() {
-        var h = '<div class="hg">', i;
-        for (i = 0; i < 100; i++) { h += '<i class="' + (i < p ? 'on' : '') + '"></i>'; }
-        h += '</div>' + K.dm(p + '\\%=\\dfrac{' + p + '}{100}' + (gcd(p, 100) > 1 && p > 0 ? '=' + fr(p, 100) : ''));
+        var h = window.SqGrid.html(10, p, 280) + K.dm(p + '\\%=\\dfrac{' + p + '}{100}' + (gcd(p, 100) > 1 && p > 0 ? '=' + fr(p, 100) : ''));
         h += '<p class="legend" style="font-size:.93rem;color:var(--ink)">' + (p === 0 ? 'هیچ خانه‌ای رنگی نیست.' : p === 100 ? 'همهٔ خانه‌ها رنگی‌اند؛ یعنی «کلِ مقدار».' : 'از هر ' + fa(100) + ' خانه، ' + fa(p) + ' خانه رنگی است.') + '</p>';
         out.innerHTML = rr(h);
       }
