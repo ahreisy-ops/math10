@@ -3,7 +3,7 @@
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.N06 = { css: true,
   calc: true,   /* منطق محاسبه در N06.calc.js (window.CALC.N06) */
-  needs: ['utils', 'inputs', 'kit', 'pmstep'],
+  needs: ['utils', 'stepladder', 'inputs', 'kit', 'pmstep'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr0 = ML.renderRich;
@@ -91,10 +91,8 @@ window.LESSONS.N06 = { css: true,
         ['2^{3}', '8'], ['2^{2}', '4'], ['2^{1}', '2'],
         ['2^{0}', '1'], ['2^{-1}', '\\frac{1}{2}'], ['2^{-2}', '\\frac{1}{4}']
       ];
-      return '<div id="n6-static" class="n6-static-pattern">' + lines.map(function (line, i) {
-        return (i ? '<div class="n6-div-step"><span class="n6-div-pill" dir="ltr"><span class="n6-down">↓</span><span>÷</span><span>' + fa(2) + '</span></span></div>' : '')
-          + '<div class="n6-pr"><span class="e">' + '$' + line[0] + '$' + '</span><span class="eq">$=$</span><span class="v">' + '$' + line[1] + '$' + '</span></div>';
-      }).join('') + '</div>';
+      return window.StepLadder.html({ arrows: ['', '', '÷ ' + fa(2)], cols: 'minmax(0,1fr) 26px minmax(0,1fr)',
+        rows: lines.map(function (l) { return ['$' + l[0] + '$', '$=$', '$' + l[1] + '$']; }) });
     }
 
     /* ============ ۳) الگوی کوچک‌شونده: به توان‌های منفی برس ============ */
@@ -106,10 +104,8 @@ window.LESSONS.N06 = { css: true,
       }
       function paint() {
         var h = '<p class="ask">هر ردیف را که پایین می‌آییم، مقدار بر ' + fa(b) + ' تقسیم می‌شود. ردیف‌های خالی را کامل کن (عدد صحیح، کسر مثل <bdi dir="ltr" style="white-space:nowrap">$1$/$8$</bdi> یا اعشار):</p>';
-        rows.forEach(function (r, i) {
-          if (i) { h += '<div class="n6-div-step"><span class="n6-div-pill" dir="ltr"><span class="n6-down">↓</span><span>÷</span><span>' + fa(b) + '</span></span></div>'; }
-          h += '<div class="n6-pr"><span class="e">' + '$' + (b + '^{' + r.e + '}') + '$' + '</span><span class="eq">$=$</span><span class="v">' + (r.blank ? '<input class="numin n6-in" data-nosign="1" data-e="' + r.e + '" type="text" dir="ltr" autocomplete="off" placeholder="؟"' + (solved ? ' value="' + ML.esc(r.val || '') + '" disabled' : '') + '><span class="n6-mk" data-e="' + r.e + '"' + (solved ? ' style="color:#0a6f61"' : '') + '>' + (solved ? '✓' : '') + '</span>' : '$' + rt(r.v) + '$') + '</span></div>';
-        });
+        h += window.StepLadder.html({ arrows: ['', '', '÷ ' + fa(b)], cols: 'minmax(0,1fr) 26px minmax(0,1fr)',
+          rows: rows.map(function (r) { return ['$' + (b + '^{' + r.e + '}') + '$', '$=$', (r.blank ? '<input class="numin n6-in" data-nosign="1" data-e="' + r.e + '" type="text" dir="ltr" autocomplete="off" placeholder="؟"' + (solved ? ' value="' + ML.esc(r.val || '') + '" disabled' : '') + '><span class="n6-mk" data-e="' + r.e + '"' + (solved ? ' style="color:#0a6f61"' : '') + '>' + (solved ? '✓' : '') + '</span>' : '$' + rt(r.v) + '$')]; }) });
         h += '<div class="n6-msg"></div><div class="opts">' + (solved ? '' : '<button type="button" class="btn" data-ck="1">بررسی</button>') + (solved ? '' : '<button type="button" class="btn primary" data-nx="1" data-scroll>پایهٔ دیگر</button>') + '</div><div class="n6f"></div>';
         host.innerHTML = rr(h);
         host.querySelectorAll('.n6-in').forEach(function (inp) { inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { check(); } }); });

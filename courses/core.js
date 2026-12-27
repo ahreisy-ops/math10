@@ -87,11 +87,9 @@
     });
   }
   new MutationObserver(function (records) {
-    records.forEach(function (r) {
-      r.addedNodes.forEach(normalizeFeedback);
+    records.forEach(function (r) { r.addedNodes.forEach(normalizeFeedback);
       r.addedNodes.forEach(function (a) { if (a.nodeType === 1 && a.matches('.lesson')) { colorMarks(a); } });
-      if (r.target.isConnected && r.target.closest('.lesson') && !r.target.closest('.vm,button,.btn,.chip,.stg,.tm,.n6-mk,.katex,svg,script,style')) { colorMarks(r.target); }
-    });
+      if (r.target.isConnected && r.target.closest('.lesson') && !r.target.closest('.vm,button,.btn,.chip,.stg,.tm,.n6-mk,.katex,svg,script,style')) { colorMarks(r.target); } });
   }).observe(document.body, { childList: true, subtree: true });
   /* Follow the same dashed point and value bubble used on N01's number line. */
   var hoveredHit = null;
@@ -164,6 +162,7 @@
     linearvalues: { src: '../shared/ui/linear-values.js' },
     a01lab: { src: '../shared/ui/a01-lab.js', css: '../shared/ui/a01-lab.css', needs: ['linearvalues', 'cardpick'] },
     cardpick: { src: '../shared/ui/cardpick.js' },
+    stepladder: { src: '../shared/ui/step-ladder.js', css: '../shared/ui/step-ladder.css' },
     barchart: { src: '../shared/ui/barchart.js' },
     a06lab: { src: '../shared/ui/a06-lab.js', css: '../shared/ui/a06-lab.css' },
     a78lab: { src: '../shared/ui/a07a08-labs.js', css: '../shared/ui/a07a08-labs.css', needs: ['gslider'] },

@@ -3,7 +3,7 @@ window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.N07 = { css: true,
   calc: true,   /* منطق محاسبه در N07.calc.js (window.CALC.N07) */
-  needs: ['utils', 'kit', 'pmstep'],
+  needs: ['utils', 'stepladder', 'kit', 'pmstep'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -47,12 +47,9 @@ window.LESSONS.N07 = { css: true,
       return '<div class="n7-rel"><i class="dpill is-accent is-solid">' + '$' + String(a) + '$' + '</i><i class="dpill">$\\lt$</i><i class="dpill is-mark is-dashed">' + '$' + '\\sqrt{' + n + '}' + '$' + '</i><i class="dpill">$\\lt$</i><i class="dpill is-pink is-dotted">' + '$' + String(b) + '$' + '</i></div>';
     }
     function scaleSqrt() {
-      var rows = [[36, 6], [3600, 60], [360000, 600]], h = '<div class="n7-scale">';
-      rows.forEach(function (r, i) {
-        h += '<div class="row"><div class="c">' + '$' + '\\sqrt{' + r[0] + '}=' + r[1] + '$' + '</div><div class="c">' + '$' + String(r[1]) + '$' + '</div><div class="c">' + '$' + String(r[0]) + '$' + '</div></div>';
-        if (i < rows.length - 1) { h += '<div class="step"><div class="skip"></div><div class="tag">↓ $\\times 10$</div><div class="tag">↓ $\\times 100$</div></div>'; }
-      });
-      return h + '</div>';
+      var rows = [[36, 6], [3600, 60], [360000, 600]];
+      return window.StepLadder.html({ arrows: ['', '$\\times 10$', '$\\times 100$'], cols: 'minmax(0,1.8fr) minmax(0,.75fr) minmax(0,.9fr)',
+        rows: rows.map(function (r) { return ['$\\sqrt{' + r[0] + '}=' + r[1] + '$', '$' + r[1] + '$', '$' + r[0] + '$']; }) });
     }
     function betweenSq(k, n) {
       return '<div class="n7-bet">'

@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.N01 = {
-  needs: ['utils', 'inputs', 'numberline', 'kit', 'cardpick'],
+  needs: ['utils', 'stepladder', 'inputs', 'numberline', 'kit', 'cardpick'],
   calc: true,   /* منطق محاسبه در N01.calc.js (window.CALC.N01) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, esc = ML.esc, rr = ML.renderRich, abs = Math.abs, df = K0.df, NS = 'http://www.w3.org/2000/svg', $ = function (id) { return document.getElementById(id); };
@@ -18,20 +18,11 @@ window.LESSONS.N01 = {
 
     /* الگوی پلکانی: rows=[[a,op,b,r],...]  col: ستونی که کم/زیاد می‌شود (0 یا 2)  neg: از کدام ردیف زرد شود  d:[تغییر ستون، تغییر جواب] */
     K.ladder = function (c) {
-      var hd = ['', '', '', '', ''], h = '', i;
-      hd[c.col] = c.hx; hd[4] = c.hr;
-      h = '<div class="tw"><table class="lad" dir="ltr"><tr>' + hd.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr>';
-      c.rows.forEach(function (r, k) {
-        if (k) { h += '<tr class="cn"><td></td><td></td><td>' + (c.col === 2 ? '<span class="pl">↓ $' + stepMath(c.d[0]) + '$</span>' : '') + '</td><td></td><td><span class="pl g">↓ $' + stepMath(c.d[1]) + '$</span></td></tr>'; }
-        h += '<tr class="r' + (k >= c.neg ? ' neg' : '') + '">';
-        for (i = 0; i < 3; i++) {
-          h += '<td' + (i === c.col ? ' class="chg"' : '') + '>$' + r[i] + '$</td>';
-          if (i === 1 && c.col === 0) { }
-        }
-        h += '<td>$=$</td><td class="res">$' + r[3] + '$</td></tr>';
-      });
-      return h + '</table></div>';
-    };;
+      var head = ['', '', '', '', '']; head[c.col] = c.hx; head[4] = c.hr;
+      var arrows = ['', '', c.col === 2 ? '$' + stepMath(c.d[0]) + '$' : '', '', '$' + stepMath(c.d[1]) + '$'];
+      return window.StepLadder.html({ head: head, arrows: arrows, hi: c.neg, cols: 'repeat(3,minmax(0,1fr)) 24px minmax(0,1.2fr)',
+        rows: c.rows.map(function (r) { return ['$' + r[0] + '$', '$' + r[1] + '$', '$' + r[2] + '$', '$=$', '$' + r[3] + '$']; }) });
+    };
 
     /* ---- کارت‌های چهار عمل: پیش‌بینی علامت، بعد مقدار ---- */
     K.cards = function (host) {
