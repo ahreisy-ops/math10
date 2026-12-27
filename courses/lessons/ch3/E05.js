@@ -107,7 +107,7 @@ window.LESSONS.E05 = {
     /* ---------- کارت‌های قاعده: معادله به‌جای توصیف ---------- */
     var SC = ['#d6457a', '#4c5fd5', '#0e8f7e', '#b8860b'];
     var rules = RuleCards.html;
-    function errPair(w, wt, r, rt) { function row(c, mk, t, q) { return '<div class="e5-er ' + c + '"><div class="what">' + t + '</div><div class="line">' + K.mark(mk, true) + '<div class="eq" dir="ltr">' + '$' + q + '$' + '</div></div></div>'; } return '<div class="e5-err">' + row('bad', false, w, wt) + row('ok', true, r, rt) + '</div>'; }
+    var errPair = H.errPair;
 
     /* ---------- ماشین مرحله‌ها: تشخیص بده معادله از کدام مرحله‌ها می‌گذرد ---------- */
     function machine(root) {

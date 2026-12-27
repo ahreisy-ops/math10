@@ -30,7 +30,7 @@ window.LESSONS.E06 = {
 
     /* ---------- کارت‌های قاعده: معادله به‌جای توصیف (رنگ: st برای کل کارت‌ها یا r[2] برای هر ردیف) ---------- */
     var rules = RuleCards.html;
-    function errPair(w, wt, r, rt) { function row(c, mk, t, q) { return '<div class="e5-er ' + c + '"><div class="what">' + t + '</div><div class="line">' + K.mark(mk, true) + '<div class="eq" dir="ltr">' + '$' + q + '$' + '</div></div></div>'; } return '<div class="e5-err">' + row('bad', false, w, wt) + row('ok', true, r, rt) + '</div>'; }
+    var errPair = H.errPair;
     /* ================= ابزارهای معادلهٔ حاصل‌ضربی ================= */
     /* ---------- کارگاه ۱: قانون ضرب صفر ---------- */
     function zeroLab(root) {

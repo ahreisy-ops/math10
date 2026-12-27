@@ -271,6 +271,10 @@
     H.intro = function (kicker, p, route) { return '<div class="e01-intro"><span class="e01-kicker">' + kicker + '</span><p>' + p + '</p><div class="e01-route" aria-label="مسیر این درس">' + route.map(function (r) { return '<span>' + r + '</span>'; }).join('<i aria-hidden="true">←</i>') + '</div></div>'; };
     H.head = function (tex) { return '<div class="e02-problem-head"><span class="e02-problem-chip">' + '$' + tex + '$' + '</span><button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="مسئلهٔ جدید" aria-label="تغییر مسئله">' + H.REFRESH + '</button></div>'; };
     H.mark = function (ok, text) { return '<div class="fb ' + (ok ? 'ok' : 'bad') + '" role="status">' + text + '</div>'; };
+    H.errPair = function (w, wt, r, rt) {
+      function row(c, mk, t, q) { return '<div class="err-row ' + c + '"><div class="what">' + t + '</div><div class="line">' + K.mark(mk, true) + '<div class="eq" dir="ltr">$' + q + '$</div></div></div>'; }
+      return '<div class="err-pair">' + row('bad', false, w, wt) + row('ok', true, r, rt) + '</div>';
+    };
     H.activity = function (title, id, lead) { return '<h4 class="e02-activity-title">' + title + '</h4><p class="e02-activity-lead">' + lead + '</p><div class="e01-interaction e02-activity" id="' + id + '" data-activity><div data-stage></div></div>'; };
     /* gen() → {tex, steps:[{opts, why, line}], end}؛ o.log: نمایش «معادلهٔ فعلی» بین گام‌ها */
     H.guide = function (root, gen, o) {

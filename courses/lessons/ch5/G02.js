@@ -19,16 +19,8 @@ window.LESSONS.G02 = {
     var dg = function (n) { return '<bdi style="direction:ltr;unicode-bidi:isolate">' + fa(n) + '°</bdi>'; };
 
     /* ---------- ابزارهای SVG ---------- */
-    var T3 = K0.tri({ fmin: 12, defaults: { hov: 1 } }), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP, triSVG = T3.triSVG, rotPts = T3.rotPts, triFromAng = T3.triFromAng;  /* ابزارهای مشترک رسم مثلث: shared/ui/trikit.js */
+    var T3 = K0.tri({ fmin: 12, defaults: { hov: 1 } }), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP, triSVG = T3.triSVG, rotPts = T3.rotPts, rightPts = T3.rightPts, triFromAng = T3.triFromAng;  /* ابزارهای مشترک رسم مثلث: shared/ui/trikit.js */
     function dist(a, b) { return Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1])); }
-    /* زاویه: o={deg, rot, l1, l2, lab, W, H, mark(قائمه), fill} — شکل با مختصات ریاضی ساخته و در کادر وسط‌چین می‌شود */
-    /* نقاله: o={deg, base:'R'|'L', hi(true: مقیاس درست پررنگ)} — مقیاس بیرونی صفرش سمت راست، مقیاس درونی صفرش سمت چپ */
-    /* مثلث قائم‌الزاویه با ضلع‌های قائم a و b؛ رأس قائمه روی اندیس r و چرخش دلخواه (هر سه رأس به ترتیب ساعت‌گرد یا پادساعت‌گرد) */
-    function rightPts(a, b, r, rot) {
-      var base = [[0, 0], [a, 0], [0, b]], pts = [], i;   // رأس 0 قائمه
-      for (i = 0; i < 3; i++) { pts[(r + i) % 3] = base[i]; }
-      return rotPts(pts, rot || 0);
-    }
     /* نوار لغزندهٔ بومی با درجه‌بندیِ KaTeX (الگوی فصل اول) — ticks: [{v, t}] */
 
     /* مثلث با زاویه‌های a در رأس 0 و b در رأس 1 (مختصات ریاضی) */
@@ -43,7 +35,7 @@ window.LESSONS.G02 = {
     /* ---------- گزینه‌ساز مشترک ---------- */
     /* correct/wrongs: {t, m} — t: عبارت TeX (یا HTML وقتی raw=true) */
     /* گزینه‌های عددی: ans عدد درست؛ wrongs: [{v, m}]؛ suf پسوند TeX مثل ^\circ */
-    
+
 
     var sideNm = function (nm, i) { return nm[i] + nm[(i + 1) % 3]; };
     var oppIdx = CA.opp;       // ضلعِ روبه‌رو به رأس v
@@ -180,7 +172,7 @@ window.LESSONS.G02 = {
       }
       return {
         ask: 'در مثلث زیر، دو زاویهٔ ' + '$' + (a + '^\\circ') + '$' + ' و ' + '$' + (b + '^\\circ') + '$' + ' داده شده‌اند. زاویهٔ سوم چند درجه است؟', fig: fig, cq: '', cls: 'm2',
-        opts: numO(q.ans, WM(q.wrong, { sum: 'این مجموع دو زاویه است؛ باید آن را از 180 کم کنی.' , full: 'مجموع زاویه‌های مثلث 180 است، نه 360.' , right: 'مثلث لزوماً قائم‌الزاویه نیست؛ زاویهٔ سوم را حساب کن.' , half: 'مجموع را 180 بگیر، نه 90.' }), '^\\circ'),
+        opts: numO(q.ans, WM(q.wrong, { sum: 'این مجموع دو زاویه است؛ باید آن را از 180 کم کنی.', full: 'مجموع زاویه‌های مثلث 180 است، نه 360.', right: 'مثلث لزوماً قائم‌الزاویه نیست؛ زاویهٔ سوم را حساب کن.', half: 'مجموع را 180 بگیر، نه 90.' }), '^\\circ'),
         expl: function () { return '<p>مجموع زاویه‌های هر مثلث $180^\\circ$ است:</p>' + K.dm('180-' + a + '-' + b + '=' + c); }
       };
     }

@@ -121,7 +121,12 @@
     /* مثلث با ضلع‌های AB=a، BC=b، CA=c (مختصات ریاضی) */
     function triFromSides(a, b, c) { var x = (a * a + c * c - b * b) / (2 * a), y = Math.sqrt(Math.max(0, c * c - x * x)); return [[0, 0], [a, 0], [x, y]]; }
     function rotPts(pts, deg) { var c = Math.cos(deg * D2R), s = Math.sin(deg * D2R); return pts.map(function (p) { return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; }); }
-
-    return { sv: sv, stx: stx, sln: sln, unit: unit, rmark: rmark, arcP: arcP, triSVG: triSVG, angSVG: angSVG, triFromAng: triFromAng, triFromSides: triFromSides, rotPts: rotPts };
+    /* مثلث قائم‌الزاویه با ضلع‌های a و b؛ رأس قائمه روی اندیس r */
+    function rightPts(a, b, r, rot) {
+      var base = [[0, 0], [a, 0], [0, b]], pts = [], i;
+      for (i = 0; i < 3; i++) { pts[(r + i) % 3] = base[i]; }
+      return rotPts(pts, rot || 0);
+    }
+    return { sv: sv, stx: stx, sln: sln, unit: unit, rmark: rmark, arcP: arcP, triSVG: triSVG, angSVG: angSVG, triFromAng: triFromAng, triFromSides: triFromSides, rotPts: rotPts, rightPts: rightPts };
   };
 })();

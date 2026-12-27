@@ -18,15 +18,7 @@ window.LESSONS.G03 = {
     var nf = H.numFmt(2);
 
     /* ---------- ابزارهای SVG ---------- */
-    var T3 = K0.tri(), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP, triSVG = T3.triSVG, rotPts = T3.rotPts, triFromAng = T3.triFromAng;  /* ابزارهای مشترک رسم مثلث: shared/ui/trikit.js */
-    /* زاویه: o={deg, rot, l1, l2, lab, W, H, mark(قائمه), fill} — شکل با مختصات ریاضی ساخته و در کادر وسط‌چین می‌شود */
-    /* نقاله: o={deg, base:'R'|'L', hi(true: مقیاس درست پررنگ)} — مقیاس بیرونی صفرش سمت راست، مقیاس درونی صفرش سمت چپ */
-    /* مثلث قائم‌الزاویه با ضلع‌های قائم a و b؛ رأس قائمه روی اندیس r و چرخش دلخواه (هر سه رأس به ترتیب ساعت‌گرد یا پادساعت‌گرد) */
-    function rightPts(a, b, r, rot) {
-      var base = [[0, 0], [a, 0], [0, b]], pts = [], i;   // رأس 0 قائمه
-      for (i = 0; i < 3; i++) { pts[(r + i) % 3] = base[i]; }
-      return rotPts(pts, rot || 0);
-    }
+    var T3 = K0.tri(), sv = T3.sv, stx = T3.stx, sln = T3.sln, unit = T3.unit, rmark = T3.rmark, arcP = T3.arcP, triSVG = T3.triSVG, rotPts = T3.rotPts, rightPts = T3.rightPts, triFromAng = T3.triFromAng;  /* ابزارهای مشترک رسم مثلث: shared/ui/trikit.js */
     /* نوار لغزندهٔ بومی با درجه‌بندیِ KaTeX (الگوی فصل اول) — ticks: [{v, t}] */
 
     /* مثلث با زاویه‌های a در رأس 0 و b در رأس 1 (مختصات ریاضی) */

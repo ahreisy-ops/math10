@@ -3855,44 +3855,6 @@
   color: var(--ink-soft)
 }
 
-.e3x .e5-err {
-  display: grid;
-  margin: 4px 0 6px
-}
-
-.e3x .e5-er {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2px;
-  align-items: center;
-  padding: 10px 2px
-}
-
-.e3x .e5-er+.e5-er {
-  border-top: 1.5px dashed rgba(138, 90, 0, .45)
-}
-
-.e3x .e5-er .vm {
-  font-size: 1.2rem
-}
-
-.e3x .e5-er .what {
-  font-size: .88rem;
-  font-weight: 700;
-  color: #6b4a00
-}
-
-.e3x .e5-er .eq {
-  text-align: center;
-  font-size: clamp(.95rem, 4.4vw, 1.15rem);
-  flex: none;
-  max-width: 100%;
-}
-
-.e3x .e5-er .eq .katex {
-  white-space: normal
-}
-
 .e3x .e5-always {
   display: flex;
   flex-wrap: wrap;
@@ -3940,14 +3902,6 @@
 .e3x .e5-cur>div {
   direction: ltr;
   color: var(--amber)
-}
-
-.e3x .e5-er .line {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap
 }
 
 #e05-final #fin-num::placeholder,
