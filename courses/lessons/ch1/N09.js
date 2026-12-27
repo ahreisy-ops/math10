@@ -250,7 +250,7 @@ window.LESSONS.N09 = {
     return {
       html: function () {
         tipBtn('n9-ratio', 'نسبت را چطور بخوانیم و بنویسیم؟', RATIO_TIP); tipBtn('n9-terms', 'طرفین و وسطین', TERMS_TIP);
-        var host = function (id) { return '<div class="cover n9-w" id="' + id + '" style="animation:none"></div>'; };
+        var host = function (id) { return '<div class="cover cover-compact n9-w" id="' + id + '" style="animation:none"></div>'; };
         return ([
           '<div class="lesson-bridge"><span class="lesson-bridge-title">از کسر تا نسبت؛ از نسبت تا تناسب</span><p>در درس کسرها با تقسیم و کسرهای معادل کار کردی. این بار همان ابزارها را برای مقایسهٔ <b>دو مقدار</b> به کار می‌بریم. نسبت ممکن است به شکل کسر نوشته شود، اما باید روشن باشد چه چیزی را با چه چیزی مقایسه می‌کنیم؛ سپس می‌فهمیم چه زمانی دو نسبت با هم تناسب دارند.</p><div class="lesson-bridge-route" aria-label="مسیر این درس"><span>مقایسهٔ دو مقدار</span><i aria-hidden="true">←</i><span>نسبت‌های هم‌ارز</span><i aria-hidden="true">←</i><span>تناسب</span><i aria-hidden="true">←</i><span>کاربردها</span></div></div>',
           /* ───────── ۱ ───────── */

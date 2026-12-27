@@ -1,14 +1,10 @@
 /* N09.css — استایل اختصاصی درس N09 (هنگام باز شدن همین درس لود می‌شود). */
-:where(#p-N09) .n9-w{font-size:.95em}
-:where(#p-N09) .n9-w .btn{min-height:36px;min-width:0;padding:2px 14px;font-size:.88rem}
-:where(#p-N09) .n9-w .opts{gap:6px}
 :where(#p-N09) .n9-responsive-proof .n9-proof-mobile{display:none}
 :where(#p-N09) .n9-responsive-proof .n9-proof-desktop .dm{white-space:nowrap;overflow:visible;padding:10px 0 12px;line-height:1.6}
 :where(#p-N09) .n9-responsive-proof .n9-proof-mobile .dm{overflow:visible;padding:12px 0 10px;box-sizing:content-box;line-height:1.6;white-space:nowrap}
 :where(#p-N09) .n9-proof-intro{white-space:nowrap}
 @media(max-width:767px){:where(#p-N09) .n9-proof-intro{white-space:normal}:where(#p-N09) .n9-responsive-proof .n9-proof-desktop{display:none}:where(#p-N09) .n9-responsive-proof .n9-proof-mobile{display:block}}
 :where(#p-N09) #n9d,:where(#p-N09) #n9e{font-size:1em}
-:where(#p-N09) .n9-w .end-actions>.btn{min-width:120px;min-height:36px;padding:5px 12px;font-size:.9rem}
 :where(#p-N09) .n9-w .opts>.btn{min-width:120px}
 :where(#p-N09) .n9-line{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:8px 0}
 :where(#p-N09) .n9-sw{border:2px solid var(--ink);border-radius:16px;transition:background .25s}

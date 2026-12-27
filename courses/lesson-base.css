@@ -2106,3 +2106,9 @@
     gap: 7px
   }
 }
+
+/* ظرف تمرین فشرده (مشترک): فونت و دکمه‌های کوچک‌تر */
+.cover-compact{font-size:.95em}
+.cover-compact .btn{min-height:36px;min-width:0;padding:2px 14px;font-size:.88rem}
+.cover-compact .opts{gap:6px}
+.cover-compact .end-actions>.btn{min-width:120px;min-height:36px;padding:5px 12px;font-size:.9rem}

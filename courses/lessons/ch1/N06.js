@@ -261,7 +261,7 @@ window.LESSONS.N06 = { css: true,
     return {
       html: function () {
         tipBtn('n6-terms', 'اصطلاح‌ها: پایه و توان', TERMS);
-        var host = function (id) { return '<div class="cover n6-w" id="' + id + '" style="animation:none"></div>'; };
+        var host = function (id) { return '<div class="cover cover-compact" id="' + id + '" style="animation:none"></div>'; };
         var pw = function (a, e) { return a + '^{' + e + '}'; };
         var rowsTbl = []; for (var e = 1; e <= 6; e++) { rowsTbl.push(['$' + pw(2, e) + '$', '$' + Array(e + 1).join('2' + tm).slice(0, -tm.length) + '$', '$' + '' + Math.pow(2, e) + '$']); }
         return ([
