@@ -1,35 +1,181 @@
 /* lessonkit.css — استایل این ماژول (پیش‌تر درون lessonkit.js تزریق می‌شد؛ حالا همراه ماژول لود می‌شود). */
-.lk-w{font-size:.95em}
-.lk-w .btn:where(:not(.btn-ic)){min-height:36px;min-width:0;padding:5px 12px;font-size:.9rem}
-.lk-w .opts{gap:6px}
-.lk-w .mc .opt{min-height:44px;font-size:1rem}
-.wf{direction:rtl;text-align:center;margin:12px 0;font-size:1.12em;line-height:2.2}
-.lk-line{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:8px 0}
+.lk-w {
+    font-size: .95em
+}
+
+.lk-w .btn:where(:not(.btn-ic)) {
+    min-height: 36px;
+    min-width: 0;
+    padding: 5px 12px;
+    font-size: .9rem
+}
+
+.lk-w .opts {
+    gap: 6px
+}
+
+.lk-w .mc .opt {
+    min-height: 44px;
+    font-size: 1rem
+}
+
+.wf {
+    direction: rtl;
+    text-align: center;
+    margin: 12px 0;
+    font-size: 1.12em;
+    line-height: 2.2
+}
+
+.lk-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    margin: 8px 0
+}
 
 
-.lk-in{width:7.5em;min-height:40px;padding:4px 8px;font:inherit;font-size:16px}
-.lk-in::placeholder{text-align:center}
-.lk-cap{font-size:.85rem;text-align:center;color:#46505e;margin:4px 0}
-.lk-bad{color:#9b2c2c}
-.lk-card{border:2px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;font:inherit;min-width:6em}
-.lk-card.sel{background:var(--mark);box-shadow:3px 3px 0 var(--ink)}
-.lk-card.done{background:#d9f2e3;border-color:green;cursor:default}
-svg .vr:hover{filter:brightness(.9)}
-.lk-dots{display:flex;gap:5px;justify-content:center;direction:ltr;margin:6px 0}
-.lk-dots i{width:12px;height:12px;border-radius:50%;background:#d6dce4}
-.lk-dots i.ok{background:green}
-.lk-dots i.no{background:crimson}
-.lk-dots i.cu{outline:2px solid var(--ink)}
-.lk-numrow{display:flex;gap:10px;align-items:center;justify-content:center;margin:10px 0;direction:ltr}
-.lk-numrow .numin{width:88px;max-width:105px;}
-.lk-mrow{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:8px 0;padding:6px 10px;border:2px solid var(--ink);border-radius:12px;background:#fff}
-.lk-mrow select{font:inherit;min-height:38px;max-width:55%}
-.lk-mrow.right{background:#d2f0e9;border-color:var(--accent)}
-.lk-mrow.wrong{background:#fbd5d5;border-color:#b23a3a}
-.mc .opt.sel{background:var(--mark);box-shadow:2px 2px 0 var(--ink)}
-.lk-w .lk-card{min-height:44px;padding:6px 8px;font-size:.9rem}
-.lk-line>.btn:where(:not(.btn-ic)){min-width:120px;height:auto;font-weight:700}
+.lk-in {
+    width: 7.5em;
+    min-height: 40px;
+    padding: 4px 8px;
+    font: inherit;
+    font-size: 16px
+}
+
+.lk-in::placeholder {
+    text-align: center
+}
+
+.lk-cap {
+    font-size: .85rem;
+    text-align: center;
+    color: #46505e;
+    margin: 4px 0
+}
+
+.lk-bad {
+    color: #9b2c2c
+}
+
+.lk-card {
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    font: inherit;
+    min-width: 6em
+}
+
+.lk-card.sel {
+    background: var(--mark);
+    border-color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink)
+}
+
+.lk-card.done {
+    background: #d9f2e3;
+    border-color: green;
+    cursor: default
+}
+
+svg .vr:hover {
+    filter: brightness(.9)
+}
+
+.lk-dots {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    direction: ltr;
+    margin: 6px 0
+}
+
+.lk-dots i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #d6dce4
+}
+
+.lk-dots i.ok {
+    background: green
+}
+
+.lk-dots i.no {
+    background: crimson
+}
+
+.lk-dots i.cu {
+    outline: 2px solid var(--ink)
+}
+
+.lk-numrow {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+    direction: ltr
+}
+
+.lk-numrow .numin {
+    width: 88px;
+    max-width: 105px;
+}
+
+.lk-mrow {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin: 8px 0;
+    padding: 6px 10px;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    background: #fff
+}
+
+.lk-mrow select {
+    font: inherit;
+    min-height: 38px;
+    max-width: 55%
+}
+
+.lk-mrow.right {
+    background: #d2f0e9;
+    border-color: var(--accent)
+}
+
+.lk-mrow.wrong {
+    background: #fbd5d5;
+    border-color: #b23a3a
+}
+
+.mc .opt.sel {
+    background: var(--mark);
+    box-shadow: 2px 2px 0 var(--ink)
+}
+
+.lk-w .lk-card {
+    min-height: 44px;
+    padding: 6px 8px;
+    font-size: .9rem
+}
+
+.lk-line>.btn:where(:not(.btn-ic)) {
+    min-width: 120px;
+    height: auto;
+    font-weight: 700
+}
 
 /* درست و نادرست (K.tf) */
-.tf-row .btn:not(.right):not(.wrong) { border-color: var(--line) }
-.tf-row .btn:hover:not(:disabled):not(.right):not(.wrong) { border-color: var(--ink) }
+.tf-row .btn:not(.right):not(.wrong) {
+    border-color: var(--line)
+}
+
+.tf-row .btn:hover:not(:disabled):not(.right):not(.wrong) {
+    border-color: var(--ink)
+}

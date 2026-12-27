@@ -1,8 +1,9 @@
 /* درس S01 — عضویت، زیرمجموعه و برابری مجموعه‌ها
    تمام تمرین‌ها اعداد تصادفی می‌سازند و پاسخ را با محاسبهٔ دقیق می‌سنجند. */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.S01 = { css: true, calc: true,   /* منطق محاسبه در S01.calc.js (window.CALC.S01) */
-  needs: ['utils', 'inputs', 'kit'],
+window.LESSONS.S01 = {
+  css: true, calc: true,   /* منطق محاسبه در S01.calc.js (window.CALC.S01) */
+  needs: ['utils', 'inputs', 'kit', 'pairs'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
     var K = Object.create(K0), H = K0.lk(K);
@@ -115,28 +116,18 @@ window.LESSONS.S01 = { css: true, calc: true,   /* منطق محاسبه در S0
 
     /* ============ ۳) جفت‌یابی: کدام دو مجموعه برابرند؟ ============ */
     K.pairs = function (host) {
-      var cards, sel, mistakes, msg;
-      function build() {
-        cards = C.newPairs(); cards.forEach(function (c) { c.done = false; }); sel = -1; mistakes = 0; msg = ''; paint();
-      }
-      function paint() {
-        var left = cards.filter(function (c) { return !c.done; }).length, h = '<p class="ask">هر دو مجموعهٔ <b>برابر</b> را پیدا کن: دو کارت را به‌ترتیب انتخاب کن. (ترتیب و تکرار اعضا مهم نیست.)</p><div class="s1-grid">';
-        cards.forEach(function (c, k) { h += '<button type="button" class="lk-card' + (c.done ? ' done' : k === sel ? ' sel' : '') + '" data-c="' + k + '"' + (c.done ? ' disabled' : '') + '>' + '$' + setTex(c.a) + '$' + '</button>'; });
-        h += '</div><div class="lk-cap">' + msg + '</div>' + (left ? '' : fb(mistakes === 0, 'همهٔ جفت‌ها پیدا شد! تعداد اشتباه‌ها: ' + fa(mistakes)) + '<div class="opts"><button type="button" class="btn primary" data-r="1" data-scroll>بازیِ جدید</button></div>');
-        host.innerHTML = rr(h);
-      }
-      host.addEventListener('click', function (e) {
-        var b = e.target.closest('button'); if (!b || b.disabled) { return; }
-        if (b.dataset.r) { build(); return; }
-        if (b.dataset.c === undefined) { return; }
-        var k = +b.dataset.c;
-        if (sel < 0 || sel === k) { sel = sel === k ? -1 : k; msg = ''; paint(); return; }
-        var c1 = cards[sel], c2 = cards[k], pc = C.pairCheck(c1, c2);
-        if (pc.same) { c1.done = c2.done = true; sel = -1; msg = '<span style="color:green">درست! هر دو یک مجموعه‌اند.</span>'; }
-        else { mistakes++; msg = '<span class="lk-bad">برابر نیستند: ' + (pc.first ? 'عضوِ ' + '$' + '' + pc.x + '$' + ' فقط در کارتِ اول هست' : 'عضوِ ' + '$' + '' + pc.x + '$' + ' فقط در کارتِ دوم هست') + '.</span>'; sel = -1; }
-        paint();
+      window.PairGame(host, {
+        ask: 'هر دو مجموعهٔ <b>برابر</b> را پیدا کن: دو کارت را به‌ترتیب انتخاب کن. (ترتیب و تکرار اعضا مهم نیست.)',
+        cards: function () { return C.newPairs(); },
+        face: function (c) { return '$' + setTex(c.a) + '$'; },
+        check: function (a, b) {
+          var pc = C.pairCheck(a, b);
+          if (pc.same) { return { ok: true, msg: '<span style="color:green">درست! هر دو یک مجموعه‌اند.</span>' }; }
+          return { ok: false, msg: '<span class="lk-bad">برابر نیستند: عضوِ $' + pc.x + '$ فقط در کارتِ ' + (pc.first ? 'اول' : 'دوم') + ' هست.</span>' };
+        },
+        finish: function (m) { return fb(m === 0, 'همهٔ جفت‌ها پیدا شد! تعداد اشتباه‌ها: ' + fa(m)); },
+        render: rr
       });
-      build();
     };
 
     /* ============ آزمونک پایانی (۵ سؤال تصادفی) ============ */

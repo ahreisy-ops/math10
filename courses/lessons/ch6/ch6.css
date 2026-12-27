@@ -53,14 +53,6 @@
   font-weight: 700
 }
 
-.s1-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin: 10px 0;
-  direction: rtl
-}
-
 .s3-train {
   display: flex;
   flex-wrap: wrap;

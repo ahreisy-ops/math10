@@ -166,6 +166,7 @@
     table: { src: '../shared/ui/table.js' },
     venn: { src: '../shared/ui/venn.js' },
     cardpick: { src: '../shared/ui/cardpick.js' },
+    pairs: { src: '../shared/ui/pairs.js', css: '../shared/ui/pairs.css', needs: ['kit'] },
     scan: { src: '../shared/ui/scan.js', css: '../shared/ui/scan.css' },
     sqgrid: { src: '../shared/ui/sqgrid.js', css: '../shared/ui/sqgrid.css' },
     stepladder: { src: '../shared/ui/step-ladder.js', css: '../shared/ui/step-ladder.css' },
