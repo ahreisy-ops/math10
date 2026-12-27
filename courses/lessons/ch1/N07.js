@@ -1,7 +1,8 @@
 /* درس مهارت N07 — جذر و ریشهٔ دوم (فصل ۱) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.N07 = { css: true,
+window.LESSONS.N07 = {
+  css: true,
   calc: true,   /* منطق محاسبه در N07.calc.js (window.CALC.N07) */
   needs: ['utils', 'stepladder', 'kit', 'pmstep'],
   setup: function (K0) {
@@ -24,8 +25,8 @@ window.LESSONS.N07 = { css: true,
     var isSq = C.isSq;
 
     /* ---- محور افقی HTML ---- */
-    
-    
+
+
     /* مربع‌شمار: n×n خانه */
     function grid(n, big) {
       var B = Math.min(250, Math.max(180, (document.documentElement.clientWidth || 360) - 100)), c = Math.max(10, Math.min(big ? 26 : 22, Math.floor(B / n) - 2)), h = '<div class="sqg" style="grid-template-columns:repeat(' + n + ',' + c + 'px);--c:' + c + 'px">', i;
@@ -48,8 +49,10 @@ window.LESSONS.N07 = { css: true,
     }
     function scaleSqrt() {
       var rows = [[36, 6], [3600, 60], [360000, 600]];
-      return window.StepLadder.html({ arrows: ['', '$\\times 10$', '$\\times 100$'], cols: 'minmax(0,1.8fr) minmax(0,.75fr) minmax(0,.9fr)',
-        rows: rows.map(function (r) { return ['$\\sqrt{' + r[0] + '}=' + r[1] + '$', '$' + r[1] + '$', '$' + r[0] + '$']; }) });
+      return window.StepLadder.html({
+        head: ['', '', 'جذرِ آن', '', 'عدد'], arrows: ['', '', '$\\times 10$', '', '$\\times 100$'], max: 360, cols: 'minmax(0,1.3fr) 14px minmax(0,1fr) 14px minmax(0,1fr)',
+        rows: rows.map(function (r) { return ['$\\sqrt{' + r[0] + '}=' + r[1] + '$', '،', '$' + r[1] + '$', '،', '$' + r[0] + '$']; })
+      });
     }
     function betweenSq(k, n) {
       return '<div class="n7-bet">'

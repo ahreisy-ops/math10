@@ -87,9 +87,11 @@
     });
   }
   new MutationObserver(function (records) {
-    records.forEach(function (r) { r.addedNodes.forEach(normalizeFeedback);
+    records.forEach(function (r) {
+      r.addedNodes.forEach(normalizeFeedback);
       r.addedNodes.forEach(function (a) { if (a.nodeType === 1 && a.matches('.lesson')) { colorMarks(a); } });
-      if (r.target.isConnected && r.target.closest('.lesson') && !r.target.closest('.vm,button,.btn,.chip,.stg,.tm,.n6-mk,.katex,svg,script,style')) { colorMarks(r.target); } });
+      if (r.target.isConnected && r.target.closest('.lesson') && !r.target.closest('.vm,button,.btn,.chip,.stg,.tm,.n6-mk,.katex,svg,script,style')) { colorMarks(r.target); }
+    });
   }).observe(document.body, { childList: true, subtree: true });
   /* Follow the same dashed point and value bubble used on N01's number line. */
   var hoveredHit = null;
@@ -157,12 +159,15 @@
     kit: { src: '../shared/ui/lessonkit.js', css: '../shared/ui/lessonkit.css', needs: ['utils', 'inputs'] },
     coord: { src: '../shared/ui/coord.js', css: '../shared/ui/coord.css', needs: ['kit'] },
     tri: { src: '../shared/ui/trikit.js', css: '../shared/ui/trikit.css', needs: ['kit'] },
-    frac: { src: '../shared/ui/frac.js', css: '../shared/ui/frac.css', needs: ['utils'] },
+    frac: { src: '../shared/ui/frac.js', css: '../shared/ui/frac.css', needs: ['utils', 'pmstep'] },
     algebra2: { src: '../shared/ui/algebra2.js', css: '../shared/ui/algebra2.css' },
     linearvalues: { src: '../shared/ui/linear-values.js' },
     a01lab: { src: '../shared/ui/a01-lab.js', css: '../shared/ui/a01-lab.css', needs: ['linearvalues', 'cardpick'] },
     cardpick: { src: '../shared/ui/cardpick.js' },
+    scan: { src: '../shared/ui/scan.js', css: '../shared/ui/scan.css' },
     stepladder: { src: '../shared/ui/step-ladder.js', css: '../shared/ui/step-ladder.css' },
+    fracbars: { src: '../shared/ui/fracbars.js' },
+    fracbars: { src: '../shared/ui/fracbars.js' },
     barchart: { src: '../shared/ui/barchart.js' },
     a06lab: { src: '../shared/ui/a06-lab.js', css: '../shared/ui/a06-lab.css' },
     a78lab: { src: '../shared/ui/a07a08-labs.js', css: '../shared/ui/a07a08-labs.css', needs: ['gslider'] },

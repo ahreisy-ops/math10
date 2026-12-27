@@ -13,7 +13,7 @@
         if (i) { h += line('sl-arrows', r.map(function (_, k) { return o.arrows[k] ? '<span class="sl-pill">↓ ' + o.arrows[k] + '</span>' : ''; })); }
         h += line('sl-row' + (o.hi !== undefined && i >= o.hi ? ' sl-hi' : ''), r);
       });
-      return '<div class="sladder" style="max-width:' + Math.max(300, n * 100) + 'px">' + h + '</div>';
+      return '<div class="sladder" style="max-width:' + (o.max || Math.max(300, n * 100)) + 'px">' + h + '</div>';
     }
   };
 })();

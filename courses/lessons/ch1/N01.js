@@ -19,9 +19,12 @@ window.LESSONS.N01 = {
     /* الگوی پلکانی: rows=[[a,op,b,r],...]  col: ستونی که کم/زیاد می‌شود (0 یا 2)  neg: از کدام ردیف زرد شود  d:[تغییر ستون، تغییر جواب] */
     K.ladder = function (c) {
       var head = ['', '', '', '', '']; head[c.col] = c.hx; head[4] = c.hr;
-      var arrows = ['', '', c.col === 2 ? '$' + stepMath(c.d[0]) + '$' : '', '', '$' + stepMath(c.d[1]) + '$'];
-      return window.StepLadder.html({ head: head, arrows: arrows, hi: c.neg, cols: 'repeat(3,minmax(0,1fr)) 24px minmax(0,1.2fr)',
-        rows: c.rows.map(function (r) { return ['$' + r[0] + '$', '$' + r[1] + '$', '$' + r[2] + '$', '$=$', '$' + r[3] + '$']; }) });
+      var arrows = ['', '', '', '', '$' + stepMath(c.d[1]) + '$'];
+      arrows[c.col] = '$' + stepMath(c.d[0]) + '$';
+      return window.StepLadder.html({
+        head: head, arrows: arrows, hi: c.neg, max: 380, cols: 'repeat(3,minmax(0,1fr)) 24px minmax(0,1.2fr)',
+        rows: c.rows.map(function (r) { return ['$' + r[0] + '$', '$' + r[1] + '$', '$' + r[2] + '$', '$=$', '$' + r[3] + '$']; })
+      });
     };
 
     /* ---- کارت‌های چهار عمل: پیش‌بینی علامت، بعد مقدار ---- */

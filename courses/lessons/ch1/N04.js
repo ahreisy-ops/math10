@@ -1,9 +1,10 @@
 /* درس مهارت N04 — مقایسه و مرتب‌کردن اعداد (فصل ۱) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.N04 = { css: true,
+window.LESSONS.N04 = {
+  css: true,
   calc: true,   /* منطق محاسبه در N04.calc.js (window.CALC.N04) */
-  needs: ['utils', 'kit', 'slotfill'],
+  needs: ['utils', 'kit', 'slotfill', 'fracbars', 'scan'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -27,41 +28,7 @@ window.LESSONS.N04 = { css: true,
     var vd2 = function (a, s, b) { return verdict([['a', a], ['b', s], ['m', b]]); };
     var chainV = function (L, s) { var o = []; L.forEach(function (x, i) { if (i) { o.push(['b', s || '\\lt']); } o.push(['n', tex(x)]); }); return verdict(o); };
 
-    /* ---- ریل رقم‌ها: رقم‌ها را زیر هم می‌گذارد و اولین رقم متفاوت را با انیمیشن پیدا می‌کند ---- */
-    var PLACES = ['دهم', 'صدم', 'هزارم', 'ده‌هزارم', 'صدهزارم', 'میلیونیم', 'ده‌میلیونیم', 'صدمیلیونیم'];
-    function scan(list, labels, o) {
-      o = o || {};
-      var P = list.map(function (s) { var p = s.split('.'); return { s: s, i: p[0], f: p[1] || '' }; }), mf, mi, col = -2, k, win = -1, best = -1, h, cls, ci;
-      mf = Math.max.apply(null, P.map(function (x) { return x.f.length; })); mi = Math.max.apply(null, P.map(function (x) { return x.i.length; }));
-      P.forEach(function (x) { x.ip = new Array(mi - x.i.length + 1).join('0') + x.i; x.fp = x.f + new Array(mf - x.f.length + 1).join('0'); });
-      if (P.some(function (x) { return x.ip !== P[0].ip; })) { col = -1; }
-      else { for (k = 0; k < mf; k++) { if (P.some(function (x) { return x.fp.charAt(k) !== P[0].fp.charAt(k); })) { col = k; break; } } }
-      if (col !== -2) { P.forEach(function (x, i) { var v = col === -1 ? +x.ip : +x.fp.charAt(col); if (v > best) { best = v; win = i; } }); }
-      h = '<div class="scw dm"><div class="scan' + (o.go ? ' go' : '') + '" style="grid-template-columns:auto auto 10px repeat(' + mf + ',auto)"><span></span><span class="ph' + (col === -1 ? ' dc' : '') + '">بخش صحیح</span><span></span>';
-      for (k = 0; k < mf; k++) { h += '<span class="ph' + (col === k ? ' dc' : '') + '">' + PLACES[k] + '</span>'; }
-      P.forEach(function (x, r) {
-        h += '<span class="rl"><i class="k' + r + '">' + '$' + (labels && labels[r] ? labels[r] : x.s) + '$' + '</i></span>';
-        cls = col === -1 ? 'dc' + (r === win ? ' w' : '') : 'q'; h += '<span class="t ' + cls + '" style="--i:0">' + x.i + '</span><span class="pt">.</span>';
-        for (k = 0; k < mf; k++) {
-          cls = col === -2 || k < col ? 'q' : k === col ? 'dc' + (r === win ? ' w' : '') : 'af';
-          h += '<span class="t ' + cls + (k >= x.f.length ? ' pd' : '') + '" style="--i:' + (k + 1) + '">' + x.fp.charAt(k) + '</span>';
-        }
-      });
-      h += '</div><div class="sccap"><button type="button" class="rp" aria-label="دوباره">↻</button><span>' + (col === -2 ? 'همهٔ رقم‌ها یکی است' : 'اولین تفاوت: ' + (col === -1 ? 'بخش صحیح' : 'رقم ' + PLACES[col])) + '</span></div></div>';
-      return { html: h, col: col, place: col === -1 ? 'بخش صحیح' : col >= 0 ? 'رقم ' + PLACES[col] : '', win: win };
-    }
-    function armScans(root) {
-      var els = [].slice.call(root.querySelectorAll('.scan:not(.go)')), io;
-      if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('go'); }); return; }
-      io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); } }); }, { threshold: 0.6 });
-      els.forEach(function (e) { io.observe(e); });
-    }
-    function wireReplay(root) {
-      root.addEventListener('click', function (e) {
-        var b = e.target.closest('.rp'), sc; if (!b) { return; }
-        sc = b.closest('.scw').querySelector('.scan'); sc.classList.remove('go'); void sc.offsetWidth; sc.classList.add('go');
-      });
-    }
+    var scan = window.Scan.html, armScans = window.Scan.arm, wireReplay = window.Scan.wire;
 
     /* ================= محور HTML ================= */
     /* o: {min,max,ticks:[{v,t,mn,z}], hits:[v...], hw, cls}؛ marks: [{v,c,h,lv,gh,id}] */
@@ -106,17 +73,7 @@ window.LESSONS.N04 = { css: true,
       return '<div class="figs one"><figure><svg viewBox="0 0 290 ' + (y(-8) + 20) + '" aria-hidden="true">' + s + '</svg><figcaption>روی دماسنج هر چه بالاتر برویم عدد بزرگ‌تر است؛ $-2$ بالاتر از $-5$ قرار دارد.</figcaption></figure></div>';
     };
     /* نوارهای مخرج مشترک: دو کسر را روی یک نوار با تکه‌های هم‌اندازه نشان می‌دهد */
-    K.bars = function (a, b) {
-      var L = lcm(a.d, b.d), W = 288, w = W / L, n1 = a.n * L / a.d, n2 = b.n * L / b.d, s = '', r, i, rows = [[a, n1, '#7fd0c3', 14], [b, n2, '#f2a6c0', 78]];
-      rows.forEach(function (rw) {
-        var x = rw[0], nn = rw[1], y = rw[3], step = L / x.d;
-        s += '<text x="0" y="' + (y - 4) + '" font-size="13" font-weight="bold" font-family="Vazirmatn" fill="#14213d">' + MathLite.rtl(fa(nn) + ' از ' + fa(L) + ' قسمت') + '</text>';
-        s += '<rect x="2" y="' + y + '" width="' + (nn * w) + '" height="38" fill="' + rw[2] + '"/>';
-        for (i = 0; i <= L; i++) { s += '<line x1="' + (2 + i * w) + '" y1="' + y + '" x2="' + (2 + i * w) + '" y2="' + (y + 38) + '" stroke="#14213d" stroke-width="' + (i % step === 0 ? 2.6 : 1) + '" ' + (i % step === 0 ? '' : 'stroke-opacity=".45"') + '/>'; }
-        s += '<rect x="2" y="' + y + '" width="' + W + '" height="38" fill="none" stroke="#14213d" stroke-width="2.5"/>';
-      });
-      return '<div class="figs one"><figure><svg viewBox="0 0 296 130" aria-hidden="true">' + s + '</svg><figcaption>خط‌های پررنگ، تقسیم‌بندی اصلی است. با تکه‌های ' + '$' + '\\dfrac{1}{' + L + '}' + '$' + ' هر دو نوار را می‌شمریم: ' + '$' + (tex(a) + '=\\dfrac{' + n1 + '}{' + L + '}') + '$' + ' و ' + '$' + (tex(b) + '=\\dfrac{' + n2 + '}{' + L + '}') + '$' + '</figcaption></figure></div>';
-    };
+    K.bars = function (a, b) { return window.FracBars.html([a.n, a.d], [b.n, b.d], { eq: true }); };
 
     /* ---- محور مقایسهٔ دو عدد (بخش ۲) ---- */
     K.cmpLine = function (host) {

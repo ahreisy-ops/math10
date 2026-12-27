@@ -7,26 +7,9 @@
 :where(#p-N04) .nleq i.k3{background:#e08a00;color:#fff}
 
 
-:where(#p-N04) .scan .ph.dc{background:var(--mark);color:var(--ink);font-weight:bold}
 
-:where(#p-N04) .scan .rl i.k1{background:var(--pink)}
-:where(#p-N04) .scan .rl i.k2{background:#4c5fd5}
-:where(#p-N04) .scan .rl i.k3{background:#e08a00}
 
-:where(#p-N04) .scan .t.pd{border-style:dashed}
 
-:where(#p-N04) .scan.go .t{animation:n04-scq .32s forwards;animation-delay:calc(var(--i)*.42s)}
-:where(#p-N04) .scan.go .t.dc{animation-name:n04-scd;animation-duration:.55s}
-:where(#p-N04) .scan.go .t.af{animation-name:n04-scf}
-@keyframes n04-scq{to{background:#e6f6f3;border-color:var(--accent);color:var(--accent-dark)}}
-@keyframes n04-scd{55%{transform:scale(1.25)}to{transform:scale(1);background:var(--amber);border-color:var(--amber-d);color:var(--ink)}}
-@keyframes n04-scf{to{background:#fff;border-color:var(--line);color:#b9c2d0}}
-:where(#p-N04) .scan.go .t.dc.w{animation-name:n04-scw}
-@keyframes n04-scw{55%{transform:scale(1.25)}to{transform:scale(1);background:var(--mark);border-color:var(--ink);color:var(--ink)}}
-@media(prefers-reduced-motion:reduce){:where(#p-N04) .scan .t.q{background:#e6f6f3;border-color:var(--accent)}:where(#p-N04) .scan .t.dc{background:var(--amber);border-color:var(--amber-d)}:where(#p-N04) .scan .t.dc.w{background:var(--mark)}:where(#p-N04) .scan.go .t{animation:none}}
-:where(#p-N04) .sccap{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:.88rem;color:var(--ink-soft);margin-top:4px;margin-bottom: 12px;}
-:where(#p-N04) .rp{border:2px solid var(--line);background:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer;font:bold 1rem/1 Vazirmatn;color:var(--ink-soft)}
-:where(#p-N04) .rp:hover{border-color:var(--ink);color:var(--ink)}
 
 :where(#p-N04) .lv.has-feedback{height:178px;margin-bottom:28px}
 
@@ -83,6 +66,5 @@
 @media(max-width:360px){:where(#p-N04) .pickr{gap:5px}:where(#p-N04) .pickr .btn{font-size:.8rem;padding:4px 0}}
 :where(#p-N04) .pickr .btn.right{background:#d2f0e9;border-color:var(--accent)}
 :where(#p-N04) .pickr .btn.wrong{background:#fbd5d5;border-color:#b23a3a}
-@media(max-width:520px){:where(#p-N04) .scan .t{width:38px;height:44px;font-size:1.25rem}:where(#p-N04) .scan{gap:4px}}
 
 :where(#p-N04) .n4-act3{flex-wrap:wrap}

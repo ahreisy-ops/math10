@@ -3,7 +3,7 @@
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.N03 = { css: true,
   calc: true,   /* منطق محاسبه در N03.calc.js (window.CALC.N03) */
-  needs: ['utils', 'inputs', 'kit', 'binsort'],
+  needs: ['utils', 'inputs', 'kit', 'binsort', 'scan'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr0 = ML.renderRich;
