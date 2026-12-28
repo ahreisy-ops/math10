@@ -79,7 +79,7 @@ window.LESSONS.E04 = {
       for (t = -4; t <= 4; t++) { ticks += '<span' + (t === 0 ? ' class="zero"' : '') + ' style="--gr-step:' + (t + 4) + ';--gr-total:8"><i></i>' + '$' + String(t) + '$' + '</span>'; }
       ticks += '</div>';
       function row(lab, key) { return '<div class="e3-tri-row"><span class="e3-tri-lab">' + lab + '</span><div class="e3-tri-val" data-' + key + '></div></div>'; }
-      st.innerHTML = rr('<div class="e3-row">' + RELS.map(function (r) { return '<button type="button" class="e3-op" data-rel="' + r + '">' + '$' + 'x' + REL[r] + 'a' + '$' + '</button>'; }).join('') + '</div>' +
+      st.innerHTML = rr('<div class="e3-row">' + RELS.map(function (r) { return '' + UI.btn({ text: '$x' + REL[r] + 'a$', type: 'plain', cls: 'e3-op', data: { rel: r } }) + ''; }).join('') + '</div>' +
         '<div class="e3-slider graduated-range"><div class="lab"><span data-lab></span></div><input type="range" id="tr-v" min="-4" max="4" step="1" value="' + v + '" aria-label="عدد مرزی">' + ticks + '</div>' +
         '<div class="e3-tri">' + row('نامعادله', 'ineq') + row('محور', 'axis') + row('بازه', 'iv') + '</div><div class="e3-row" data-pill></div>');
       function put(sel, html) { st.querySelector(sel).innerHTML = rr(html); }

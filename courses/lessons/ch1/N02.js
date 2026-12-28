@@ -24,7 +24,7 @@ window.LESSONS.N02 = {
     K.fracLab = function (host) {
       var op = 'add', X = [{ s: 1, n: 1, d: 2 }, { s: 1, n: 1, d: 3 }], res = null, touched = false;
       var val = function (z) { return { n: z.s * z.n, d: z.d }; };
-      function ed(i) { var z = X[i]; return '<div class="fed"><button type="button" class="st sgn" data-i="' + i + '" data-a="s">' + (z.s > 0 ? '+' : '\u2212') + '</button><div class="fcol">' + FracStepper(i, z.n, z.d) + '</div></div>'; }
+      function ed(i) { var z = X[i]; return '<div class="fed">' + UI.btn({ text: (z.s > 0 ? '+' : '\u2212'), type: 'plain', cls: 'st sgn', data: { i: i, a: 's' } }) + '<div class="fcol">' + FracStepper(i, z.n, z.d) + '</div></div>'; }
       function paint() {
         var A = val(X[0]), B = val(X[1]), zero = op === 'div' && B.n === 0, h = '<div class="opseg">';
         Object.keys(OPS).forEach(function (k) { h += '' + UI.btn({ text: OPS[k][0], cls: 'press-effect' + (k === op ? ' on' : ''), data: { op: k }, attrs: { style: 'box-shadow:2px 2px 0 var(--ink)' } }) + ''; });

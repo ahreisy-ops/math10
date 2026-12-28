@@ -8,7 +8,7 @@
    پارامترهای ظاهری اختیاری‌اند؛ بدون آن‌ها ظاهر تغییری نمی‌کند. */
 (function () {
   'use strict';
-  var TYPES = { '': 'btn', primary: 'btn primary', opt: 'btn opt', chip: 'chip', icon: 'btn btn-ic', round: 'btn btn-ic round', tile: 'ui-tile' };
+  var TYPES = { '': 'btn', primary: 'btn primary', opt: 'btn opt', chip: 'chip', icon: 'btn btn-ic', round: 'btn btn-ic round', tile: 'ui-tile', close: 'x', plain: '' };
   var LOOK = { color: 'c', border: 'b', effect: 'e', hover: 'h', size: 's', font: 'f' };
   function esc(v) { return String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
   window.UI = window.UI || {};
@@ -17,9 +17,9 @@
     Object.keys(LOOK).forEach(function (k) { if (o[k]) { look += ' ub-' + LOOK[k] + '-' + o[k]; } });
     if (look) { cls += ' ub' + look; }
     if (o.cls) { cls += ' ' + o.cls; }
-    var h = '<button type="button" class="' + cls + '"';
+    var h = '<button type="button" class="' + cls.trim() + '"';
     Object.keys(o.data || {}).forEach(function (k) { h += ' data-' + k + '="' + esc(o.data[k]) + '"'; });
-    Object.keys(o.attrs || {}).forEach(function (k) { h += ' ' + k + '="' + esc(o.attrs[k]) + '"'; });
+    Object.keys(o.attrs || {}).forEach(function (k) { if (o.attrs[k] !== null && o.attrs[k] !== undefined) { h += ' ' + k + '="' + esc(o.attrs[k]) + '"'; } });
     if (o.aria) { h += ' aria-label="' + esc(o.aria) + '" title="' + esc(o.aria) + '"'; }
     return h + (o.disabled ? ' disabled' : '') + '>' + (o.text || '') + '</button>';
   };

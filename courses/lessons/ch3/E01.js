@@ -20,9 +20,7 @@
         return items.map(function (item, i) {
           var label = typeof item === 'string' ? item : item.label;
           var value = typeof item === 'string' ? i : item.value;
-          return '<button type="button" class="btn e01-choice' + (className ? ' ' + className : '') +
-            (chosen === value ? ' e01-selected' : '') + '" ' + attr + '="' + value + '" aria-pressed="' +
-            (chosen === value ? 'true' : 'false') + '">' + label + '</button>';
+          return UI.btn({ cls: 'e01-choice' + (className ? ' ' + className : '') + (chosen === value ? ' e01-selected' : ''), attrs: { [attr]: value, 'aria-pressed': chosen === value ? 'true' : 'false' }, text: label });
         }).join('');
       }
       return {

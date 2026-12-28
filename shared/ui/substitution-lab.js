@@ -16,7 +16,7 @@
     function fresh() { q = C.make(kind); done = false; answer = ''; paint(); }
     function paint() {
       const cover = host.querySelector('.a01-card-detail'); if (!cover) return;
-      let h = '<div class="ch">' + '<button type="button" class="x" data-act="close" aria-label="بستن">✕</button></div>';
+      let h = '<div class="ch">' + '' + UI.btn({ text: '✕', type: 'close', data: { act: 'close' }, attrs: { 'aria-label': 'بستن' } }) + '</div>';
       h += '<div class="cards-title"><b>' + names[kind] + '</b></div>'
       h += '<p>مقدار عبارت زیر را برای مقدارهای داده‌شده محاسبه کن:</p><div class="dm">' + '$' + C.notation(q) + '$' + '</div>';
       if (!done) { h += '<div class="a01-card-entry">' + input('a01-lab-input') + '</div><div class="opts a01-center">' + UI.btn({ text: 'ثبت', type: 'primary', data: { act: 'check' } }) + '</div>'; }

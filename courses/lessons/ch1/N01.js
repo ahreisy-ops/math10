@@ -41,7 +41,7 @@ window.LESSONS.N01 = {
         step = 'sign'; pick = null; paint();
       }
       function paint(res) {
-        var name = KS.filter(function (k) { return k[0] === cur; })[0][1], h = '<div class="ch"><button type="button" class="x" aria-label="بستن">✕</button></div><div class="cards-title"><b>کارت ' + name + '</b></div><div class="dm k">' + '$' + q.tex + '$' + '</div>';
+        var name = KS.filter(function (k) { return k[0] === cur; })[0][1], h = '<div class="ch">' + UI.btn({ text: '✕', type: 'close', attrs: { 'aria-label': 'بستن' } }) + '</div><div class="cards-title"><b>کارت ' + name + '</b></div><div class="dm k">' + '$' + q.tex + '$' + '</div>';
         if (step === 'sign') { h += '<p class="ask">علامت جواب چیست؟</p><div class="opts">' + UI.btn({ text: 'مثبت', data: { s: 'p' }, attrs: { style: 'box-shadow:2px 2px 0 var(--ink)' } }) + '' + UI.btn({ text: 'منفی', data: { s: 'n' }, attrs: { style: 'box-shadow:2px 2px 0 var(--ink)' } }) + '' + (cur === 'div' ? '' + UI.btn({ text: 'تعریف‌نشده', data: { s: 'U' }, attrs: { style: 'box-shadow:2px 2px 0 var(--ink)' } }) + '' : '') + '</div>'; }
         else if (step === 'val') { h += '<p class="ask">پیش‌بینی‌ات: <b>' + (pick === 'p' ? 'مثبت' : 'منفی') + '</b>. حالا مقدار جواب را بنویس:</p>' + NUMIN() + '<div class="opts">' + UI.btn({ text: 'ثبت', type: 'primary', data: { go: '1' } }) + '</div>'; }
         else { h += res.html + '<div class="opts">' + (res.ok ? '' + UI.btn({ text: 'مثال جدید', type: 'primary', data: { 'new': '1', scroll: '.cards' } }) + '' : '' + UI.btn({ text: 'مثال ساده‌تر', type: 'primary', data: { easy: '1', scroll: '.cards' } }) + '' + UI.btn({ text: 'همین مثال دوباره', data: { again: '1', scroll: '.cards' } }) + '') + '</div>'; }

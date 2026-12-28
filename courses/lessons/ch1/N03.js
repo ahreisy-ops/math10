@@ -65,7 +65,7 @@ window.LESSONS.N03 = { css: true,
       var h = mapSvg(labeled, id, false).replace('class="trifig"', 'class="trifig n3-wide"') + mapSvg(false, id, true).replace('class="trifig"', 'class="trifig n3-compact"');
       if (labeled) {
         h += '<div class="n3-tiplist">' + [['f', 'd'], ['d', 'f'], ['f', 'p'], ['p', 'f'], ['d', 'p'], ['p', 'd']].map(function (e) {
-          return '<button type="button" class="tipg n3-tipbtn" data-tip="n3-' + e[0] + e[1] + '" style="border-color:' + COL[e[0]] + ';color:' + COL[e[0]] + '">' + SHN[e[0]] + ' ← ' + SHN[e[1]] + ' <i class="n3-i">i</i></button>';
+          return '' + UI.btn({ text: SHN[e[0]] + ' ← ' + SHN[e[1]] + ' <i class="n3-i">i</i>', type: 'plain', cls: 'tipg n3-tipbtn', data: { tip: 'n3-' + e[0] + e[1] }, attrs: { style: 'border-color:' + COL[e[0]] + ';color:' + COL[e[0]] } }) + '';
         }).join('') + '</div>';
       }
       return h;

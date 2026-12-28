@@ -81,7 +81,7 @@
         if (q.input) { h += q.input.html(); }
         else {
           h += '<div class="' + (q.cont || 'mc m2') + '" id="stx"></div>';
-          q.opts.forEach(function (op, k) { oh += '<button type="button" class="' + (q.optCls || 'btn opt') + (!pending ? (op.ok ? ' right' : k === a ? ' wrong' : '') : '') + '" data-o="' + k + '"' + (!pending ? ' disabled' : '') + '>' + mix(op.h) + '</button>'; });
+          q.opts.forEach(function (op, k) { oh += '' + UI.btn({ text: mix(op.h), type: 'plain', cls: (q.optCls || 'btn opt') + (!pending ? (op.ok ? ' right' : k === a ? ' wrong' : '') : ''), data: { o: k }, disabled: !!(!pending) }) + ''; });
         }
         if (!pending) {
           if (q.input) { h += '<div class="fb ' + (a.ok ? 'ok' : 'bad') + '">' + (a.ok ? '✓ درست است!' : ((a.m ? a.m + ' ' : '') + (q.input.correct || ''))) + '</div>'; }
@@ -145,8 +145,8 @@
         }
         h = K0.strip(qs.map(function (x, k) { return res[k] !== undefined ? (res[k] ? 'dn' : 'wr') : k === i ? 'cu' : ''; })) + '<p class="ask">' + q.ask + '</p>' + (q.fig || '') + (q.cq ? '<div class="cq">' + q.cq + '</div>' : '') + (ty === 'mc' || ty === 'multi' ? '<div class="mc ' + (q.cls || 'm2') + '" id="mcx"></div>' : '<div class="lk-body" id="mcx"></div>');
         cur = done ? a : (ty === 'custom' ? sel[i] : (sel[i] || []));
-        if (ty === 'mc') { q.opts.forEach(function (op, k) { oh += '<button type="button" class="btn opt' + (done ? (op.ok ? ' right' : k === a ? ' wrong' : '') : '') + '" data-o="' + k + '"' + (done ? ' disabled' : '') + '>' + mix(op.h) + '</button>'; }); }
-        else if (ty === 'multi') { q.opts.forEach(function (op, k) { var on = cur.indexOf(k) > -1; oh += '<button type="button" class="btn opt' + (done ? (op.ok ? ' right' : on ? ' wrong' : '') : on ? ' sel' : '') + '" data-t="' + k + '"' + (done ? ' disabled' : '') + '>' + mix(op.h) + '</button>'; }); }
+        if (ty === 'mc') { q.opts.forEach(function (op, k) { oh += '' + UI.btn({ text: mix(op.h), type: 'opt', cls: (done ? (op.ok ? ' right' : k === a ? ' wrong' : '') : ''), data: { o: k }, disabled: !!(done) }) + ''; }); }
+        else if (ty === 'multi') { q.opts.forEach(function (op, k) { var on = cur.indexOf(k) > -1; oh += '' + UI.btn({ text: mix(op.h), type: 'opt', cls: (done ? (op.ok ? ' right' : on ? ' wrong' : '') : on ? ' sel' : ''), data: { t: k }, disabled: !!(done) }) + ''; }); }
         else if (ty === 'custom') { oh = q.body(a, cur); }
         else if (ty === 'num') { oh = '<div class="lk-numrow"><span class="lbl">' + '$' + (q.lbl || 'x=') + '$' + '</span><input class="numin lk-num" type="text" inputmode="decimal" autocomplete="off" aria-label="پاسخ"' + (done ? ' disabled value="' + (a < 0 ? '−' : '') + fa(Math.abs(a)) + '"' : '') + '></div>'; }
         else { oh = q.left.map(function (l, r) { return '<div class="lk-mrow' + (done ? (a[r] === q.key[r] ? ' right' : ' wrong') : '') + '"><span class="l">' + l + '</span><select data-row="' + r + '"' + (done ? ' disabled' : '') + '><option value="">انتخاب کن…</option>' + (q.rows ? q.rows[r].opts.map(function (rt) { return rt.t; }) : q.right).map(function (rt, k) { return '<option value="' + k + '"' + (cur[r] === k ? ' selected' : '') + '>' + rt + '</option>'; }).join('') + '</select></div>'; }).join(''); }
@@ -187,7 +187,7 @@
           host.innerHTML = rr0(K0.endActions(sc, L.length)); return;
         }
         q = L[i];
-        h = K0.strip(L.map(function (x, k) { return answers[k] !== null ? (answers[k] === x.ok ? 'dn' : 'wr') : k === i ? 'cu' : ''; })) + '<p class="ask">این جمله درست است؟</p>' + (q.fig || '') + '<div class="cq" style="font-size:1rem"><span class="snt">' + q.h + '</span></div><div class="sgnrow tf-row"><button type="button" class="btn' + (ans === null ? '' : q.ok === 1 ? ' right' : ans === 1 ? ' wrong' : '') + '" data-a="1"' + (ans === null ? '' : ' disabled') + '>درست</button><button type="button" class="btn' + (ans === null ? '' : q.ok === 0 ? ' right' : ans === 0 ? ' wrong' : '') + '" data-a="0"' + (ans === null ? '' : ' disabled') + '>نادرست</button></div>';
+        h = K0.strip(L.map(function (x, k) { return answers[k] !== null ? (answers[k] === x.ok ? 'dn' : 'wr') : k === i ? 'cu' : ''; })) + '<p class="ask">این جمله درست است؟</p>' + (q.fig || '') + '<div class="cq" style="font-size:1rem"><span class="snt">' + q.h + '</span></div><div class="sgnrow tf-row">' + UI.btn({ text: 'درست', cls: (ans === null ? '' : q.ok === 1 ? ' right' : ans === 1 ? ' wrong' : ''), data: { a: '1' }, disabled: !(ans === null) }) + '' + UI.btn({ text: 'نادرست', cls: (ans === null ? '' : q.ok === 0 ? ' right' : ans === 0 ? ' wrong' : ''), data: { a: '0' }, disabled: !(ans === null) }) + '</div>';
         if (ans !== null) { h += '<div class="fb ' + (ans === q.ok ? 'ok' : 'bad') + '">' + (ans === q.ok ? '✓ درست است!' : 'پاسخ نادرست است.') + '</div><div class="ex">' + q.e + '</div>'; }
         h += K0.nav({ first: i === 0, off: ans === null, last: i === L.length - 1 });
         host.innerHTML = rr0(h);
@@ -241,7 +241,7 @@
         var h = '<p class="ask">' + q.ask + '</p>' + (q.fig || '') + (q.cq ? '<div class="cq">' + q.cq + '</div>' : '');
         h += '<div class="numrow"><input class="numin" data-nosign="1" id="gin" type="text" inputmode="decimal" autocomplete="off" aria-label="پاسخ"' + (done ? ' disabled' : '') + 'placeholder="؟"><span class="unit">' + (q.unit || '') + '</span></div>' + fbh;
         if (done) { h += '<div class="ex">' + q.expl() + '</div>'; }
-        h += done ? '<div class="opts g-ops"><button type="button" class="btn primary" data-nw="1" data-scroll>مسئلهٔ دیگر</button></div>' : '<div class="opts g-pair"><button type="button" class="btn" data-go="1">بررسی</button><button type="button" class="btn primary" data-nw="1" data-scroll>مسئلهٔ دیگر</button></div>';
+        h += done ? '<div class="opts g-ops">' + UI.btn({ text: 'مسئلهٔ دیگر', type: 'primary', data: { nw: '1', scroll: '' } }) + '</div>' : '<div class="opts g-pair">' + UI.btn({ text: 'بررسی', data: { go: '1' } }) + '' + UI.btn({ text: 'مسئلهٔ دیگر', type: 'primary', data: { nw: '1', scroll: '' } }) + '</div>';
         host.innerHTML = rr0(h); var inp = host.querySelector('#gin'); inp.value = val;
       }
       function check() {
@@ -269,7 +269,7 @@
     /* ---------- قالب «اتاق تمرین» (درس‌های فصل ۳): مسئلهٔ گام‌به‌گام با انتخاب گزینه و راه‌حل ---------- */
     H.REFRESH = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg>';
     H.intro = function (kicker, p, route) { return '<div class="e01-intro"><span class="e01-kicker">' + kicker + '</span><p>' + p + '</p><div class="e01-route" aria-label="مسیر این درس">' + route.map(function (r) { return '<span>' + r + '</span>'; }).join('<i aria-hidden="true">←</i>') + '</div></div>'; };
-    H.head = function (tex) { return '<div class="e02-problem-head"><span class="e02-problem-chip">' + '$' + tex + '$' + '</span><button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="مسئلهٔ جدید" aria-label="تغییر مسئله">' + H.REFRESH + '</button></div>'; };
+    H.head = function (tex) { return '<div class="e02-problem-head"><span class="e02-problem-chip">' + '$' + tex + '$' + '</span>' + UI.btn({ text: H.REFRESH, cls: 'btn-ic primary e01-station-refresh', data: { fresh: '' }, attrs: { title: 'مسئلهٔ جدید', 'aria-label': 'تغییر مسئله' } }) + '</div>'; };
     H.mark = function (ok, text) { return '<div class="fb ' + (ok ? 'ok' : 'bad') + '" role="status">' + text + '</div>'; };
     H.errPair = function (w, wt, r, rt) {
       function row(c, mk, t, q) { return '<div class="err-row ' + c + '"><div class="what">' + t + '</div><div class="line">' + K.mark(mk, true) + '<div class="eq" dir="ltr">$' + q + '$</div></div></div>'; }
@@ -289,10 +289,10 @@
         for (j = 0; j <= si; j++) {
           s = p.steps[j];
           if (withLog && j) { h += '<div class="e3-sep"><div class="e5-cur"><span>معادلهٔ فعلی</span><div dir="ltr">' + '$' + (function () { for (var q = j - 1; q >= 0; q--) { if (p.steps[q].line.indexOf('=') > -1) { return p.steps[q].line; } } return p.tex; })() + '$' + '</div></div></div>'; }
-          h += '<p class="ask e3-ask' + (j && !withLog ? ' e3-sep' : '') + '">' + F(j + 1) + '. ' + s.ask + '</p><div class="e01-answer-grid">' + s.opts.map(function (op, i) { var cl = okIdx[j] !== undefined ? (op.ok ? ' e01-right' : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : '')) : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : ''); return '<button type="button" class="btn e01-answer' + cl + '" data-pick="' + i + '"' + (okIdx[j] !== undefined || tries[j].indexOf(i) > -1 ? ' disabled' : '') + '>' + mix(op.h) + '</button>'; }).join('') + '</div>';
+          h += '<p class="ask e3-ask' + (j && !withLog ? ' e3-sep' : '') + '">' + F(j + 1) + '. ' + s.ask + '</p><div class="e01-answer-grid">' + s.opts.map(function (op, i) { var cl = okIdx[j] !== undefined ? (op.ok ? ' e01-right' : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : '')) : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : ''); return '' + UI.btn({ text: mix(op.h), cls: 'e01-answer' + cl, data: { pick: i }, disabled: !!(okIdx[j] !== undefined || tries[j].indexOf(i) > -1) }) + ''; }).join('') + '</div>';
           if (last[j] !== undefined) { var lo = s.opts[last[j]]; h += mark(lo.ok, lo.ok ? '✓ درست است. ' + s.why + (done && j === si ? '<br><b>حل کامل شد' + (wrong ? '' : ' (بدون خطا)') + '.</b> ' + (p.end || '') : '') : lo.m); }
         }
-        if (done) { h += '<div class="opts g-ops"><button type="button" class="btn" data-solution>راه‌حل کامل را ببین</button><button type="button" class="btn primary" data-fresh data-scroll=".e02-problem-head" data-scroll-offset="100">مسئلهٔ دیگر</button></div>'; }
+        if (done) { h += '<div class="opts g-ops">' + UI.btn({ text: 'راه‌حل کامل را ببین', data: { solution: '' } }) + '' + UI.btn({ text: 'مسئلهٔ دیگر', type: 'primary', data: { fresh: '', scroll: '.e02-problem-head', 'scroll-offset': '100' } }) + '</div>'; }
         st.innerHTML = rr(h);
       }
       root.addEventListener('click', function (e) {
