@@ -3,7 +3,7 @@ window.LESSONS = window.LESSONS || {};
 window.LESSONS.E04 = {
   css: true,
   calc: true,   /* منطق محاسبه در E04.calc.js (window.CALC.E04) */
-  needs: ['utils', 'exsteps', 'kit'],
+  needs: ['utils', 'exsteps', 'kit', 'btn'],
   setup: function (K0) {
     var ML = window.MathLite, F = ML.fa, rr = ML.renderRich, abs = Math.abs, _u = K0._u, R = _u.R, shuffle = _u.shuffle;
     var K = Object.create(K0), H = K0.lk(K), T = String.raw;
@@ -17,7 +17,7 @@ window.LESSONS.E04 = {
 
 
 
-    function more(label, target) { return '<div class="opts g-ops"><button type="button" class="btn primary" data-fresh data-scroll="' + (target || '.e02-problem-head') + '" data-scroll-offset="100">' + label + '</button></div>'; }
+    function more(label, target) { return '<div class="opts g-ops">' + UI.btn({ text: label, type: 'primary', data: { fresh: '', scroll: target || '.e02-problem-head', 'scroll-offset': 100 } }) + '</div>'; }
 
 
 
@@ -35,7 +35,7 @@ window.LESSONS.E04 = {
         h += '<div class="e3-log"><b>مسیر ساخته‌شده</b><ol>' + (log.length ? log.map(function (l, i) { return '<li><span class="n">' + F(i + 1) + '</span><span class="tx">' + '$' + l + '$' + '</span></li>'; }).join('') : '<li style="justify-content:center"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5h17l8 8v29H12z"/><path d="M29 5v9h8M17 21h15M17 27h11M17 33h11"/></svg><span style="color:var(--ink-soft);font-size:.88rem">هنوز گامی انجام نشده است.</span></li>') + '</ol></div>';
         for (j = 0; j <= si; j++) {
           s = p.steps[j];
-          h += '<p class="ask e3-ask' + (j ? ' e3-sep' : '') + '">' + F(j + 1) + '. ' + s.ask + '</p><div class="e01-answer-grid">' + s.opts.map(function (op, i) { var cl = okIdx[j] !== undefined ? (op.ok ? ' e01-right' : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : '')) : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : ''); return '<button type="button" class="btn e01-answer' + cl + '" data-pick="' + i + '"' + (okIdx[j] !== undefined || tries[j].indexOf(i) > -1 ? ' disabled' : '') + '>' + op.h + '</button>'; }).join('') + '</div>';
+          h += '<p class="ask e3-ask' + (j ? ' e3-sep' : '') + '">' + F(j + 1) + '. ' + s.ask + '</p><div class="e01-answer-grid">' + s.opts.map(function (op, i) { var cl = okIdx[j] !== undefined ? (op.ok ? ' e01-right' : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : '')) : (tries[j].indexOf(i) > -1 ? ' e01-wrong' : ''); return '' + UI.btn({ text: op.h, cls: 'e01-answer' + cl, data: { pick: i }, disabled: okIdx[j] !== undefined || tries[j].indexOf(i) > -1 }) + ''; }).join('') + '</div>';
           if (last[j] !== undefined) { var lo = s.opts[last[j]]; h += mark(lo.ok, lo.ok ? '✓ درست است. ' + s.why + (done && j === si ? '<br><b>حل کامل شد' + (wrong ? '' : ' (بدون خطا)') + '.</b> ' + (p.end || '') : '') : lo.m); }
         }
         if (done) { h += more('مسئلهٔ دیگر'); }
@@ -100,7 +100,7 @@ window.LESSONS.E04 = {
     function readLab(root) {
       var st = root.querySelector('[data-stage]'), q, step, tries1, tries2, ok1, ok2;
       function nw() { q = iq4(); step = 1; tries1 = []; tries2 = []; ok1 = null; ok2 = null; }
-      function grid(opts, tries, okIdx, att) { return '<div class="e01-answer-grid">' + opts.map(function (o, i) { var cl = okIdx !== null ? (o.ok ? ' e01-right' : (tries.indexOf(i) > -1 ? ' e01-wrong' : '')) : (tries.indexOf(i) > -1 ? ' e01-wrong' : ''); return '<button type="button" class="btn e01-answer' + cl + '" ' + att + '="' + i + '"' + (okIdx !== null || tries.indexOf(i) > -1 ? ' disabled' : '') + '>' + o.h + '</button>'; }).join('') + '</div>'; }
+      function grid(opts, tries, okIdx, att) { return '<div class="e01-answer-grid">' + opts.map(function (o, i) { var cl = okIdx !== null ? (o.ok ? ' e01-right' : (tries.indexOf(i) > -1 ? ' e01-wrong' : '')) : (tries.indexOf(i) > -1 ? ' e01-wrong' : ''); return '' + UI.btn({ text: o.h, cls: 'e01-answer' + cl, data: { [att.replace('data-', '')]: i }, disabled: okIdx !== null || tries.indexOf(i) > -1 }) + ''; }).join('') + '</div>'; }
       var A, B;
       function build() {
         var r = C.readOpts(q); A = r.A; B = r.B;
@@ -132,7 +132,7 @@ window.LESSONS.E04 = {
       }
       function paint() {
         var h = '<p class="ask e3-ask">کدام محور، بازهٔ ' + '$' + q.iv + '$' + ' را نشان می‌دهد؟</p><div class="e01-answer-grid e3-svgopts">';
-        opts.forEach(function (o, i) { var cl = done ? (o.ok ? ' e01-right' : (picked.indexOf(i) > -1 ? ' e01-wrong' : '')) : (picked.indexOf(i) > -1 ? ' e01-wrong' : ''); h += '<button type="button" class="btn e01-answer' + cl + '" data-o="' + i + '"' + (done || picked.indexOf(i) > -1 ? ' disabled' : '') + ' aria-label="گزینه ' + F(i + 1) + '">' + ray({ min: -5, max: 5, v: o.v, rel: o.rel, W: 300, H: 62, mini: 1 }) + '</button>'; });
+        opts.forEach(function (o, i) { var cl = done ? (o.ok ? ' e01-right' : (picked.indexOf(i) > -1 ? ' e01-wrong' : '')) : (picked.indexOf(i) > -1 ? ' e01-wrong' : ''); h += '' + UI.btn({ text: ray({ min: -5, max: 5, v: o.v, rel: o.rel, W: 300, H: 62, mini: 1 }), cls: 'e01-answer' + cl, data: { o: i }, disabled: done || picked.indexOf(i) > -1, attrs: { 'aria-label': 'گزینه ' + F(i + 1) } }) + ''; });
         h += '</div>';
         if (picked.length) { var lo = opts[picked[picked.length - 1]]; h += mark(!!lo.ok, lo.ok ? '✓ درست است: کروشه یعنی دایرهٔ توپر، پرانتز یعنی دایرهٔ توخالی، و بی‌نهایت جهت ادامه را نشان می‌دهد.' : lo.m); }
         st.innerHTML = rr(h + more('بازهٔ دیگر', '.e3-ask'));

@@ -3,7 +3,7 @@ window.LESSONS = window.LESSONS || {};
 window.LESSONS.E05 = {
   css: true,
   calc: true,   /* منطق محاسبه در E05.calc.js (window.CALC.E05) */
-  needs: ['utils', 'gslider', 'exsteps', 'kit', 'rulecards'],
+  needs: ['utils', 'gslider', 'exsteps', 'kit', 'rulecards', 'btn'],
   setup: function (K0) {
     var ML = window.MathLite, F = ML.fa, rr = ML.renderRich, abs = Math.abs, _u = K0._u, R = _u.R, shuffle = _u.shuffle;
     var K = Object.create(K0), H = K0.lk(K), T = String.raw;
@@ -20,7 +20,7 @@ window.LESSONS.E05 = {
 
 
 
-    function more(label) { return '<div class="opts g-ops"><button type="button" class="btn primary" data-fresh data-scroll=".e02-problem-head" data-scroll-offset="100">' + label + '</button></div>'; }
+    function more(label) { return '<div class="opts g-ops">' + UI.btn({ text: label, type: 'primary', data: { fresh: '', scroll: '.e02-problem-head', 'scroll-offset': 100 } }) + '</div>'; }
     /* ---------- کارگاه گام‌به‌گام (انتخاب خط درست در هر گام؛ گام‌ها پشت‌سرهم می‌آیند) ----------
        gen() → {tex, steps:[{ask, opts:[{h,ok,m}], line, why}], end}؛ o.log=true → «مسیر ساخته‌شده» نمایش داده می‌شود */
     K.guide = H.guide;
@@ -53,7 +53,7 @@ window.LESSONS.E05 = {
       function draw() {
         var S = sides();
         st.innerHTML = rr(
-          '<div class="e02-problem-head"><span class="e02-problem-chip">' + '$' + (dfr(sides()[0].tag, den) + '=' + dfr(sides()[1].tag, den)) + '$' + '</span><button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="عدد دیگر" aria-label="عدد دیگر">' + REFRESH + '</button></div>' +
+          '<div class="e02-problem-head"><span class="e02-problem-chip">' + '$' + (dfr(sides()[0].tag, den) + '=' + dfr(sides()[1].tag, den)) + '$' + '</span>' + UI.btn({ text: REFRESH, type: 'icon', cls: 'primary e01-station-refresh', data: { fresh: '' }, attrs: { title: 'عدد دیگر', 'aria-label': 'عدد دیگر' } }) + '</div>' +
           '<div id="z-gs"></div><div id="z-note"></div>'
         );
         GSlider.build(st.querySelector('#z-gs'), {
@@ -95,7 +95,7 @@ window.LESSONS.E05 = {
       function paint() {
         var a = p.a, b = p.b, c = p.c, A = a * 1, B = a * b, ex = (a === -1 ? '-' : a) + '(x' + sgn(b) + ')', res = [xs(a), (B < 0 ? '' : '+') + B];
         var inner = '<span class="e3-pill ' + (p.done[0] ? 'ok' : '') + '">' + '$' + xs(a) + '$' + '</span><span class="e3-pill ' + (p.done[1] ? 'ok' : '') + '">' + '$' + ((B < 0 ? '' : '+') + B) + '$' + '</span>';
-        st.innerHTML = rr('<div class="e02-problem-head"><span class="e02-problem-chip">' + '$' + ex + '$' + '</span><button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="عبارت جدید" aria-label="عبارت جدید">' + REFRESH + '</button></div><p class="e3-note">عددِ ' + '$' + String(a) + '$' + ' بیرونِ پرانتز است. آن را در هر جملهٔ داخل پرانتز ضرب کن (روی هر دکمه بزن):</p><div class="e3-row"><button type="button" class="e3-op' + (p.done[0] ? ' is-on' : '') + '" data-t="0">' + '$' + (fm(a) + '\\times x') + '$' + '</button><button type="button" class="e3-op' + (p.done[1] ? ' is-on' : '') + '" data-t="1">' + '$' + (fm(a) + '\\times(' + b + ')') + '$' + '</button></div><div class="e3-eq" style="font-size:1.2rem">' + '$' + (ex + '=' + (p.done[0] ? xs(a) : '?') + (p.done[1] ? (B < 0 ? '' : '+') + B : '+\\,?')) + '$' + '</div>' + (p.done[0] && p.done[1] ? mark(true, '✓ هر دو جمله را ضرب کردی: ' + '$' + (ex + '=' + xs(a) + (B < 0 ? '' : '+') + B) + '$' + '. توجه: ' + (a < 0 ? 'ضرب در عددِ منفی علامتِ جمله‌ها را عوض می‌کند.' : 'علامتِ جملهٔ دوم به علامتِ ' + b + ' بستگی دارد.')) : (p.done[0] !== p.done[1] ? mark(false, 'فقط یک جمله را ضرب کرده‌ای؛ پرانتز دو جمله دارد و عدد بیرون باید در هر دو ضرب شود.') : '')));
+        st.innerHTML = rr('<div class="e02-problem-head"><span class="e02-problem-chip">' + '$' + ex + '$' + '</span>' + UI.btn({ text: REFRESH, type: 'icon', cls: 'primary e01-station-refresh', data: { fresh: '' }, attrs: { title: 'عبارت جدید', 'aria-label': 'عبارت جدید' } }) + '</div><p class="e3-note">عددِ ' + '$' + String(a) + '$' + ' بیرونِ پرانتز است. آن را در هر جملهٔ داخل پرانتز ضرب کن (روی هر دکمه بزن):</p><div class="e3-row"><button type="button" class="e3-op' + (p.done[0] ? ' is-on' : '') + '" data-t="0">' + '$' + (fm(a) + '\\times x') + '$' + '</button><button type="button" class="e3-op' + (p.done[1] ? ' is-on' : '') + '" data-t="1">' + '$' + (fm(a) + '\\times(' + b + ')') + '$' + '</button></div><div class="e3-eq" style="font-size:1.2rem">' + '$' + (ex + '=' + (p.done[0] ? xs(a) : '?') + (p.done[1] ? (B < 0 ? '' : '+') + B : '+\\,?')) + '$' + '</div>' + (p.done[0] && p.done[1] ? mark(true, '✓ هر دو جمله را ضرب کردی: ' + '$' + (ex + '=' + xs(a) + (B < 0 ? '' : '+') + B) + '$' + '. توجه: ' + (a < 0 ? 'ضرب در عددِ منفی علامتِ جمله‌ها را عوض می‌کند.' : 'علامتِ جملهٔ دوم به علامتِ ' + b + ' بستگی دارد.')) : (p.done[0] !== p.done[1] ? mark(false, 'فقط یک جمله را ضرب کرده‌ای؛ پرانتز دو جمله دارد و عدد بیرون باید در هر دو ضرب شود.') : '')));
       }
       root.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.disabled) { return; } if (b.hasAttribute('data-fresh')) { nw(); paint(); } else if (b.hasAttribute('data-t')) { p.done[+b.dataset.t] = true; paint(); } });
       nw(); paint();
@@ -120,7 +120,7 @@ window.LESSONS.E05 = {
           h += '<div class=\"e5-stn\" style=\"--sc:' + SC[i] + '\"><div class=\"e5-stn-h\"><i>' + F(i + 1) + '</i><span>' + STAGES[i] + '</span></div><div class=\"e5-stn-c\"><button type=\"button\" class=\"btn' + (ans[i] === 1 ? ' on' : '') + '\" data-ch=\"' + i + ':1\"' + (ran ? ' disabled' : '') + '>لازم است</button><button type=\"button\" class=\"btn' + (ans[i] === 0 ? ' on' : '') + '\" data-ch=\"' + i + ':0\"' + (ran ? ' disabled' : '') + '>لازم نیست</button></div></div>';
         }
         h += '</div><div class=\"e5-always\"><span>این دو مرحله در هر معادله کار می‌کنند:</span><b style=\"--sc:' + SC[2] + '\">' + F(3) + '. ' + STAGES[2] + '</b><i aria-hidden=\"true\">←</i><b style=\"--sc:' + SC[3] + '\">' + F(4) + '. ' + STAGES[3] + '</b></div>';
-        if (!ran) { h += '<div class="opts g-ops"><button type="button" class="btn primary" data-run' + (ans[0] === null || ans[1] === null ? ' disabled' : '') + '>ماشین را روشن کن</button></div>' + msg; }
+        if (!ran) { h += '<div class="opts g-ops">' + UI.btn({ text: 'ماشین را روشن کن', type: 'primary', data: { run: '' }, disabled: ans[0] === null || ans[1] === null }) + '</div>' + msg; }
         else {
           h += '<div class="e5-belt"><div class="e5-belt-in"><span>ورودی</span><div dir="ltr">' + '$' + p.tex + '$' + '</div></div>';
           for (i = 0; i < 4; i++) {

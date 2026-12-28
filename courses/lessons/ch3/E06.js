@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.E06 = {
   calc: true,   /* منطق محاسبه در E06.calc.js (window.CALC.E06) */
-  needs: ['utils', 'gslider', 'exsteps', 'kit', 'rulecards'],
+  needs: ['utils', 'gslider', 'exsteps', 'kit', 'rulecards', 'btn'],
   setup: function (K0) {
     var ML = window.MathLite, F = ML.fa, rr = ML.renderRich, abs = Math.abs, _u = K0._u, R = _u.R, shuffle = _u.shuffle;
     var K = Object.create(K0), H = K0.lk(K), T = String.raw;
@@ -19,7 +19,7 @@ window.LESSONS.E06 = {
 
 
 
-    function more(label) { return '<div class="opts g-ops"><button type="button" class="btn primary" data-fresh data-scroll=".e02-problem-head" data-scroll-offset="100">' + label + '</button></div>'; }
+    function more(label) { return '<div class="opts g-ops">' + UI.btn({ text: label, type: 'primary', data: { fresh: '', scroll: '.e02-problem-head', 'scroll-offset': 100 } }) + '</div>'; }
     /* ---------- کارگاه گام‌به‌گام (انتخاب خط درست در هر گام؛ گام‌ها پشت‌سرهم می‌آیند) ----------
        gen() → {tex, steps:[{ask, opts:[{h,ok,m}], line, why}], end}؛ o.log=true → «مسیر ساخته‌شده» نمایش داده می‌شود */
     K.guide = H.guide;
@@ -73,7 +73,7 @@ window.LESSONS.E06 = {
       function nw() { p = pairRoots(false); tries = 0; done = false; fbh = ''; paint(); }
       function paint(v1, v2) {
         var ex = '<div class="ex"><p>هر عامل را جداگانه برابر صفر بگذار:</p>' + K.dm(p.f1 + '=0\\ \\Rightarrow\\ x=' + p.r1) + K.dm(p.f2 + '=0\\ \\Rightarrow\\ x=' + p.r2) + '</div>';
-        st.innerHTML = rr('<div class="e02-problem-head"><span class="e02-problem-chip">' + '$' + eqTex(p) + '$' + '</span><button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="معادلهٔ جدید" aria-label="معادلهٔ جدید">' + REFRESH + '</button></div><p class="ask e3-ask">دو جواب معادله را بنویس (به هر ترتیب).</p><div class="e3-numrow"><span class="lbl">$x_1=$</span><input class="numin" id="r-1" type="text" inputmode="numeric" autocomplete="off" aria-label="جواب اول"' + (done ? ' disabled' : '') + 'placeholder="؟"><span class="lbl">$x_2=$</span><input class="numin" id="r-2" type="text" inputmode="numeric" autocomplete="off" aria-label="جواب دوم"' + (done ? ' disabled' : '') + 'placeholder="؟"></div>' + fbh + (done ? ex + '' + more('مسئلهٔ دیگر') : '<div class="opts ops-row ops-shadow g-pair"><button type="button" class="btn" data-go>بررسی</button></div>'));
+        st.innerHTML = rr('<div class="e02-problem-head"><span class="e02-problem-chip">' + '$' + eqTex(p) + '$' + '</span>' + UI.btn({ text: REFRESH, type: 'icon', cls: 'primary e01-station-refresh', data: { fresh: '' }, attrs: { title: 'معادلهٔ جدید', 'aria-label': 'معادلهٔ جدید' } }) + '</div><p class="ask e3-ask">دو جواب معادله را بنویس (به هر ترتیب).</p><div class="e3-numrow"><span class="lbl">$x_1=$</span><input class="numin" id="r-1" type="text" inputmode="numeric" autocomplete="off" aria-label="جواب اول"' + (done ? ' disabled' : '') + 'placeholder="؟"><span class="lbl">$x_2=$</span><input class="numin" id="r-2" type="text" inputmode="numeric" autocomplete="off" aria-label="جواب دوم"' + (done ? ' disabled' : '') + 'placeholder="؟"></div>' + fbh + (done ? ex + '' + more('مسئلهٔ دیگر') : '<div class="opts ops-row ops-shadow g-pair">' + UI.btn({ text: 'بررسی', data: { go: '' } }) + '</div>'));
         if (v1 !== undefined) { st.querySelector('#r-1').value = v1; st.querySelector('#r-2').value = v2; }
       }
       function check() {

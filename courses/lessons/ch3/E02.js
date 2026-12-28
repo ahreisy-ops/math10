@@ -4,7 +4,7 @@
   window.LESSONS = window.LESSONS || {};
   window.LESSONS.E02 = { css: true,
     calc: true,   /* منطق محاسبه در E02.calc.js (window.CALC.E02) */
-    needs: ['exsteps', 'kit', 'slotfill', 'pmstep'], setup: function (K) {
+    needs: ['exsteps', 'kit', 'slotfill', 'pmstep', 'btn'], setup: function (K) {
       var ML = window.MathLite, H = window.CourseKit.lk(K);
       function R(s) { return ML.renderRich(s); }
       function F(n) { return ML.fa(n); }
@@ -14,7 +14,7 @@
       function mark(ok, s) { return '<div class="fb ' + (ok ? 'ok' : 'bad') + '" role="status">' + s + '</div>'; }
       var refreshSvg = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg>';
       function activity(title, id, lead) { return '<h4 class="e02-activity-title">' + title + '</h4><p class="e02-activity-lead">' + lead + '</p><div class="e01-interaction e02-activity" id="' + id + '"><div data-stage></div></div>'; }
-      function problemHead(tex) { return '<div class="e02-problem-head"><span class="e02-problem-chip">' + '$' + tex + '$' + '</span><button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="مسئلهٔ جدید" aria-label="تغییر مسئله">' + refreshSvg + '</button></div>'; }
+      function problemHead(tex) { return '<div class="e02-problem-head"><span class="e02-problem-chip">' + '$' + tex + '$' + '</span>' + UI.btn({ text: refreshSvg, type: 'icon', cls: 'primary e01-station-refresh', data: { fresh: '' }, attrs: { title: 'مسئلهٔ جدید', 'aria-label': 'تغییر مسئله' } }) + '</div>'; }
       function bind(id, generate, paint, handle) {
         var root = document.getElementById(id); if (!root) return; var state;
         function repaint() { root.querySelector('[data-stage]').innerHTML = window.MathLite.renderRich(paint(state)); if (id === 'e02-route') { var log = root.querySelector('.e02-route-scroll'); if (log) log.scrollTop = log.scrollHeight; } }
@@ -65,7 +65,7 @@
           '<div class="e02-route-group e02-route-equation-group"><div class="e02-live-bars" aria-label="معادلهٔ فعلی"><span class="dpill e02-bar-x">' + '$' + ax(s.a) + '$' + '</span>' +
           (s.b ? '<span class="dpill e02-bar-c">' + '$' + signed(s.b) + '$' + '</span>' : '') +
           '<span class="e02-bar-eq">=</span><span class="dpill e02-bar-num">' + '$' + String(s.c) + '$' + '</span></div></div>' +
-          '<button type="button" class="btn btn-ic primary e01-station-refresh" data-fresh title="معادلهٔ تازه" aria-label="تغییر معادله">' + refreshSvg + '</button></div></div>';
+          '' + UI.btn({ text: refreshSvg, type: 'icon', cls: 'primary e01-station-refresh', data: { fresh: '' }, attrs: { title: 'معادلهٔ تازه', 'aria-label': 'تغییر معادله' } }) + '</div></div>';
         // Dotted connector is aligned with the operation-and-arrow badge between equations.
         var pathContent = s.history.length ?
           '<div class="e02-route-sequence" role="list">' +
@@ -80,9 +80,9 @@
           '<div class="e02-route-caption">مسیر ساخته‌شده</div><div class="e02-route-scroll" aria-live="polite">' + pathContent + '</div></aside>';
         var disabled = locked ? ' disabled' : '';
         return '<div class="e02-route-layout"><div class="e02-workspace">' + equation +
-          '<div class="e02-route-control-row"><span class="e02-route-field-label">عملیات</span><div class="e02-operation-picker e02-route-group" role="group" aria-label="نوع عملیات">' + kind.map(function (k) { return '<button type="button" class="btn btn-ic e02-op ' + (s.op === k[0] ? 'is-current' : '') + '" data-op="' + k[0] + '" aria-pressed="' + (s.op === k[0]) + '"' + disabled + '>' + '$' + k[1] + '$' + '</button>'; }).join('') + '</div></div>' +
+          '<div class="e02-route-control-row"><span class="e02-route-field-label">عملیات</span><div class="e02-operation-picker e02-route-group" role="group" aria-label="نوع عملیات">' + kind.map(function (k) { return '' + UI.btn({ text: '$' + k[1] + '$', type: 'icon', cls: 'e02-op ' + (s.op === k[0] ? 'is-current' : ''), data: { op: k[0] }, attrs: { 'aria-pressed': s.op === k[0] }, disabled: disabled }) + ''; }).join('') + '</div></div>' +
           '<div class="e02-route-control-row"><label class="e02-route-field-label" for="e02-move-number">مقدار عملیات</label><div class="e02-number-control e02-route-group">' + PmStep.btn('data-delta="1"' + (locked || s.amount >= 12 ? ' disabled' : ''), '$+1$', 'افزایش مقدار', 'btn-ic') + '<input class="numin" id="e02-move-number" type="number" step="1" min="' + (nonnegative ? '0' : '-12') + '" max="12" value="' + s.amount + '" inputmode="numeric"' + disabled + '>' + PmStep.btn('data-delta="-1"' + (locked || s.amount <= (nonnegative ? 0 : -12) ? ' disabled' : ''), '$-1$', 'کاهش مقدار', 'btn-ic') + '</div></div>' +
-          '<div class="e02-route-actions"><button type="button" class="btn e02-route-action" data-apply ' + (locked ? 'disabled' : '') + '>اجرای عملیات</button><button type="button" class="btn e02-route-action" data-undo ' + (!s.history.length ? 'disabled' : '') + '>بازگشت یک گام</button></div>' +
+          '<div class="e02-route-actions">' + UI.btn({ text: 'اجرای عملیات', cls: 'e02-route-action', data: { apply: '' }, disabled: locked }) + '' + UI.btn({ text: 'بازگشت یک گام', cls: 'e02-route-action', data: { undo: '' }, disabled: !s.history.length }) + '</div>' +
           '<div class="e02-route-message" aria-live="polite">' + (solved ? mark(true, 'مجهول تنها شد؛ مسیر کامل در سمت چپ ثبت شده است.') : (s.note ? (s.note.ok ? '<div class="e02-info">' + s.note.text + '</div>' : mark(false, s.note.text)) : '')) + '</div></div>' + path + '</div>';
       }
       function routeHandle(s, b, paint, root) {
@@ -125,8 +125,8 @@
         var returnArrow = '<span class="e02-return-arrow" aria-hidden="true">←</span>';
         var trace = s.trace ? '<div class="e02-return-calcs">' + s.trace.map(function (item, i) { return '<div class="e02-back-step"><small>' + ['خنثی‌کردن آخرین ضرب', 'خنثی‌کردن جمع یا تفریق', 'خنثی‌کردن ضرب نخست'][i] + '</small><span>' + '$' + item + '$' + '</span></div>'; }).join('') + '</div>' : '';
         return problemHead('(' + lin(s.a, s.b) + ')\\times(' + s.d + ')=' + s.end) + stations +
-          '<div class="e02-return-header">مسیر بازگشت <span>از خروجی به ورودی</span></div><div class="e02-machine-tray" role="group" aria-label="کارت‌های عملیات وارون">' + s.order.map(function (k) { return '<button type="button" class="btn e02-machine-piece ' + (s.pick === k ? 'is-picked' : '') + '" draggable="true" aria-pressed="' + (s.pick === k) + '" data-token="' + k + '" ' + (s.placed.indexOf(k) >= 0 ? 'disabled' : '') + '>' + labels[k] + '</button>'; }).join('') + '</div><div class="e02-return-line"><div class="e02-return-value">' + '$x$' + '</div>' + returnArrow + placed.slice().reverse().join(returnArrow) + returnArrow + '<div class="e02-return-value">' + '$' + String(s.end) + '$' + '</div></div><div class="e02-machine-clear"><button type="button" data-machine-reset class="e02-clear-order" ' + (!s.placed.some(Boolean) ? 'disabled' : '') + '>پاک‌کردن ترتیب</button></div>' +
-          '<div class="e02-foot-actions"><button type="button" class="btn primary" data-machine-check ' + (s.checked ? 'disabled' : '') + '>چک کردن ترتیب</button></div>' +
+          '<div class="e02-return-header">مسیر بازگشت <span>از خروجی به ورودی</span></div><div class="e02-machine-tray" role="group" aria-label="کارت‌های عملیات وارون">' + s.order.map(function (k) { return '' + UI.btn({ text: labels[k], cls: 'e02-machine-piece ' + (s.pick === k ? 'is-picked' : ''), data: { token: k }, attrs: { draggable: 'true', 'aria-pressed': s.pick === k }, disabled: s.placed.indexOf(k) >= 0 }) + ''; }).join('') + '</div><div class="e02-return-line"><div class="e02-return-value">' + '$x$' + '</div>' + returnArrow + placed.slice().reverse().join(returnArrow) + returnArrow + '<div class="e02-return-value">' + '$' + String(s.end) + '$' + '</div></div><div class="e02-machine-clear"><button type="button" data-machine-reset class="e02-clear-order" ' + (!s.placed.some(Boolean) ? 'disabled' : '') + '>پاک‌کردن ترتیب</button></div>' +
+          '<div class="e02-foot-actions">' + UI.btn({ text: 'چک کردن ترتیب', type: 'primary', data: { 'machine-check': '' }, disabled: s.checked }) + '</div>' +
           trace + (s.checked ? mark(true, 'آفرین! عددی که دنبالش بودیم، ' + '$' + String(s.x) + '$' + ' است. با وارون‌کردن ترتیب عملیات، مقدار آغازین را پیدا کردی.') : '') +
           (s.selected ? mark(false, s.selected) : '');
       }
@@ -163,7 +163,7 @@
           '<div class="e02-tile-log"><strong>تغییرهای انجام‌شده</strong>' + (s.history.length ? '<div class="e02-tile-step"><span class="e02-tile-step-num">' + F(1) + '</span><div class="e02-tile-step-detail"><span dir="ltr">' + '$' + s.history[0].eq + '$' + '</span></div></div>' + s.history.map(function (h, i) { return '<div class="e02-tile-connector"><span class="e02-tile-operation"><span class="e02-tile-operation-arrow" aria-hidden="true">⇓</span>' + '$' + h.action + '$' + '</span></div><div class="e02-tile-step"><span class="e02-tile-step-num">' + F(i + 2) + '</span><div class="e02-tile-step-detail"><span dir="ltr">' + '$' + h.result + '$' + '</span></div></div>'; }).join('') : '<div class="e02-tile-empty"><svg viewBox="0 0 48 48" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5h17l8 8v29H12z"/><path d="M29 5v9h8M17 21h15M17 27h11M17 33h11"/></svg><span>هنوز تغییری انجام نشده است.</span></div>') + '</div>' +
           (s.last ? mark(s.last.ok, s.last.text) : '') +
           (alreadySolved ? '<div class="fb ok e02-tile-complete">به جواب نهایی رسیدیم: ' + '$' + 'x=' + s.x + '$' + '</div>' : ready ? '<div class="e02-tile-solve"><label for="e02-tile-answer">اکنون مقدار مجهول را حساب کن:</label><div class="e02-tile-final-line" dir="ltr"><span class="e02-tile-final-equation">' + '$' + equation(s.a, s.b, s.c, s.d) + '$' + '</span><span class="e02-tile-implies" aria-hidden="true">' + '$\\Longrightarrow$' + '</span><span class="e02-tile-value-label">' + '$x=$' + '</span><input class="numin" id="e02-tile-answer" type="number" step="1" inputmode="numeric" ' + (s.attempt === null ? '' : 'value="' + s.attempt + '"') + ' ' + (s.finished ? 'disabled' : '') + ' aria-label="جواب معادله" placeholder="؟"></div>' + '</div>' : '') +
-          '<div class="e02-foot-actions"><button type="button" class="btn" data-tile-undo ' + (!s.history.length ? 'disabled' : '') + '>بازگشت یک گام</button>' + (ready && !alreadySolved && !s.finished ? '<button type="button" class="btn primary" data-tile-solve>بررسی جواب</button>' : '') + '</div>';
+          '<div class="e02-foot-actions">' + UI.btn({ text: 'بازگشت یک گام', data: { 'tile-undo': '' }, disabled: !s.history.length }) + '' + (ready && !alreadySolved && !s.finished ? '' + UI.btn({ text: 'بررسی جواب', type: 'primary', data: { 'tile-solve': '' } }) + '' : '') + '</div>';
       }
       function tileHandle(s, b, paint, root) {
         if (root.classList.contains('e02-transfer-in-flight')) return; if (b.hasAttribute('data-tile-undo')) { var last = s.history.pop(); if (last) { s.a = last.a; s.b = last.b; s.c = last.c; s.d = last.d; } s.last = null; s.attempt = null; s.finished = false; paint(); return; }
@@ -199,7 +199,7 @@
         var before = s.bad === 1 ? '$' + (ax(s.a) + '+') + '$' : (s.bad === 2 ? '$' + (ax(s.a) + '=') + '$' : '$x=$');
         var after = s.bad === 1 ? '$' + '=' + s.rhs + '$' : '';
         var repair = s.selected === s.bad ? '<div class="e02-correction"><p><b>اولین خطا پیدا شد.</b> اکنون همان سطر را اصلاح کن؛ عدد درستِ جای خالی را حساب کن.</p>' +
-          (s.done ? mathpanel(s.correct[s.bad]) + mark(true, note) : '<div class="e02-repair-math" dir="ltr">' + before + '<input class="numin" id="e02-repair-number" type="number" step="1" inputmode="numeric" aria-label="عدد اصلاح‌شده" placeholder="؟" ' + (s.attempt === null ? '' : 'value="' + s.attempt + '"') + '>' + after + '</div><div class="e02-detect-repair"><button type="button" class="btn primary" data-repair-check>بررسی اصلاح</button></div>' + (s.note ? mark(false, s.note) : '')) + '</div>' : '';
+          (s.done ? mathpanel(s.correct[s.bad]) + mark(true, note) : '<div class="e02-repair-math" dir="ltr">' + before + '<input class="numin" id="e02-repair-number" type="number" step="1" inputmode="numeric" aria-label="عدد اصلاح‌شده" placeholder="؟" ' + (s.attempt === null ? '' : 'value="' + s.attempt + '"') + '>' + after + '</div><div class="e02-detect-repair">' + UI.btn({ text: 'بررسی اصلاح', type: 'primary', data: { 'repair-check': '' } }) + '</div>' + (s.note ? mark(false, s.note) : '')) + '</div>' : '';
         return problemHead(s.lines[0]) + '<div class="e02-detect-folder"><div class="e02-detect-spine">مراحل نوشته‌شدهٔ حل</div>' + s.lines.slice(1).map(function (v, i) { i += 1; var on = s.selected === i; return '<button type="button" class="e02-detect-row' + (on ? ' is-selected' : '') + '" data-row="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (s.done ? ' disabled aria-disabled="true"' : '') + '><span class="e02-detect-num">' + F(i + 1) + '</span><span dir="ltr">' + '$' + v + '$' + '</span></button>'; }).join('') + '</div>' +
           (outcome ? (s.selected === s.bad ? repair : mark(false, 'این سطر نخستین خطای راه‌حل نیست. محاسبه‌ها را از نخستین سطر به ترتیب دنبال کن.')) : '');
       }
@@ -242,7 +242,7 @@
       }
       function fractionNote(s) { return s.note ? mark(s.note.ok, s.note.text) : ''; }
       function fractionRender(s) {
-        var levels = '<div class="e02-fr-levels" role="group" aria-label="انتخاب سطح دشواری">' + fractionLevelNames.map(function (label, i) { return '<button type="button" class="btn e02-fr-level ' + (s.level === i + 1 ? 'is-current' : '') + '" data-fr-level="' + (i + 1) + '" aria-pressed="' + (s.level === i + 1) + '">' + label + '</button>'; }).join('') + '</div>';
+        var levels = '<div class="e02-fr-levels" role="group" aria-label="انتخاب سطح دشواری">' + fractionLevelNames.map(function (label, i) { return '' + UI.btn({ text: label, cls: 'e02-fr-level ' + (s.level === i + 1 ? 'is-current' : ''), data: { 'fr-level': i + 1 }, attrs: { 'aria-pressed': s.level === i + 1 } }) + ''; }).join('') + '</div>';
         var head = '<div class="e02-fr-main-equation">' + problemHead(fractionTex(s)) + '</div>';
         var leftM = s.stage === 0 ? fractionLeft(s) : (s.stage === 1 ? lin(s.a, s.b) : ax(s.a));
         var rightM = s.stage === 0 ? String(s.q) : String(s.stage === 1 ? s.n * s.q : s.n * s.q - s.b);
@@ -260,7 +260,7 @@
         var activity = '', nextAction = '';
         if (s.stage === 0) {
           activity = '<p class="e02-fr-instruction">برای از میان بردن مخرج، دو طرف معادله باید در چه عددی ضرب شوند؟ عدد را وارد و اثر آن را مشاهده کن.</p>' +
-            '<div class="e02-fr-entry"><div class="e02-fr-entry-fields"><label for="e02-fr-multiplier">ضرب هر دو طرف در</label><input class="numin" id="e02-fr-multiplier" type="number" inputmode="numeric" step="1" placeholder="؟" ' + (s.attempt === null ? '' : 'value="' + s.attempt + '"') + '/></div><button type="button" class="btn e02-fr-action" data-fr-multiply>اجرای ضرب</button></div>';
+            '<div class="e02-fr-entry"><div class="e02-fr-entry-fields"><label for="e02-fr-multiplier">ضرب هر دو طرف در</label><input class="numin" id="e02-fr-multiplier" type="number" inputmode="numeric" step="1" placeholder="؟" ' + (s.attempt === null ? '' : 'value="' + s.attempt + '"') + '/></div>' + UI.btn({ text: 'اجرای ضرب', cls: 'e02-fr-action', data: { 'fr-multiply': '' } }) + '</div>';
           if (s.preview) { activity += '<div class="e02-fr-preview"><span>اثر این انتخاب:</span>' + '$' + s.preview + '$' + '</div>'; }
         } else {
           var cancelN = s.n < 0 ? '(' + s.n + ')' : String(s.n);
@@ -271,19 +271,19 @@
           var transformed = cancelView + '<div class="e02-fr-transformed"><span>معادلهٔ حاصل از ضرب دو طرف در ' + '$' + String(s.n) + '$' + '</span><div>' + '$' + fractionResult(s) + '$' + '</div></div>';
           if (s.level >= 2 && s.stage === 1) {
             activity = transformed + '<p class="e02-fr-instruction">' + (s.level === 2 ? 'برای حذف جملهٔ ثابت' : 'برای حذف جملهٔ ثابتِ صورت') + '، چه عددی باید به هر دو طرف اضافه شود؟</p>' +
-              '<div class="e02-fr-entry"><div class="e02-fr-entry-fields"><label for="e02-fr-shift">افزودن به دو طرف</label><input class="numin" id="e02-fr-shift" type="number" inputmode="numeric" step="1" placeholder="؟" ' + (s.attempt === null ? '' : 'value="' + s.attempt + '"') + '/></div><button type="button" class="btn e02-fr-action" data-fr-shift>اجرای تغییر</button></div>' +
+              '<div class="e02-fr-entry"><div class="e02-fr-entry-fields"><label for="e02-fr-shift">افزودن به دو طرف</label><input class="numin" id="e02-fr-shift" type="number" inputmode="numeric" step="1" placeholder="؟" ' + (s.attempt === null ? '' : 'value="' + s.attempt + '"') + '/></div>' + UI.btn({ text: 'اجرای تغییر', cls: 'e02-fr-action', data: { 'fr-shift': '' } }) + '</div>' +
               (s.preview ? '<div class="e02-fr-preview"><span>اگر این عدد اضافه شود:</span>' + '$' + s.preview + '$' + '</div>' : '');
           } else {
             activity = transformed + (s.level >= 2 ? '<div class="e02-fr-transformed"><span>پس از حذف جملهٔ ثابت</span><div>' + '$' + fractionStep(s) + '$' + '</div></div>' : '');
             if (s.level >= 2 && !(s.stage === 3 && s.a === 1)) {
               activity += '<p class="e02-fr-instruction">با معادلهٔ به‌دست‌آمده، مقدار مجهول را محاسبه کن.</p>' +
                 '<div class="e02-fr-entry e02-fr-answer"><div class="e02-fr-entry-fields" dir="ltr"><label for="e02-fr-answer" class="e02-math-xeq" dir="ltr">' + '$x=$' + '</label><input class="numin" id="e02-fr-answer" type="number" inputmode="numeric" step="1" placeholder="؟" ' + (s.attempt === null ? '' : 'value="' + s.attempt + '"') + ' ' + (s.stage === 3 ? 'disabled' : '') + '/></div>' +
-                (s.stage === 3 ? '' : '<button type="button" class="btn primary e02-fr-action" data-fr-answer>بررسی پاسخ</button>') + '</div>';
+                (s.stage === 3 ? '' : '' + UI.btn({ text: 'بررسی پاسخ', type: 'primary', cls: 'e02-fr-action', data: { 'fr-answer': '' } }) + '') + '</div>';
             }
             if (s.stage === 3) {
               var numerator = s.a * s.x + s.b;
               activity += '<div class="e02-fr-proof"><span>بررسی در معادلهٔ اولیه</span>' + '$' + (s.level === 2 ? '\\dfrac{' + (s.a * s.x) + '}{' + s.n + '}' + signed(s.b / s.n) + '=' + s.q : '\\frac{' + numerator + '}{' + (s.n < 0 ? '(' + s.n + ')' : s.n) + '}=' + s.q) + '$' + '</div>';
-              nextAction = '<div class="e02-fr-next"><button type="button" class="btn primary" data-fr-next data-scroll=".e02-problem-head" data-scroll-offset="100">' + (s.level === 3 ? 'مسئلهٔ تازه در همین سطح' : 'رفتن به سطح بعد') + '</button></div>';
+              nextAction = '<div class="e02-fr-next">' + UI.btn({ text: s.level === 3 ? 'مسئلهٔ تازه در همین سطح' : 'رفتن به سطح بعد', type: 'primary', data: { 'fr-next': '', scroll: '.e02-problem-head', 'scroll-offset': 100 } }) + '</div>';
             }
           }
         }

@@ -5,7 +5,7 @@
   window.LESSONS.E01 = {
     css: true,
     calc: true,   /* منطق محاسبه در E01.calc.js (window.CALC.E01) */
-    needs: ['linearvalues', 'gslider', 'kit', 'pmstep'],
+    needs: ['linearvalues', 'gslider', 'kit', 'pmstep', 'btn'],
     setup: function (K0) {
       var K = Object.create(K0), H = K0.lk(K), ML = window.MathLite;
       var C = window.CALC.E01();   /* فقط نمایش اینجا؛ محاسبه در E01.calc.js */
@@ -226,14 +226,14 @@
               '<p>در هر دور، چهار نوشتهٔ ریاضی نمایش داده می‌شود.<span class="e01-speed-instructions-line">برای هر نوشته، ' + maths('10') + ' ثانیه فرصت برای انتخاب یکی از چهار گزینه وجود دارد.</span></p>' +
               '<div class="e01-speed-rules"><span><b>' + f(4) + '</b> سؤال</span><span><b>' + f(10) + '</b> ثانیه برای هر سؤال</span><span><b>' + f(4) + '</b> گزینه</span></div>' +
               '<p class="e01-speed-ready-note">با شروع مسابقه، سؤال اول و زمان‌سنج هم‌زمان ظاهر می‌شوند.</p>' +
-              '<button type="button" class="btn primary e01-speed-start-button" data-types-start>شروع مسابقه</button></div>';
+              '' + UI.btn({ text: 'شروع مسابقه', type: 'primary', cls: 'e01-speed-start-button', data: { 'types-start': '' } }) + '</div>';
             return;
           }
           if (state === 'result') {
             var c = counts();
             root.innerHTML = window.CourseKit.res(c.correct, questions.length) +
-              '<div class="opts end-actions e01-speed-end-actions"><button type="button" class="btn" data-types-review data-scroll>مرور سؤال‌ها</button>' +
-              '<button type="button" class="btn primary" data-types-restart data-scroll>سؤال‌های جدید</button></div>';
+              '<div class="opts end-actions e01-speed-end-actions">' + UI.btn({ text: 'مرور سؤال‌ها', data: { 'types-review': '', scroll: '' } }) + '' +
+              '' + UI.btn({ text: 'سؤال‌های جدید', type: 'primary', data: { 'types-restart': '', scroll: '' } }) + '</div>';
             return;
           }
           var reviewing = state === 'review', q = questions[current], r = responses[current], answered = r.choice !== null || r.timedOut;
@@ -246,7 +246,7 @@
               '<strong><span data-speed-time>' + faClock(showingTime) + '</span> <small>ثانیه</small></strong></div>' +
               '<div class="e01-speed-track" aria-hidden="true"><span data-speed-fill style="width:' + (100 * showingTime / duration) + '%"></span></div></div>') +
             '<div class="e01-choices e01-four">' + labels.map(function (label, i) {
-              return '<button type="button" class="btn e01-option' + (answered && i === q.a ? ' e01-right' : '') + (answered && i === r.choice && i !== q.a ? ' e01-wrong' : '') + '" data-type="' + i + '" ' + (answered || reviewing ? 'disabled' : '') + '>' + label + '</button>';
+              return '' + UI.btn({ text: label, cls: 'e01-option' + (answered && i === q.a ? ' e01-right' : '') + (answered && i === r.choice && i !== q.a ? ' e01-wrong' : ''), data: { type: i }, disabled: answered || reviewing }) + '';
             }).join('') + '</div>' +
             (answered ? (r.timedOut ? feedback(false, 'زمان تمام شد؛ این سؤال بی‌پاسخ ماند.', 'پاسخ درست: <b>' + labels[q.a] + '</b>. ' + q.why) :
               feedback(r.choice === q.a, r.choice === q.a ? 'پاسخ درست است.' : 'پاسخ نادرست است.',
@@ -307,7 +307,7 @@
             '<div class="e01-values-question">آیا عدد ' + xMath + ' جواب معادلهٔ ' + equation + ' است؟</div>' +
             '<div class="e01-values-top">' +
             '<div class="e01-values-controls"><span>مقدار آزمایشی</span><div class="e01-spinner" dir="ltr">' + PmStep.btn('data-minus ' + (x <= 0 ? 'disabled' : ''), maths('-1'), 'یک واحد کمتر', 'btn-ic') + '<output aria-label="مقدار x">' + xMath + '</output>' + PmStep.btn('data-plus ' + (x >= 12 ? 'disabled' : ''), maths('+1'), 'یک واحد بیشتر', 'btn-ic') + '</div></div>' +
-            '<div class="e01-values-equation"><span>معادله</span><div class="e01-values-equation-row"><strong>' + equation + '</strong><button type="button" class="btn btn-ic primary e01-equation-change" data-equation aria-label="تغییر معادله" title="معادلهٔ جدید"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg></button></div></div>' +
+            '<div class="e01-values-equation"><span>معادله</span><div class="e01-values-equation-row"><strong>' + equation + '</strong>' + UI.btn({ text: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg>', type: 'icon', cls: 'primary e01-equation-change', data: { equation: '' }, attrs: { title: 'معادلهٔ جدید', 'aria-label': 'تغییر معادله' } }) + '</div></div>' +
             '</div>' +
             '<div class="e01-values-sides">' +
             '<div class="e01-values-side e01-values-left"><h5>طرف چپ</h5><div class="e01-values-side-line"><span>قبل از جایگذاری:</span><strong>' + maths(form(q)) + '</strong></div><div class="e01-values-side-line"><span>بعد از جایگذاری:</span><strong>' + (revealed ? maths((q.a === 1 ? '' : q.a + '\\times') + x + '+' + q.b + '=' + left) : '<span class="e01-values-unknown">؟</span>') + '</strong></div></div>' +
@@ -408,7 +408,7 @@
             '<div><h5>چه زمانی برابری حفظ می‌شود؟</h5></div>' +
             '<div class="e01-station-equation">' +
             '<span class="e01-chip">' + maths(equationTex(q)) + ' <span class="e01-chip-answer">(' + maths('x=' + q.solution) + ')</span></span>' +
-            '<button type="button" class="btn btn-ic primary e01-station-refresh" data-refresh aria-label="تغییر معادله" title="معادلهٔ جدید"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg></button>' +
+            '' + UI.btn({ text: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg>', type: 'icon', cls: 'primary e01-station-refresh', data: { refresh: '' }, attrs: { title: 'معادلهٔ جدید', 'aria-label': 'تغییر معادله' } }) + '' +
             '</div>' +
             '</div>' +
             '<div class="e01-lab-caption">نقطهٔ شروع: وقتی ' + answer + ' باشد، هر دو طرف برابر ' + maths(String(q.c)) + ' هستند.</div>' +
@@ -424,7 +424,7 @@
             '<div class="e01-lab-status ' + (run ? (display.equal ? 'e01-balance-ok' : 'e01-balance-no') : '') + '">' +
             (run ? (display.equal ? 'پس از این تغییر، همان جواب هنوز برابری را برقرار می‌کند.' : 'پس از این تغییر، همان جواب دیگر برابری را برقرار نمی‌کند.') : 'پیش از انجام عملیات، دو طرف برابرند.') +
             '</div>' +
-            '<div class="e01-main-action"><button type="button" class="btn primary" data-run>اجرای عملیات</button></div>' +
+            '<div class="e01-main-action">' + UI.btn({ text: 'اجرای عملیات', type: 'primary', data: { run: '' } }) + '</div>' +
             (run ? feedback(run.equal, run.equal ? 'برابری حفظ شد.' : 'برابری حفظ نشد.',
               'با جایگذاری ' + maths('x=' + q.solution) + '، طرف چپ برابر ' + maths(String(run.l)) + ' و طرف راست برابر ' + maths(String(run.r)) + ' می‌شود. ' +
               (run.equal ? 'انجام یک عملیات یکسان روی هر دو طرف، برابری را حفظ کرده است.' : 'عملیات فقط روی یکی از دو طرف انجام شده و مقدارها دیگر برابر نیستند.')) :
