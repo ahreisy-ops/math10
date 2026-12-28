@@ -1,0 +1,70 @@
+/* تفاوت‌های ظاهریِ دکمهٔ مشترک (پارامترهای UI.btn) */
+.ub.ub-c-white:not(.on, .sel, .placed, .ok, .no, .bad, .right, .wrong) {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.ub.ub-c-green:not(.on, .sel, .placed, .ok, .no, .bad, .right, .wrong) {
+  background: var(--accent);
+  color: var(--white);
+}
+
+.ub.ub-c-yellow:not(.on, .sel, .placed, .ok, .no, .bad, .right, .wrong) {
+  background: #fff3cc;
+  color: var(--ink);
+}
+
+.ub.ub-b-ink:not(.on, .sel, .placed, .ok, .no, .bad, .right, .wrong) {
+  border: 2px solid var(--ink);
+}
+
+.ub.ub-b-line:not(.on, .sel, .placed, .ok, .no, .bad, .right, .wrong) {
+  border: 2px solid var(--line);
+}
+
+.ub.ub-b-none:not(.on, .sel, .placed, .ok, .no, .bad, .right, .wrong) {
+  border-color: transparent;
+}
+
+.ub.ub-e-shadow,
+.ub.ub-e-press {
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.ub.ub-e-press:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.ub.ub-e-flat {
+  box-shadow: none;
+}
+
+.ub.ub-h-border:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.ub.ub-h-tint:hover:not(:disabled) {
+  background: #fff3cc;
+  color: var(--ink);
+}
+
+
+.ub.ub-s-sm {
+  padding: 4px 10px;
+  min-height: 32px;
+  min-width: 0;
+}
+
+.ub.ub-s-lg {
+  padding: 12px 22px;
+  min-height: 52px;
+}
+
+.ub.ub-f-sm {
+  font-size: .85rem;
+}
+
+.ub.ub-f-lg {
+  font-size: 1.2rem;
+}

@@ -10,7 +10,7 @@
         function paint() {
             var left = cards.filter(function (c) { return !c.done; }).length, h = '<p class="ask">' + o.ask + '</p><div class="lk-pairs">';
             cards.forEach(function (c, k) { h += '<button type="button" class="lk-card' + (c.done ? ' done' : k === sel ? ' sel' : '') + '" data-c="' + k + '"' + (c.done ? ' disabled' : '') + '>' + o.face(c) + '</button>'; });
-            h += '</div><div class="lk-cap">' + msg + '</div>' + (left ? '' : o.finish(mistakes) + '<div class="opts"><button type="button" class="btn primary" data-r="1" data-scroll>بازیِ جدید</button></div>');
+            h += '</div><div class="lk-cap">' + msg + '</div>' + (left ? '' : o.finish(mistakes) + '<div class="opts">' + window.UI.btn({ text: 'بازیِ جدید', type: 'primary', data: { r: 1, scroll: '' } }) + '</div>');
             host.innerHTML = o.render(h);
         }
         host.addEventListener('click', function (e) {

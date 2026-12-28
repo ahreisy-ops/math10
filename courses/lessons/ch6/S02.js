@@ -2,7 +2,7 @@
    تمام تمرین‌ها اعداد تصادفی می‌سازند و پاسخ را با محاسبهٔ دقیق می‌سنجند. */
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.S02 = {
-  needs: ['utils', 'inputs', 'kit'],
+  needs: ['utils', 'inputs', 'kit', 'btn'],
   calc: true,   /* منطق محاسبه در S02.calc.js (window.CALC.S02) */
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
@@ -22,8 +22,8 @@ window.LESSONS.S02 = {
         var fl = {}; Object.keys(sel).forEach(function (r) { if (sel[r]) { fl[r] = MARK; } });
         h += H.venn({ A: S.A, B: S.B, U: S.U, fill: fl, reg: !solved, big: true });
         if (solved) { h += fb(true, 'درست است! ✓') + K.dm(C.tex[ex] + '=' + setTex(C.result(S, ex))); }
-        else { h += '<div class="lk-cap">' + msg + '</div><div class="opts"><button type="button" class="btn" data-ck="1">بررسی</button><button type="button" class="btn" data-cl="1">بازنشانی</button></div>'; }
-        h += '<div class="opts"><button type="button" class="btn primary" data-nx="1" data-scroll>' + (solved ? 'عبارت بعدی' : 'عبارت دیگر') + '</button></div>';
+        else { h += '<div class="lk-cap">' + msg + '</div><div class="opts">' + UI.btn({ text: 'بررسی', data: { ck: 1 } }) + '' + UI.btn({ text: 'بازنشانی', data: { cl: 1 } }) + '</div>'; }
+        h += '<div class="opts">' + UI.btn({ text: solved ? 'عبارت بعدی' : 'عبارت دیگر', type: 'primary', data: { nx: 1, scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
       }
       function check() {
@@ -66,10 +66,10 @@ window.LESSONS.S02 = {
       }
       function paint() {
         var h = '<p class="ask">حاصل ' + '$' + C.tex[ex] + '$' + ' را بساز: عددهایی را که عضو حاصل‌اند انتخاب کن (اگر حاصل تهی است، هیچ عددی انتخاب نکن).</p>' + K.dm(defTex(S, C.tex[ex].indexOf("'") >= 0));
-        h += '<div class="lk-line">' + S.U.map(function (x) { return '<button type="button" class="chip num' + (sel[x] ? ' on' : '') + '" data-x="' + x + '"' + (solved ? ' disabled' : '') + '>' + fa(x) + '</button>'; }).join('') + '</div>';
+        h += '<div class="lk-line">' + S.U.map(function (x) { return '' + UI.btn({ text: fa(x), type: 'chip', cls: 'num' + (sel[x] ? ' on' : ''), data: { x: x }, disabled: solved }) + ''; }).join('') + '</div>';
         h += '<div class="lk-cap">' + (solved ? '' : 'انتخابِ تو: ' + '$' + setTex(S.U.filter(function (x) { return sel[x]; })) + '$') + '</div>';
         if (solved) { h += fb(true, 'درست است! ✓') + K.dm(C.tex[ex] + '=' + setTex(res)); } else { h += '<div class="lk-cap">' + msg + '</div>'; }
-        h += '<div class="opts"><button type="button" class="btn" data-ck="1">بررسی</button><button type="button" class="btn primary" data-nx="1" data-scroll>' + (solved ? 'مثال بعدی' : 'مثال دیگر') + '</button></div>';
+        h += '<div class="opts">' + UI.btn({ text: 'بررسی', data: { ck: 1 } }) + '' + UI.btn({ text: solved ? 'مثال بعدی' : 'مثال دیگر', type: 'primary', data: { nx: 1, scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
       }
       function check() {

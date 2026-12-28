@@ -3,7 +3,7 @@
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.S01 = {
   css: true, calc: true,   /* منطق محاسبه در S01.calc.js (window.CALC.S01) */
-  needs: ['utils', 'inputs', 'kit', 'pairs'],
+  needs: ['utils', 'inputs', 'kit', 'pairs', 'btn'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
     var K = Object.create(K0), H = K0.lk(K);
@@ -28,9 +28,9 @@ window.LESSONS.S01 = {
             cls = ' sel-bad';
           }
         }
-        return '<button type="button" class="btn' + cls + '" data-a="' + v + '"' + (picked ? ' disabled' : '') + '>' + label + '</button>';
+        return '' + UI.btn({ text: label, cls: cls.trim(), data: { a: v }, disabled: picked }) + '';
       }
-      function endBtns(first) { return '<div class="opts end-actions"><button type="button" class="btn primary" data-' + first[0] + '="1" data-scroll>' + first[1] + '</button><button type="button" class="btn primary" data-' + first[2] + '="1" data-scroll>' + first[3] + '</button></div>'; }
+      function endBtns(first) { return '<div class="opts end-actions">' + UI.btn({ text: first[1], type: 'primary', data: { [first[0]]: 1, scroll: '' } }) + '' + UI.btn({ text: first[3], type: 'primary', data: { [first[2]]: 1, scroll: '' } }) + '</div>'; }
       function paint() {
         var h, g, st = picked, mk = {}, cl = st ? (st.ok ? ' ok' : ' bad') : '', dots = K.strip(q.map(function (x, k) { return res[k] === undefined ? (k === i ? 'cu' : '') : res[k] ? 'dn' : 'wr'; }), { dots: true });
         if (i >= q.length) {
@@ -41,7 +41,7 @@ window.LESSONS.S01 = {
         h = '<p class="ask">مهمانِ بعدی دم در است؛ اسمش در فهرستِ $A$ هست؟</p>' + K.dm('A=' + hiTex(A, mk)) + '<div class="s1-guest' + cl + '"><span>' + fa(g) + '</span></div>';
         h += '<div class="s1-stamp' + cl + '">' + (st ? (st.ok ? '✓ درست. ' : '✗ نادرست. ') + (st.isMem ? 'در فهرست هست؛ پس عضو است $\\in$' : 'در فهرست نیست؛ پس عضو نیست $\\notin$') : '') + '</div>';
         h += '<div class="opts">' + ans(1, 'عضو است $\\in$') + ans(0, 'عضو نیست $\\notin$') + '</div>';
-        h += '<div class="opts"><button type="button" class="btn primary" data-go="1"' + (st ? '' : ' disabled') + '>مهمانِ بعدی</button></div>';
+        h += '<div class="opts">' + UI.btn({ text: 'مهمانِ بعدی', type: 'primary', data: { go: 1 }, disabled: !st }) + '</div>';
         host.innerHTML = rr(h + dots);
       }
       function advance() { picked = null; i++; paint(); }
@@ -58,7 +58,7 @@ window.LESSONS.S01 = {
       function startFast() {
         stopAll(); F = { right: 0, wrong: 0, bad: [], g: null, isMem: false, done: false, t: 0, ft: 0, box: null, sp: null };
         A = C.newFastSet();
-        host.innerHTML = rr('<p class="ask">مهمان‌ها پشت‌سرهم می‌رسند؛ در ' + fa(FAST) + ' ثانیه تا می‌توانی درست تشخیص بده. هر پاسخ غلط یک امتیاز کم می‌کند.</p>' + K.dm('A=' + setTex(A)) + '<div class="s1-guest"><span></span></div><div class="opts"><button type="button" class="btn" data-a="1">عضو است $\\in$</button><button type="button" class="btn" data-a="0">عضو نیست $\\notin$</button></div><div class="s1-time"><i style="animation-duration:' + FAST + 's"></i></div>');
+        host.innerHTML = rr('<p class="ask">مهمان‌ها پشت‌سرهم می‌رسند؛ در ' + fa(FAST) + ' ثانیه تا می‌توانی درست تشخیص بده. هر پاسخ غلط یک امتیاز کم می‌کند.</p>' + K.dm('A=' + setTex(A)) + '<div class="s1-guest"><span></span></div><div class="opts">' + UI.btn({ text: 'عضو است $\\in$', data: { a: 1 } }) + '' + UI.btn({ text: 'عضو نیست $\\notin$', data: { a: 0 } }) + '</div><div class="s1-time"><i style="animation-duration:' + FAST + 's"></i></div>');
         F.box = host.querySelector('.s1-guest'); F.sp = F.box.querySelector('span'); newGuest();
         F.t = setTimeout(finishFast, FAST * 1000);
       }
@@ -96,15 +96,15 @@ window.LESSONS.S01 = {
       function paint() {
         var h = '<p class="ask">دو مجموعه را در نمودار ببین. کدام جمله درست است؟</p>' + K.dm('A=' + setTex(p.A) + ',\\qquad B=' + setTex(p.B));
         h += H.venn({ A: p.A, B: p.B, U: POOL, big: true, tok: function (x, r) { return show && r === 'a' ? { bg: 'blue', fg: '#fff' } : show && r === 'b' ? { bg: 'green', fg: '#fff' } : null; } });
-        h += '<div class="opts ops-row ops-shadow"><button type="button" class="btn' + (show ? ' on' : '') + '" data-sh="1">' + (show ? 'پنهان‌کردن' : 'بازرس: اعضای «بیرون‌زده» را نشان بده') + '</button></div>';
+        h += '<div class="opts ops-row ops-shadow">' + UI.btn({ text: show ? 'پنهان‌کردن' : 'بازرس: اعضای «بیرون‌زده» را نشان بده', cls: show ? 'on' : '', data: { sh: 1 } }) + '</div>';
         if (show) { h += '<p class="lk-cap">آبی: عضوِ $A$ که در $B$ نیست · سبز: عضوِ $B$ که در $A$ نیست</p>'; }
         var labels = ['A\\subseteq B', 'B\\subseteq A', null, null], keys = ['sub', 'sup', 'none'];
-        h += '<div class="mc s1-mc"><button type="button" class="btn opt' + (ans ? (rel === 'sub' ? ' right' : ans === 'sub' ? ' wrong' : '') : '') + '" data-a="sub"' + (ans ? ' disabled' : '') + '>$A\\subseteq B$</button><button type="button" class="btn opt' + (ans ? (rel === 'sup' ? ' right' : ans === 'sup' ? ' wrong' : '') : '') + '" data-a="sup"' + (ans ? ' disabled' : '') + '>$B\\subseteq A$</button><button type="button" class="btn opt' + (ans ? (rel === 'none' ? ' right' : ans === 'none' ? ' wrong' : '') : '') + '" data-a="none"' + (ans ? ' disabled' : '') + '>هیچ‌کدام از این دو</button></div>';
+        h += '<div class="mc s1-mc">' + UI.btn({ text: '$A\\subseteq B$', type: 'opt', cls: ans ? (rel === 'sub' ? 'right' : ans === 'sub' ? 'wrong' : '') : '', data: { a: 'sub' }, disabled: ans }) + '' + UI.btn({ text: '$B\\subseteq A$', type: 'opt', cls: ans ? (rel === 'sup' ? 'right' : ans === 'sup' ? 'wrong' : '') : '', data: { a: 'sup' }, disabled: ans }) + '' + UI.btn({ text: 'هیچ‌کدام از این دو', type: 'opt', cls: ans ? (rel === 'none' ? 'right' : ans === 'none' ? 'wrong' : '') : '', data: { a: 'none' }, disabled: ans }) + '</div>';
         if (ans) {
           var d = C.onlyIn(p), ab = d.ab, ba = d.ba, why = rel === 'sub' ? 'همهٔ اعضای $A$ داخل $B$ هستند.' : rel === 'sup' ? 'همهٔ اعضای $B$ داخل $A$ هستند.' : 'عضوِ ' + '$' + (ab.length ? '' + ab[0] : '') + '$' + (ab.length ? ' فقط در $A$ است' : '') + (ab.length && ba.length ? ' و عضوِ ' : ' ') + (ba.length ? '$' + '' + ba[0] + '$' + ' فقط در $B$ است' : '') + '؛ پس هیچ‌کدام زیرمجموعهٔ دیگری نیست.';
           h += fb(ans === rel, ans === rel ? 'درست است! ✓' : 'این‌طور نیست.') + '<div class="ex"><p>' + why + '</p></div>';
         }
-        h += '<div class="opts"><button type="button" class="btn primary" data-nx="1" data-scroll>' + (ans ? 'مثال بعدی' : 'مثال دیگر') + '</button></div>';
+        h += '<div class="opts">' + UI.btn({ text: ans ? 'مثال بعدی' : 'مثال دیگر', type: 'primary', data: { nx: 1, scroll: '' } }) + '</div>';
         host.innerHTML = rr(h); host.dataset.rel = rel;
       }
       host.addEventListener('click', function (e) {

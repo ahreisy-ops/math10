@@ -2,7 +2,7 @@
    تمام تمرین‌ها اعداد تصادفی می‌سازند و پاسخ را با محاسبهٔ دقیق (کسری) می‌سنجند. */
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.S03 = { css: true, calc: true,   /* منطق محاسبه در S03.calc.js (window.CALC.S03) */
-  needs: ['utils', 'inputs', 'exsteps', 'kit'],
+  needs: ['utils', 'inputs', 'exsteps', 'kit', 'btn'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
     var K = Object.create(K0), H = K0.lk(K);
@@ -22,7 +22,7 @@ window.LESSONS.S03 = { css: true, calc: true,   /* منطق محاسبه در S0
         h += '</div>';
         if (!solved) { h += '<div class="lk-line"><span>تغییرِ هر جمله:</span><input class="numin lk-in" data-r="1" type="text" dir="ltr" autocomplete="off" placeholder="مثلاً -3 یا 1/2"><span class="s3-mk" data-r="1"></span></div>'; }
         h += '<div class="lk-cap">' + (msg || '') + '</div>' + (solved ? fb(true, 'قطار کامل شد! ✓') + K.dm('t_{n+1}-t_{n}=' + rt(s.d)) : '');
-        h += '<div class="opts">' + (solved ? '' : '<button type="button" class="btn" data-ck="1">بررسی</button>') + '<button type="button" class="btn primary" data-nx="1" data-scroll>' + (solved ? 'قطار بعدی' : 'قطار دیگر') + '</button></div>';
+        h += '<div class="opts">' + (solved ? '' : '' + UI.btn({ text: 'بررسی', data: { ck: 1 } }) + '') + '' + UI.btn({ text: solved ? 'قطار بعدی' : 'قطار دیگر', type: 'primary', data: { nx: 1, scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
         host.querySelectorAll('.lk-in').forEach(function (inp) { inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { check(); } }); });
       }
@@ -55,11 +55,11 @@ window.LESSONS.S03 = { css: true, calc: true,   /* منطق محاسبه در S0
       var shown = null;
       function paint() {
         var h = '<p class="ask">شکل‌های زیر با کاشی ساخته شده‌اند: ستون‌های آبی و یک ستونِ ثابتِ قرمز. با دکمه‌ها شکل‌های بیشتری ببین:</p>' + figs(a, b, [1, 2, 3].concat(view > 3 ? [view] : []));
-        h += '<div class="lk-line"><button type="button" class="btn" data-v="0"' + (view <= 3 ? ' disabled' : '') + '>شکل قبلی</button><button type="button" class="btn" data-v="1"' + (view >= 8 ? ' disabled' : '') + '>شکل بعدی</button></div>';
+        h += '<div class="lk-line">' + UI.btn({ text: 'شکل قبلی', data: { v: 0 }, disabled: view <= 3 }) + '' + UI.btn({ text: 'شکل بعدی', data: { v: 1 }, disabled: view >= 8 }) + '</div>';
         if (stage === 1) { h += '<p class="ask">شکل ' + fa(nT) + ' چند کاشی دارد؟</p><div class="lk-line"><input class="numin lk-in" data-nosign="1" type="text" dir="ltr" autocomplete="off"  placeholder="؟"></div>'; }
-        else if (stage === 2) { shown = shown || C.tileOptions(a, b); h += fb(true, 'درست است! ✓ شکل ' + fa(nT) + ' دارد ' + fa(C.tileCount(a, b, nT)) + ' کاشی') + '<p class="ask">کدام رابطه تعداد کاشی‌های شکل $n$ (یعنی $t_n$) را می‌دهد؟</p><div class="mc">' + shown.map(function (o, i) { return '<button type="button" class="btn opt" data-o="' + i + '">' + '$' + 't_n=' + o[0] + 'n+' + o[1] + '$' + '</button>'; }).join('') + '</div>'; }
+        else if (stage === 2) { shown = shown || C.tileOptions(a, b); h += fb(true, 'درست است! ✓ شکل ' + fa(nT) + ' دارد ' + fa(C.tileCount(a, b, nT)) + ' کاشی') + '<p class="ask">کدام رابطه تعداد کاشی‌های شکل $n$ (یعنی $t_n$) را می‌دهد؟</p><div class="mc">' + shown.map(function (o, i) { return '' + UI.btn({ text: '$' + 't_n=' + o[0] + 'n+' + o[1] + '$', type: 'opt', data: { o: i } }) + ''; }).join('') + '</div>'; }
         else { h += fb(true, 'همین است! ✓') + K.dm('t_n=' + a + '\\times n+' + b + '=' + H.BL(a + 'n') + '+' + H.CR('' + b)) + '<div class="ex"><p>ستون‌های آبی به‌ازای هر شکل ' + fa(a) + ' کاشی اضافه می‌کنند (' + '$' + H.BL(a + 'n') + '$' + ') و ستونِ قرمز همیشه ' + fa(b) + ' کاشی است.</p></div>'; }
-        h += '<div class="lk-cap">' + msg + '</div><div class="opts">' + (stage === 1 ? '<button type="button" class="btn" data-ck="1">بررسی</button>' : '') + '<button type="button" class="btn primary" data-nx="1" data-scroll>' + (stage === 3 ? 'الگوی بعدی' : 'الگوی دیگر') + '</button></div>';
+        h += '<div class="lk-cap">' + msg + '</div><div class="opts">' + (stage === 1 ? '' + UI.btn({ text: 'بررسی', data: { ck: 1 } }) + '' : '') + '' + UI.btn({ text: stage === 3 ? 'الگوی بعدی' : 'الگوی دیگر', type: 'primary', data: { nx: 1, scroll: '' } }) + '</div>';
         host.innerHTML = rr(h); host.dataset.a = a; host.dataset.b = b; host.dataset.n = nT;
       }
       host.addEventListener('click', function (e) {
@@ -80,9 +80,9 @@ window.LESSONS.S03 = { css: true, calc: true,   /* منطق محاسبه در S0
         var h = '<p class="ask">یک ماشین به هر شمارهٔ جمله $n$ مقدار $t_n$ را می‌دهد. حداکثر 4 عدد به آن بده، بعد قاعدهٔ ماشین را از بین گزینه‌ها پیدا کن:</p>';
         h += '<div class="lk-line"><input class="numin lk-in" data-nosign="1" id="mn" type="text" dir="ltr" autocomplete="off" placeholder="n = ؟"></div>';
         if (probes.length) { h += TableKit.build([['n'].concat(probes.map(fa)), ['t<sub>n</sub>'].concat(probes.map(function (n) { return '$' + rt(term(s, n)) + '$'; }))], { head: 'row', cls: 'ltr', wrap: false }); }
-        if (probes.length >= 2) { h += '<p class="ask">قاعدهٔ ماشین کدام است؟</p><div class="mc">' + options.map(function (o, i) { return '<button type="button" class="btn opt' + (solved && o.ok ? ' right' : '') + '" data-o="' + i + '"' + (solved ? ' disabled' : '') + '>' + '$' + 't_n=' + fm(o.d, o.c) + '$' + '</button>'; }).join('') + '</div>'; }
+        if (probes.length >= 2) { h += '<p class="ask">قاعدهٔ ماشین کدام است؟</p><div class="mc">' + options.map(function (o, i) { return '' + UI.btn({ text: '$' + 't_n=' + fm(o.d, o.c) + '$', type: 'opt', cls: solved && o.ok ? 'right' : '', data: { o: i }, disabled: solved }) + ''; }).join('') + '</div>'; }
         h += solved ? fb(true, 'درست است! ✓') + K.dm('t_n=' + fm(s.d, s.c) + '\\;\\Rightarrow\\;t_{10}=' + rt(term(s, 10))) : '<div class="lk-cap">' + msg + '</div>';
-        h += '<div class="opts"><button type="button" class="btn" data-pr="1"' + (probes.length >= 4 || solved ? ' disabled' : '') + '>بده به ماشین</button><button type="button" class="btn primary" data-nx="1" data-scroll>' + (solved ? 'ماشین بعدی' : 'ماشین دیگر') + '</button></div>';
+        h += '<div class="opts">' + UI.btn({ text: 'بده به ماشین', data: { pr: 1 }, disabled: probes.length >= 4 || solved }) + '' + UI.btn({ text: solved ? 'ماشین بعدی' : 'ماشین دیگر', type: 'primary', data: { nx: 1, scroll: '' } }) + '</div>';
         host.innerHTML = rr(h); host.dataset.d = s.d.n + '/' + s.d.d; host.dataset.c = s.c.n + '/' + s.c.d;
         var mn = host.querySelector('#mn'); if (mn) { mn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { probe(); } }); }
       }
