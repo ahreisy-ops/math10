@@ -1,6 +1,6 @@
 /* A03 — خاصیت توزیع؛ بارگذاری هنگام بازشدن درس */
 window.LESSONS=window.LESSONS||{};
-window.LESSONS.A03={calc:true,needs:['utils', 'algebra2','kit'],setup:function(K0){
+window.LESSONS.A03={calc:true,needs:['utils', 'algebra2','kit', 'btn'],setup:function(K0){
  var K=Object.create(K0);
  return {html:function(){var h='';
  h+=K.sn('1','چرا توزیع درست است؟');

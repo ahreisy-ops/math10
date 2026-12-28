@@ -3,7 +3,7 @@ window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.N05 = { css: true,
   calc: true,   /* منطق محاسبه در N05.calc.js (window.CALC.N05) */
-  needs: ['utils', 'kit'],
+  needs: ['utils', 'kit', 'btn'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -47,7 +47,7 @@ window.LESSONS.N05 = { css: true,
     K.scaleDemo = function (host) {
       var S = [0.5, 1, 2, 5], k = 0;
       function paint() {
-        var s = S[k], h = '<div class="chips" style="direction:rtl">' + S.map(function (x, i) { return '<button type="button" class="chip' + (i === k ? ' on' : '') + '" data-k="' + i + '"><span dir="rtl">هر گام: ' + '$' + tx(x) + '$' + '</span></button>'; }).join('') + '</div>';
+        var s = S[k], h = '<div class="chips" style="direction:rtl">' + S.map(function (x, i) { return '' + UI.btn({ text: '<span dir="rtl">هر گام: $' + tx(x) + '$</span>', type: 'chip', cls: (i === k ? ' on' : ''), data: { k: i } }) + ''; }).join('') + '</div>';
         h += ax({ lo: 0, step: s, n: 5, lab: 'all', pts: [{ i: 3, h: '$' + tx(3 * s) + '$', c: CL[4] }] });
         h += '<p class="legend" style="font-size:.95rem;color:var(--ink)">نقطه سه خانه بعد از صفر است؛ پس عددش ' + '$' + '3\\times' + tx(s) + '=' + tx(3 * s) + '$' + ' است.</p><p class="legend">یکی از گام‌ها را انتخاب کن؛ جای نقطه عوض نمی‌شود، اما عددش عوض می‌شود.</p>';
         host.innerHTML = rr(h);
@@ -117,7 +117,7 @@ window.LESSONS.N05 = { css: true,
         h += axisFor(s);
         if (s.phase === 'parts' && !s.done) {
           opts = [10, 8, 6, 5, 4, 3, 2].filter(function (x) { return q.u * x <= 24; });
-          h += '<div class="chips" style="direction:ltr">' + opts.map(function (x) { return '<button type="button" class="chip' + (x === s.np ? ' bad' : '') + '" data-parts="' + x + '"><span dir="rtl">' + fa(x) + ' قسمت</span></button>'; }).join('') + '</div>';
+          h += '<div class="chips" style="direction:ltr">' + opts.map(function (x) { return '' + UI.btn({ text: '<span dir="rtl">' + fa(x) + ' قسمت</span>', type: 'chip', cls: (x === s.np ? ' bad' : ''), data: { parts: x } }) + ''; }).join('') + '</div>';
         }
         if (s.msg) { h += '<div class="fb ' + (s.done ? 'ok' : 'bad') + '">' + s.msg + '</div>'; }
         if (s.done) { h += '<div class="ex"><p>مخرج ' + '$' + String(q.den) + '$' + ' یعنی هر واحد را به ' + fa(q.den) + ' قسمت مساوی تقسیم کنیم؛ سپس ' + fa(abs(q.num)) + ' گام از صفر به ' + (q.v > 0 ? 'راست' : 'چپ') + ' می‌رویم:</p>' + K.dm(q.dc ? tx(q.v) + '=' + (q.v < 0 ? '-' : '') + tx(abs(q.v) * 10) + '\\times0.1' : q.tex + '=' + (q.num < 0 ? '-' : '') + abs(q.num) + '\\times\\dfrac{1}{' + q.den + '}') + '</div>'; }
@@ -149,7 +149,7 @@ window.LESSONS.N05 = { css: true,
       out = host.querySelector('.lz');
       function paint() {
         var ticks = [], i, a, b, st, f, h, dg, tt = tx(t), marks = [], cap, names = ['نگاه کلی', 'ذره‌بین ×10', 'نتیجه'];
-        host.querySelector('#lc').style.direction = 'rtl'; host.querySelector('#lc').innerHTML = names.map(function (n, k) { return '<button type="button" class="chip' + (k === lv ? ' on' : '') + '" data-l="' + k + '">' + n + '</button>'; }).join('') + '<button type="button" class="chip" data-nw="1">عدد جدید</button>';
+        host.querySelector('#lc').style.direction = 'rtl'; host.querySelector('#lc').innerHTML = names.map(function (n, k) { return '' + UI.btn({ text: n, type: 'chip', cls: (k === lv ? ' on' : ''), data: { l: k } }) + ''; }).join('') + '' + UI.btn({ text: 'عدد جدید', type: 'chip', data: { nw: '1' } }) + '';
         if (lv === 0) {
           for (i = 0; i <= 10; i++) { ticks.push({ v: lo + i / 10, mn: i % 5 !== 0, t: i % 5 === 0 ? lab(lo + i / 10) : '' }); }
           marks.push({ v: t, c: CL[4], h: '؟', lv: 0 }); a = lo; b = lo + 1;
@@ -184,12 +184,12 @@ window.LESSONS.N05 = { css: true,
       function nw() { q = genPick(); pick = null; }
       function paint() {
         var h = '<p class="ask">می‌خواهیم این سه عدد را دقیقاً روی خط‌های یک محور بگذاریم. کدام «گام» مناسب‌ترین است؟</p><div class="cq">' + '$' + q.num.map(tx).join(',\\quad ') + '$' + '</div><div class="mc m2" id="sp"></div>', oh = '', o;
-        q.opts.forEach(function (x, k) { var c = pick === null ? '' : x.ok ? ' right' : k === pick ? ' wrong' : ''; oh += '<button type="button" class="btn opt' + c + '" data-o="' + k + '"' + (pick === null ? '' : ' disabled') + '>' + x.h + '</button>'; });
+        q.opts.forEach(function (x, k) { var c = pick === null ? '' : x.ok ? ' right' : k === pick ? ' wrong' : ''; oh += '' + UI.btn({ text: x.h, type: 'opt', cls: c, data: { o: k }, disabled: !!(pick === null ? '' : ' disabled') }) + ''; });
         if (pick !== null) {
           o = q.opts[pick];
           h += '<div class="fb ' + (o.ok ? 'ok' : 'bad') + '">' + (o.ok ? 'درست است! ✓' : o.m) + '</div><div class="ex"><p>گام باید عددهای ' + q.num.map(function (x) { return '$' + tx(x) + '$'; }).join('، ') + ' را بشمارد؛ یعنی هر عدد باید مضرب صحیحی از گام باشد. بزرگ‌ترین گامِ ممکن:</p>' + AL(q.num.map(function (x) { return tx(x) + '&=' + Math.round(x / q.s) + '\\times' + tx(q.s); })) + pickFig(q) + '</div>';
         }
-        h += '<div class="opts"><button type="button" class="btn primary" data-n="1" data-scroll>' + (pick === null ? 'مسئلهٔ دیگر' : 'مسئلهٔ بعدی') + '</button></div>';
+        h += '<div class="opts">' + UI.btn({ text: (pick === null ? 'مسئلهٔ دیگر' : 'مسئلهٔ بعدی'), type: 'primary', data: { n: '1', scroll: '' } }) + '</div>';
         host.innerHTML = rr(h); host.querySelector('#sp').innerHTML = rr(oh);
       }
       host.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.disabled) { return; } if (b.dataset.o !== undefined) { pick = +b.dataset.o; paint(); } else if (b.dataset.n) { nw(); paint(); } });

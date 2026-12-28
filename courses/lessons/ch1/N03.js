@@ -3,7 +3,7 @@
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.N03 = { css: true,
   calc: true,   /* منطق محاسبه در N03.calc.js (window.CALC.N03) */
-  needs: ['utils', 'inputs', 'kit', 'binsort', 'scan'],
+  needs: ['utils', 'inputs', 'kit', 'binsort', 'scan', 'btn'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr0 = ML.renderRich;
@@ -106,9 +106,9 @@ window.LESSONS.N03 = { css: true,
           if (k !== start) { h += '<div class="n3-msg" data-k="' + k + '"></div>'; }
         });
         host.innerHTML = rr(h + '<div class="opts n3-actions-44">' +
-          '<button type="button" class="btn" data-ck="1">بررسی</button>' +
-          '<button type="button" class="btn" data-sh="1">نمایش پاسخ</button>' +
-          '<button type="button" class="btn primary" data-nx="1" data-scroll>مثال بعدی</button>' +
+          '' + UI.btn({ text: 'بررسی', data: { ck: '1' } }) + '' +
+          '' + UI.btn({ text: 'نمایش پاسخ', data: { sh: '1' } }) + '' +
+          '' + UI.btn({ text: 'مثال بعدی', type: 'primary', data: { nx: '1', scroll: '' } }) + '' +
           '</div><div class="tlf"></div>');
         host.querySelectorAll('.n3-in').forEach(function (inp) { inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { check(); } }); });
       }
@@ -151,15 +151,15 @@ window.LESSONS.N03 = { css: true,
       function paint() {
         var h = chart();
         if (stage === 1) {
-          h += '<p class="ask">آخرین رقم در کدام جایگاه است؟ پس مخرج اولیهٔ کسر کدام است؟</p><div class="opts n3-place-den">' + [10, 100, 1000, 10000].map(function (d) { return '<button type="button" class="btn" data-den="' + d + '">' + fa(d) + '</button>'; }).join('') + '</div>';
+          h += '<p class="ask">آخرین رقم در کدام جایگاه است؟ پس مخرج اولیهٔ کسر کدام است؟</p><div class="opts n3-place-den">' + [10, 100, 1000, 10000].map(function (d) { return '' + UI.btn({ text: fa(d), data: { den: d } }) + ''; }).join('') + '</div>';
         } else if (stage === 2) {
           h += K.dm(decTex(v.n, v.d) + '=\\frac{' + v.n + '}{' + v.d + '}') + '<p class="ask">حالا کسر را تا جای ممکن ساده کن:</p><div class="n3-row n3-place-answer"><input class="numin n3-in" data-nosign="1" type="text" dir="ltr" autocomplete="off" placeholder="مثلاً 9/200"></div>';
         } else {
           h += K.dm(decTex(v.n, v.d) + '=\\frac{' + v.n + '}{' + v.d + '}=' + fracTex(simp(v.n, v.d)));
         }
         h += '<div class="plf">' + msg + '</div><div class="opts">' +
-          (stage == 2 ? '<button type="button" class="btn" data-ck="1">بررسی</button>' : '') +
-          '<button type="button" class="btn primary" data-nx="1" data-scroll=".scw">' + (stage === 3 ? 'مثال بعدی' : 'عدد دیگر') + '</button></div>';
+          (stage == 2 ? '' + UI.btn({ text: 'بررسی', data: { ck: '1' } }) + '' : '') +
+          '' + UI.btn({ text: (stage === 3 ? 'مثال بعدی' : 'عدد دیگر'), type: 'primary', data: { nx: '1', scroll: '.scw' } }) + '</div>';
         host.innerHTML = rr(h);
         var inp = host.querySelector('.n3-in'); if (inp) { inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { check(); } }); }
       }
@@ -181,7 +181,7 @@ window.LESSONS.N03 = { css: true,
     /* ============ ۳) درصدساز: بنویس، درصدش را از چهار گزینه انتخاب کن، بعد محاسبه را ببین ============ */
     K.percentMaker = function (host) {
       var cur = null, lastInput = null;
-      host.innerHTML = rr('<p class="ask">یک کسر (مثل 7/8) یا یک عدد اعشاری (مثل 0.375) بنویس. بعد روی دکمهٔ «درصدش چند است؟» بزن و در نهایت از میان چهار گزینه انتخاب کن. (اگر عددی به ذهنت نمی‌رسد، با دکمهٔ چرخشِ کنار کادر، یک مثال تصادفی بساز.)</p><div class="n3-pm-controls"><div class="n3-pm-entry"><input class="numin n3-in" data-nosign="1" type="text" dir="ltr" autocomplete="off" placeholder="مثلاً 7/8 یا 0.375"><button type="button" class="btn n3-pm-rnd" data-rnd="1" aria-label="مثال تصادفی" title="مثال تصادفی"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg></button></div><button type="button" class="btn primary" data-go="1">درصدش چند است؟</button></div><div class="pmo"></div>');
+      host.innerHTML = rr('<p class="ask">یک کسر (مثل 7/8) یا یک عدد اعشاری (مثل 0.375) بنویس. بعد روی دکمهٔ «درصدش چند است؟» بزن و در نهایت از میان چهار گزینه انتخاب کن. (اگر عددی به ذهنت نمی‌رسد، با دکمهٔ چرخشِ کنار کادر، یک مثال تصادفی بساز.)</p><div class="n3-pm-controls"><div class="n3-pm-entry"><input class="numin n3-in" data-nosign="1" type="text" dir="ltr" autocomplete="off" placeholder="مثلاً 7/8 یا 0.375">' + UI.btn({ text: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg>', cls: 'n3-pm-rnd', data: { rnd: '1' }, attrs: { 'aria-label': 'مثال تصادفی', title: 'مثال تصادفی' } }) + '</div>' + UI.btn({ text: 'درصدش چند است؟', type: 'primary', data: { go: '1' } }) + '</div><div class="pmo"></div>');
       var inp = host.querySelector('.n3-in'), out = host.querySelector('.pmo');
       function go() {
         var s = inp.value.trim(), r = Calc.readPercent(s);
@@ -190,7 +190,7 @@ window.LESSONS.N03 = { css: true,
         lastInput = s;
         var q = Calc.percentQ(r);
         cur = { list: q.options.map(function (o) { return { h: '$' + o.tex + '$', ok: o.ok, m: o.m }; }), lines: q.lines, fin: q.fin, note: q.approxFrac ? '<p>این کسر اعشار متناوب دارد؛ پس درصدش را تقریبی (با یک رقم اعشار) نوشته‌ایم.</p>' : '' };
-        out.innerHTML = rr('<div class="mc">' + cur.list.map(function (o, i) { return '<button type="button" class="btn opt" data-q="' + i + '">' + o.h + '</button>'; }).join('') + '</div><div class="pmf"></div>');
+        out.innerHTML = rr('<div class="mc">' + cur.list.map(function (o, i) { return '' + UI.btn({ text: o.h, type: 'opt', data: { q: i } }) + ''; }).join('') + '</div><div class="pmf"></div>');
       }
       host.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b || b.disabled) { return; }

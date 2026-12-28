@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.A01 = { css: true,
   calc: true,
-  needs: ['utils', 'a01lab', 'kit'],
+  needs: ['utils', 'a01lab', 'kit', 'btn'],
   setup: function (K0) {
     var K = Object.create(K0), ML = window.MathLite;
     return {

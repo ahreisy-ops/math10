@@ -4,7 +4,7 @@ window.LESSONS = window.LESSONS || {};
 window.LESSONS.N09 = {
   css: true,
   calc: true,   /* منطق محاسبه در N09.calc.js (window.CALC.N09) */
-  needs: ['utils', 'inputs', 'frac', 'kit', 'pmstep', 'exsteps'],
+  needs: ['utils', 'inputs', 'frac', 'kit', 'pmstep', 'exsteps', 'btn'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr0 = ML.renderRich;
@@ -55,7 +55,7 @@ window.LESSONS.N09 = {
         h += '<div class="n9-stp">' + PmStep.btn('data-s="-5"', '$-5$', 'کم کن') + '' + PmStep.btn('data-s="-1"', '$-1$', 'کم کن') + '<b class="n9-cnt">' + '$' + String(adj) + '$' + '</b>' + PmStep.btn('data-s="1"', '$+1$', 'زیاد کن') + '' + PmStep.btn('data-s="5"', '$+5$', 'زیاد کن') + '</div>';
         if (solved) { h += fb(true, 'رنگ‌ها یکی شد! ✓') + K.dm(RC(p, q, tm, k) + '=' + RT(p * k, q * k)) + '<div class="ex"><p>هر دو مقدار را در ' + fa(k) + ' ضرب کردیم؛ پس نسبت همان ماند و رنگ هم همان ماند.</p></div>'; }
         else if (hint) { h += '<p class="n9-cap" style="color:#9b2c2c;font-size:.9rem">' + hint + ' هنوز دقیقاً یکی نیست.</p>'; }
-        h += '<div class="n9-next"><button type="button" class="btn primary" data-nx="1" data-scroll>' + (solved ? 'رنگ بعدی' : 'رنگ دیگر') + '</button></div></div>';
+        h += '<div class="n9-next">' + UI.btn({ text: (solved ? 'رنگ بعدی' : 'رنگ دیگر'), type: 'primary', data: { nx: '1', scroll: '' } }) + '</div></div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {
@@ -120,7 +120,7 @@ window.LESSONS.N09 = {
           P = xl ? Rr : L; X = x;
           h += fb(true, '✓ تعادل! ' + '$' + 'x=' + x + '$') + '<div class="ex"><p>حاصل‌ضرب‌های ضربدری باید برابر باشند:</p>' + AL([T`${other}\times x&=${P}`, T`x&=${P}${dv}${other}=${CR(X)}`]) + '</div>';
         } else { h += '<p class="n9-cap" style="font-size:.9rem;color:#9b2c2c">' + (((L > Rr) === xl) ? 'کفهٔ x سنگین‌تر است؛ x را کمتر کن.' : 'کفهٔ x سبک‌تر است؛ x را بیشتر کن.') + '</p>'; }
-        h += '<div class="opts n9-bal-next"><button type="button" class="btn primary" data-nx="1" data-scroll>' + (bal ? 'تناسب بعدی' : 'تناسب دیگر') + '</button></div>';
+        h += '<div class="opts n9-bal-next">' + UI.btn({ text: (bal ? 'تناسب بعدی' : 'تناسب دیگر'), type: 'primary', data: { nx: '1', scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {
@@ -143,13 +143,13 @@ window.LESSONS.N09 = {
       function newQ() { var z = C.newCrew(); T0 = z.T0; ws = z.ws; tgt = z.tgt; w = 0; host.dataset.t = T0; host.dataset.tgt = tgt; paint(); }
       function paint() {
         var d = w ? T0 / w : 0, h = '<p class="ask">برای ساختن یک دیوار ' + fa(T0) + ' بخش کار لازم است و هر کارگر در هر روز 1 بخش می‌سازد. دیوار باید در <b>' + fa(tgt) + ' روز</b> تمام شود. تعداد کارگرها را انتخاب کن؛ هر ردیفِ تقویم یک کارگر و هر ستون یک روز است:</p>';
-        h += '<div class="n9-line">' + ws.map(function (x) { return '<button type="button" class="chip num' + (x === w ? ' on' : '') + '" data-w="' + x + '">' + fa(x) + '</button>'; }).join('') + '</div>';
+        h += '<div class="n9-line">' + ws.map(function (x) { return '' + UI.btn({ text: fa(x), type: 'chip', cls: 'num' + (x === w ? ' on' : ''), data: { w: x } }) + ''; }).join('') + '</div>';
         if (w) {
           h += cal(w, d) + '<p class="n9-cap" style="font-size:.95rem">' + fa(w) + ' کارگر ← ' + fa(d) + ' روز</p>';
           if (d === tgt) { h += fb(true, 'دیوار دقیقاً در ' + fa(tgt) + ' روز تمام می‌شود! ✓') + '<div class="ex">' + K.dm(w + tm + d + '=' + T0) + '<p>هر شکلی که تقویم بگیرد، تعداد خانه‌ها (کار کل) ثابت می‌ماند: کارگر بیشتر، روز کمتر.</p></div>'; }
           else { h += '<p class="n9-cap" style="font-size:.9rem;color:#9b2c2c">' + (d > tgt ? 'این‌طور دیرتر از هدف تمام می‌شود؛ کارگر بیشتری لازم داری.' : 'این‌طور زودتر از هدف تمام می‌شود؛ تعداد کمتری کارگر هم کافی است.') + '</p>'; }
         }
-        h += '<div class="opts"><button type="button" class="btn primary" data-nx="1" data-scroll>' + (w && T0 / w === tgt ? 'دیوار بعدی' : 'دیوار دیگر') + '</button></div>';
+        h += '<div class="opts">' + UI.btn({ text: (w && T0 / w === tgt ? 'دیوار بعدی' : 'دیوار دیگر'), type: 'primary', data: { nx: '1', scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } if (b.dataset.w) { w = +b.dataset.w; paint(); } else if (b.dataset.nx) { newQ(); } });
@@ -176,10 +176,10 @@ window.LESSONS.N09 = {
       function newQ() { g = genTable(); showQ = false; showP = false; ans = null; paint(); host.dataset.kind = g.kind; }
       function paint() {
         var h = '<p class="ask">جدول زیر چه رابطه‌ای بین x و y دارد؟ با ابزارها دو چیز را بسنج و بعد تصمیم بگیر:</p>' + tableHtml(g, showQ || ans !== null, showP || ans !== null);
-        h += '<div class="n9-line"><button type="button" class="btn" data-t="q">محاسبهٔ y ÷ x</button><button type="button" class="btn" data-t="p">محاسبهٔ x × y</button></div>';
-        h += '<div class="mc"><button type="button" class="btn opt' + (ans ? (g.kind === 'd' ? ' right' : ans === 'd' ? ' wrong' : '') : '') + '" data-a="d"' + (ans ? ' disabled' : '') + '>تناسب مستقیم</button><button type="button" class="btn opt' + (ans ? (g.kind === 'i' ? ' right' : ans === 'i' ? ' wrong' : '') : '') + '" data-a="i"' + (ans ? ' disabled' : '') + '>تناسب وارون</button><button type="button" class="btn opt' + (ans ? (g.kind === 'n' ? ' right' : ans === 'n' ? ' wrong' : '') : '') + '" data-a="n"' + (ans ? ' disabled' : '') + '>هیچ‌کدام</button></div>';
+        h += '<div class="n9-line">' + UI.btn({ text: 'محاسبهٔ y ÷ x', data: { t: 'q' } }) + '' + UI.btn({ text: 'محاسبهٔ x × y', data: { t: 'p' } }) + '</div>';
+        h += '<div class="mc">' + UI.btn({ text: 'تناسب مستقیم', type: 'opt', cls: (ans ? (g.kind === 'd' ? ' right' : ans === 'd' ? ' wrong' : '') : ''), data: { a: 'd' }, disabled: !!(ans ? ' disabled' : '') }) + '' + UI.btn({ text: 'تناسب وارون', type: 'opt', cls: (ans ? (g.kind === 'i' ? ' right' : ans === 'i' ? ' wrong' : '') : ''), data: { a: 'i' }, disabled: !!(ans ? ' disabled' : '') }) + '' + UI.btn({ text: 'هیچ‌کدام', type: 'opt', cls: (ans ? (g.kind === 'n' ? ' right' : ans === 'n' ? ' wrong' : '') : ''), data: { a: 'n' }, disabled: !!(ans ? ' disabled' : '') }) + '</div>';
         if (ans) { h += fb(ans === g.kind, ans === g.kind ? '✓ درست است!' : 'این‌طور نیست.') + '<div class="ex">' + tableExplain(g) + '</div>'; }
-        h += '<div class="opts n9-lab-next"><button type="button" class="btn primary" data-nx="1" data-scroll>' + (ans ? 'جدول بعدی' : 'جدول دیگر') + '</button></div>';
+        h += '<div class="opts n9-lab-next">' + UI.btn({ text: (ans ? 'جدول بعدی' : 'جدول دیگر'), type: 'primary', data: { nx: '1', scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {

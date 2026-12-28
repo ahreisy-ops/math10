@@ -3,7 +3,7 @@ window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.N08 = { css: true,
   calc: true,   /* منطق محاسبه در N08.calc.js (window.CALC.N08) */
-  needs: ['utils', 'kit'],
+  needs: ['utils', 'kit', 'btn'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -51,9 +51,9 @@ window.LESSONS.N08 = { css: true,
         return h;
       }
       function build() {
-        var h = '<div class="chips nums" id="fc">' + [-6, -5, -4, -3, -2, -1].map(function (v) { return '<button type="button" class="chip num' + (v === X ? ' on' : '') + '" data-x="' + v + '">' + '$' + tx(v) + '$' + '</button>'; }).join('') + '</div>';
+        var h = '<div class="chips nums" id="fc">' + [-6, -5, -4, -3, -2, -1].map(function (v) { return '' + UI.btn({ text: '$' + tx(v) + '$', type: 'chip', cls: 'num' + (v === X ? ' on' : ''), data: { x: v } }) + ''; }).join('') + '</div>';
         h += '<div class="fold"><div class="ghost"></div><div class="layer fr">' + layerR() + '</div><div class="layer fl">' + layerL() + '</div><div class="layer fb">' + layerB() + '</div></div>';
-        h += '<div class="rng"><span>عدد منفی</span><input type="range" min="0" max="100" value="' + Math.round(t * 100) + '" aria-label="تاکردن"><span>تاشده</span></div><div class="opts n8-foldbtns"><button type="button" class="btn" data-play="1">▶ تا کن</button><button type="button" class="btn" data-back="1">◀ برگردان</button></div><div class="fcap"></div>';
+        h += '<div class="rng"><span>عدد منفی</span><input type="range" min="0" max="100" value="' + Math.round(t * 100) + '" aria-label="تاکردن"><span>تاشده</span></div><div class="opts n8-foldbtns">' + UI.btn({ text: '▶ تا کن', data: { play: '1' } }) + '' + UI.btn({ text: '◀ برگردان', data: { back: '1' } }) + '</div><div class="fcap"></div>';
         host.innerHTML = rr(h); upd();
       }
       function upd() {
@@ -85,11 +85,11 @@ window.LESSONS.N08 = { css: true,
       function paint() {
         var d = abs(a - b), h, arcs = [];
         if (d > 0) { arcs.push({ a: Math.min(a, b), b: Math.max(a, b), t: fa(d) + ' واحد', g: 1 }); }
-        h = '<div class="n8-distance-choices"><button type="button" class="btn opt' + (act === 0 ? ' on' : '') + '" data-a="0"><span style="color:var(--accent)">●</span> نقطهٔ اول</button><button type="button" class="btn opt' + (act === 1 ? ' on' : '') + '" data-a="1"><span style="color:var(--pink)">●</span> نقطهٔ دوم</button></div>';
+        h = '<div class="n8-distance-choices">' + UI.btn({ text: '<span style="color:var(--accent)">●</span> نقطهٔ اول', type: 'opt', cls: (act === 0 ? ' on' : ''), data: { a: '0' } }) + '' + UI.btn({ text: '<span style="color:var(--pink)">●</span> نقطهٔ دوم', type: 'opt', cls: (act === 1 ? ' on' : ''), data: { a: '1' } }) + '</div>';
         h += axisHTML({ min: MIN - .5, max: MAX + .5, ticks: ticks, hits: hits, hw: 1, arcs: arcs }, [{ v: a, c: CL[0], h: '$' + tx(a) + '$', lv: 1 }, { v: b, c: CL[1], h: '$' + tx(b) + '$', lv: 1 }]);
         h += AL(['|' + pn(a) + '-' + pn(b) + '|&=|' + tx(a - b) + '|=' + d, '|' + pn(b) + '-' + pn(a) + '|&=|' + tx(b - a) + '|=' + d]).replace(/\|/g, '|');
         h += '<p class="legend" style="font-size:.92rem;color:var(--ink)">تفاضل ' + '$' + (pn(b) + '-' + pn(a) + '=' + tx(b - a)) + '$' + ' می‌تواند منفی شود، اما فاصله هیچ‌وقت منفی نیست و به ترتیب دو نقطه بستگی ندارد.</p>';
-        h += '<div class="n8-distance-action"><button type="button" class="btn" data-sw="1">جابه‌جا کردن دو نقطه</button></div><p class="legend">یک نقطه را انتخاب کن و روی عددی از محور بزن.</p>';
+        h += '<div class="n8-distance-action">' + UI.btn({ text: 'جابه‌جا کردن دو نقطه', data: { sw: '1' } }) + '</div><p class="legend">یک نقطه را انتخاب کن و روی عددی از محور بزن.</p>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {
@@ -116,7 +116,7 @@ window.LESSONS.N08 = { css: true,
           ok = chosen.length === s.length && chosen.every(function (x, k) { return x === s[k]; });
           h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ درست است!' : 'درست نبود.') + '</div><div class="ex">' + (none ? '<p>فاصله هیچ‌وقت منفی نیست؛ پس هیچ نقطه‌ای با فاصلهٔ ' + '$' + tx(d) + '$' + ' از ' + '$' + tx(c) + '$' + ' وجود ندارد.</p>' : '<p>از ' + '$' + tx(c) + '$' + ' به هر دو سمت ' + fa(d) + ' واحد می‌رویم:</p>' + AL([tx(c) + '-' + d + '&=' + tx(c - d), tx(c) + '+' + d + '&=' + tx(c + d)]) + '<div class="nleq vd"><i class="dpill is-accent">$' + tx(c - d) + '$</i><span class="or">و</span><i class="dpill is-pink">$' + tx(c + d) + '$</i></div>') + '</div>';
         }
-        h += '<div class="opts n8-radar-new">' + (done ? '' : '<button type="button" class="btn" data-go="1">بررسی</button>') + '<button type="button" class="btn primary" data-nw="1" data-scroll>' + (done ? 'مسئلهٔ بعدی' : 'مسئلهٔ دیگر') + '</button></div>';
+        h += '<div class="opts n8-radar-new">' + (done ? '' : '' + UI.btn({ text: 'بررسی', data: { go: '1' } }) + '') + '' + UI.btn({ text: (done ? 'مسئلهٔ بعدی' : 'مسئلهٔ دیگر'), type: 'primary', data: { nw: '1', scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {

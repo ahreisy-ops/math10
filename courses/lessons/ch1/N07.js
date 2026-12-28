@@ -4,7 +4,7 @@ window.LESSONS = window.LESSONS || {};
 window.LESSONS.N07 = {
   css: true,
   calc: true,   /* منطق محاسبه در N07.calc.js (window.CALC.N07) */
-  needs: ['utils', 'stepladder', 'kit', 'pmstep', 'sqgrid'],
+  needs: ['utils', 'stepladder', 'kit', 'pmstep', 'sqgrid', 'btn'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -64,7 +64,7 @@ window.LESSONS.N07 = {
     /* ---- مربع زنده: ضلع ← مساحت، و برعکس ---- */
     K.squareDemo = function (host) {
       var n = 7, back = false, out;
-      host.innerHTML = '<div class="chips" style="direction:rtl"><button type="button" class="chip on" data-m="0">ضلع را بده، مساحت را بگیر</button><button type="button" class="chip" data-m="1">مساحت را بده، ضلع را بگیر</button></div><div class="lz"></div><div class="rng sq"><span>کوچک</span><div class="mid graduated-range"><input type="range" min="2" max="12" step="1" value="7" aria-label="ضلع"><div class="ticks graduated-ticks" aria-hidden="true">' + [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (x, i) { return '<span style="--gr-step:' + i + ';--gr-total:10"><i></i>' + rr('$' + String(x) + '$') + '</span>'; }).join('') + '</div></div><span>بزرگ</span></div>';
+      host.innerHTML = '<div class="chips" style="direction:rtl">' + UI.btn({ text: 'ضلع را بده، مساحت را بگیر', type: 'chip', cls: 'on', data: { m: '0' } }) + '' + UI.btn({ text: 'مساحت را بده، ضلع را بگیر', type: 'chip', data: { m: '1' } }) + '</div><div class="lz"></div><div class="rng sq"><span>کوچک</span><div class="mid graduated-range"><input type="range" min="2" max="12" step="1" value="7" aria-label="ضلع"><div class="ticks graduated-ticks" aria-hidden="true">' + [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (x, i) { return '<span style="--gr-step:' + i + ';--gr-total:10"><i></i>' + rr('$' + String(x) + '$') + '</span>'; }).join('') + '</div></div><span>بزرگ</span></div>';
       out = host.querySelector('.lz');
       function paint() {
         var a = n * n, h;
@@ -100,7 +100,7 @@ window.LESSONS.N07 = {
       }
       function paint() {
         var both = complete('low') && complete('high'), h = '';
-        h += '<div class="n7-hunt-modes" dir="rtl"><button type="button" class="chip' + (selected === 'high' ? ' on' : '') + '" data-side="high">کران بالا</button><button type="button" class="chip' + (selected === 'low' ? ' on' : '') + '" data-side="low">کران پایین</button></div>';
+        h += '<div class="n7-hunt-modes" dir="rtl">' + UI.btn({ text: 'کران بالا', type: 'chip', cls: (selected === 'high' ? ' on' : ''), data: { side: 'high' } }) + '' + UI.btn({ text: 'کران پایین', type: 'chip', cls: (selected === 'low' ? ' on' : ''), data: { side: 'low' } }) + '</div>';
         h += '<p class="ask">جذر عدد زیر را بین دو عدد اعشاریِ پشت‌سرهم پیدا کن. ابتدا کران موردنظر را انتخاب کن و با دکمه‌ها مقدارش را تغییر بده:</p>';
         h += '<div class="n7-hunt-visual" dir="ltr">';
         h += '<div class="n7-hunt-grid">';
@@ -116,7 +116,7 @@ window.LESSONS.N07 = {
         h += '<div class="n7-hunt-controls" dir="ltr">' + PmStep.btn('data-d="-0.1"', '$-0.1$') + '' + PmStep.btn('data-d="0.1"', '$+0.1$') + '' + PmStep.btn('data-d="-1"', '$-1$') + '' + PmStep.btn('data-d="1"', '$+1$') + '</div>';
         if (touched && message) { h += '<div class="fb ' + (both || complete(selected) ? 'ok' : 'bad') + ' n7-hunt-feedback">' + message + '</div>'; }
         if (both) { h += '<div class="ex n7-hunt-result"><p>هر دو کران درست پیدا شدند:</p>' + K.dm(fmt(low) + '\\lt\\sqrt{' + N + '}\\lt' + fmt(high)) + '<p>' + '$' + fmt(square(low)) + '$' + ' از ' + '$' + String(N) + '$' + ' کوچک‌تر و ' + '$' + fmt(square(high)) + '$' + ' از آن بزرگ‌تر است.</p></div>'; }
-        h += '<div class="n7-hunt-new"><button type="button" class="btn primary" data-nw="1" data-scroll=".n7-hunt-modes">عدد جدید</button></div>';
+        h += '<div class="n7-hunt-new">' + UI.btn({ text: 'عدد جدید', type: 'primary', data: { nw: '1', scroll: '.n7-hunt-modes' } }) + '</div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {

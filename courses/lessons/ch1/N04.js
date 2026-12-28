@@ -4,7 +4,7 @@ window.LESSONS = window.LESSONS || {};
 window.LESSONS.N04 = {
   css: true,
   calc: true,   /* منطق محاسبه در N04.calc.js (window.CALC.N04) */
-  needs: ['utils', 'kit', 'slotfill', 'fracbars', 'scan'],
+  needs: ['utils', 'kit', 'slotfill', 'fracbars', 'scan', 'btn'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -56,7 +56,7 @@ window.LESSONS.N04 = {
       for (v = MIN; v <= MAX; v++) { ticks.push({ v: v, t: lab(v), z: v === 0 }); hits.push(v); }
       function paint() {
         var c = a === b ? 0 : a > b ? 1 : -1, h, why;
-        h = '<div class="chips n04-compare" style="direction:rtl"><button type="button" class="chip' + (act === 0 ? ' on' : '') + '" data-a="0"><span style="color:var(--accent)">●</span> عدد اول</button><button type="button" class="chip' + (act === 1 ? ' on' : '') + '" data-a="1"><span style="color:var(--pink)">●</span> عدد دوم</button></div>';
+        h = '<div class="chips n04-compare" style="direction:rtl">' + UI.btn({ text: '<span style="color:var(--accent)">●</span> عدد اول', type: 'chip', cls: (act === 0 ? ' on' : ''), data: { a: '0' } }) + '' + UI.btn({ text: '<span style="color:var(--pink)">●</span> عدد دوم', type: 'chip', cls: (act === 1 ? ' on' : ''), data: { a: '1' } }) + '</div>';
         h += axisHTML({ min: MIN - .5, max: MAX + .5, ticks: ticks, hits: hits, hw: 1, cls: 'lo' }, [{ v: a, c: CL[0], h: '$' + a + '$', lv: 0 }, { v: b, c: CL[1], h: '$' + b + '$', lv: a === b ? 1 : 0 }]);
         why = c === 0 ? 'هر دو عدد روی یک نقطه‌اند؛ پس برابرند.' : '$' + (c > 0 ? a : b) + '$' + ' در سمت راستِ ' + '$' + (c > 0 ? b : a) + '$' + ' قرار دارد؛ پس ' + '$' + (c > 0 ? a : b) + '$' + ' بزرگ‌تر است.';
         h += vd2(String(a), SG(c), b < 0 ? String(b) : String(b)) + '<p class="legend" style="font-size:.95rem;color:var(--ink)">' + why + '</p><p class="legend">یکی از دو دکمه را انتخاب کن و روی عددی از محور بزن؛ نقطه‌اش همان‌جا می‌رود.</p>';
@@ -75,7 +75,7 @@ window.LESSONS.N04 = {
       for (k = 0; k <= 20; k++) { v = +((k - 10) / 10).toFixed(1); ticks.push({ v: v, mn: k % 5 !== 0, z: v === 0, t: k % 5 === 0 ? lab(v, 1) : '' }); }
       function build() {
         var P = PR[pi], marks = [], h, i;
-        h = '<div class="chips" style="direction:ltr">' + PR.map(function (p, i) { return '<button type="button" class="chip' + (i === pi ? ' on' : '') + '" data-p="' + i + '">' + '$' + (tex(p[0]) + '\\,,\\,' + tex(p[1])) + '$' + '</button>'; }).join('') + '</div>';
+        h = '<div class="chips" style="direction:ltr">' + PR.map(function (p, i) { return '' + UI.btn({ text: '$' + (tex(p[0]) + '\\,,\\,' + tex(p[1])) + '$', type: 'chip', cls: (i === pi ? ' on' : ''), data: { p: i } }) + ''; }).join('') + '</div>';
         P.forEach(function (x, i) { marks.push({ v: x.v, c: CL[i], h: '<span class="tg" data-t="n">' + '$' + tex(x) + '$' + '</span><span class="tg" data-t="p" hidden>' + '$' + tex(neg(x)) + '$' + '</span>', lv: i, id: i }); });
         h += axisHTML({ min: -1.05, max: 1.05, ticks: ticks, cls: 'fl' }, marks);
         h += '<div class="rng n04-mirror-slider" style="direction:ltr"><span>عددها</span><input type="range" style="direction:ltr" min="0" max="100" value="0" aria-label="آینه"><span>در آینه</span></div><div class="mrst"></div>';
@@ -161,7 +161,7 @@ window.LESSONS.N04 = {
       function paint() {
         var h = '<div class="chips">', marks = [], all = pos.every(function (p) { return p !== null; });
         S.forEach(function (it, i) {
-          h += '<button type="button" class="chip' + (act === i ? ' on' : '') + (pos[i] !== null ? ' put' : '') + '" data-c="' + i + '">' + '$' + it.t + '$' + '</button>';
+          h += '' + UI.btn({ text: '$' + it.t + '$', type: 'chip', cls: (act === i ? ' on' : '') + (pos[i] !== null ? ' put' : ''), data: { c: i } }) + '';
           if (pos[i] === null) { return; }
           var ok = nearOk(pos[i], it.v), exact = exactOk(pos[i], it.v), mark = { v: pos[i], c: CL[i], h: '$' + it.t + '$', lv: i % 2, result: res ? (ok ? 'ok' : 'bad') : null };
           if (res && !exact) {
@@ -182,7 +182,7 @@ window.LESSONS.N04 = {
         } else {
           h += '<p class="legend">' + (act === null ? 'همهٔ عددها جا افتاده‌اند؛ می‌توانی یکی را دوباره انتخاب کنی و جایش را عوض کنی.' : 'عددِ زردشده را روی محور بگذار؛ جای تقریبی کافی است.') + '</p>';
         }
-        h += '<div class="opts n4-act3"><button type="button" class="btn" data-go="1"' + (all ? '' : ' disabled') + '>بررسی ترتیب</button><button type="button" class="btn" data-clr="1">پاک‌کردن</button><button type="button" class="btn primary" data-nx="1" data-scroll=".chips" data-scroll-offset="100">مجموعهٔ دیگر</button></div>';
+        h += '<div class="opts n4-act3">' + UI.btn({ text: 'بررسی ترتیب', data: { go: '1' }, disabled: !!(all ? '' : ' disabled') }) + '' + UI.btn({ text: 'پاک‌کردن', data: { clr: '1' } }) + '' + UI.btn({ text: 'مجموعهٔ دیگر', type: 'primary', data: { nx: '1', scroll: '.chips', 'scroll-offset': '100' } }) + '</div>';
         host.innerHTML = rr(h);
         if (reveal !== null) { animateArrow(); }
       }
@@ -271,7 +271,7 @@ window.LESSONS.N04 = {
       var level = 0, L, slots, sel, res;
       function start() { L = shuffle(setLad(level)); slots = L.map(function () { return null; }); sel = null; res = null; }
       function paint() {
-        var h = '<div class="chips" style="direction:rtl"><button type="button" class="chip' + (!level ? ' on' : '') + '" data-lv="0">ساده</button><button type="button" class="chip' + (level ? ' on' : '') + '" data-lv="1">با عددهای منفی</button></div>', free = [], i;
+        var h = '<div class="chips" style="direction:rtl">' + UI.btn({ text: 'ساده', type: 'chip', cls: (!level ? ' on' : ''), data: { lv: '0' } }) + '' + UI.btn({ text: 'با عددهای منفی', type: 'chip', cls: (level ? ' on' : ''), data: { lv: '1' } }) + '</div>', free = [], i;
         L.forEach(function (x, i) { if (slots.indexOf(i) < 0) { free.push(i); } });
         h += '<p class="ask">عددها را از کوچک‌ترین به بزرگ‌ترین بچین</p>' + SlotFill.html({
           cards: free.map(function (i) { return { k: i, h: '$' + tex(L[i]) + '$' }; }), empty: '<span class="legend">همهٔ کارت‌ها چیده شدند.</span>', sel: sel,
@@ -280,7 +280,7 @@ window.LESSONS.N04 = {
         });
         h += '<p class="legend">کارت‌ها را بکش و در خانه‌ها رها کن؛ یا یک کارت را انتخاب کن و روی خانهٔ دلخواه بزن. با زدن روی کارتِ چیده‌شده، آن را برگردان.</p>';
         if (res) { h += res.msg; }
-        h += '<div class="opts"><button type="button" class="btn" data-go="1"' + (free.length || res ? ' disabled' : '') + '>بررسی</button><button type="button" class="btn primary" data-nw="1" data-scroll=".chips" data-scroll-offset="50">مجموعهٔ تازه</button></div>';
+        h += '<div class="opts">' + UI.btn({ text: 'بررسی', data: { go: '1' }, disabled: !!(free.length || res ? ' disabled' : '') }) + '' + UI.btn({ text: 'مجموعهٔ تازه', type: 'primary', data: { nw: '1', scroll: '.chips', 'scroll-offset': '50' } }) + '</div>';
         host.innerHTML = rr(h);
         SlotFill.wire(host, {
           move: function (t, from, to) { if (SlotFill.place(slots, t, from, to)) { sel = null; res = null; paint(); } },
@@ -308,13 +308,13 @@ window.LESSONS.N04 = {
       function nw() { q = genIneq(); sel = q.vals.map(function () { return false; }); done = false; }
       function paint() {
         var h = '<p class="ask">کدام عددها در این شرط صدق می‌کنند؟</p><div class="cq">' + '$' + q.title + '$' + '</div><div class="pickr mc">', allok = true;
-        q.vals.forEach(function (x, i) { var cls = done ? (x.ok ? ' right' : sel[i] ? ' wrong' : '') : sel[i] ? ' on' : ''; if (!!sel[i] !== x.ok) { allok = false; } h += '<button type="button" class="btn opt' + cls + '" data-i="' + i + '"' + (done ? ' disabled' : '') + '>' + '$' + 'x=' + x.t + '$' + '</button>'; });
+        q.vals.forEach(function (x, i) { var cls = done ? (x.ok ? ' right' : sel[i] ? ' wrong' : '') : sel[i] ? ' on' : ''; if (!!sel[i] !== x.ok) { allok = false; } h += '' + UI.btn({ text: '$x=' + x.t + '$', type: 'opt', cls: cls, data: { i: i }, disabled: !!(done ? ' disabled' : '') }) + ''; });
         h += '</div>';
         if (done) {
           h += '<div class="fb ' + (allok ? 'ok' : 'bad') + '">' + (allok ? '<b>درست است!</b> همهٔ انتخاب‌هایت درست بود.' : 'بعضی انتخاب‌ها درست نبود. هر عدد را در شرط جایگذاری کن و ببین هر دو شرط برقرارند یا نه:') + '</div><div class="ex">' +
             q.vals.map(function (x) { return '<div class="irow"><span>' + '$' + 'x=' + x.t + '$' + '</span>' + x.e.map(function (r) { return '<span>' + '$' + r.t + '$' + ' ' + (r.ok ? '<b class="y">✓</b>' : '<b class="x">✗</b>') + '</span>'; }).join('') + '<span class="v ' + (x.ok ? 'y' : 'x') + '">' + (x.ok ? 'قبول' : 'رد') + '</span></div>'; }).join('') + '</div>';
         }
-        h += '<div class="opts">' + (done ? '' : '<button type="button" class="btn" data-go="1">بررسی</button>') + '<button type="button" class="btn primary" data-nw="1" data-scroll>شرط جدید</button></div>';
+        h += '<div class="opts">' + (done ? '' : '' + UI.btn({ text: 'بررسی', data: { go: '1' } }) + '') + '' + UI.btn({ text: 'شرط جدید', type: 'primary', data: { nw: '1', scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {

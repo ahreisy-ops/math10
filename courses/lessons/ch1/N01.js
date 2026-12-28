@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.N01 = {
-  needs: ['utils', 'stepladder', 'inputs', 'numberline', 'kit', 'cardpick'],
+  needs: ['utils', 'stepladder', 'inputs', 'numberline', 'kit', 'cardpick', 'btn'],
   calc: true,   /* منطق محاسبه در N01.calc.js (window.CALC.N01) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, esc = ML.esc, rr = ML.renderRich, abs = Math.abs, df = K0.df, NS = 'http://www.w3.org/2000/svg', $ = function (id) { return document.getElementById(id); };
@@ -42,9 +42,9 @@ window.LESSONS.N01 = {
       }
       function paint(res) {
         var name = KS.filter(function (k) { return k[0] === cur; })[0][1], h = '<div class="ch"><button type="button" class="x" aria-label="بستن">✕</button></div><div class="cards-title"><b>کارت ' + name + '</b></div><div class="dm k">' + '$' + q.tex + '$' + '</div>';
-        if (step === 'sign') { h += '<p class="ask">علامت جواب چیست؟</p><div class="opts"><button type="button" class="btn" style="box-shadow:2px 2px 0 var(--ink)" data-s="p">مثبت</button><button type="button" class="btn" style="box-shadow:2px 2px 0 var(--ink)" data-s="n">منفی</button>' + (cur === 'div' ? '<button type="button" class="btn" style="box-shadow:2px 2px 0 var(--ink)" data-s="U">تعریف‌نشده</button>' : '') + '</div>'; }
-        else if (step === 'val') { h += '<p class="ask">پیش‌بینی‌ات: <b>' + (pick === 'p' ? 'مثبت' : 'منفی') + '</b>. حالا مقدار جواب را بنویس:</p>' + NUMIN() + '<div class="opts"><button type="button" class="btn primary" data-go="1">ثبت</button></div>'; }
-        else { h += res.html + '<div class="opts">' + (res.ok ? '<button type="button" class="btn primary" data-new="1" data-scroll=".cards">مثال جدید</button>' : '<button type="button" class="btn primary" data-easy="1" data-scroll=".cards">مثال ساده‌تر</button><button type="button" class="btn" data-again="1" data-scroll=".cards">همین مثال دوباره</button>') + '</div>'; }
+        if (step === 'sign') { h += '<p class="ask">علامت جواب چیست؟</p><div class="opts">' + UI.btn({ text: 'مثبت', data: { s: 'p' }, attrs: { style: 'box-shadow:2px 2px 0 var(--ink)' } }) + '' + UI.btn({ text: 'منفی', data: { s: 'n' }, attrs: { style: 'box-shadow:2px 2px 0 var(--ink)' } }) + '' + (cur === 'div' ? '' + UI.btn({ text: 'تعریف‌نشده', data: { s: 'U' }, attrs: { style: 'box-shadow:2px 2px 0 var(--ink)' } }) + '' : '') + '</div>'; }
+        else if (step === 'val') { h += '<p class="ask">پیش‌بینی‌ات: <b>' + (pick === 'p' ? 'مثبت' : 'منفی') + '</b>. حالا مقدار جواب را بنویس:</p>' + NUMIN() + '<div class="opts">' + UI.btn({ text: 'ثبت', type: 'primary', data: { go: '1' } }) + '</div>'; }
+        else { h += res.html + '<div class="opts">' + (res.ok ? '' + UI.btn({ text: 'مثال جدید', type: 'primary', data: { 'new': '1', scroll: '.cards' } }) + '' : '' + UI.btn({ text: 'مثال ساده‌تر', type: 'primary', data: { easy: '1', scroll: '.cards' } }) + '' + UI.btn({ text: 'همین مثال دوباره', data: { again: '1', scroll: '.cards' } }) + '') + '</div>'; }
         cover.innerHTML = rr(h); if (step === 'val') { wireInput(cover, check); }
       }
       function done(sOk, vOk, v) {

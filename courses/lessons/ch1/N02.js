@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.N02 = {
-  needs: ['utils', 'inputs', 'frac', 'kit', 'pmstep', 'fracbars'],
+  needs: ['utils', 'inputs', 'frac', 'kit', 'pmstep', 'fracbars', 'btn'],
   calc: true,   /* منطق محاسبه در N02.calc.js (window.CALC.N02) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, esc = ML.esc, rr = ML.renderRich, abs = Math.abs, df = K0.df, NS = 'http://www.w3.org/2000/svg', $ = function (id) { return document.getElementById(id); };
@@ -27,11 +27,11 @@ window.LESSONS.N02 = {
       function ed(i) { var z = X[i]; return '<div class="fed"><button type="button" class="st sgn" data-i="' + i + '" data-a="s">' + (z.s > 0 ? '+' : '\u2212') + '</button><div class="fcol">' + FracStepper(i, z.n, z.d) + '</div></div>'; }
       function paint() {
         var A = val(X[0]), B = val(X[1]), zero = op === 'div' && B.n === 0, h = '<div class="opseg">';
-        Object.keys(OPS).forEach(function (k) { h += '<button type="button" class="btn press-effect' + (k === op ? ' on' : '') + '" style="box-shadow:2px 2px 0 var(--ink)" data-op="' + k + '">' + OPS[k][0] + '</button>'; });
+        Object.keys(OPS).forEach(function (k) { h += '' + UI.btn({ text: OPS[k][0], cls: 'press-effect' + (k === op ? ' on' : ''), data: { op: k }, attrs: { style: 'box-shadow:2px 2px 0 var(--ink)' } }) + ''; });
         h += '</div><div class="fedrow">' + ed(0) + '<span class="fop">' + '$' + OPS[op][1] + '$' + '</span>' + ed(1) + '</div><div class="dm k">' + '$' + (ft(A) + OPS[op][1] + fp(B)) + '$' + '</div>';
         if (zero) { h += fb(false, 'تقسیم بر کسری که مقدارش صفر است تعریف‌نشده است. صورتِ کسر دوم را تغییر بده.'); }
-        else if (!res) { h += '<p class="ask">اول پاسخ خودت را بنویس:</p>' + FIN() + '<div class="opts"><button type="button" class="btn primary" data-go="1">ثبت و دیدن مراحل</button></div>'; }
-        else { h += fb(res.ok, res.msg) + '<div class="ex">' + res.t + '</div><div class="opts"><button type="button" class="btn primary" data-new-lab="1" data-scroll=".opseg">آزمایش جدید</button></div>'; }
+        else if (!res) { h += '<p class="ask">اول پاسخ خودت را بنویس:</p>' + FIN() + '<div class="opts">' + UI.btn({ text: 'ثبت و دیدن مراحل', type: 'primary', data: { go: '1' } }) + '</div>'; }
+        else { h += fb(res.ok, res.msg) + '<div class="ex">' + res.t + '</div><div class="opts">' + UI.btn({ text: 'آزمایش جدید', type: 'primary', data: { 'new-lab': '1', scroll: '.opseg' } }) + '</div>'; }
         host.innerHTML = rr(h); if (!zero && !res) { wireF(host, check, !touched); }
       }
       function check() {

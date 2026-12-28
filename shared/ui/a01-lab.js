@@ -19,8 +19,8 @@
       let h = '<div class="ch">' + '<button type="button" class="x" data-act="close" aria-label="بستن">✕</button></div>';
       h += '<div class="cards-title"><b>' + names[kind] + '</b></div>'
       h += '<p>مقدار عبارت زیر را برای مقدارهای داده‌شده محاسبه کن:</p><div class="dm">' + '$' + C.notation(q) + '$' + '</div>';
-      if (!done) { h += '<div class="a01-card-entry">' + input('a01-lab-input') + '</div><div class="opts a01-center"><button class="btn primary" type="button" data-act="check">ثبت</button></div>'; }
-      else { const ok = C.isCorrect(q, answer); h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'آفرین، درست محاسبه کردی.' : 'پاسخ درست را در محاسبهٔ زیر ببین.') + '</div><div class="ex"><div class="dm">' + '$' + (C.notation(q) + '=' + q.calc) + '$' + '</div></div><div class="opts a01-center">' + (ok ? '<button class="btn primary" data-act="new" data-scroll=".a01-card-detail">مثال جدید</button>' : '<button class="btn" data-act="retry">همین مثال دوباره</button><button class="btn primary" data-act="new" data-scroll=".a01-card-detail">مثال جدید</button>') + '</div>'; }
+      if (!done) { h += '<div class="a01-card-entry">' + input('a01-lab-input') + '</div><div class="opts a01-center">' + UI.btn({ text: 'ثبت', type: 'primary', data: { act: 'check' } }) + '</div>'; }
+      else { const ok = C.isCorrect(q, answer); h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'آفرین، درست محاسبه کردی.' : 'پاسخ درست را در محاسبهٔ زیر ببین.') + '</div><div class="ex"><div class="dm">' + '$' + (C.notation(q) + '=' + q.calc) + '$' + '</div></div><div class="opts a01-center">' + (ok ? '' + UI.btn({ text: 'مثال جدید', type: 'primary', data: { act: 'new', scroll: '.a01-card-detail' } }) + '' : '' + UI.btn({ text: 'همین مثال دوباره', data: { act: 'retry' } }) + '' + UI.btn({ text: 'مثال جدید', type: 'primary', data: { act: 'new', scroll: '.a01-card-detail' } }) + '') + '</div>'; }
       cover.innerHTML = window.MathLite.renderRich(h); cover.hidden = false;
     }
     host.addEventListener('click', e => {

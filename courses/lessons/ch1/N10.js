@@ -4,7 +4,7 @@ window.LESSONS = window.LESSONS || {};
 window.LESSONS.N10 = {
   css: true,
   calc: true,   /* منطق محاسبه در N10.calc.js (window.CALC.N10) */
-  needs: ['utils', 'frac', 'kit', 'fracbars'],
+  needs: ['utils', 'frac', 'kit', 'fracbars', 'btn'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -44,12 +44,12 @@ window.LESSONS.N10 = {
         }
         h += '</div>';
         if (!done) {
-          h += '<div class="pk">' + PR.slice(0, 5).map(function (p) { return '<button type="button" class="chip num" data-p="' + p + '">' + '$' + String(p) + '$' + '</button>'; }).join('') + '</div>';
+          h += '<div class="pk">' + PR.slice(0, 5).map(function (p) { return '' + UI.btn({ text: '$' + String(p) + '$', type: 'chip', cls: 'num', data: { p: p } }) + ''; }).join('') + '</div>';
           h += '<p class="legend" style="font-size:.92rem;color:var(--ink)">' + (msg || 'یک عدد اول انتخاب کن که ' + '$' + String(cur) + '$' + ' بر آن بخش‌پذیر باشد.') + '</p>';
         } else {
           h += '<div class="fb ok"><b>✓ درست تجزیه کردی!</b> تمام عامل‌های اولِ ' + '$' + String(n) + '$' + ' پیدا شدند.</div>' + '<div class="ex" style="border-style:dashed">' + K.dm(n + '=' + fprod(n) + '=' + fexp(n)) + '</div>';
         }
-        h += '<div class="opts n10-fact-actions">' + (steps.length && !done ? '<button type="button" class="btn" data-un="1">یک قدم عقب</button>' : '') + '<button type="button" class="btn primary" data-nw="1" data-scroll>' + (done ? 'عدد بعدی' : 'عدد دیگر') + '</button></div>';
+        h += '<div class="opts n10-fact-actions">' + (steps.length && !done ? '' + UI.btn({ text: 'یک قدم عقب', data: { un: '1' } }) + '' : '') + '' + UI.btn({ text: (done ? 'عدد بعدی' : 'عدد دیگر'), type: 'primary', data: { nw: '1', scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {
@@ -68,8 +68,8 @@ window.LESSONS.N10 = {
         svg = '<svg viewBox="-4 -4 ' + (W + 8) + ' ' + (H + 8) + '" style="max-width:360px;width:100%" aria-hidden="true"><rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#fde7ef"/>';
         for (i = 0; i < Math.floor(a / s); i++) { for (j = 0; j < Math.floor(b / s); j++) { svg += '<rect x="' + j * s * unit + '" y="' + i * s * unit + '" width="' + s * unit + '" height="' + s * unit + '" fill="' + (ok ? '#bfe8e0' : '#ffe8a3') + '" stroke="#14213d" stroke-width="1.6"/>'; } }
         svg += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="none" stroke="#14213d" stroke-width="3"/></svg>';
-        for (i = 1; i <= Math.min(a, b, 12); i++) { opts.push('<button type="button" class="chip num' + (i === s - 2 ? ' on' : '') + (i === g ? ' star' : '') + '" data-s="' + i + '">' + fa(i) + '</button>'); }
-        h = '<p class="ask" style="text-align:center">ابعاد زمین را انتخاب کن:</p><div class="chips">' + P.map(function (p, k) { return '<button type="button" class="chip' + (k === pi ? ' on' : '') + '" data-p="' + k + '"><span dir="ltr">' + fa(p[0]) + '×' + fa(p[1]) + '</span></button>'; }).join('') + '</div>';
+        for (i = 1; i <= Math.min(a, b, 12); i++) { opts.push('' + UI.btn({ text: fa(i), type: 'chip', cls: 'num' + (i === s - 2 ? ' on' : '') + (i === g ? ' star' : ''), data: { s: i } }) + ''); }
+        h = '<p class="ask" style="text-align:center">ابعاد زمین را انتخاب کن:</p><div class="chips">' + P.map(function (p, k) { return '' + UI.btn({ text: '<span dir="ltr">' + fa(p[0]) + '×' + fa(p[1]) + '</span>', type: 'chip', cls: (k === pi ? ' on' : ''), data: { p: k } }) + ''; }).join('') + '</div>';
         h += '<div class="figs one"><figure>' + svg + '<figcaption>زمین ' + fa(a) + ' در ' + fa(b) + '</figcaption></figure></div><p class="ask" style="text-align:center;margin-top:16px">ضلع کاشی مربعی را انتخاب کن:</p><div class="chips">' + opts.join('') + '</div>';
         h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok
           ? '✓ درست است؛ کاشی ' + '$' + (s + '\\times' + s) + '$' + ' زمین را کامل می‌پوشاند. تعداد کاشی‌ها: ' + '$' + String(a / s * (b / s)) + '$' + '.' + (s === g ? ' این بزرگ‌ترین کاشیِ ممکن است و ضلع آن ' + '$' + String(g) + '$' + ' (ب.م.م ' + '$' + String(a) + '$' + ' و ' + '$' + String(b) + '$' + ') است.' : ' اما کاشی بزرگ‌تری هم ممکن است؛ کاشی ' + '$' + (g + '\\times' + g) + '$' + ' نیز جا می‌شود.')
@@ -91,7 +91,7 @@ window.LESSONS.N10 = {
         for (t = q; t <= T; t += q) { svg += '<circle cx="' + x(t) + '" cy="62" r="6" fill="#d6457a" stroke="#14213d" stroke-width="2"/>'; }
         for (t = l; t <= T; t += l) { com.push(t); svg += '<line x1="' + x(t) + '" y1="22" x2="' + x(t) + '" y2="92" stroke="#ffc233" stroke-width="5" stroke-opacity=".75"/><circle cx="' + x(t) + '" cy="32" r="6" fill="#0e8f7e" stroke="#14213d" stroke-width="2"/><circle cx="' + x(t) + '" cy="62" r="6" fill="#d6457a" stroke="#14213d" stroke-width="2"/>'; }
         svg += '</svg>';
-        h = '<p class="ask" style="text-align:center">فاصلهٔ زمانی چشمک‌زدن دو چراغ را انتخاب کن:</p><div class="chips">' + P.map(function (c, k) { return '<button type="button" class="chip' + (k === pi ? ' on' : '') + '" data-p="' + k + '"><span dir="ltr">(' + fa(c[0]) + '، ' + fa(c[1]) + ')</span></button>'; }).join('') + '</div>';
+        h = '<p class="ask" style="text-align:center">فاصلهٔ زمانی چشمک‌زدن دو چراغ را انتخاب کن:</p><div class="chips">' + P.map(function (c, k) { return '' + UI.btn({ text: '<span dir="ltr">(' + fa(c[0]) + '، ' + fa(c[1]) + ')</span>', type: 'chip', cls: (k === pi ? ' on' : ''), data: { p: k } }) + ''; }).join('') + '</div>';
         h += '<div class="figs one"><figure>' + svg + '<figcaption>ردیف بالا (سبز): هر ' + fa(p) + ' ثانیه. ردیف پایین (صورتی): هر ' + fa(q) + ' ثانیه. نوار زرد: هم‌زمانی.</figcaption></figure></div>';
         h += '<div class="fb ok">اولین هم‌زمانی در ثانیهٔ ' + fa(l) + ' است؛ بعد از آن در ' + com.slice(1, 3).map(fa).join(' و ') + '، یعنی مضرب‌های ' + fa(l) + '.</div>' + lv(p, q, l);
         host.innerHTML = rr(h);
@@ -109,7 +109,7 @@ window.LESSONS.N10 = {
         var c = cur(), done = gcd(c[0], c[1]) === 1, h = '<p class="ask">یک عدد اول انتخاب کن که هر دو عدد بر آن بخش‌پذیر باشند. سپس هر دو را بر آن تقسیم کن.</p><div class="dv"><span class="p"></span><span class="vl"></span><span class="nn"><span>' + fa(a) + '</span><span>' + fa(b) + '</span></span>', g = 1, i;
         rows.forEach(function (r, k) { g *= used[k]; h += '<span class="ln"></span><span class="p">' + fa(used[k]) + '</span><span class="vl"></span><span class="nn"><span>' + fa(r[0]) + '</span><span>' + fa(r[1]) + '</span></span>'; });
         h += '</div>';
-        if (!done) { h += '<div class="pk">' + PR.slice(0, 6).map(function (p) { return '<button type="button" class="chip num" data-p="' + p + '">' + fa(p) + '</button>'; }).join('') + '</div><p class="legend" style="font-size:.92rem;color:var(--ink)">' + (msg || 'عددهای ردیف آخر: ' + '$' + (c[0] + ',\\ ' + c[1]) + '$') + '</p>'; }
+        if (!done) { h += '<div class="pk">' + PR.slice(0, 6).map(function (p) { return '' + UI.btn({ text: fa(p), type: 'chip', cls: 'num', data: { p: p } }) + ''; }).join('') + '</div><p class="legend" style="font-size:.92rem;color:var(--ink)">' + (msg || 'عددهای ردیف آخر: ' + '$' + (c[0] + ',\\ ' + c[1]) + '$') + '</p>'; }
         else {
           var redFactors = used.length ? used.map(function (x) { return '$' + '\\color{crimson}{' + x + '}' + '$'; }).join(' و ') : '$1$';
           h += '<div class="fb ok">✓ <b>درست انجام دادی!</b> دو عدد ردیف آخر دیگر عامل مشترکی ندارند.</div>';
@@ -118,7 +118,7 @@ window.LESSONS.N10 = {
           h += '<p>ک.م.م را هم با ضرب‌کردنِ آن در دو عدد ردیف آخر (یعنی ' + '$' + String(c[0]) + '$' + ' و ' + '$' + String(c[1]) + '$' + ') می‌گیریم:</p>' + lv(a, b, g * c[0] * c[1]);
           h += '</div>';
         }
-        h += '<div class="opts n10-ladder-actions">' + (rows.length && !done ? '<button type="button" class="btn" data-un="1">یک قدم عقب</button>' : '') + '<button type="button" class="btn primary" data-nw="1" data-scroll>' + (done ? 'دو عدد بعدی' : 'دو عدد دیگر') + '</button></div>';
+        h += '<div class="opts n10-ladder-actions">' + (rows.length && !done ? '' + UI.btn({ text: 'یک قدم عقب', data: { un: '1' } }) + '' : '') + '' + UI.btn({ text: (done ? 'دو عدد بعدی' : 'دو عدد دیگر'), type: 'primary', data: { nw: '1', scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {

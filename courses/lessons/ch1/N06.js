@@ -3,7 +3,7 @@
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.N06 = { css: true,
   calc: true,   /* منطق محاسبه در N06.calc.js (window.CALC.N06) */
-  needs: ['utils', 'stepladder', 'inputs', 'kit', 'pmstep'],
+  needs: ['utils', 'stepladder', 'inputs', 'kit', 'pmstep', 'btn'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr0 = ML.renderRich;
@@ -35,9 +35,9 @@ window.LESSONS.N06 = { css: true,
       var b = -4, n = 3, par = true, BASES = [-4, -3, -2, 2, 3, 4];
       function paint() {
         var neg = b < 0, h = '', fac = [], i, ex, val, note;
-        h = '<div class="n6-line" style="direction:rtl;flex-wrap:wrap"><span>پایه:</span><span style="display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center;direction:ltr">'; BASES.forEach(function (x) { h += '<button type="button" class="chip num n6-base-btn' + (x === b ? ' on' : '') + '" data-b="' + x + '">' + '$' + (x < 0 ? '(' + x + ')' : x) + '$' + '</button>'; });
+        h = '<div class="n6-line" style="direction:rtl;flex-wrap:wrap"><span>پایه:</span><span style="display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center;direction:ltr">'; BASES.forEach(function (x) { h += '' + UI.btn({ text: '$' + (x < 0 ? '(' + x + ')' : x) + '$', type: 'chip', cls: 'num n6-base-btn' + (x === b ? ' on' : ''), data: { b: x } }) + ''; });
         h += '</span></div><div class="n6-line" style="direction:rtl"><span>توان:</span><span style="direction:ltr;display:inline-flex;gap:8px;align-items:center">' + PmStep.btn('data-n="-1"', '−', 'کم کن') + '<b>' + fa(n) + '</b>' + PmStep.btn('data-n="1"', '+', 'زیاد کن') + '</span></div>';
-        if (neg) { h += '<div class="n6-line" style="direction:rtl"><button type="button" class="chip sm n6-mode-btn' + (par ? ' on' : '') + '" data-p="1"><span>با پرانتز:</span><span dir="ltr">' + '$' + '(' + b + ')^{' + n + '}' + '$' + '</span></button><button type="button" class="chip sm n6-mode-btn' + (!par ? ' on' : '') + '" data-p="0"><span>بدون پرانتز:</span><span dir="ltr">' + '$' + (b + '^{' + n + '}') + '$' + '</span></button></div>'; }
+        if (neg) { h += '<div class="n6-line" style="direction:rtl">' + UI.btn({ text: '<span>با پرانتز:</span><span dir="ltr">$(' + b + ')^{' + n + '}$</span>', type: 'chip', cls: 'sm n6-mode-btn' + (par ? ' on' : ''), data: { p: '1' } }) + '' + UI.btn({ text: '<span>بدون پرانتز:</span><span dir="ltr">$' + (b + '^{' + n + '}') + '$</span>', type: 'chip', cls: 'sm n6-mode-btn' + (!par ? ' on' : ''), data: { p: '0' } }) + '</div>'; }
         if (!neg || par) {
           for (i = 0; i < n; i++) { fac.push(bt(Z(b))); }
           val = Math.pow(b, n);
@@ -70,7 +70,7 @@ window.LESSONS.N06 = { css: true,
         else { h += '<div class="n6-tks">' + tks(function (i) { return solved && i < q.n ? 'cx' : 'g1'; }, q.a, q.m) + '</div><div class="n6-bar"></div><div class="n6-tks">' + tks(solved ? 'cx' : 'g2', q.a, q.n) + '</div>'; }
         if (!solved) { h += '<div class="n6-line"><span>توانِ جواب را بنویس:</span><input class="numin n6-in" data-nosign="1" type="text" dir="ltr" autocomplete="off" placeholder="؟"></div>'; }
         else { h += K.dm(q.prod ? q.a + '^{' + q.m + '}\\times ' + q.a + '^{' + q.n + '}=' + q.a + '^{' + q.m + '+' + q.n + '}=' + q.a + '^{' + q.ans + '}' : q.a + '^{' + q.m + '}\\div ' + q.a + '^{' + q.n + '}=' + q.a + '^{' + q.m + '-' + q.n + '}=' + q.a + '^{' + q.ans + '}'); }
-        h += '<div class="n6f">' + (msg || '') + '</div><div class="opts">' + (solved ? '' : '<button type="button" class="btn" data-ck="1">بررسی</button>') + '<button type="button" class="btn primary" data-nx="1" data-scroll=".n6-count-modes" data-scroll-offset="88">' + (solved ? 'مثال بعدی' : 'مثال دیگر') + '</button></div>';
+        h += '<div class="n6f">' + (msg || '') + '</div><div class="opts">' + (solved ? '' : '' + UI.btn({ text: 'بررسی', data: { ck: '1' } }) + '') + '' + UI.btn({ text: (solved ? 'مثال بعدی' : 'مثال دیگر'), type: 'primary', data: { nx: '1', scroll: '.n6-count-modes', 'scroll-offset': '88' } }) + '</div>';
         host.innerHTML = rr(h);
         var inp = host.querySelector('.n6-in'); if (inp) { inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { check(); } }); }
       }
@@ -106,7 +106,7 @@ window.LESSONS.N06 = { css: true,
         var h = '<p class="ask">هر ردیف را که پایین می‌آییم، مقدار بر ' + fa(b) + ' تقسیم می‌شود. ردیف‌های خالی را کامل کن (عدد صحیح، کسر مثل <bdi dir="ltr" style="white-space:nowrap">$1$/$8$</bdi> یا اعشار):</p>';
         h += window.StepLadder.html({ arrows: ['', '', '÷ ' + fa(b)], cols: 'minmax(0,1fr) 26px minmax(0,1fr)',
           rows: rows.map(function (r) { return ['$' + (b + '^{' + r.e + '}') + '$', '$=$', (r.blank ? '<input class="numin n6-in" data-nosign="1" data-e="' + r.e + '" type="text" dir="ltr" autocomplete="off" placeholder="؟"' + (solved ? ' value="' + ML.esc(r.val || '') + '" disabled' : '') + '><span class="n6-mk" data-e="' + r.e + '"' + (solved ? ' style="color:#0a6f61"' : '') + '>' + (solved ? '✓' : '') + '</span>' : '$' + rt(r.v) + '$')]; }) });
-        h += '<div class="n6-msg"></div><div class="opts">' + (solved ? '' : '<button type="button" class="btn" data-ck="1">بررسی</button>') + (solved ? '' : '<button type="button" class="btn primary" data-nx="1" data-scroll>پایهٔ دیگر</button>') + '</div><div class="n6f"></div>';
+        h += '<div class="n6-msg"></div><div class="opts">' + (solved ? '' : '' + UI.btn({ text: 'بررسی', data: { ck: '1' } }) + '') + (solved ? '' : '' + UI.btn({ text: 'پایهٔ دیگر', type: 'primary', data: { nx: '1', scroll: '' } }) + '') + '</div><div class="n6f"></div>';
         host.innerHTML = rr(h);
         host.querySelectorAll('.n6-in').forEach(function (inp) { inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { check(); } }); });
       }
@@ -119,7 +119,7 @@ window.LESSONS.N06 = { css: true,
         });
         if (!all) { host.querySelector('.n6-msg').textContent = hint || 'هر قدم پایین‌تر یعنی تقسیم بر ' + fa(b) + '؛ از ردیف بالاییِ همان خانه ادامه بده.'; return; }
         solved = true; paint();
-        host.querySelector('.n6f').innerHTML = rr(fb(true, '✓ درست است!') + '<div class="ex">' + K.dm(b + '^{-1}=\\frac{1}{' + b + '}\\qquad ' + b + '^{-2}=\\frac{1}{' + b + '^{2}}=\\frac{1}{' + Math.pow(b, 2) + '}') + '<p>می‌بینی که هر توان منفی یک کسر است: $a^{-n}=\\frac{1}{a^{n}}$.</p></div><div class="opts"><button type="button" class="btn primary" data-nx="1" data-scroll>پایه‌ای دیگر</button></div>');
+        host.querySelector('.n6f').innerHTML = rr(fb(true, '✓ درست است!') + '<div class="ex">' + K.dm(b + '^{-1}=\\frac{1}{' + b + '}\\qquad ' + b + '^{-2}=\\frac{1}{' + b + '^{2}}=\\frac{1}{' + Math.pow(b, 2) + '}') + '<p>می‌بینی که هر توان منفی یک کسر است: $a^{-n}=\\frac{1}{a^{n}}$.</p></div><div class="opts">' + UI.btn({ text: 'پایه‌ای دیگر', type: 'primary', data: { nx: '1', scroll: '' } }) + '</div>');
       }
       host.addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) { return; } if (x.dataset.ck) { check(); } else if (x.dataset.nx) { newQ(); } });
       newQ();
