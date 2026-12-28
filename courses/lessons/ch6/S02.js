@@ -10,7 +10,7 @@ window.LESSONS.S02 = {
     var fa = H.fa, R = H.R, shuffle = H.shuffle, fb = H.fb, T = H.T, AL = H.AL, rr = H.rr, pick = H.pick, setTex = H.setTex, sorted = H.sorted, sample = H.sample;
     var C = window.CALC.S02(H);
     var MARK = 'var(--mark)', REGN = { a: 'فقط A', ab: 'اشتراک', b: 'فقط B', o: 'بیرون از هر دو' };
-        var defTex = function (S, withU) { return '\\begin{aligned}A&=' + setTex(S.A) + '\\\\B&=' + setTex(S.B) + (withU ? '\\\\U&=' + setTex(S.U) : '') + '\\end{aligned}'; };
+    var defTex = function (S, withU) { return '\\begin{aligned}A&=' + setTex(S.A) + '\\\\B&=' + setTex(S.B) + (withU ? '\\\\U&=' + setTex(S.U) : '') + '\\end{aligned}'; };
     var shaded = function (S, i, big) { var w = C.regionsOf(i), fl = {};['a', 'ab', 'b', 'o'].forEach(function (r) { if (w[r]) { fl[r] = MARK; } }); return H.venn({ A: S.A, B: S.B, U: S.U, fill: fl, big: big }); };
 
     /* ============ ۱) رنگ‌آمیزی نمودار ون ============ */
@@ -66,7 +66,7 @@ window.LESSONS.S02 = {
       }
       function paint() {
         var h = '<p class="ask">حاصل ' + '$' + C.tex[ex] + '$' + ' را بساز: عددهایی را که عضو حاصل‌اند انتخاب کن (اگر حاصل تهی است، هیچ عددی انتخاب نکن).</p>' + K.dm(defTex(S, C.tex[ex].indexOf("'") >= 0));
-        h += '<div class="lk-line">' + S.U.map(function (x) { return '' + UI.btn({ text: fa(x), type: 'chip', cls: 'num' + (sel[x] ? ' on' : ''), data: { x: x }, disabled: solved }) + ''; }).join('') + '</div>';
+        h += '<div class="lk-line" dir="ltr">' + S.U.map(function (x) { return '' + UI.btn({ text: fa(x), type: 'chip', cls: 'num' + (sel[x] ? ' on' : ''), data: { x: x }, disabled: solved }) + ''; }).join('') + '</div>';
         h += '<div class="lk-cap">' + (solved ? '' : 'انتخابِ تو: ' + '$' + setTex(S.U.filter(function (x) { return sel[x]; })) + '$') + '</div>';
         if (solved) { h += fb(true, 'درست است! ✓') + K.dm(C.tex[ex] + '=' + setTex(res)); } else { h += '<div class="lk-cap">' + msg + '</div>'; }
         h += '<div class="opts">' + UI.btn({ text: 'بررسی', data: { ck: 1 } }) + '' + UI.btn({ text: solved ? 'مثال بعدی' : 'مثال دیگر', type: 'primary', data: { nx: 1, scroll: '' } }) + '</div>';

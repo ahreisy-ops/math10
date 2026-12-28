@@ -1,7 +1,8 @@
 /* درس S03 — الگوهای عددی ساده و رابطهٔ شمارهٔ جمله با مقدار
    تمام تمرین‌ها اعداد تصادفی می‌سازند و پاسخ را با محاسبهٔ دقیق (کسری) می‌سنجند. */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.S03 = { css: true, calc: true,   /* منطق محاسبه در S03.calc.js (window.CALC.S03) */
+window.LESSONS.S03 = {
+  css: true, calc: true,   /* منطق محاسبه در S03.calc.js (window.CALC.S03) */
   needs: ['utils', 'inputs', 'exsteps', 'kit', 'btn'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
   setup: function (K0) {
@@ -78,11 +79,11 @@ window.LESSONS.S03 = { css: true, calc: true,   /* منطق محاسبه در S0
       function newQ() { s = C.genSeq(); probes = []; msg = ''; solved = false; options = C.machineOptions(s); paint(); }
       function paint() {
         var h = '<p class="ask">یک ماشین به هر شمارهٔ جمله $n$ مقدار $t_n$ را می‌دهد. حداکثر 4 عدد به آن بده، بعد قاعدهٔ ماشین را از بین گزینه‌ها پیدا کن:</p>';
-        h += '<div class="lk-line"><input class="numin lk-in" data-nosign="1" id="mn" type="text" dir="ltr" autocomplete="off" placeholder="n = ؟"></div>';
+        h += '<div class="lk-line"><input class="numin lk-in" data-nosign="1" id="mn" type="text" dir="ltr" autocomplete="off" placeholder="n = ؟"' + (probes.length >= 4 || solved ? ' disabled' : '') + '></div>';
         if (probes.length) { h += TableKit.build([['n'].concat(probes.map(fa)), ['t<sub>n</sub>'].concat(probes.map(function (n) { return '$' + rt(term(s, n)) + '$'; }))], { head: 'row', cls: 'ltr', wrap: false }); }
         if (probes.length >= 2) { h += '<p class="ask">قاعدهٔ ماشین کدام است؟</p><div class="mc">' + options.map(function (o, i) { return '' + UI.btn({ text: '$' + 't_n=' + fm(o.d, o.c) + '$', type: 'opt', cls: solved && o.ok ? 'right' : '', data: { o: i }, disabled: solved }) + ''; }).join('') + '</div>'; }
         h += solved ? fb(true, 'درست است! ✓') + K.dm('t_n=' + fm(s.d, s.c) + '\\;\\Rightarrow\\;t_{10}=' + rt(term(s, 10))) : '<div class="lk-cap">' + msg + '</div>';
-        h += '<div class="opts">' + UI.btn({ text: 'بده به ماشین', data: { pr: 1 }, disabled: probes.length >= 4 || solved }) + '' + UI.btn({ text: solved ? 'ماشین بعدی' : 'ماشین دیگر', type: 'primary', data: { nx: 1, scroll: '' } }) + '</div>';
+        h += '<div class="opts">' + UI.btn({ text: 'بده به ماشین', data: { pr: 1 }, disabled: probes.length >= 4 || solved }) + '' + UI.btn({ text: solved ? 'ماشین بعدی' : 'ماشین دیگر', type: 'primary', disabled: !probes.length, data: { nx: 1, scroll: '' } }) + '</div>';
         host.innerHTML = rr(h); host.dataset.d = s.d.n + '/' + s.d.d; host.dataset.c = s.c.n + '/' + s.c.d;
         var mn = host.querySelector('#mn'); if (mn) { mn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { probe(); } }); }
       }
@@ -121,8 +122,10 @@ window.LESSONS.S03 = { css: true, calc: true,   /* منطق محاسبه در S0
       }
       function qFormula() {
         var d = C.finalQ('formula');
-        return { ask: 'کدام رابطه، جملهٔ $n$ام این دنباله را می‌دهد؟', fig: K.dm(d.seq), expl: function () { return '<p>' + '$' + 't_n=' + d.good + ':\\quad t_1=' + rt(d.t1) + ',\\;t_2=' + rt(d.t2) + '$' + '</p>'; },
-          opts: d.options.map(function (o) { var w = o.why; return o.ok ? { h: '$' + 't_n=' + o.tex + '$', ok: true } : { h: '$' + 't_n=' + o.tex + '$', m: w ? 'برای ' + '$' + 'n=' + w.n + '$' + ' این رابطه ' + '$' + rt(w.got) + '$' + ' می‌دهد، ولی ' + '$' + 't_{' + w.n + '}=' + rt(w.want) + '$' + ' است.' : 'این رابطه درست نیست.' }; }) };
+        return {
+          ask: 'کدام رابطه، جملهٔ $n$ام این دنباله را می‌دهد؟', fig: K.dm(d.seq), expl: function () { return '<p>' + '$' + 't_n=' + d.good + ':\\quad t_1=' + rt(d.t1) + ',\\;t_2=' + rt(d.t2) + '$' + '</p>'; },
+          opts: d.options.map(function (o) { var w = o.why; return o.ok ? { h: '$' + 't_n=' + o.tex + '$', ok: true } : { h: '$' + 't_n=' + o.tex + '$', m: w ? 'برای ' + '$' + 'n=' + w.n + '$' + ' این رابطه ' + '$' + rt(w.got) + '$' + ' می‌دهد، ولی ' + '$' + 't_{' + w.n + '}=' + rt(w.want) + '$' + ' است.' : 'این رابطه درست نیست.' }; })
+        };
       }
       function qMissing() {
         var d = C.finalQ('missing');
@@ -130,8 +133,10 @@ window.LESSONS.S03 = { css: true, calc: true,   /* منطق محاسبه در S0
       }
       function qWhich() {
         var d = C.finalQ('which');
-        return { ask: 'کدام دنباله با رابطهٔ ' + '$' + 't_n=' + d.good + '$' + ' ساخته می‌شود؟', expl: function () { return '<p>' + '$' + 't_1=' + rt(d.t1) + ',\\;t_2=' + rt(d.t2) + ',\\;t_3=' + rt(d.t3) + '$' + '</p>'; },
-          opts: d.options.map(function (o) { return o.ok ? { h: '$' + o.tex + '$', ok: true } : { h: '$' + o.tex + '$', m: 'برای $n=1$ باید ' + '$' + rt(o.why.want) + '$' + ' بشود، ولی این دنباله ' + '$' + rt(o.why.got) + '$' + ' دارد.' }; }) };
+        return {
+          ask: 'کدام دنباله با رابطهٔ ' + '$' + 't_n=' + d.good + '$' + ' ساخته می‌شود؟', expl: function () { return '<p>' + '$' + 't_1=' + rt(d.t1) + ',\\;t_2=' + rt(d.t2) + ',\\;t_3=' + rt(d.t3) + '$' + '</p>'; },
+          opts: d.options.map(function (o) { return o.ok ? { h: '$' + o.tex + '$', ok: true } : { h: '$' + o.tex + '$', m: 'برای $n=1$ باید ' + '$' + rt(o.why.want) + '$' + ' بشود، ولی این دنباله ' + '$' + rt(o.why.got) + '$' + ' دارد.' }; })
+        };
       }
       H.final(host, [qNext, qTenth, qFormula, qMissing, qWhich].map(function (f) {
         return function () { var q = f(); q.opts = shuffle(q.opts); return q; };

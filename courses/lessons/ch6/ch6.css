@@ -235,6 +235,10 @@
   box-shadow: none;
 }
 
+.lesson .ops-row>.btn.on {
+  background: var(--mark)
+}
+
 @media (prefers-reduced-motion: reduce) {
   #s3b .lk-line>.btn[data-v] {
     transition: none
