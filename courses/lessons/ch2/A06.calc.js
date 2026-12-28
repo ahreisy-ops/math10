@@ -1,6 +1,6 @@
 /* محاسبهٔ درس A06 (تجزیه با عامل مشترک) — توابع خالص، بدون DOM و بدون MathLite.
    ورودی و خروجی فقط داده‌های ساده است. u = { R, shuffled } (از shared/core/utils.js: K0._u).
-   ترتیب و تعداد فراخوانی‌های تصادفی همان کد قبلی (shared/ui/a06-lab.js) است؛ تغییرش نده. */
+   ترتیب و تعداد فراخوانی‌های تصادفی همان کد قبلی (shared/ui/commonfactor-lab.js) است؛ تغییرش نده. */
 window.CALC = window.CALC || {};
 window.CALC.A06 = function (u) {
   var R = u.R, shuf = u.shuffled;

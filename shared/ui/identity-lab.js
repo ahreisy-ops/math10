@@ -57,5 +57,5 @@
             return { ask: q.lead ? q.lead : 'در عبارت $' + q.tex + '$، ' + q.prompt, opts: opts.map(v => ({ h: q.rich ? v : '$' + v + '$', ok: C.isRight(q, v) })), expl: () => q.why };
         }));
     }
-    window.A05Lab = { init, practice };
+    window.IdentityLab = { init, practice };
 })();

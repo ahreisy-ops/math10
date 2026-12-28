@@ -1,7 +1,7 @@
 /* محاسبهٔ درس A01 (محاسبهٔ مقدار عبارت جبری) — توابع خالص، بدون DOM و بدون MathLite.
    u = { R, NZ, shuffled, fa, LV }: R/NZ/shuffled از shared/core/utils.js (K0._u)، fa = MathLite.fa، LV = window.LinearValues.
-   ترتیب و تعداد فراخوانی‌های تصادفی همان کد قبلی (shared/ui/a01-lab.js) است؛ تغییرش نده.
-   رشته‌های label/correct/wrong/tex متن ساده‌اند (فرمول‌ها با $…$)؛ رندرشان کار a01-lab.js است. */
+   ترتیب و تعداد فراخوانی‌های تصادفی همان کد قبلی (shared/ui/substitution-lab.js) است؛ تغییرش نده.
+   رشته‌های label/correct/wrong/tex متن ساده‌اند (فرمول‌ها با $…$)؛ رندرشان کار substitution-lab.js است. */
 window.CALC = window.CALC || {};
 window.CALC.A01 = function (u) {
   var rnd = u.R, nz = u.NZ, fa = u.fa, LV = u.LV;

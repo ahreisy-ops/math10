@@ -1,7 +1,7 @@
 /* محاسبهٔ درس A05 (مربع دوجمله‌ای و اتحادها) — توابع خالص، بدون DOM و بدون MathLite.
    ورودی و خروجی فقط داده‌های ساده است. u = { R } (از shared/core/utils.js: K0._u)؛ Math.random هم مستقیم به کار می‌رود.
-   ترتیب و تعداد فراخوانی‌های تصادفی همان کد قبلی (shared/ui/a05-lab.js) است؛ تغییرش نده.
-   رشته‌های why/lead/ans/choices فقط متن‌اند (فرمول‌ها با $…$)؛ رندرشان کار a05-lab.js است. */
+   ترتیب و تعداد فراخوانی‌های تصادفی همان کد قبلی (shared/ui/identity-lab.js) است؛ تغییرش نده.
+   رشته‌های why/lead/ans/choices فقط متن‌اند (فرمول‌ها با $…$)؛ رندرشان کار identity-lab.js است. */
 window.CALC = window.CALC || {};
 window.CALC.A05 = function (u) {
   var rand = u.R;

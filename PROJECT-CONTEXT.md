@@ -25,7 +25,7 @@ index.html                 ← منو (menu/menu.js, menu.css)
 data/chN.js, chapters.js, chapter-info.js   ← منبع مشترک فصل‌ها (meta, skills, count, ready؛ ثبت فصل‌ها)
 shared/css/{tokens,base,katex.min}.css      ← متغیرها و ظاهر پایهٔ مشترک
 shared/core/{loader,math,utils,katex.min}.js
-shared/ui/<ماژول>.js + <ماژول>.css           ← هر ماژول CSS اختصاصی خودش را دارد (lessonkit(H.*), coord, binsort, slotfill, numberline, frac, exsteps، algebra2، a01/a05/a06/a07a08-lab، gslider، inputs، trikit، cardpick، charts، totop، …)؛ heroes.js، venn.js، linear-values.js، cardpick.js و charts.js بدون CSS
+shared/ui/<ماژول>.js + <ماژول>.css           ← هر ماژول CSS اختصاصی خودش را دارد (lessonkit(H.*), coord, binsort, slotfill, numberline, frac, exsteps، expandlab، a01/a05/a06/a07a08-lab، gslider، inputs، trikit، cardpick، charts، totop، …)؛ heroes.js، venn.js، linear-values.js، cardpick.js و charts.js بدون CSS
 exam/{exam.html, app.js, report.js, exam.css, questions-chapterN.js, …}
 courses/{course.html, core.js, mathfit.js, course.css, lesson-base.css}
 courses/lessons/chN/<id>.js + <id>.css + chN.css   ← هر درس؛ <id>.css با css:true در درس؛ chN.css مشترک فصل

@@ -1,7 +1,7 @@
 /* محاسبهٔ درس A04 (ضرب عبارت‌های جبری) — توابع خالص، بدون DOM و بدون MathLite.
    ورودی و خروجی فقط داده‌های ساده است (عدد، متن، آرایه، آبجکت). u = { R, NZ, shuffled } (از shared/core/utils.js: K0._u).
-   ترتیب و تعداد فراخوانی‌های تصادفی همان کد قبلی (shared/ui/algebra2.js) است؛ تغییرش نده.
-   متن‌های tex/ex/okMsg/badMsg رشتهٔ ساده‌اند (با $…$ برای فرمول) و نمایش آن‌ها کار algebra2.js است. */
+   ترتیب و تعداد فراخوانی‌های تصادفی همان کد قبلی (shared/ui/expand-lab.js) است؛ تغییرش نده.
+   متن‌های tex/ex/okMsg/badMsg رشتهٔ ساده‌اند (با $…$ برای فرمول) و نمایش آن‌ها کار expand-lab.js است. */
 window.CALC = window.CALC || {};
 window.CALC.A04 = function (u) {
   var R = u.R, N = u.NZ, shuf = u.shuffled;

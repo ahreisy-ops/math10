@@ -1,4 +1,4 @@
-/* ماژول a01lab (آزمایشگاه کارت‌های A01): a01-three، a01-card-entry، a01-number-input، a01-center، a01-expression-list؛ با needs: a01lab لود می‌شود. قاعده‌های #A01-lab و #A01-quiz مخصوص درس‌اند و در ch2.css می‌مانند. */
+/* ماژول substlab (آزمایشگاه کارت‌های A01): a01-three، a01-card-entry، a01-number-input، a01-center، a01-expression-list؛ با needs: substlab لود می‌شود. قاعده‌های #A01-lab و #A01-quiz مخصوص درس‌اند و در ch2.css می‌مانند. */
 .a01-three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }

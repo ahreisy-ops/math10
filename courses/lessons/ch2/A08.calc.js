@@ -1,11 +1,11 @@
 /* محاسبهٔ درس A08 (کسرهای جبری و مقدار غیرمجاز) — توابع خالص، بدون DOM و بدون MathLite.
    ورودی و خروجی فقط داده‌های ساده است. u = { R, NZ, shuffled } (از shared/core/utils.js: K0._u).
-   ترتیب و تعداد فراخوانی‌های تصادفی همان کد قبلی (shared/ui/a07a08-labs.js) است؛ تغییرش نده.
-   رشته‌های tex/prompt/reason/reason متن ساده‌اند (فرمول‌ها با $…$)؛ رندرشان کار a07a08-labs.js است. */
+   ترتیب و تعداد فراخوانی‌های تصادفی همان کد قبلی (shared/ui/factor-fraction-lab.js) است؛ تغییرش نده.
+   رشته‌های tex/prompt/reason/reason متن ساده‌اند (فرمول‌ها با $…$)؛ رندرشان کار factor-fraction-lab.js است. */
 window.CALC = window.CALC || {};
 window.CALC.A08 = function (u) {
   var R = u.R, nz = u.NZ, shuffle = u.shuffled;
-  /* فرمولِ درون‌متنِ پیش‌رندر در نسخهٔ قبلی با M ساخته می‌شد؛ اینجا فقط نشانه‌گذاری می‌شود: ⟦tex⟧ (رندر با a07a08-labs.js) */
+  /* فرمولِ درون‌متنِ پیش‌رندر در نسخهٔ قبلی با M ساخته می‌شد؛ اینجا فقط نشانه‌گذاری می‌شود: ⟦tex⟧ (رندر با factor-fraction-lab.js) */
   var MARK = function (t) { return '\u27E6' + t + '\u27E7'; };
   const sign = n => n < 0 ? String(n) : '+' + n;
   /* ---------- «آیا حذف مجاز است؟» ---------- */

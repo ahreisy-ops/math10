@@ -1,4 +1,4 @@
-/* ماژول a78lab (آزمایشگاه‌های A07 و A08): کلاس‌های a78-* ؛ با needs: a78lab لود می‌شود. .a78-inline-math و .a78-ask مشترک‌اند و در هسته می‌مانند. */
+/* ماژول factorlab (آزمایشگاه‌های A07 و A08): کلاس‌های a78-* ؛ با needs: factorlab لود می‌شود. .a78-inline-math و .a78-ask مشترک‌اند و در هسته می‌مانند. */
 .a78-actions {
   display: flex;
   justify-content: center;

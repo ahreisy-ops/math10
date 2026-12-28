@@ -1,6 +1,6 @@
 /* A03 — خاصیت توزیع؛ بارگذاری هنگام بازشدن درس */
 window.LESSONS=window.LESSONS||{};
-window.LESSONS.A03={calc:true,needs:['utils', 'algebra2','kit', 'btn'],setup:function(K0){
+window.LESSONS.A03={calc:true,needs:['utils', 'expandlab','kit', 'btn'],setup:function(K0){
  var K=Object.create(K0);
  return {html:function(){var h='';
  h+=K.sn('1','چرا توزیع درست است؟');
@@ -37,5 +37,5 @@ window.LESSONS.A03={calc:true,needs:['utils', 'algebra2','kit', 'btn'],setup:fun
  h+=K.sn('4','آزمون پایانی');
  h+='<p>پنج تمرین با اعداد تازه؛ پس از هر پاسخ، بازخورد را ببین و در پایان دور جدیدی شروع کن.</p><div id="A03-practice" class="alg2-slot cover practice-frame"></div>';
  h+=K.box('sum','بعد از این درس باید بتوانی','<ul><li>ضریب را در همهٔ جمله‌های داخل پرانتز ضرب کنی.</li><li>پرانتزِ دارای ضریب منفی را با علامت‌های درست باز کنی.</li><li>پس از توزیع، جمله‌های هم‌نوع را ترکیب کنی.</li></ul>');
- return h;},init:function(panel){window.Algebra2.init(panel,'A03',window.CALC.A03(K0._u));}};
+ return h;},init:function(panel){window.ExpandLab.init(panel,'A03',window.CALC.A03(K0._u));}};
 }};

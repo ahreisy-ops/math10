@@ -1,4 +1,4 @@
-/* ماژول algebra2 (تمرین‌های گزینه‌ای A02 تا A04): alg2-options/actions/area/strip و a2-question؛ با needs: algebra2 لود می‌شود. .practice-frame و .alg2-slot کلاس پوستهٔ خود درس‌اند و در هسته می‌مانند. */
+/* ماژول expandlab (تمرین‌های گزینه‌ای A02 تا A04): alg2-options/actions/area/strip و a2-question؛ با needs: expandlab لود می‌شود. .practice-frame و .alg2-slot کلاس پوستهٔ خود درس‌اند و در هسته می‌مانند. */
 .alg2-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

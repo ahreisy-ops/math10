@@ -89,5 +89,5 @@
             };
         }));
     }
-    window.A78Lab = { init: function (panelEl, id, C) { if (id === 'A07') A07(panelEl, C); else { A08(panelEl, C); extra08(panelEl, C) } practice(panelEl, id, C) } };
+    window.FactorFractionLab = { init: function (panelEl, id, C) { if (id === 'A07') A07(panelEl, C); else { A08(panelEl, C); extra08(panelEl, C) } practice(panelEl, id, C) } };
 })();

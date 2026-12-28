@@ -1,6 +1,6 @@
 /* A07 — آموزش تجزیهٔ درجه دوم و آزمایشگاه دو عدد */
 window.LESSONS=window.LESSONS||{};
-window.LESSONS.A07={calc:true,needs:['utils', 'a78lab','kit', 'btn'],setup:function(K0){
+window.LESSONS.A07={calc:true,needs:['utils', 'factorlab','kit', 'btn'],setup:function(K0){
  const K=Object.create(K0);
  return {html:function(){let h='';
  h+=K.sn('1','از اتحاد جملهٔ مشترک تا تجزیه');
@@ -27,5 +27,5 @@ window.LESSONS.A07={calc:true,needs:['utils', 'a78lab','kit', 'btn'],setup:funct
  h+=K.sn('5','آزمون پایانی');
  h+='<p>در هر سؤال، عبارت داده‌شده را واقعاً بررسی کن و تجزیه یا مرحلهٔ درست را برگزین. پس از ثبت پاسخ، دلیل درستی یا نادرستی آن را بررسی کن.</p><div id="A07-practice" class="alg2-slot cover practice-frame"></div>';
  h+=K.box('sum','بعد از این درس باید بتوانی','<ul><li>اتحاد جملهٔ مشترک را وارونه استفاده کنی.</li><li>دو عدد مناسب را با هر دو شرط جمع و ضرب پیدا کنی.</li><li>از مزدوج و مربع کامل برای تجزیه استفاده کنی.</li><li>تجزیهٔ چندمرحله‌ای را کامل کنی و با بسط بررسی کنی.</li></ul>');
- return h;},init:function(panel){window.A78Lab.init(panel,'A07',window.CALC.A07(K0._u));}};
+ return h;},init:function(panel){window.FactorFractionLab.init(panel,'A07',window.CALC.A07(K0._u));}};
 }};

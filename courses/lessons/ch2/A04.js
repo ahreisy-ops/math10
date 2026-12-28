@@ -1,7 +1,7 @@
 /* A04 — ضرب عبارت‌های جبری، نمایش تصویری و کارگاه تعاملی */
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.A04 = { css: true, calc: true,
-  needs: ['utils', 'algebra2', 'kit', 'btn'], setup: function (K0) {
+  needs: ['utils', 'expandlab', 'kit', 'btn'], setup: function (K0) {
     var K = Object.create(K0);
     return {
       html: function () {
@@ -81,7 +81,7 @@ window.LESSONS.A04 = { css: true, calc: true,
         h += '<p>پنج پرسش با اعداد تازه؛ پس از پاسخ، بازخورد را ببین و در پایان دور جدیدی شروع کن.</p><div id="A04-practice" class="alg2-slot cover practice-frame"></div>';
         h += K.box('sum', 'بعد از این درس باید بتوانی', '<ul><li>تک‌جمله‌ای را در چندجمله‌ای ضرب کنی.</li><li>چهار ضرب لازم برای دو دوجمله‌ای را پیدا و جمله‌های هم‌نوع را جمع کنی.</li><li>مدل مساحتی را با چهار ضرب مربوط به آن تطبیق دهی.</li><li>فرق ضرب توان‌ها، جمع توان‌ها و توانِ یک توان را توضیح دهی.</li></ul>');
         return h;
-      }, init: function (panel) { window.Algebra2.init(panel, 'A04', window.CALC.A04(K0._u)); }
+      }, init: function (panel) { window.ExpandLab.init(panel, 'A04', window.CALC.A04(K0._u)); }
     };
   }
 };

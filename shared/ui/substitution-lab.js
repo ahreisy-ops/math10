@@ -44,5 +44,5 @@
       };
     }));
   }
-  window.A01Lab = { start: (a, b, C) => { lab(a, C); quiz(b, C); } };
+  window.SubstLab = { start: (a, b, C) => { lab(a, C); quiz(b, C); } };
 })();

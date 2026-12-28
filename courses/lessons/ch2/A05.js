@@ -1,6 +1,6 @@
 /* A05 — اتحادهای جبری پایه؛ بارگذاری مستقل */
 window.LESSONS=window.LESSONS||{};
-window.LESSONS.A05={calc:true,needs:['utils', 'a05lab','kit', 'btn'],setup:function(K0){
+window.LESSONS.A05={calc:true,needs:['utils', 'identitylab','kit', 'btn'],setup:function(K0){
  var K=Object.create(K0);
  return {html:function(){var h='';
  h+=K.sn('1','چرا اتحادها درست‌اند؟');
@@ -48,5 +48,5 @@ window.LESSONS.A05={calc:true,needs:['utils', 'a05lab','kit', 'btn'],setup:funct
  h+=K.sn('4','آزمون پایانی');
  h+='<p>ده چالش متنوع از اتحادهای این درس: بسط، تجزیه، جملهٔ گمشده و تشخیص خطا. سؤال‌ها در دور بعد با اعداد جدید ساخته می‌شوند.</p><div id="A05-practice" class="alg2-slot cover practice-frame"></div>';
  h+=K.box('sum','بعد از این درس باید بتوانی','<ul><li>جملهٔ میانی در مربع مجموع و تفاضل را با دو ضرب متقاطع توضیح بدهی.</li><li>اتحادهای مربع مجموع، مربع تفاضل، مزدوج و جملهٔ مشترک را در مثال‌ها به کار ببری.</li><li>الگوی مجموع و تفاضل مکعب‌ها، مکعب دوجمله‌ای و مربع سه‌جمله‌ای را بشناسی.</li><li>تفاضل دو مربع را تجزیه و برای محاسبهٔ سریع استفاده کنی.</li><li>تفاوت مربع تفاضل و تفاضل مربع‌ها را تشخیص بدهی.</li></ul>');
- return h;},init:function(panel){var C=window.CALC.A05(K0._u);window.A05Lab.init(panel.querySelector('#A05-explore'),C);window.A05Lab.practice(panel.querySelector('#A05-practice'),C);}};
+ return h;},init:function(panel){var C=window.CALC.A05(K0._u);window.IdentityLab.init(panel.querySelector('#A05-explore'),C);window.IdentityLab.practice(panel.querySelector('#A05-practice'),C);}};
 }};

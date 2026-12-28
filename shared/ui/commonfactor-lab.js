@@ -16,5 +16,5 @@ H.final(lab,C.KINDS.map((_,i)=>()=>{if(!i)lq=C.newRound(C.KINDS);const q=lq[i];
 let qs=[];
 H.final(test,C.TYPES.map((_,i)=>()=>{if(!i)qs=C.newRound(C.TYPES);const q=qs[i];
  return{ask:inlinePrompt(q,tx),opts:q.opts.map(o=>({h:tx(o),ok:C.isRight(q,o)})),expl:()=>'<div class="dm">'+tx(q.st)+'</div><p class="a06-goal"><b>هدف این سؤال:</b> '+C.goal[q.type]+'</p>'};}));}
-window.A06Lab={init};
+window.CommonFactorLab={init};
 })();
