@@ -1,7 +1,8 @@
 /* درس مهارت P01 — احتمال ساده در حالت‌های هم‌شانس (فصل ۷) */
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
-window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P01.calc.js (window.CALC.P01) */
+window.LESSONS.P01 = {
+  css: true, calc: true,   /* منطق محاسبه در P01.calc.js (window.CALC.P01) */
   needs: ['utils', 'exsteps', 'kit', 'pmstep', 'wheel', 'chance', 'btn'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -83,7 +84,7 @@ window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P0
         h += wheelBox(rd.sel, rd.n, false);
         h += '<p class="legend">' + fa(rd.k) + ' قسمت سبز و ' + fa(rd.n - rd.k) + ' قسمت غیرسبز، از ' + fa(rd.n) + ' قسمتِ هم‌اندازه</p>';
         if (!res) {
-          h += '<div class="opts ops-row">' + UI.btn({ text: 'شرط روی سبز', data: { bet: 1 }, disabled: busy }) + '' + UI.btn({ text: 'شرط روی غیرسبز', data: { bet: 0 }, disabled: busy }) + '</div>';
+          h += '<div class="opts ops-row ops-shadow">' + UI.btn({ text: 'شرط روی سبز', data: { bet: 1 }, disabled: busy }) + '' + UI.btn({ text: 'شرط روی غیرسبز', data: { bet: 0 }, disabled: busy }) + '</div>';
         } else {
           c = C.stake(rd, res.bet); w = res.win; pc = c / rd.n;
           msg = pc === 0.5 ? 'هر دو انتخاب شانسِ برابر داشتند؛ نتیجه فقط تصادف بود.'
