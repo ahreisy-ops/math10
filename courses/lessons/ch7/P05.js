@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.P05 = { css: true, calc: true,   /* منطق محاسبه در P05.calc.js (window.CALC.P05) */
-  needs: ['utils', 'charts', 'exsteps', 'kit'],
+  needs: ['utils', 'charts', 'exsteps', 'kit', 'btn'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -46,7 +46,7 @@ window.LESSONS.P05 = { css: true, calc: true,   /* منطق محاسبه در P0
       function paint() {
         var h = '<p class="ask">ردیفِ «' + ROWS[tr] + '» را با ستونِ «' + COLS[tc] + '» ببین: فروش چقدر بوده؟ (روی خانهٔ درست بزن)</p>' + TableKit.build([[''].concat(COLS.map(function (c, j) { return done && j === tc ? { h: c, c: 'hl' } : c; }))].concat(ROWS.map(function (r, i) { return [done && i === tr ? { h: r, c: 'hl' } : r].concat(T[i].map(function (v, j) { var c = 'pk'; if (done) { if (i === tr && j === tc) { c = 'ok'; } else if (sel && sel[0] === i && sel[1] === j) { c = 'bad'; } else if ((i === tr && j < tc) || (j === tc && i < tr)) { c = 'row'; } else { c = ''; } } return { h: fa(v), c: c, a: 'data-i="' + i + '" data-j="' + j + '"' }; })); })), { head: 'both', cls: 'ftt' });
         if (done) { h += '<div class="fb ' + (sel[0] === tr && sel[1] === tc ? 'ok' : 'bad') + '">' + (sel[0] === tr && sel[1] === tc ? 'درست است! ✓' : 'این خانه ردیفِ «' + ROWS[sel[0]] + '» و ستونِ «' + COLS[sel[1]] + '» است.') + '</div><p class="legend" style="font-size:.92rem;color:var(--ink)">جواب در تقاطعِ ردیف و ستون است: ' + fa(T[tr][tc]) + '.</p>'; }
-        h += '<div class="opts ops-row"><button type="button" class="btn primary" data-nw="1" data-scroll>جدول دیگر</button></div>';
+        h += '<div class="opts ops-row">' + UI.btn({ text: 'جدول دیگر', data: { nw: 1, scroll: '' }, type: 'primary' }) + '</div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {
@@ -62,7 +62,7 @@ window.LESSONS.P05 = { css: true, calc: true,   /* منطق محاسبه در P0
         var h = '<div class="chw">' + dsChart(d, { hi: idx === null ? undefined : idx, showAt: idx === null ? undefined : idx, guide: idx === null ? undefined : idx, interactive: true }) + '</div>';
         if (idx === null) { h += '<p class="legend">روی یکی از ستون‌ها بزن تا مقدارش را ببینی.</p>'; }
         else { var v = d.vals[idx]; h += '<div class="fb ok">ستونِ «' + d.labels[idx] + '» تا خطِ ' + fa(v) + ' بالا آمده؛ پس مقدارش ' + fa(v) + ' است. (هر خطِ محور ' + fa(d.step) + ' واحد است.)</div>'; }
-        h += '<div class="opts ops-row"><button type="button" class="btn primary" data-nw="1" data-scroll=".chw">نمودار دیگر</button></div>';
+        h += '<div class="opts ops-row">' + UI.btn({ text: 'نمودار دیگر', data: { nw: 1, scroll: '.chw' }, type: 'primary' }) + '</div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) { var bar = e.target.closest('.bar'), b = e.target.closest('button'); if (bar) { idx = +bar.dataset.i; paint(); } else if (b && b.dataset.nw) { d = mkDS({ dupOk: true }); idx = null; paint(); } });

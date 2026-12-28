@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.P02 = { css: true, calc: true,   /* منطق محاسبه در P02.calc.js (window.CALC.P02) */
-  needs: ['utils', 'kit', 'tree'],
+  needs: ['utils', 'kit', 'tree', 'btn'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -31,7 +31,7 @@ window.LESSONS.P02 = { css: true, calc: true,   /* منطق محاسبه در P0
     K.spaceMaker = function (host) {
       var key = 'coin';
       function paint() {
-        var S = SETS[key], h = '<div class="chips p7-fa">' + Object.keys(SETS).map(function (k) { return '<button type="button" class="chip' + (k === key ? ' on' : '') + '" data-k="' + k + '">' + SETS[k].n + '</button>'; }).join('') + '</div>';
+        var S = SETS[key], h = '<div class="chips p7-fa">' + Object.keys(SETS).map(function (k) { return '' + UI.btn({ text: SETS[k].n, type: 'chip', cls: k === key ? 'on' : '', data: { k: k } }) + ''; }).join('') + '</div>';
         h += '<p class="ask" style="text-align:center">همهٔ حالت‌های ممکنِ «پرتاب ' + S.n.replace('یک ', '') + '»:</p>' + (key === 'coin2' ? treeSVG() : '');
         h += '<div class="oc' + (key === 'die' ? ' num' : '') + '">' + S.o.map(function (o, i) { return '<span class="dpill o appear" style="animation-delay:' + i * 0.04 + 's">' + fo(o) + '</span>'; }).join('') + '</div>';
         h += '<div class="set">S = <span class="ltr">' + setTxt(S.o) + '</span></div><div class="nleq vd"><i class="dpill is-accent">تعداد حالت‌ها: ' + fa(S.o.length) + '</i></div>';
@@ -47,13 +47,13 @@ window.LESSONS.P02 = { css: true, calc: true,   /* منطق محاسبه در P0
       var key = 'die', ei, sel, done;
       function nw() { ei = CA.newEvent(key); sel = {}; done = false; }
       function paint() {
-        var S = SETS[key], truth = CA.truth(key, ei), h = '<div class="chips p7-fa"><button type="button" class="chip' + (key === 'die' ? ' on' : '') + '" data-k="die">تاس</button><button type="button" class="chip' + (key === 'coin2' ? ' on' : '') + '" data-k="coin2">دو سکه</button></div>', ok;
+        var S = SETS[key], truth = CA.truth(key, ei), h = '<div class="chips p7-fa">' + UI.btn({ text: 'تاس', type: 'chip', cls: key === 'die' ? 'on' : '', data: { k: 'die' } }) + '' + UI.btn({ text: 'دو سکه', type: 'chip', cls: key === 'coin2' ? 'on' : '', data: { k: 'coin2' } }) + '</div>', ok;
         h += '<p class="ask">پیشامد: «' + CA.evDesc(key, ei) + '». حالت‌هایی را که در این پیشامد هستند علامت بزن:</p><div class="oc' + (key === 'die' ? ' num' : '') + '">' + S.o.map(function (o, i) { var on = sel[i], c = ''; if (done) { var t = CA.inEvent(key, ei, o); c = t && on ? ' ok' : t && !on ? ' miss' : !t && on ? ' bad' : ''; } else if (on) { c = ' on'; } return '<button type="button" class="dpill o' + c + '" data-i="' + i + '"' + (done ? ' disabled' : '') + '>' + fo(o) + '</button>'; }).join('') + '</div>';
         if (done) {
           ok = CA.checkEvent(key, ei, sel).ok;
           h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'درست است! ✓' : 'درست نبود؛ حالت‌های خط‌چین جا افتاده‌اند و قرمزها اضافه‌اند.') + '</div><div class="set">A = <span class="ltr">' + (truth.length ? setTxt(truth) : '{ } (مجموعهٔ تهی)') + '</span></div>' + (truth.length === 0 ? '<p class="legend">هیچ حالتی مطلوب نیست؛ این «پیشامد ناممکن» است.</p>' : truth.length === S.o.length ? '<p class="legend">همهٔ حالت‌ها مطلوب‌اند؛ این «پیشامد قطعی» است (برابر با خودِ فضای نمونه).</p>' : '');
         }
-        h += '<div class="opts ' + (done ? 'ops-row' : 'pair-row') + '">' + (done ? '' : '<button type="button" class="btn" data-go="1">بررسی</button>') + '<button type="button" class="btn primary" data-nw="1" data-scroll>پیشامد دیگر</button></div>';
+        h += '<div class="opts ' + (done ? 'ops-row' : 'pair-row') + '">' + (done ? '' : '' + UI.btn({ text: 'بررسی', data: { go: 1 } }) + '') + '' + UI.btn({ text: 'پیشامد دیگر', data: { nw: 1, scroll: '' }, type: 'primary' }) + '</div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {
@@ -66,7 +66,7 @@ window.LESSONS.P02 = { css: true, calc: true,   /* منطق محاسبه در P0
     K.diceGrid = function (host) {
       var ci = 0;
       function paint() {
-        var h = '<div class="chips p7-fa">' + CA.gridDesc.map(function (d, i) { return '<button type="button" class="chip' + (i === ci ? ' on' : '') + '" data-c="' + i + '" style="font-size:.82rem">' + d + '</button>'; }).join('') + '</div><div class="dg6"><span class="h"></span>', a, b, n = 0, ev = [];
+        var h = '<div class="chips p7-fa">' + CA.gridDesc.map(function (d, i) { return '' + UI.btn({ text: d, type: 'chip', cls: i === ci ? 'on' : '', data: { c: i }, attrs: { style: 'font-size:.82rem' } }) + ''; }).join('') + '</div><div class="dg6"><span class="h"></span>', a, b, n = 0, ev = [];
         for (b = 1; b <= 6; b++) { h += '<span class="h">' + fa(b) + '</span>'; }
         for (a = 1; a <= 6; a++) { h += '<span class="h">' + fa(a) + '</span>'; for (b = 1; b <= 6; b++) { var t = CA.gridHit(ci, a, b); if (t) { n++; ev.push('<span dir="ltr">(' + fa(a) + ', ' + fa(b) + ')</span>'); } h += '<span class="' + (t ? 'hit' : '') + '">' + fa(a + b) + '</span>'; } }
         h += '</div><p class="legend">سطر: تاس اول · ستون: تاس دوم · عدد داخل هر خانه: مجموع دو تاس</p><div class="fb ok">در ' + fa(n) + ' خانه از ' + fa(36) + ' خانه این پیشامد رخ می‌دهد؛ یعنی پیشامد ' + fa(n) + ' عضو دارد و فضای نمونه ' + fa(36) + ' عضو.</div><div class="ex">اعضای پیشامد: <span class="ltr">' + setTxt(ev) + '</span></div>';

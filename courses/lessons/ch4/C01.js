@@ -70,7 +70,7 @@ window.LESSONS.C01 = { css: true, calc: true,   /* منطق محاسبه در C0
 
     /* ============ ۴) علامت ← ناحیه ============ */
     K.signGame = function (host) {
-      var tgl = function (it, k, dis) { return '<span class="cd-tg">' + [1, -1].map(function (v) { return '<button type="button" data-g="' + k + '" data-v="' + v + '" class="' + (it.tg[k] === v ? 'on' : '') + '"' + (dis ? ' disabled' : '') + '>' + (v > 0 ? '+' : '\u2212') + '</button>'; }).join('') + '</span>'; };
+      var tgl = function (it, k, dis) { return UI.pm({ value: it.tg[k], data: { g: k }, disabled: dis }); };
       hunt(host, {
         once: true,
         make: function () {
@@ -137,7 +137,7 @@ window.LESSONS.C01 = { css: true, calc: true,   /* منطق محاسبه در C0
     /* ============ ۶) آینه: (a, b) و (b, a) ============ */
     K.mirror = function (host) {
       var sa = 1, sb = -1, seen = {}, rowsT = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
-      var grp = function (k, txt, cur) { return '<div class="cd-mg"><span class="cd-sgl">' + '$' + txt + '$' + '</span><span class="cd-tg fa"><button type="button" data-k="' + k + '" data-v="1" class="' + (cur === 1 ? 'on' : '') + '">مثبت</button><button type="button" data-k="' + k + '" data-v="-1" class="' + (cur === -1 ? 'on' : '') + '">منفی</button></span></div>'; };
+      var grp = function (k, txt, cur) { return '<div class="cd-mg"><span class="cd-sgl">' + '$' + txt + '$' + '</span>' + UI.pm({ value: cur, data: { k: k } }) + '</div>'; };
       var line = function (nm, tex, reg) { return '<div class="cd-cr">' + C.pill(nm, reg) + '<span class="cd-cm">' + tex + '</span><b>' + RE(reg) + '</b></div>'; };
       host.innerHTML = rr('<div class="cd-mir"><div class="cd-mp" id="mpl"></div><div class="cd-mr"><div class="cd-mc" id="mcl"></div><div class="cd-cmp" id="min"></div><p class="cd-cap">جدول کشف‌ها: بالا علامت‌های $(a,b)$، پایین شمارهٔ ناحیهٔ $P$ ← ناحیهٔ $Q$</p><div class="cd-chips" id="mtb"></div><div class="end-actions cd-center">' + UI.btn({ text: 'بازنشانی جدول', type: 'primary', data: { rs: 1 } }) + '</div></div></div>');
       var pl = host.querySelector('#mpl'), cl = host.querySelector('#mcl'), info = host.querySelector('#min'), tb = host.querySelector('#mtb');

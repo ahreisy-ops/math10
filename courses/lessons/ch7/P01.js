@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P01.calc.js (window.CALC.P01) */
-  needs: ['utils', 'exsteps', 'kit', 'pmstep', 'wheel', 'chance'],
+  needs: ['utils', 'exsteps', 'kit', 'pmstep', 'wheel', 'chance', 'btn'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -56,7 +56,7 @@ window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P0
       function startGame() { phase = 1; ri = 0; wins = 0; smart = 0; newRound(); }
       function tabs() {
         var cur = phase === 0 ? 0 : 1;
-        function t(i, label, done) { return '<button type="button" class="chip' + (cur === i ? ' on' : '') + '" data-tab="' + i + '" aria-pressed="' + (cur === i ? 'true' : 'false') + '">' + (done ? '✓ ' : '') + label + '</button>'; }
+        function t(i, label, done) { return '' + UI.btn({ text: (done ? '✓ ' : '') + label, type: 'chip', cls: cur === i ? 'on' : '', data: { tab: i }, attrs: { 'aria-pressed': cur === i } }) + ''; }
         return '<div class="chips p7-fa">' + t(0, 'بساز', bdone) + t(1, 'شرط‌بندی', false) + '</div>';
       }
       function f2(v) { return v.toFixed(2); }
@@ -73,8 +73,8 @@ window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P0
         h += wheelBox(sel, n, true);
         h += '<p class="legend">روی هر قسمتِ چرخ بزن تا سبز یا غیرسبز شود.</p>';
         h += K.dm('P=\\dfrac{' + k + '}{' + n + '}' + (k > 0 && g > 1 ? '=' + ps : ''));
-        h += '<div class="opts ops-row ops-shadow"><button type="button" class="btn" data-clr="1">بازنشانی</button></div>';
-        if (ok) { h += '<div class="fb ok">' + ms.win(k) + '</div><div class="opts pair-row"><button type="button" class="btn primary" data-nx="1" data-scroll>' + (m < MS.length - 1 ? 'ماموریت بعدی' : 'شروع بازی') + '</button></div>'; }
+        h += '<div class="opts ops-row ops-shadow">' + UI.btn({ text: 'بازنشانی', data: { clr: 1 } }) + '</div>';
+        if (ok) { h += '<div class="fb ok">' + ms.win(k) + '</div><div class="opts pair-row">' + UI.btn({ text: m < MS.length - 1 ? 'ماموریت بعدی' : 'شروع بازی', data: { nx: 1, scroll: '' }, type: 'primary' }) + '</div>'; }
         else { h += '<p class="legend">' + ms.hint(k) + '</p>'; }
         return h;
       }
@@ -83,14 +83,14 @@ window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P0
         h += wheelBox(rd.sel, rd.n, false);
         h += '<p class="legend">' + fa(rd.k) + ' قسمت سبز و ' + fa(rd.n - rd.k) + ' قسمت غیرسبز، از ' + fa(rd.n) + ' قسمتِ هم‌اندازه</p>';
         if (!res) {
-          h += '<div class="opts ops-row"><button type="button" class="btn" data-bet="1"' + (busy ? ' disabled' : '') + '>شرط روی سبز</button><button type="button" class="btn" data-bet="0"' + (busy ? ' disabled' : '') + '>شرط روی غیرسبز</button></div>';
+          h += '<div class="opts ops-row">' + UI.btn({ text: 'شرط روی سبز', data: { bet: 1 }, disabled: busy }) + '' + UI.btn({ text: 'شرط روی غیرسبز', data: { bet: 0 }, disabled: busy }) + '</div>';
         } else {
           c = C.stake(rd, res.bet); w = res.win; pc = c / rd.n;
           msg = pc === 0.5 ? 'هر دو انتخاب شانسِ برابر داشتند؛ نتیجه فقط تصادف بود.'
             : pc > 0.5 ? (w ? 'انتخابِ خوبی بود و نتیجه هم به نفعت شد.' : 'انتخابت درست بود، اما احتمالِ بالا یعنی «محتمل‌تر»، نه «قطعی». این‌بار تصادف به ضرر تو شد.')
               : (w ? 'این‌بار شانس آوردی؛ احتمالِ انتخابت کمتر از نصف بود و در دورهای زیاد بیشتر می‌بازی.' : 'انتخابت شانسِ کمی داشت؛ سمتِ دیگر محتمل‌تر بود.');
           h += '<div class="fb' + (pc > 0.5 ? ' ok' : pc < 0.5 ? ' bad' : '') + '"><b>چرخ روی ' + (res.g ? 'سبز' : 'غیرسبز') + ' ایستاد؛ ' + (w ? 'بردی.' : 'باختی.') + '</b> شانسِ انتخابت ' + '$' + frU(c, rd.n) + '$' + ' بود. ' + msg + '</div>';
-          h += '<div class="opts pair-row"><button type="button" class="btn primary" data-next="1" data-scroll>' + (ri < ROUNDS - 1 ? 'دور بعد' : 'نتیجهٔ بازی') + '</button></div>';
+          h += '<div class="opts pair-row">' + UI.btn({ text: ri < ROUNDS - 1 ? 'دور بعد' : 'نتیجهٔ بازی', data: { next: 1, scroll: '' }, type: 'primary' }) + '</div>';
         }
         h += '<p class="legend">امتیاز: ' + fa(wins) + ' برد از ' + fa(ri + (res ? 1 : 0)) + ' دور</p>';
         return h;
@@ -98,7 +98,7 @@ window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P0
       function paintEnd() {
         return '<div class="fb ok"><b>' + fa(wins) + ' بار از ' + fa(ROUNDS) + ' دور بردی.</b> ' + fa(smart) + ' بار روی سمتی شرط بستی که شانسش دست‌کم نصف بود.</div>' +
           '<p>انتخابِ درست، برد را تضمین نکرد و گاهی انتخابِ ضعیف هم برد؛ چون چرخش <b>تصادفی</b> است. اما کسی که همیشه روی سمتِ بزرگ‌تر شرط ببندد، در دورهای زیاد بیشتر می‌برد. احتمال دقیقاً همین را می‌سنجد: نه «چه می‌شود»، بلکه «چقدر محتمل است». این موضوع را در پرتاب‌های زیاد، در بخش ' + fa(4) + ' هم می‌بینی.</p>' +
-          '<div class="opts pair-row"><button type="button" class="btn primary" data-again="1" data-scroll>دوباره بازی کن</button></div>';
+          '<div class="opts pair-row">' + UI.btn({ text: 'دوباره بازی کن', data: { again: 1, scroll: '' }, type: 'primary' }) + '</div>';
       }
       function paint() {
         var body = phase === 0 ? paintBuild() : phase === 1 ? paintPlay() : paintEnd(), h, f;
@@ -152,7 +152,7 @@ window.LESSONS.P01 = { css: true, calc: true,   /* منطق محاسبه در P0
         for (i = 0; i < n; i++) { run += flips[i]; pts.push(x(i + 1).toFixed(1) + ',' + y(run / (i + 1)).toFixed(1)); }
         if (n) { s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#0e8f7e" stroke-width="1.8" stroke-linejoin="round"/><circle cx="' + x(n) + '" cy="' + y(up / n) + '" r="4.5" fill="#ffc233" stroke="#14213d" stroke-width="2"/>'; }
         s += '<text x="' + (W / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12" font-family="Vazirmatn" fill="#5a6a85">تعداد پرتاب‌ها: ' + fa(n) + '</text></svg>';
-        h = '<div class="opts ops-row ops-shadow"><button type="button" class="btn" data-c="1">1 پرتاب</button><button type="button" class="btn" data-c="10">10 پرتاب</button><button type="button" class="btn" data-c="100">100 پرتاب</button><button type="button" class="btn" data-clr="1">بازنشانی</button></div>' + s;
+        h = '<div class="opts ops-row ops-shadow">' + UI.btn({ text: '1 پرتاب', data: { c: 1 } }) + '' + UI.btn({ text: '10 پرتاب', data: { c: 10 } }) + '' + UI.btn({ text: '100 پرتاب', data: { c: 100 } }) + '' + UI.btn({ text: 'بازنشانی', data: { clr: 1 } }) + '</div>' + s;
         h += '<div class="nleq vd"><i class="dpill is-accent">' + (n ? 'رو: ' + fa(up) : 'رو: 0') + '</i><i class="dpill is-pink">' + (n ? 'پشت: ' + fa(n - up) : 'پشت: 0') + '</i></div>';
         h += '<p class="legend" style="font-size:.92rem;color:var(--ink)">' + (n ? 'نسبت «رو» تا اینجا: ' + '$' + '\\dfrac{' + up + '}{' + n + '}=' + nf(up / n) + '$' + (last === null ? '' : ' — آخرین پرتاب: ' + (last ? 'رو' : 'پشت')) : 'چند بار سکه بینداز و ببین نسبت «رو» به کجا نزدیک می‌شود.') + '</p>';
         host.innerHTML = rr(h);

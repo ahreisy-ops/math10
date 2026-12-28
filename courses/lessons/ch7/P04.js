@@ -3,7 +3,7 @@ window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.P04 = {
   css: true, calc: true,   /* منطق محاسبه در P04.calc.js (window.CALC.P04) */
-  needs: ['utils', 'exsteps', 'kit', 'sqgrid'],
+  needs: ['utils', 'exsteps', 'kit', 'sqgrid', 'btn'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -41,7 +41,7 @@ window.LESSONS.P04 = {
       host.innerHTML = '<div class="chips p7-fa" id="pn"></div><div class="lz"></div><div class="rng" style="display:flex;align-items:center;gap:10px;direction:ltr;margin:18px 8px"><span>' + rr('$0\\%$') + '</span><input type="range" min="0" max="100" step="5" value="25" aria-label="درصد" style="flex:1;accent-color:#078b80;height:36px"><span>' + rr('$100\\%$') + '</span></div>';
       out = host.querySelector('.lz');
       host.insertBefore(host.querySelector('.rng'), out);
-      function chips() { host.querySelector('#pn').innerHTML = [40, 80, 120, 200].map(function (n) { return '<button type="button" class="chip' + (n === N ? ' on' : '') + '" data-n="' + n + '">کل = ' + fa(n) + '</button>'; }).join(''); }
+      function chips() { host.querySelector('#pn').innerHTML = [40, 80, 120, 200].map(function (n) { return '' + UI.btn({ text: 'کل = ' + fa(n), type: 'chip', cls: n === N ? 'on' : '', data: { n: n } }) + ''; }).join(''); }
       function paint() {
         var v = N * p / 100, h = '<div class="pdb"><span class="lbl">مقدار</span><div class="bar"><i class="fill" style="width:' + p + '%"></i></div><span class="tu" style="left:' + p + '%">' + '$' + nf(v) + '$' + '</span>';
         [0, 25, 50, 75, 100].forEach(function (t) { h += '<i class="tk" style="left:' + t + '%"></i><span class="tn" style="left:' + t + '%">' + fa(nf(N * t / 100)) + '<br><span style="color:var(--pink)">' + '$' + (t + '\\%') + '$' + '</span></span>'; });

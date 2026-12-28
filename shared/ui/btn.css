@@ -68,3 +68,29 @@
 .ub.ub-f-lg {
   font-size: 1.2rem;
 }
+
+/* کلید مثبت/منفی (UI.pm) */
+.ub-pm {
+  display: inline-flex;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+  direction: rtl
+}
+.ub-pm button {
+  border: 0;
+  background: var(--white);
+  font: inherit;
+  font-size: 1.05rem;
+  min-width: 44px;
+  height: 36px;
+  cursor: pointer;
+  color: var(--ink)
+}
+.ub-pm button.on {
+  background: var(--mark);
+  font-weight: 700
+}
+.ub-pm button+button {
+  border-inline-start: 2px dashed var(--ink)
+}

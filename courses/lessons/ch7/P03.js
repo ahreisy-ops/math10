@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.P03 = { css: true, calc: true,   /* منطق محاسبه در P03.calc.js (window.CALC.P03) */
-  needs: ['utils', 'charts', 'kit', 'binsort'],
+  needs: ['utils', 'charts', 'kit', 'binsort', 'btn'],
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
     var _u = K0._u, R = _u.R, shuffle = _u.shuffle;
@@ -44,7 +44,7 @@ window.LESSONS.P03 = { css: true, calc: true,   /* منطق محاسبه در P0
         var done = i >= raw.length, h = '<p class="ask">ورزش مورد علاقهٔ ' + fa(raw.length) + ' دانش‌آموز پرسیده شده. داده‌ها را یکی‌یکی بشمار: روی ردیفِ درستِ جدول بزن.</p><div class="rawrow">' + raw.map(function (r, k) { return '<span class="dpill' + (k === i ? ' cur' : k < i ? ' dn' : '') + '">' + r + '</span>'; }).join('') + '</div>';
         h += TableKit.build([['ورزش', 'شمارش', 'فراوانی']].concat(CATS.map(function (c, k) { return { c: (done ? '' : 'pickr') + (flash === k ? ' flash' : ''), a: 'data-c="' + k + '"', r: [c, { h: tallyHTML(cnt[k]), c: 'tt' }, fa(cnt[k])] }; })).concat([{ c: 'tot', r: [{ h: 'جمع', span: 2 }, fa(cnt.reduce(function (a, b) { return a + b; }))] }]), { cls: 'ftt' });
         if (!done) { h += '<p class="legend" style="font-size:.92rem;color:var(--ink)">' + (msg || 'داده‌ای که زرد شده «' + raw[i] + '» است.') + '</p>'; }
-        else { h += '<div class="fb ok"><b>تمام شد!</b> جمع فراوانی‌ها ' + fa(raw.length) + ' شد؛ برابر با تعداد همهٔ داده‌ها. (اگر برابر نبود یعنی جایی غلط شمرده‌ای.)</div>' + barSVG({ labels: CATS, vals: cnt, max: Math.max(4, Math.ceil(Math.max.apply(null, cnt) / 2) * 2), step: 2, title: 'ورزش مورد علاقه', ylab: 'تعداد', showVals: true, colors: ['#0e8f7e', '#d6457a', '#4c5fd5', '#e08a00'] }) + '<p class="legend">از روی جدول، یک نمودار ساختیم؛ این شکل «نمودار ستونی» نام دارد. در بخش بعد با آن و دو نمودار دیگر آشنا می‌شویم.</p><div class="opts ops-row"><button type="button" class="btn primary" data-nw="1" data-scroll>داده‌های دیگر</button></div>'; }
+        else { h += '<div class="fb ok"><b>تمام شد!</b> جمع فراوانی‌ها ' + fa(raw.length) + ' شد؛ برابر با تعداد همهٔ داده‌ها. (اگر برابر نبود یعنی جایی غلط شمرده‌ای.)</div>' + barSVG({ labels: CATS, vals: cnt, max: Math.max(4, Math.ceil(Math.max.apply(null, cnt) / 2) * 2), step: 2, title: 'ورزش مورد علاقه', ylab: 'تعداد', showVals: true, colors: ['#0e8f7e', '#d6457a', '#4c5fd5', '#e08a00'] }) + '<p class="legend">از روی جدول، یک نمودار ساختیم؛ این شکل «نمودار ستونی» نام دارد. در بخش بعد با آن و دو نمودار دیگر آشنا می‌شویم.</p><div class="opts ops-row">' + UI.btn({ text: 'داده‌های دیگر', data: { nw: 1, scroll: '' }, type: 'primary' }) + '</div>'; }
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {

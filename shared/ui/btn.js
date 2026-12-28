@@ -23,4 +23,12 @@
     if (o.aria) { h += ' aria-label="' + esc(o.aria) + '" title="' + esc(o.aria) + '"'; }
     return h + (o.disabled ? ' disabled' : '') + '>' + (o.text || '') + '</button>';
   };
+  /* کلید مثبت/منفی: UI.pm({ value: 1 | -1, data, disabled }) */
+  window.UI.pm = function (o) {
+    var d = '';
+    Object.keys(o.data || {}).forEach(function (k) { d += ' data-' + k + '="' + esc(o.data[k]) + '"'; });
+    return '<span class="ub-pm">' + [1, -1].map(function (v) {
+      return '<button type="button"' + d + ' data-v="' + v + '" class="' + (o.value === v ? 'on' : '') + '" aria-label="' + (v > 0 ? 'مثبت' : 'منفی') + '"' + (o.disabled ? ' disabled' : '') + '>' + (v > 0 ? '+' : '\u2212') + '</button>';
+    }).join('') + '</span>';
+  };
 })();
