@@ -1842,7 +1842,9 @@
   font-size: 1rem;
 }
 
-.e02-lesson #e02-route .e02-number-control input {
+.e02-lesson #e02-route .e02-number-control output {
+  display: grid;
+  place-items: center;
   box-sizing: border-box;
   width: 50px;
   min-width: 46px;
@@ -1850,6 +1852,10 @@
   min-height: 42px;
   padding: 2px 3px;
   font-size: 1rem;
+}
+
+.e02-lesson #e02-route .e02-number-control output[disabled] {
+  opacity: .4;
 }
 
 .e02-lesson #e02-route .e02-route-actions {

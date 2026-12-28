@@ -117,7 +117,7 @@ window.LESSONS.E05 = {
         var h = head(p.tex), i;
         h += '<p class="ask e3-ask">کدام مرحله‌ها برای این معادله لازم‌اند؟</p><div class="e5-mach">';
         for (i = 0; i < 2; i++) {
-          h += '<div class=\"e5-stn\" style=\"--sc:' + SC[i] + '\"><div class=\"e5-stn-h\"><i>' + F(i + 1) + '</i><span>' + STAGES[i] + '</span></div><div class=\"e5-stn-c\"><button type=\"button\" class=\"btn' + (ans[i] === 1 ? ' on' : '') + '\" data-ch=\"' + i + ':1\"' + (ran ? ' disabled' : '') + '>لازم است</button><button type=\"button\" class=\"btn' + (ans[i] === 0 ? ' on' : '') + '\" data-ch=\"' + i + ':0\"' + (ran ? ' disabled' : '') + '>لازم نیست</button></div></div>';
+          h += '<div class=\"e5-stn\" style=\"--sc:' + SC[i] + '\"><div class=\"e5-stn-h\"><i>' + F(i + 1) + '</i><span>' + STAGES[i] + '</span></div><div class=\"e5-stn-c\">' + UI.btn({ text: 'لازم است', effect: 'press', cls: ans[i] === 1 ? 'on' : '', data: { ch: i + ':1' }, disabled: ran }) + UI.btn({ text: 'لازم نیست', effect: 'press', cls: ans[i] === 0 ? 'on' : '', data: { ch: i + ':0' }, disabled: ran }) + '</div></div>';
         }
         h += '</div><div class=\"e5-always\"><span>این دو مرحله در هر معادله کار می‌کنند:</span><b style=\"--sc:' + SC[2] + '\">' + F(3) + '. ' + STAGES[2] + '</b><i aria-hidden=\"true\">←</i><b style=\"--sc:' + SC[3] + '\">' + F(4) + '. ' + STAGES[3] + '</b></div>';
         if (!ran) { h += '<div class="opts g-ops">' + UI.btn({ text: 'ماشین را روشن کن', type: 'primary', data: { run: '' }, disabled: ans[0] === null || ans[1] === null }) + '</div>' + msg; }

@@ -2,7 +2,8 @@
 (function () {
   'use strict';
   window.LESSONS = window.LESSONS || {};
-  window.LESSONS.E02 = { css: true,
+  window.LESSONS.E02 = {
+    css: true,
     calc: true,   /* منطق محاسبه در E02.calc.js (window.CALC.E02) */
     needs: ['exsteps', 'kit', 'slotfill', 'pmstep', 'btn'], setup: function (K) {
       var ML = window.MathLite, H = window.CourseKit.lk(K);
@@ -14,32 +15,13 @@
       function mark(ok, s) { return '<div class="fb ' + (ok ? 'ok' : 'bad') + '" role="status">' + s + '</div>'; }
       var refreshSvg = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg>';
       function activity(title, id, lead) { return '<h4 class="e02-activity-title">' + title + '</h4><p class="e02-activity-lead">' + lead + '</p><div class="e01-interaction e02-activity" id="' + id + '"><div data-stage></div></div>'; }
+      function faNum(n) { return String(n).replace('-', '−').replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.charAt(+d); }); }
       function problemHead(tex) { return '<div class="e02-problem-head"><span class="e02-problem-chip">' + '$' + tex + '$' + '</span>' + UI.btn({ text: refreshSvg, type: 'icon', cls: 'primary e01-station-refresh', data: { fresh: '' }, attrs: { title: 'مسئلهٔ جدید', 'aria-label': 'تغییر مسئله' } }) + '</div>'; }
       function bind(id, generate, paint, handle) {
         var root = document.getElementById(id); if (!root) return; var state;
         function repaint() { root.querySelector('[data-stage]').innerHTML = window.MathLite.renderRich(paint(state)); if (id === 'e02-route') { var log = root.querySelector('.e02-route-scroll'); if (log) log.scrollTop = log.scrollHeight; } }
         function fresh() { state = generate(); repaint(); }
         root.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.disabled) return; if (b.hasAttribute('data-fresh')) { fresh(); return; } handle(state, b, repaint, root); });
-        if (id === 'e02-route') {
-          root.addEventListener('input', function (e) {
-            var field = e.target; if (!field.matches('#e02-move-number')) return;
-            var val = Number(field.value), nonneg = state.op === 'add' || state.op === 'sub';
-            var down = root.querySelector('[data-delta="-1"]'), up = root.querySelector('[data-delta="1"]');
-            if (!Number.isFinite(val) || field.value === '') { if (down) down.disabled = false; if (up) up.disabled = false; return; }
-            if (down) down.disabled = val <= (nonneg ? 0 : -12);
-            if (up) up.disabled = val >= 12;
-          });
-          root.addEventListener('change', function (e) {
-            var field = e.target; if (!field.matches('#e02-move-number')) return;
-            var val = Number(field.value), nonneg = state.op === 'add' || state.op === 'sub';
-            if (!Number.isFinite(val) || field.value.trim() === '') val = state.amount;
-            state.amount = Math.max(nonneg ? 0 : -12, Math.min(12, Math.trunc(val)));
-            field.value = String(state.amount);
-            var down = root.querySelector('[data-delta="-1"]'), up = root.querySelector('[data-delta="1"]');
-            if (down) down.disabled = state.amount <= (nonneg ? 0 : -12);
-            if (up) up.disabled = state.amount >= 12;
-          });
-        }
         if (id === 'e02-machine') {
           SlotFill.wire(root, {
             move: function (token, from, to) {
@@ -81,17 +63,17 @@
         var disabled = locked ? ' disabled' : '';
         return '<div class="e02-route-layout"><div class="e02-workspace">' + equation +
           '<div class="e02-route-control-row"><span class="e02-route-field-label">عملیات</span><div class="e02-operation-picker e02-route-group" role="group" aria-label="نوع عملیات">' + kind.map(function (k) { return '' + UI.btn({ text: '$' + k[1] + '$', type: 'icon', cls: 'e02-op ' + (s.op === k[0] ? 'is-current' : ''), data: { op: k[0] }, attrs: { 'aria-pressed': s.op === k[0] }, disabled: disabled }) + ''; }).join('') + '</div></div>' +
-          '<div class="e02-route-control-row"><label class="e02-route-field-label" for="e02-move-number">مقدار عملیات</label><div class="e02-number-control e02-route-group">' + PmStep.btn('data-delta="1"' + (locked || s.amount >= 12 ? ' disabled' : ''), '$+1$', 'افزایش مقدار', 'btn-ic') + '<input class="numin" id="e02-move-number" type="number" step="1" min="' + (nonnegative ? '0' : '-12') + '" max="12" value="' + s.amount + '" inputmode="numeric"' + disabled + '>' + PmStep.btn('data-delta="-1"' + (locked || s.amount <= (nonnegative ? 0 : -12) ? ' disabled' : ''), '$-1$', 'کاهش مقدار', 'btn-ic') + '</div></div>' +
+          '<div class="e02-route-control-row"><label class="e02-route-field-label" for="e02-move-number">مقدار عملیات</label><div class="e02-number-control e02-route-group">' + PmStep.btn('data-delta="1"' + (locked || s.amount >= 12 ? ' disabled' : ''), '$+1$', 'افزایش مقدار', 'btn-ic') + '<output class="numin" id="e02-move-number" dir="ltr"' + disabled + '>' + faNum(s.amount) + '</output>' + PmStep.btn('data-delta="-1"' + (locked || s.amount <= (nonnegative ? 0 : -12) ? ' disabled' : ''), '$-1$', 'کاهش مقدار', 'btn-ic') + '</div></div>' +
           '<div class="e02-route-actions">' + UI.btn({ text: 'اجرای عملیات', cls: 'e02-route-action', data: { apply: '' }, disabled: locked }) + '' + UI.btn({ text: 'بازگشت یک گام', cls: 'e02-route-action', data: { undo: '' }, disabled: !s.history.length }) + '</div>' +
           '<div class="e02-route-message" aria-live="polite">' + (solved ? mark(true, 'مجهول تنها شد؛ مسیر کامل در سمت چپ ثبت شده است.') : (s.note ? (s.note.ok ? '<div class="e02-info">' + s.note.text + '</div>' : mark(false, s.note.text)) : '')) + '</div></div>' + path + '</div>';
       }
       function routeHandle(s, b, paint, root) {
         if (b.hasAttribute('data-op')) { s.op = b.dataset.op; s.amount = 1; s.note = null; paint(); return; }
-        if (b.hasAttribute('data-delta')) { var field = root.querySelector('#e02-move-number'), current = field && field.value.trim() !== '' ? Number(field.value) : s.amount, minimum = (s.op === 'add' || s.op === 'sub') ? 0 : -12; s.amount = Math.max(minimum, Math.min(12, (Number.isFinite(current) ? current : s.amount) + Number(b.dataset.delta))); s.note = null; paint(); return; }
+        if (b.hasAttribute('data-delta')) { var minimum = (s.op === 'add' || s.op === 'sub') ? 0 : -12; s.amount = Math.max(minimum, Math.min(12, s.amount + Number(b.dataset.delta))); s.note = null; paint(); return; }
         if (b.hasAttribute('data-undo')) { if (s.history.length) { var h = s.history.pop(); s.a = h.a; s.b = h.b; s.c = h.c; s.note = null; } paint(); return; }
         if (!b.hasAttribute('data-apply')) return;
         if (!s.op) { s.note = { ok: false, text: 'ابتدا نوع عملیات را انتخاب کن.' }; paint(); return; }
-        var input = root.querySelector('#e02-move-number'), n = input ? Number(input.value) : s.amount;
+        var n = s.amount;
         if (!Number.isInteger(n) || Math.abs(n) > 12) { s.note = { ok: false, text: 'مقدار عملیات باید عدد صحیحی در بازهٔ 12− تا 12+ باشد.' }; paint(); return; }
         if ((s.op === 'add' || s.op === 'sub') && n < 0) { n = 0; }
         if (s.op === 'div' && n === 0) { s.amount = 0; s.note = { ok: false, text: 'تقسیم بر صفر تعریف نشده است؛ نمی‌توان دو طرف معادله را بر صفر تقسیم کرد.' }; paint(); return; }
@@ -370,7 +352,7 @@
             { title: 'بازکردن پرانتز و جمع جمله‌های هم‌نوع', lines: ['2(x+3)+x=18', '2x+6+x=18', '3x+6=18'], note: 'ابتدا پرانتز را باز می‌کنیم، سپس جمله‌های هم‌نوع را جمع می‌کنیم.' },
             { title: 'حذف عدد ثابت', lines: ['3x+6=18', '3x+6-6=18-6', '3x=12'], note: 'برای حذف عدد ثابت، از هر دو طرف معادله 6 کم می‌کنیم.' },
             { title: 'تقسیم دو طرف بر ضریب مجهول', lines: ['3x=12', '\\frac{3x}{3}=\\frac{12}{3}', 'x=4'], note: 'هر دو طرف را بر 3 تقسیم می‌کنیم تا مجهول تنها بماند.' }
-         ], 'steps');
+          ], 'steps');
           finalBind();
         }
       };
