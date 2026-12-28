@@ -1,5 +1,5 @@
 /* سازندهٔ مشترک دکمه
-   UI.btn({ text, type, color, border, effect, hover, cls, data, aria, disabled })
+   UI.btn({ text, type, color, border, effect, hover, cls, data, attrs, aria, disabled })
    type  : '' | 'primary' | 'opt' | 'chip' | 'icon' | 'round'  (ظاهر پیش‌فرضِ فعلی)
    color : 'white' | 'green' | 'yellow'
    border: 'ink' | 'line' | 'none'
@@ -19,6 +19,7 @@
     if (o.cls) { cls += ' ' + o.cls; }
     var h = '<button type="button" class="' + cls + '"';
     Object.keys(o.data || {}).forEach(function (k) { h += ' data-' + k + '="' + esc(o.data[k]) + '"'; });
+    Object.keys(o.attrs || {}).forEach(function (k) { h += ' ' + k + '="' + esc(o.attrs[k]) + '"'; });
     if (o.aria) { h += ' aria-label="' + esc(o.aria) + '" title="' + esc(o.aria) + '"'; }
     return h + (o.disabled ? ' disabled' : '') + '>' + (o.text || '') + '</button>';
   };

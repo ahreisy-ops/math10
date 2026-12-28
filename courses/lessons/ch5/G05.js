@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.G05 = {
-  needs: ['utils', 'exsteps', 'kit', 'tri'],
+  needs: ['utils', 'exsteps', 'kit', 'tri', 'btn'],
   calc: true,   /* منطق محاسبه در G05.calc.js (window.CALC.G05) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -87,7 +87,7 @@ window.LESSONS.G05 = {
       host.innerHTML = rr('<p class="ask">یک ضلع را قاعده انتخاب کن؛ ارتفاعِ مربوط و مساحت را ببین:</p><div class="chips" id="bsc"></div><div id="bsf"></div><div class="gval" id="bsv"></div><p class="legend" id="bsl"></p>');
       function paint() {
         var from = (s + 2) % 3, h = HT[s], l = LN[s], sl = ['', '', ''];
-        host.querySelector('#bsc').innerHTML = [0, 1, 2].map(function (i) { return '<button type="button" class="chip' + (i === s ? ' on' : '') + '" data-s="' + i + '">' + NM[i] + '</button>'; }).join('');
+        host.querySelector('#bsc').innerHTML = [0, 1, 2].map(function (i) { return '' + UI.btn({ text: NM[i], type: 'chip', cls: i === s ? 'on' : '', data: { s: i } }) + ''; }).join('');
         sl[s] = fa(l);
         host.querySelector('#bsf').innerHTML = triSVG({ pts: P, names: ['A', 'B', 'C'], right: s === 1 ? null : 1, hl: { side: s, c: TEAL }, alt: { from: from, base: s, c: PINK, l: fan(h) }, sl: sl, slc: TEAL, W: 300, H: 210 });
         host.querySelector('#bsv').innerHTML = '<i class="dpill is-teal">قاعده: ' + fa(l) + '</i><i class="dpill is-rose">ارتفاع: ' + fan(h) + '</i><i class="dpill is-mark">' + fa(1) + '/' + fa(2) + ' × ' + fa(l) + ' × ' + fan(h) + ' = ' + fa(24) + '</i>';

@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.G01 = {
-  needs: ['utils', 'exsteps', 'kit', 'tri'],
+  needs: ['utils', 'exsteps', 'kit', 'tri', 'btn'],
   calc: true,   /* منطق محاسبه در G01.calc.js (window.CALC.G01) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -96,7 +96,7 @@ window.LESSONS.G01 = {
       var base = 'R';
       host.innerHTML = rr('<p class="ask">ضلع پایه را انتخاب کن و ضلع دوم را بچرخان:</p><div class="chips g-fa" id="plc"></div><div id="plf"></div><div class="gval" id="plt"></div><p class="legend" id="pll"></p>' + gslider('plr', 5, 175, 65, 5, [0, 30, 60, 90, 120, 150, 180].map(function (v) { return { v: Math.max(5, Math.min(175, v)), t: '$' + String(v) + '$' }; }), 'اندازهٔ زاویه'));
       var inp = host.querySelector('#plr');
-      function chips() { host.querySelector('#plc').innerHTML = [['R', 'ضلع پایه: راست'], ['L', 'ضلع پایه: چپ']].map(function (x) { return '<button type="button" class="chip' + (base === x[0] ? ' on' : '') + '" data-b="' + x[0] + '">' + x[1] + '</button>'; }).join(''); }
+      function chips() { host.querySelector('#plc').innerHTML = [['R', 'ضلع پایه: راست'], ['L', 'ضلع پایه: چپ']].map(function (x) { return '' + UI.btn({ text: x[1], type: 'chip', cls: base === x[0] ? 'on' : '', data: { b: x[0] } }) + ''; }).join(''); }
       function paint() {
         var d = +inp.value, w = 180 - d;
         host.querySelector('#plf').innerHTML = protSVG({ deg: d, base: base, hi: true, zero: true });
@@ -124,7 +124,7 @@ window.LESSONS.G01 = {
         var h = '<p class="ask">دو زاویهٔ الف و ب را مقایسه کن:</p>';
         h += '<div class="figs one"><figure>' + (over ? ovr() : sepAll()) + '<figcaption>' + (over ? 'الف (صورتی) روی ب (آبی)' : 'زاویهٔ الف (راست) و زاویهٔ ب (چپ)') + '</figcaption></figure></div>';
         h += '<p class="legend" style="min-height:3.4rem">' + (over ? 'یک ضلع را روی هم گذاشتیم؛ ضلع دوم هر کدام که بازتر باشد، زاویه‌اش بزرگ‌تر است: <b>زاویهٔ ' + (a > b ? 'الف' : 'ب') + '</b>.' : 'اول با چشم حدس بزن کدام بازتر است، بعد «روی هم بگذار» را بزن.') + '</p>';
-        h += '<div class="opts ops-row"><button type="button" class="btn" data-t="1">' + (over ? 'جدا کن' : 'روی هم بگذار') + '</button><button type="button" class="btn primary" data-nw="1" data-scroll>زاویه‌های دیگر</button></div>';
+        h += '<div class="opts ops-row">' + UI.btn({ text: over ? 'جدا کن' : 'روی هم بگذار', data: { t: 1 } }) + '' + UI.btn({ text: 'زاویه‌های دیگر', type: 'primary', data: { nw: 1, scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) { var x = e.target.closest('button'); if (!x) { return; } if (x.dataset.t) { over = !over; paint(); } else if (x.dataset.nw) { nw(); paint(); } });

@@ -2,7 +2,7 @@
    تمام تمرین‌ها تصادفی‌اند و پاسخ را با محاسبهٔ دقیق می‌سنجند. ابزار صفحهٔ مختصات: shared/ui/coord.js */
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.C02 = { css: true, calc: true,   /* منطق محاسبه در C02.calc.js (window.CALC.C02) */
-  needs: ['utils', 'inputs', 'kit', 'coord', 'binsort', 'pmstep'],
+  needs: ['utils', 'inputs', 'kit', 'coord', 'binsort', 'pmstep', 'btn'],
   setup: function (K0) {
     var K = Object.create(K0), C = K0.cd(K), H = C.H;
     var fa = H.fa, R = H.R, shuffle = H.shuffle, fb = H.fb, T = H.T, rr = H.rr, pick = H.pick;
@@ -20,7 +20,7 @@ window.LESSONS.C02 = { css: true, calc: true,   /* منطق محاسبه در C0
     /* ============ ۱) پیاده‌روی از مبدأ ============ */
     K.walk = function (host) {
       var x = 3, y = 2, swap = false;
-      host.innerHTML = rr('<div id="wpl"></div><div class="cd-grid cd-g2"><div class="lk-line" id="wx"></div><div class="lk-line" id="wy"></div></div><div class="cd-info" id="win"></div><div class="opts ops-row ops-shadow"><button type="button" class="btn cd-tgl" id="wsw" aria-pressed="false">ترتیب را عوض کن: نقطهٔ $(y,x)$ را هم نشان بده</button></div>');
+      host.innerHTML = rr('<div id="wpl"></div><div class="cd-grid cd-g2"><div class="lk-line" id="wx"></div><div class="lk-line" id="wy"></div></div><div class="cd-info" id="win"></div><div class="opts ops-row ops-shadow">' + UI.btn({ text: 'ترتیب را عوض کن: نقطهٔ $(y,x)$ را هم نشان بده', cls: 'cd-tgl', attrs: { id: 'wsw', 'aria-pressed': 'false' } }) + '</div>');
       var pl = host.querySelector('#wpl'), info = host.querySelector('#win'), bsw = host.querySelector('#wsw');
       function steppers(id, nm, v) { var el = host.querySelector(id); el.style.direction = 'ltr'; el.innerHTML = PmStep.html(nm, rr('$' + (nm + '=' + v) + '$')); }
       function draw() {
@@ -61,7 +61,7 @@ window.LESSONS.C02 = { css: true, calc: true,   /* منطق محاسبه در C0
       }
       function paint() {
         var bar = CAP.map(function (c, k) { return '<i' + (k <= step ? ' class="current"' : '') + '></i>'; }).join('');
-        host.innerHTML = rr('<div class="cd-ex-prog" aria-hidden="true">' + bar + '</div>' + fig() + '<div class="cd-info" aria-live="polite">' + CAP[step] + '</div><div class="opts ops-row ops-shadow"><button type="button" class="btn" data-a="1">' + (tm ? 'توقف و نمایش نتیجه' : started ? 'پخش دوباره' : 'شروع') + '</button></div>');
+        host.innerHTML = rr('<div class="cd-ex-prog" aria-hidden="true">' + bar + '</div>' + fig() + '<div class="cd-info" aria-live="polite">' + CAP[step] + '</div><div class="opts ops-row ops-shadow">' + UI.btn({ text: tm ? 'توقف و نمایش نتیجه' : started ? 'پخش دوباره' : 'شروع', data: { a: 1 } }) + '</div>');
       }
       function stop() { if (tm) { clearInterval(tm); tm = null; } step = N - 1; paint(); }
       function play() {
@@ -85,7 +85,7 @@ window.LESSONS.C02 = { css: true, calc: true,   /* منطق محاسبه در C0
         make: function () { return CA.readItems().map(function (e) { return { p: e.p, g: false, vx: '', vy: '' }; }); },
         ask: function () { return 'مختصات نقطهٔ $P$ را بنویس (مؤلفهٔ اول، سپس مؤلفهٔ دوم):'; },
         fig: function (it, s) { var p = pairOf(it); return C.plane({ pts: [{ x: p[0], y: p[1], l: 'P', c: C.PINK, r: 7 }], guides: it.g || s.done ? [{ x: p[0], y: p[1] }] : [] }); },
-        ctl: function (it, s) { return (s.done ? '' : '<div class="opts ops-row ops-shadow"><button type="button" class="btn cd-tgl' + (it.g ? ' on' : '') + '" aria-pressed="' + it.g + '" data-g="1">' + (it.g ? 'پنهان‌کردن راهنما' : 'نمایش خط‌های راهنما') + '</button></div>') + '<div style="text-align:center">' + C.pairIn('x', 'y') + '</div>'; },
+        ctl: function (it, s) { return (s.done ? '' : '<div class="opts ops-row ops-shadow">' + UI.btn({ text: it.g ? 'پنهان‌کردن راهنما' : 'نمایش خط‌های راهنما', cls: 'cd-tgl' + (it.g ? ' on' : ''), attrs: { 'aria-pressed': it.g }, data: { g: 1 } }) + '</div>') + '<div style="text-align:center">' + C.pairIn('x', 'y') + '</div>'; },
         chk: function () { return true; },
         ready: function () { return true; },
         after: function (h, it, s) {
@@ -164,7 +164,7 @@ window.LESSONS.C02 = { css: true, calc: true,   /* منطق محاسبه در C0
         if (over) { tr.forEach(function (t) { if (!t.got) { pts.push({ x: t.p[0], y: t.p[1], c: C.RED, hollow: true, r: 7, l: '?', dx: 10, dy: 5 }); } }); }
         h = '<p class="ask">تیرها: <b>' + fa(shots.length) + '</b> از ' + fa(MAX) + ' · گنج‌های پیداشده: <b>' + fa(found) + '</b> از ' + fa(3) + '</p><div class="cd-bar"><i style="width:' + (shots.length / MAX * 100) + '%"></i></div>';
         h += C.plane({ pts: pts, pick: !over }) + '<div class="cd-info">' + msg + '</div>';
-        if (over) { h += '<div class="end-actions cd-center"><button type="button" class="btn primary" data-r="1" data-scroll>نقشهٔ جدید</button></div>'; }
+        if (over) { h += '<div class="end-actions cd-center">' + UI.btn({ text: 'نقشهٔ جدید', type: 'primary', data: { r: 1, scroll: '' } }) + '</div>'; }
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {

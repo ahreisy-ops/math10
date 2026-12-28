@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.G03 = {
-  needs: ['utils', 'kit', 'tri', 'exsteps'],
+  needs: ['utils', 'kit', 'tri', 'exsteps', 'btn'],
   calc: true,   /* منطق محاسبه در G03.calc.js (window.CALC.G03) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -72,7 +72,7 @@ window.LESSONS.G03 = {
         if (isR) { s += rmark(PS[0], PS[1], PS[2], 12, INK); }
         host.querySelector('#sqf').innerHTML = s + '</svg>';
         host.querySelector('#sqc').innerHTML = TR.map(function (z, j) {
-          return '<button type="button" class="chip' + (j === idx ? ' on' : '') + '" data-i="' + j + '">' + fa(z[0]) + '، ' + fa(z[1]) + '، ' + fa(z[2]) + '</button>';
+          return '' + UI.btn({ text: fa(z[0]) + '، ' + fa(z[1]) + '، ' + fa(z[2]), type: 'chip', cls: j === idx ? 'on' : '', data: { i: j } }) + '';
         }).join('');
         var bx = function (j, v, bad) { return '<i class="dpill" style="background:' + fills[j] + (bad ? ';outline-color:#c62f2f;color:#c62f2f' : '') + '">' + fa(v) + '</i>'; };
         host.querySelector('#sqv').innerHTML = bx(0, a * a) + ' + ' + bx(1, b * b) + ' = ' + (isR ? bx(2, c * c) : fa(a * a + b * b) + ' <b style="color:#c62f2f">≠</b> ' + bx(2, c * c, 1));
@@ -138,7 +138,7 @@ window.LESSONS.G03 = {
       var i, bars = '';
       for (i = 0; i < N; i++) { bars += '<i></i>'; }
       host.classList.add('exs');
-      host.innerHTML = rr('<div class="e02-example-top"><strong>' + (hyp ? 'حل گام‌به‌گام: مجهول، وتر است' : 'حل گام‌به‌گام: مجهول، ضلع قائم است') + '</strong><span class="pyn"></span></div><div class="e02-example-progress">' + bars + '</div><div class="pyf"></div><p class="pycap" aria-live="polite">' + caps.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</p><div class="pyls">' + eq.map(function (g) { return '<div class="pyg">' + g.map(function (t) { return K.dm(t); }).join('') + '</div>'; }).join('') + '</div><div class="e02-example-actions end-actions"><button type="button" class="btn" data-pv="1" data-scroll=".e02-example-top">گام قبلی</button><button type="button" class="btn primary" data-nx="1" data-scroll=".e02-example-top">گام بعدی</button></div>');
+      host.innerHTML = rr('<div class="e02-example-top"><strong>' + (hyp ? 'حل گام‌به‌گام: مجهول، وتر است' : 'حل گام‌به‌گام: مجهول، ضلع قائم است') + '</strong><span class="pyn"></span></div><div class="e02-example-progress">' + bars + '</div><div class="pyf"></div><p class="pycap" aria-live="polite">' + caps.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</p><div class="pyls">' + eq.map(function (g) { return '<div class="pyg">' + g.map(function (t) { return K.dm(t); }).join('') + '</div>'; }).join('') + '</div><div class="e02-example-actions end-actions">' + UI.btn({ text: 'گام قبلی', data: { pv: 1, scroll: '.e02-example-top' } }) + '' + UI.btn({ text: 'گام بعدی', type: 'primary', data: { nx: 1, scroll: '.e02-example-top' } }) + '</div>');
       host.querySelector('.pyf').innerHTML = s;
       var rc = host.querySelectorAll('.pyc'), ls = host.querySelectorAll('.pyg'), tg = host.querySelectorAll('.pyt'), dg = host.querySelectorAll('.pyd'), pr = host.querySelectorAll('.e02-example-progress i'), ov = host.querySelector('.pyo'), cs = host.querySelectorAll('.pycap span'), num = host.querySelector('.pyn'), pv = host.querySelector('[data-pv]'), nx = host.querySelector('[data-nx]');
       var cur = mv.map(function (m) { return m.f.r; }), step = 0, busy = false, timer = 0;

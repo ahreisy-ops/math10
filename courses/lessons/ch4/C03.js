@@ -2,7 +2,7 @@
    تمام تمرین‌ها تصادفی‌اند و پاسخ را با محاسبهٔ دقیق می‌سنجند. ابزار صفحهٔ مختصات: shared/ui/coord.js */
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.C03 = { calc: true,   /* منطق محاسبه در C03.calc.js (window.CALC.C03) */
-  needs: ['utils', 'inputs', 'kit', 'coord'],
+  needs: ['utils', 'inputs', 'kit', 'coord', 'btn'],
   setup: function (K0) {
     var K = Object.create(K0), C = K0.cd(K), H = C.H;
     var fa = H.fa, R = H.R, shuffle = H.shuffle, fb = H.fb, T = H.T, rr = H.rr, pick = H.pick, abs = Math.abs;
@@ -38,10 +38,10 @@ window.LESSONS.C03 = { calc: true,   /* منطق محاسبه در C03.calc.js (
       function gen() { d = CA.mkData(LC[ci], 5); col = -1; }
       colHover(host);
       function paint() {
-        var h = '<div class="opseg">' + LC.map(function (c, k) { return '<button type="button" class="btn' + (k === ci ? ' sel on' : '') + '" data-c="' + k + '" aria-pressed="' + (k === ci) + '">' + c.t + '</button>'; }).join('') + '</div>';
+        var h = '<div class="opseg">' + LC.map(function (c, k) { return '' + UI.btn({ text: c.t, cls: k === ci ? 'sel on' : '', data: { c: k }, attrs: { 'aria-pressed': k === ci } }) + ''; }).join('') + '</div>';
         h += '<div class="lk-fix">' + tab(d, { cells: true, hl: col }) + '</div>' + dp(d, { y0: -3, y1: 6, pts: pts(d), line: line ? d.xs.map(function (x, i) { return [x, d.ys[i]]; }) : null, guides: col >= 0 ? [{ x: d.xs[col], y: d.ys[col] }] : [], part: '' });
         h += '<div class="cd-info">' + (col >= 0 ? 'ستون ' + fa(col + 1) + ': ' + d.ctx.xn + ' ' + C.num(d.xs[col]) + ' و ' + d.ctx.yn + ' ' + C.num(d.ys[col]) + ' ← نقطهٔ ' + C.pt(d.xs[col], d.ys[col]) : 'روی یکی از ستون‌های جدول بزن تا نقطهٔ متناظرش را روی نمودار ببینی.') + '</div>';
-        h += '<div class="lk-line"><button type="button" class="btn cd-tgl' + (line ? ' on' : '') + '" data-l="1" aria-pressed="' + line + '">' + (line ? 'نقطه‌ها را جدا کن' : 'نقطه‌ها را به هم وصل کن') + '</button><button type="button" class="btn primary" data-n="1" data-scroll>داده‌های دیگر</button></div>';
+        h += '<div class="lk-line">' + UI.btn({ text: line ? 'نقطه‌ها را جدا کن' : 'نقطه‌ها را به هم وصل کن', cls: 'cd-tgl' + (line ? ' on' : ''), data: { l: 1 }, attrs: { 'aria-pressed': line } }) + '' + UI.btn({ text: 'داده‌های دیگر', type: 'primary', data: { n: 1, scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {
@@ -107,7 +107,7 @@ window.LESSONS.C03 = { calc: true,   /* منطق محاسبه در C03.calc.js (
       function paint() {
         var h = '<p class="ask">نمودار را بخوان و ردیفِ ' + d.ctx.yn + ' جدول را کامل کن:</p>' + dp(d, { pts: pts(d) });
         h += C.table(d.xs, d.ys, { xh: d.ctx.xn, yh: d.ctx.yn, blank: [0, 1, 2, 3], blankHtml: function (k) { return C.numBox('c' + k, "?"); }, mark: marks });
-        h += msg + '<div class="lk-line"><button type="button" class="btn" data-ck="1">بررسی</button><button type="button" class="btn primary" data-n="1" data-scroll>نمودار دیگر</button></div>';
+        h += msg + '<div class="lk-line">' + UI.btn({ text: 'بررسی', data: { ck: 1 } }) + '' + UI.btn({ text: 'نمودار دیگر', type: 'primary', data: { n: 1, scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
         host.querySelectorAll('input[data-k]').forEach(function (inp) { inp.value = vals[inp.dataset.k] || ''; });
       }
@@ -130,7 +130,7 @@ window.LESSONS.C03 = { calc: true,   /* منطق محاسبه در C03.calc.js (
       function paint() {
         var h = '<p class="ask">برای هر ستونِ جدول، نقطه‌اش را روی نمودار بگذار (لمس کن). اگر جای یک ستون را عوض کنی، نقطهٔ قبلی همان ستون جابه‌جا می‌شود.</p>' + tab(d);
         var p = d.xs.filter(function (x) { return placed[x] !== undefined; }).map(function (x) { return { x: x, y: placed[x], c: marks[x] === 'ok' ? C.GREEN : marks[x] === 'no' ? C.RED : C.PINK, r: 6.5 }; });
-        h += dp(d, { pts: p, pick: true }) + msg + '<div class="lk-line c3-r3"><button type="button" class="btn" data-ck="1">بررسی</button><button type="button" class="btn" data-cl="1">بازنشانی</button><button type="button" class="btn primary" data-n="1" data-scroll>جدول دیگر</button></div>';
+        h += dp(d, { pts: p, pick: true }) + msg + '<div class="lk-line c3-r3">' + UI.btn({ text: 'بررسی', data: { ck: 1 } }) + '' + UI.btn({ text: 'بازنشانی', data: { cl: 1 } }) + '' + UI.btn({ text: 'جدول دیگر', type: 'primary', data: { n: 1, scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {
@@ -159,7 +159,7 @@ window.LESSONS.C03 = { calc: true,   /* منطق محاسبه در C03.calc.js (
         var h = '<p class="ask">هر ردیف جدول را انتخاب کن و بعد روی نقطهٔ متناظرش در شکل بزن:</p><div class="cd-tray rtl">', n = Object.keys(done).length;
         rows.forEach(function (p, k) { h += '<button type="button" class="cd-tile' + (sel === k ? ' sel' : '') + (done[k] ? ' right' : '') + '" style="direction:rtl"' + (done[k] ? ' disabled' : '') + ' data-rw="' + k + '">' + RN[k] + ': ' + '$' + 'x=' + p[0] + '$' + ' ، ' + '$' + 'y=' + p[1] + '$' + '</button>'; });
         h += '</div>' + C.plane({ x0: -4, x1: 4, y0: -4, y1: 4, pick: n < 3, pts: labels.map(function (q) { return { x: q.p[0], y: q.p[1], l: q.l, c: q.row >= 0 && done[q.row] ? C.GREEN : C.PINK, r: 6.5 }; }) });
-        h += (n === 3 ? fb(true, 'همهٔ ردیف‌ها را درست جفت کردی!') + '<div class="end-actions cd-center"><button type="button" class="btn primary" data-r="1" data-scroll>بازی جدید</button></div>' : msg);
+        h += (n === 3 ? fb(true, 'همهٔ ردیف‌ها را درست جفت کردی!') + '<div class="end-actions cd-center">' + UI.btn({ text: 'بازی جدید', type: 'primary', data: { r: 1, scroll: '' } }) + '</div>' : msg);
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) {

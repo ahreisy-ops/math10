@@ -2,7 +2,7 @@
    تمام تمرین‌ها تصادفی‌اند و پاسخ را با محاسبهٔ دقیق می‌سنجند. ابزار صفحهٔ مختصات: shared/ui/coord.js */
 window.LESSONS = window.LESSONS || {};
 window.LESSONS.C01 = { css: true, calc: true,   /* منطق محاسبه در C01.calc.js (window.CALC.C01) */
-  needs: ['utils', 'inputs', 'kit', 'coord'],
+  needs: ['utils', 'inputs', 'kit', 'coord', 'btn'],
   setup: function (K0) {
     var K = Object.create(K0), C = K0.cd(K), H = C.H;
     var fa = H.fa, R = H.R, shuffle = H.shuffle, fb = H.fb, T = H.T, rr = H.rr, pick = H.pick;
@@ -32,7 +32,7 @@ window.LESSONS.C01 = { css: true, calc: true,   /* منطق محاسبه در C0
       }
       function paint() {
         var seg = CAP.map(function (c, k) { return '<i' + (k <= step ? ' class="current"' : '') + '></i>'; }).join('');
-        host.innerHTML = rr('<div class="ex cd-ex"><div class="cd-ex-top"><strong>ساختن صفحهٔ مختصات</strong><span>مرحلهٔ ' + fa(step + 1) + ' از ' + fa(N) + '</span></div><div class="cd-ex-prog" aria-hidden="true">' + seg + '</div><div class="cd-ex-body" aria-live="polite"' + (mh ? ' style="min-height:' + mh + 'px"' : '') + '><section><div class="cd-ex-head"><span class="cd-ex-chip">مرحلهٔ ' + fa(step + 1) + '</span><strong>' + CAP[step][0] + '</strong></div>' + fig() + '<p class="cd-ex-note">' + CAP[step][1] + '</p></section></div><div class="end-actions"><button type="button" class="btn" data-d="-1" data-scroll=".cd-ex-top" data-scroll-offset="10"' + (step ? '' : ' disabled') + '>مرحلهٔ قبلی</button><button type="button" class="btn primary" data-d="1" data-scroll=".cd-ex-top" data-scroll-offset="10"' + (step < N - 1 ? '' : ' disabled') + '>مرحلهٔ بعدی</button></div></div>');
+        host.innerHTML = rr('<div class="ex cd-ex"><div class="cd-ex-top"><strong>ساختن صفحهٔ مختصات</strong><span>مرحلهٔ ' + fa(step + 1) + ' از ' + fa(N) + '</span></div><div class="cd-ex-prog" aria-hidden="true">' + seg + '</div><div class="cd-ex-body" aria-live="polite"' + (mh ? ' style="min-height:' + mh + 'px"' : '') + '><section><div class="cd-ex-head"><span class="cd-ex-chip">مرحلهٔ ' + fa(step + 1) + '</span><strong>' + CAP[step][0] + '</strong></div>' + fig() + '<p class="cd-ex-note">' + CAP[step][1] + '</p></section></div><div class="end-actions">' + UI.btn({ text: 'مرحلهٔ قبلی', data: { d: -1, scroll: '.cd-ex-top', 'scroll-offset': 10 }, disabled: !step }) + '' + UI.btn({ text: 'مرحلهٔ بعدی', type: 'primary', data: { d: 1, scroll: '.cd-ex-top', 'scroll-offset': 10 }, disabled: step >= N - 1 }) + '</div></div>');
       }
       host.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.disabled) { return; } step += +b.dataset.d; paint(); });
       var m = 0, bd, k;
@@ -124,7 +124,7 @@ window.LESSONS.C01 = { css: true, calc: true,   /* منطق محاسبه در C0
         seen[key()] = 1;
         din.innerHTML = rr('پهپاد در ' + C.pt(x, y) + ' است: ' + C.pill(PL(x, y), q));
         dbd.innerHTML = rr(KEYS.map(function (k) { var on = seen[k[0]]; if (on) { n++; } return '<span class="cd-pill q' + k[2] + (on ? '' : ' off') + '">' + (on ? '✓ ' : '') + k[1] + '</span>'; }).join(''));
-        dok.innerHTML = n === KEYS.length ? rr(fb(true, 'همهٔ هفت جای ممکن را کشف کردی! 🎉') + '<div class="end-actions cd-center"><button type="button" class="btn primary" data-rs="1" data-scroll data-scroll-offset="10">بازنشانی نقشه</button></div>') : '';
+        dok.innerHTML = n === KEYS.length ? rr(fb(true, 'همهٔ هفت جای ممکن را کشف کردی! 🎉') + '<div class="end-actions cd-center">' + UI.btn({ text: 'بازنشانی نقشه', type: 'primary', data: { rs: 1, scroll: '', 'scroll-offset': 10 } }) + '</div>') : '';
       }
       host.addEventListener('input', function (e) { if (e.target.id === 'dx') { x = +e.target.value; draw(); } else if (e.target.id === 'dy') { y = +e.target.value; draw(); } });
       host.addEventListener('click', function (e) {
@@ -139,7 +139,7 @@ window.LESSONS.C01 = { css: true, calc: true,   /* منطق محاسبه در C0
       var sa = 1, sb = -1, seen = {}, rowsT = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
       var grp = function (k, txt, cur) { return '<div class="cd-mg"><span class="cd-sgl">' + '$' + txt + '$' + '</span><span class="cd-tg fa"><button type="button" data-k="' + k + '" data-v="1" class="' + (cur === 1 ? 'on' : '') + '">مثبت</button><button type="button" data-k="' + k + '" data-v="-1" class="' + (cur === -1 ? 'on' : '') + '">منفی</button></span></div>'; };
       var line = function (nm, tex, reg) { return '<div class="cd-cr">' + C.pill(nm, reg) + '<span class="cd-cm">' + tex + '</span><b>' + RE(reg) + '</b></div>'; };
-      host.innerHTML = rr('<div class="cd-mir"><div class="cd-mp" id="mpl"></div><div class="cd-mr"><div class="cd-mc" id="mcl"></div><div class="cd-cmp" id="min"></div><p class="cd-cap">جدول کشف‌ها: بالا علامت‌های $(a,b)$، پایین شمارهٔ ناحیهٔ $P$ ← ناحیهٔ $Q$</p><div class="cd-chips" id="mtb"></div><div class="end-actions cd-center"><button type="button" class="btn primary" data-rs="1">بازنشانی جدول</button></div></div></div>');
+      host.innerHTML = rr('<div class="cd-mir"><div class="cd-mp" id="mpl"></div><div class="cd-mr"><div class="cd-mc" id="mcl"></div><div class="cd-cmp" id="min"></div><p class="cd-cap">جدول کشف‌ها: بالا علامت‌های $(a,b)$، پایین شمارهٔ ناحیهٔ $P$ ← ناحیهٔ $Q$</p><div class="cd-chips" id="mtb"></div><div class="end-actions cd-center">' + UI.btn({ text: 'بازنشانی جدول', type: 'primary', data: { rs: 1 } }) + '</div></div></div>');
       var pl = host.querySelector('#mpl'), cl = host.querySelector('#mcl'), info = host.querySelector('#min'), tb = host.querySelector('#mtb');
       function draw() {
         var a = 3 * sa, b = 2 * sb, p = C.quad(a, b), q = C.quad(b, a), sh = {}; sh[q] = QF[q]; sh[p] = QF[p];

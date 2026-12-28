@@ -2,7 +2,7 @@
 window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.G02 = {
-  needs: ['utils', 'exsteps', 'kit', 'tri'],
+  needs: ['utils', 'exsteps', 'kit', 'tri', 'btn'],
   calc: true,   /* منطق محاسبه در G02.calc.js (window.CALC.G02) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -45,7 +45,7 @@ window.LESSONS.G02 = {
       var v = 0, nm = ['A', 'B', 'C'], P = rotPts([[0, 0], [100, 0], [34, 72]], 0);
       host.innerHTML = rr('<p class="ask">یک رأس را انتخاب کن تا ضلعِ روبه‌رویش را ببینی:</p><div class="chips" id="vch"></div><div id="vfg"></div><p class="legend" id="vlg"></p>');
       function paint() {
-        host.querySelector('#vch').innerHTML = nm.map(function (x, i) { return '<button type="button" class="chip' + (i === v ? ' on' : '') + '" data-v="' + i + '">' + x + '</button>'; }).join('');
+        host.querySelector('#vch').innerHTML = nm.map(function (x, i) { return '' + UI.btn({ text: x, type: 'chip', cls: i === v ? 'on' : '', data: { v: i } }) + ''; }).join('');
         host.querySelector('#vfg').innerHTML = triSVG({ pts: P, names: nm, hl: { side: oppIdx(v), c: TEAL }, arcs: false, sl: [0, 1, 2].map(function (i) { return i === oppIdx(v) ? sideNm(nm, i) : ''; }), slc: TEAL });
         host.querySelector('#vlg').innerHTML = 'ضلعِ روبه‌رو به رأس <b>' + nm[v] + '</b> همان <b>' + sideNm(nm, oppIdx(v)) + '</b> است؛ دو سرِ آن دو رأس دیگرند و به رأس ' + nm[v] + ' نمی‌رسد.';
       }
@@ -55,7 +55,7 @@ window.LESSONS.G02 = {
     /* ---------- آزمایشگاه ۲: مثلثِ زنده (مجموع زاویه‌ها) ---------- */
     K.liveTri = function (host) {
       var A = [40, 168], B = [260, 168], C = [112, 60];
-      host.innerHTML = rr('<p class="ask">روی رأس بالایی (C) بزن؛ بعد آن را بکش یا با کلیدهای جهت‌نما حرکت بده:</p><div id="ltf"></div><div class="gval" id="ltv"></div><p class="legend" id="ltl"></p><div class="opts ops-row"><button type="button" class="btn" data-sn="1">قائمه‌اش کن</button><button type="button" class="btn primary" data-nw="1" data-scroll>مثلث دیگر</button></div>');
+      host.innerHTML = rr('<p class="ask">روی رأس بالایی (C) بزن؛ بعد آن را بکش یا با کلیدهای جهت‌نما حرکت بده:</p><div id="ltf"></div><div class="gval" id="ltv"></div><p class="legend" id="ltl"></p><div class="opts ops-row">' + UI.btn({ text: 'قائمه‌اش کن', data: { sn: 1 } }) + '' + UI.btn({ text: 'مثلث دیگر', type: 'primary', data: { nw: 1, scroll: '' } }) + '</div>');
       var box = host.querySelector('#ltf');
       function ang(P, Q, S) { var u = unit(P, Q), w = unit(P, S); return Math.acos(Math.max(-1, Math.min(1, u[0] * w[0] + u[1] * w[1]))) / D2R; }
       function paint() {
@@ -120,7 +120,7 @@ window.LESSONS.G02 = {
         if (picked !== null) {
           h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ درست است!' : 'این ضلع وتر نیست.') + '</div><div class="ex"><p>وتر روبه‌روی زاویهٔ قائمه است؛ اینجا قائمه در رأس ' + q.nm[q.r] + ' است، پس وتر ' + '$' + sideNm(q.nm, hy) + '$' + ' است. دو ضلع دیگر «ضلع قائم» نام دارند.</p></div>';
         }
-        h += '<div class="opts ops-row"><button type="button" class="btn primary" data-nw="1" data-scroll>شکل دیگر</button></div>';
+        h += '<div class="opts ops-row">' + UI.btn({ text: 'شکل دیگر', type: 'primary', data: { nw: 1, scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
       }
       host.addEventListener('click', function (e) { var l = e.target.closest('.hitline'), b = e.target.closest('button'); if (l && picked === null) { picked = +l.dataset.s; paint(); } else if (b && b.dataset.nw) { nw(); paint(); } });

@@ -3,7 +3,7 @@ window.LESSONS = window.LESSONS || {};
 /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
 window.LESSONS.G04 = {
   css: true,
-  needs: ['utils', 'kit', 'tri'],
+  needs: ['utils', 'kit', 'tri', 'btn'],
   calc: true,   /* منطق محاسبه در G04.calc.js (window.CALC.G04) */
   setup: function (K0) {
     var ML = window.MathLite, fa = ML.fa, rr = ML.renderRich, abs = Math.abs, df = K0.df;
@@ -69,11 +69,11 @@ window.LESSONS.G04 = {
         var h = '<p class="ask">دو مثلثی را که متشابه‌اند، انتخاب کن:</p><div class="mc m2" id="plg">';
         T.forEach(function (t, i) {
           var cls = done ? (ans.indexOf(i) > -1 ? ' right' : (sel.indexOf(i) > -1 ? ' wrong' : '')) : (sel.indexOf(i) > -1 ? ' on' : '');
-          h += '<button type="button" class="btn opt' + cls + '" data-i="' + i + '"' + (done ? ' disabled' : '') + '><span class="pcard"><b>مثلث ' + NAMS[i] + '</b>' + tri({ pts: rotPts(triFromAng(t.a[0], t.a[1], 100), 12 * (i + 1)), names: ['', '', ''], al: t.a.map(function (v) { return fa(v) + '°'; }), arcs: true, alo: true, afs: 15 }) + '</span></button>';
+          h += '' + UI.btn({ text: '<span class="pcard"><b>مثلث ' + NAMS[i] + '</b>' + tri({ pts: rotPts(triFromAng(t.a[0], t.a[1], 100), 12 * (i + 1)), names: ['', '', ''], al: t.a.map(function (v) { return fa(v) + '°'; }), arcs: true, alo: true, afs: 15 }) + '</span>', type: 'opt', cls: cls.trim(), data: { i: i }, disabled: done }) + '';
         });
         h += '</div>';
         if (done) { var ok = sel.slice().sort().join() === ans.slice().sort().join(); h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ درست است!' : 'این دو متشابه نیستند.') + '</div><div class="ex"><p>مثلث ' + NAMS[ans[0]] + ' و ' + NAMS[ans[1]] + ' زاویه‌های یکسان دارند (فقط ترتیبشان فرق می‌کند)، پس متشابه‌اند. برابر بودنِ یک زاویه کافی نیست؛ همهٔ زاویه‌ها باید پشت‌سرهم یکی شوند (دو زاویهٔ برابر کافی است، چون سومی خودکار برابر می‌شود).</p></div>'; }
-        h += '<div class="opts ops-row"><button type="button" class="btn primary" data-nw="1" data-scroll>مجموعهٔ دیگر</button></div>';
+        h += '<div class="opts ops-row">' + UI.btn({ text: 'مجموعهٔ دیگر', type: 'primary', data: { nw: 1, scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
         host.querySelectorAll('.opt.on').forEach(function (b) { b.style.background = 'var(--mark)'; });
       }
