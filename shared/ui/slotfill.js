@@ -14,7 +14,7 @@
   function html(o) {
     var caps = o.caps, h;
     h = '<div class="sf"><div class="sf-cards">' + (o.cards.length ? o.cards.map(function (c) {
-      return '<button type="button" class="sf-card' + (o.sel === c.k ? ' on' : '') + '" draggable="true" data-sfc="' + c.k + '">' + c.h + '</button>';
+      return '' + UI.btn({ type: 'tile', cls: 'sf-card' + (o.sel === c.k ? ' on' : ''), attrs: { draggable: 'true' }, data: { sfc: c.k }, text: c.h }) + '';
     }).join('') : (o.empty || '')) + '</div><div class="sf-slots">' + o.slots.map(function (s, k) {
       var filled = s.t !== null && s.t !== undefined;
       return '<div class="sf-slot' + (filled ? ' fill' : '') + (s.cls ? ' ' + s.cls : '') + '" data-sfs="' + k + '"' + (filled ? ' data-sft="' + s.t + '"' : '') + ' draggable="' + filled + '"><span class="no">' + (s.n === undefined ? k + 1 : s.n) + '</span>' + (s.h || '') + '</div>';

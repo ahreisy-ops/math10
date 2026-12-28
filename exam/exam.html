@@ -7,9 +7,9 @@
   <title>ارزیابی پیش‌نیازهای ریاضی ۱ دهم</title>
   <link rel="stylesheet" href="../shared/css/katex.min.css">
   <link rel="stylesheet" href="../shared/css/tokens.css">
-<link rel="stylesheet" href="../shared/css/base.css">
-<link rel="stylesheet" href="exam.css">
-<link rel="stylesheet" href="../shared/ui/slotfill.css">
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="exam.css">
+  <link rel="stylesheet" href="../shared/ui/slotfill.css">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -120,7 +120,7 @@
     /* همهٔ فایل‌ها هم‌زمان دانلود می‌شوند و به همین ترتیب اجرا می‌شوند */
     (function () {
       var n = parseInt(new URLSearchParams(location.search).get('ch'), 10) || 1;
-      Loader.ordered(['../shared/core/katex.min.js', '../shared/core/math.js', '../shared/ui/venn.js', '../shared/ui/heroes.js', '../shared/ui/slotfill.js', '../shared/ui/table.js', '../data/chapter-info.js', '../data/ch' + n + '.js', 'exam-setup.js',
+      Loader.ordered(['../shared/core/katex.min.js', '../shared/core/math.js', '../shared/ui/venn.js', '../shared/ui/heroes.js', '../shared/ui/btn.js', '../shared/ui/slotfill.js', '../shared/ui/table.js', '../data/chapter-info.js', '../data/ch' + n + '.js', 'exam-setup.js',
         'questions-chapter' + n + '.js', 'app.js'])
         .catch(function () { document.querySelector('.page').innerHTML = '<p>این فصل پیدا نشد.</p>'; });
     })();

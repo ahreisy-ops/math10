@@ -182,8 +182,8 @@
     pmstep: { src: '../shared/ui/pmstep.js', css: '../shared/ui/pmstep.css' },
     gslider: { src: '../shared/ui/gslider.js', css: '../shared/ui/gslider.css' },
     rulecards: { src: '../shared/ui/rulecards.js', css: '../shared/ui/rulecards.css' },
-    binsort: { src: '../shared/ui/binsort.js', css: '../shared/ui/binsort.css', needs: ['kit'] },
-    slotfill: { src: '../shared/ui/slotfill.js', css: '../shared/ui/slotfill.css' },
+    binsort: { src: '../shared/ui/binsort.js', css: '../shared/ui/binsort.css', needs: ['kit', 'btn'] },
+    slotfill: { src: '../shared/ui/slotfill.js', css: '../shared/ui/slotfill.css', needs: ['btn'] },
     exsteps: { src: '../shared/ui/example-steps.js', css: '../shared/ui/example-steps.css', needs: ['utils'] }
   };
   function need(names) {

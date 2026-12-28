@@ -1,42 +1,50 @@
 /* ch4.css — استایل مشترکِ درس‌های فصل 4 (فقط وقتی همین فصل باز است لود می‌شود). */
-@keyframes cdshk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes cdshk {
+  25% {
+    transform: translateX(-4px)
+  }
+
+  75% {
+    transform: translateX(4px)
+  }
+}
 
 .cd-pm {
   border: 2px solid var(--ink);
-    border-radius: 8px;
-    background: var(--white);
-    font: inherit;
-    font-size: .85rem;
-    width: 28px;
-    height: 28px;
-    cursor: pointer;
-    color: var(--ink)
+  border-radius: 8px;
+  background: var(--white);
+  font: inherit;
+  font-size: .85rem;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  color: var(--ink)
 }
 
 .cd-sl {
   display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 8px;
-    align-items: start;
-    direction: ltr;
-    margin: 6px 0;
-    font-size: 1rem
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  align-items: start;
+  direction: ltr;
+  margin: 6px 0;
+  font-size: 1rem
 }
 
 .cd-sl input {
   width: 100%;
-    accent-color: var(--accent)
+  accent-color: var(--accent)
 }
 
 .cd-sl b {
   text-align: center;
-    line-height: 20px
+  line-height: 20px
 }
 
 .cd-grid {
   display: grid;
-    gap: 8px;
-    margin: 0 0 8px 0
+  gap: 8px;
+  margin: 0 0 8px 0
 }
 
 .cd-g3 {
@@ -49,14 +57,14 @@
 
 .cd-bin {
   border: 2px dashed var(--ink);
-    border-radius: 12px;
-    padding: 8px 6px;
-    text-align: center;
-    background: var(--white);
-    font: inherit;
-    cursor: pointer;
-    color: var(--ink);
-    min-height: 70px
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
+  background: var(--white);
+  font: inherit;
+  cursor: pointer;
+  color: var(--ink);
+  min-height: 70px
 }
 
 .cd-bin.hot {
@@ -65,38 +73,28 @@
 
 .cd-bin b {
   display: block;
-    margin-bottom: 4px;
-    font-size: .92rem
+  margin-bottom: 4px;
+  font-size: .92rem
 }
 
 .cd-bin>span {
   display: inline-block;
-    margin: 2px;
-    padding: 0 6px;
-    border: 1.5px solid var(--ink);
-    border-radius: 8px;
-    background: #d9f2e3;
-    font-size: .9rem;
-    direction: ltr
+  margin: 2px;
+  padding: 0 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: #d9f2e3;
+  font-size: .9rem;
+  direction: ltr
 }
 
 .cd-tray {
   display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    margin: 8px 0;
-    direction: ltr
-}
-
-.cd-tile {
-    border: 2px solid var(--ink);
-    border-radius: 10px;
-    background: var(--white);
-    font: inherit;
-    font-size: 1rem;
-    box-shadow: 2px 2px 0 var(--ink);
-    color: var(--ink)
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 8px 0;
+  direction: ltr
 }
 
 .cd-tray.rtl {
@@ -120,18 +118,18 @@
 
 .cd-bar {
   height: 12px;
-    border: 2px solid var(--ink);
-    border-radius: 99px;
-    background: var(--white);
-    overflow: hidden;
-    margin: 6px 0
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: var(--white);
+  overflow: hidden;
+  margin: 6px 0
 }
 
 .cd-bar i {
   display: block;
-    height: 100%;
-    background: var(--accent);
-    transition: width .25s
+  height: 100%;
+  background: var(--accent);
+  transition: width .25s
 }
 
 
@@ -141,6 +139,7 @@
   .cd-tile.shk {
     animation: none
   }
+
   .cd-bar i {
     transition: none
   }
@@ -152,42 +151,42 @@
 
 .cd-sw input {
   display: block;
-    margin: 0
+  margin: 0
 }
 
 .cd-map {
   display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-    margin: 8px 0
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0
 }
 
 .cd-map .cd-pill {
   margin: 0;
-    text-align: center;
-    font-size: .8rem;
-    font-weight: 400;
-    padding: 0 4px;
-    line-height: 1.8;
-    border-width: 1.5px
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 400;
+  padding: 0 4px;
+  line-height: 1.8;
+  border-width: 1.5px
 }
 
 
 .cd-cmp {
   display: grid;
-    gap: 8px;
-    margin: 10px 0;
-    padding: 10px;
-    border: 1.5px solid var(--line);
-    border-radius: 12px;
-    background: var(--white)
+  gap: 8px;
+  margin: 10px 0;
+  padding: 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--white)
 }
 
 .cd-cr {
   display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 10px;
-    align-items: center
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center
 }
 
 .cd-cr .cd-pill {
@@ -196,7 +195,7 @@
 
 .cd-cm {
   text-align: center;
-    direction: ltr
+  direction: ltr
 }
 
 .cd-cr b {
@@ -205,38 +204,38 @@
 
 .cd-cs {
   text-align: center;
-    font-weight: 700
+  font-weight: 700
 }
 
 .cd-ex {
   min-width: 0;
-    overflow-anchor: none
+  overflow-anchor: none
 }
 
 .cd-ex-top {
   display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    color: var(--ink)
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink)
 }
 
 .cd-ex-top span {
   font-size: .84rem;
-    color: var(--ink-soft)
+  color: var(--ink-soft)
 }
 
 .cd-ex-prog {
   display: flex;
-    gap: 5px;
-    margin: 12px 0
+  gap: 5px;
+  margin: 12px 0
 }
 
 .cd-ex-prog i {
   flex: 1;
-    height: 4px;
-    border-radius: 6px;
-    background: #dbe5ec
+  height: 4px;
+  border-radius: 6px;
+  background: #dbe5ec
 }
 
 .cd-ex-prog i.current {
@@ -245,33 +244,33 @@
 
 .cd-ex-body {
   display: flex;
-    flex-direction: column;
-    justify-content: center
+  flex-direction: column;
+  justify-content: center
 }
 
 .cd-ex-head {
   display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin: 8px 0 12px;
-    color: var(--ink)
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 12px;
+  color: var(--ink)
 }
 
 .cd-ex-chip {
   border-radius: 18px;
-    padding: 3px 12px;
-    background: #def2ed;
-    color: #075e58;
-    font-size: .84rem;
-    white-space: nowrap
+  padding: 3px 12px;
+  background: #def2ed;
+  color: #075e58;
+  font-size: .84rem;
+  white-space: nowrap
 }
 
 .cd-ex-note {
   font-size: .91rem;
-    color: var(--ink-soft);
-    line-height: 1.9;
-    margin: 12px 0 !important
+  color: var(--ink-soft);
+  line-height: 1.9;
+  margin: 12px 0 !important
 }
 
 @media(max-width:400px) {
@@ -282,13 +281,13 @@
 
 .cd-mir {
   display: grid;
-    gap: 10px
+  gap: 10px
 }
 
 @media(min-width:680px) {
   .cd-mir {
     grid-template-columns: auto minmax(0, 1fr);
-          align-items: start
+    align-items: start
   }
 }
 
@@ -299,43 +298,43 @@
 
 .cd-mc {
   display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px 18px
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px
 }
 
 .cd-mg {
   display: flex;
-    align-items: center;
-    gap: 8px
+  align-items: center;
+  gap: 8px
 }
 
 .cd-mg .cd-sgl {
   min-width: 3.4em;
-    text-align: center
+  text-align: center
 }
 
 .cd-cap {
   font-size: .84rem;
-    color: var(--ink-soft);
-    margin: 8px 0 4px !important;
-    text-align: center
+  color: var(--ink-soft);
+  margin: 8px 0 4px !important;
+  text-align: center
 }
 
 .cd-chips {
   display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px
 }
 
 .cd-chip {
   border: 1.5px solid var(--line);
-    border-radius: 10px;
-    padding: 4px 2px;
-    text-align: center;
-    font-size: .8rem;
-    background: var(--white);
-    min-width: 0
+  border-radius: 10px;
+  padding: 4px 2px;
+  text-align: center;
+  font-size: .8rem;
+  background: var(--white);
+  min-width: 0
 }
 
 .cd-chip.cur {
@@ -344,25 +343,27 @@
 
 .cd-chip b {
   display: block;
-    font-weight: 400;
-    margin-top: 2px
+  font-weight: 400;
+  margin-top: 2px
 }
 
 .cd-chip i {
   font-style: normal;
-    margin: 0 4px
+  margin: 0 4px
 }
 
 .lesson .end-actions>.btn {
   min-width: 120px;
-    min-height: 36px;
-    height: auto;
-    font-size: .9rem;
-    }
+  min-height: 36px;
+  height: auto;
+  font-size: .9rem;
+}
 
 .lesson .end-actions.cd-center {
   justify-content: center
-}.lesson .btn.cd-tgl.on,
+}
+
+.lesson .btn.cd-tgl.on,
 .lesson .btn.cd-tgl.on:hover:not(:disabled) {
   background: var(--mark)
 }
@@ -373,19 +374,19 @@
 
 .cd-pm::after {
   content: "";
-    position: absolute;
-    inset: -2px -8px -10px
+  position: absolute;
+  inset: -2px -8px -10px
 }
 
 .cd-tile {
   touch-action: none;
-    cursor: grab
+  cursor: grab
 }
 
 .cd-tile:active {
   transform: translate(1px, 1px);
-    box-shadow: 1px 1px 0 var(--ink);
-    cursor: grabbing
+  box-shadow: 1px 1px 0 var(--ink);
+  cursor: grabbing
 }
 
 .cd-bin:active {
@@ -394,14 +395,14 @@
 
 .cd-bin.over {
   border-style: solid;
-    border-color: var(--accent);
-    background: var(--teal-bg)
+  border-color: var(--accent);
+  background: var(--teal-bg)
 }
 
 .cd-nb {
   display: inline-flex;
-    align-items: center;
-    gap: 4px
+  align-items: center;
+  gap: 4px
 }
 
 .cd-nb .cd-pm::after {
@@ -409,28 +410,29 @@
 }
 
 @media(prefers-reduced-motion:reduce) {
+
   .cd-tile:active,
-      .cd-bin:active {
+  .cd-bin:active {
     transform: none
   }
 }
 
 .cd-tray.c3m .cd-tile {
   min-height: 40px;
-    padding: 5px 14px
+  padding: 5px 14px
 }
 
 .lesson .lk-line.c3-r3 {
   flex-wrap: nowrap;
-    gap: 6px
+  gap: 6px
 }
 
 @media(max-width:420px) {
   .lesson .lk-line.c3-r3>.btn {
     flex: 1 1 0;
-          min-width: 0;
-          padding: 5px 4px;
-          font-size: .85rem
+    min-width: 0;
+    padding: 5px 4px;
+    font-size: .85rem
   }
 }
 
@@ -441,19 +443,19 @@
 
 .lesson .opseg .btn {
   min-height: 36px;
-    padding: 5px 12px;
-    box-shadow: 2px 2px 0 var(--ink);
-    transition: transform .1s, box-shadow .1s
+  padding: 5px 12px;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform .1s, box-shadow .1s
 }
 
 .lesson .opseg .btn.on {
   background: var(--mark);
-    border-color: var(--ink)
+  border-color: var(--ink)
 }
 
 .lesson .opseg .btn:active:not(:disabled) {
   transform: translate(1px, 1px);
-    box-shadow: 1px 1px 0 var(--ink)
+  box-shadow: 1px 1px 0 var(--ink)
 }
 
 .c3-rg {
@@ -462,34 +464,34 @@
 
 .c3-rg input {
   display: block;
-    margin: 0
+  margin: 0
 }
 
 .c3-tk {
   display: flex;
-    justify-content: space-between;
-    padding: 0 9px;
-    margin-top: 2px;
-    pointer-events: none
+  justify-content: space-between;
+  padding: 0 9px;
+  margin-top: 2px;
+  pointer-events: none
 }
 
 .c3-tk i {
   font-style: normal;
-    font-size: .8rem;
-    line-height: 1;
-    width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    white-space: nowrap
+  font-size: .8rem;
+  line-height: 1;
+  width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap
 }
 
 .c3-tk i::before {
   content: "";
-    width: 2px;
-    height: 6px;
-    background: var(--ink);
-    margin-bottom: 2px
+  width: 2px;
+  height: 6px;
+  background: var(--ink);
+  margin-bottom: 2px
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -497,4 +499,3 @@
     transform: none
   }
 }
-

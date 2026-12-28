@@ -18,7 +18,7 @@
     function paint() {
       var left = tiles.filter(function (t) { return !t.done; }), ltr = cfg.ltr ? ' ltr' : '', h;
       h = '<p class="ask">' + cfg.ask + '</p><div class="bs-tray' + ltr + '">';
-      tiles.forEach(function (t, k) { if (!t.done) { h += '<button type="button" class="bs-tile' + (k === sel ? ' sel' : '') + (t.shk ? ' shk' : '') + '" draggable="true" data-t="' + k + '">' + t.d.t + '</button>'; t.shk = false; } });
+      tiles.forEach(function (t, k) { if (!t.done) { h += '' + UI.btn({ type: 'tile', cls: 'bs-tile' + (k === sel ? ' sel' : '') + (t.shk ? ' shk' : ''), attrs: { draggable: 'true' }, data: { t: k }, text: t.d.t }) + ''; t.shk = false; } });
       h += '</div><div class="bs-grid' + ltr + '" style="grid-template-columns:repeat(' + (cfg.cols || cfg.bins.length) + ',1fr)">';
       cfg.bins.forEach(function (b) { h += '<button type="button" class="bs-bin' + (sel >= 0 ? ' hot' : '') + '" data-b="' + b.id + '"><b>' + b.t + '</b>' + (b.s ? '<small>' + b.s + '</small>' : '') + placed[b.id].map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</button>'; });
       h += '</div>' + msg;

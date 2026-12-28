@@ -1088,6 +1088,7 @@ a.btn {
     border-right: 1.5px solid var(--line);
   }
 }
+
 /* حروف لاتین روی شکل‌ها (رأس، متغیر) با فونت فرمول */
 @font-face {
   font-family: "SvgMath";
@@ -1105,4 +1106,14 @@ a.btn {
 
 svg text {
   font-family: "SvgMath", "Vazirmatn", sans-serif;
+}
+
+.ui-tile {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--white);
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
 }

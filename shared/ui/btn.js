@@ -8,7 +8,7 @@
    پارامترهای ظاهری اختیاری‌اند؛ بدون آن‌ها ظاهر تغییری نمی‌کند. */
 (function () {
   'use strict';
-  var TYPES = { '': 'btn', primary: 'btn primary', opt: 'btn opt', chip: 'chip', icon: 'btn btn-ic', round: 'btn btn-ic round' };
+  var TYPES = { '': 'btn', primary: 'btn primary', opt: 'btn opt', chip: 'chip', icon: 'btn btn-ic', round: 'btn btn-ic round', tile: 'ui-tile' };
   var LOOK = { color: 'c', border: 'b', effect: 'e', hover: 'h', size: 's', font: 'f' };
   function esc(v) { return String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
   window.UI = window.UI || {};
