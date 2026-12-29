@@ -1,5 +1,5 @@
 /* سازندهٔ مشترک دکمه
-   UI.btn({ text, type, color, border, effect, hover, cls, data, attrs, aria, disabled })
+   UI.btn({ text, type, color, border, effect, hover, cls, data, attrs, raw, aria, disabled })
    type  : '' | 'primary' | 'opt' | 'chip' | 'icon' | 'round'  (ظاهر پیش‌فرضِ فعلی)
    color : 'white' | 'green' | 'yellow'
    border: 'ink' | 'line' | 'none'
@@ -21,7 +21,7 @@
     Object.keys(o.data || {}).forEach(function (k) { h += ' data-' + k + '="' + esc(o.data[k]) + '"'; });
     Object.keys(o.attrs || {}).forEach(function (k) { if (o.attrs[k] !== null && o.attrs[k] !== undefined) { h += ' ' + k + '="' + esc(o.attrs[k]) + '"'; } });
     if (o.aria) { h += ' aria-label="' + esc(o.aria) + '" title="' + esc(o.aria) + '"'; }
-    return h + (o.disabled ? ' disabled' : '') + '>' + (o.text || '') + '</button>';
+    return h + (o.raw && String(o.raw).trim() ? ' ' + String(o.raw).trim() : '') + (o.disabled ? ' disabled' : '') + '>' + (o.text || '') + '</button>';
   };
   /* کلید مثبت/منفی: UI.pm({ value: 1 | -1, data, disabled }) */
   window.UI.pm = function (o) {

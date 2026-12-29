@@ -1,7 +1,8 @@
 /* درس N03 — تبدیل کسر، اعشار و درصد
    تمام تمرین‌ها اعداد تصادفی می‌سازند و پاسخ را با محاسبهٔ دقیق (کسری) می‌سنجند؛ هیچ پاسخی ثابت نیست. */
 window.LESSONS = window.LESSONS || {};
-window.LESSONS.N03 = { css: true,
+window.LESSONS.N03 = {
+  css: true,
   calc: true,   /* منطق محاسبه در N03.calc.js (window.CALC.N03) */
   needs: ['utils', 'inputs', 'kit', 'binsort', 'scan', 'btn'],
   /* بدنهٔ درس داخل setup است تا فقط بعد از لود شدن ماژول‌های needs اجرا شود */
@@ -217,7 +218,7 @@ window.LESSONS.N03 = { css: true,
           var it, ok;
           if (k === 0) { plan = Calc.errPlan(); }
           ok = plan.flags[k]; it = Calc.mkItem(plan.types[k], ok);
-          return ({ ask: 'این برابری درست است یا نادرست؟', fig: K.dm(it.tex), expl: function () { return itemWhy(it); }, opts: [{ h: 'درست', ok: ok, m: 'این برابری نادرست است.' }, { h: 'نادرست', ok: !ok, m: 'این برابری درست است.' }] });
+          return ({ ask: 'این برابری درست است یا نادرست؟', fig: K.dm(it.tex), expl: function () { return itemWhy(it); }, cont: 'mc m2 tf-row', opts: [{ h: 'درست', ok: ok, m: 'این برابری نادرست است.' }, { h: 'نادرست', ok: !ok, m: 'این برابری درست است.' }] });
         };
       }));
     };

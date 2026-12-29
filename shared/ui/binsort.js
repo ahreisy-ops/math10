@@ -20,9 +20,9 @@
       h = '<p class="ask">' + cfg.ask + '</p><div class="bs-tray' + ltr + '">';
       tiles.forEach(function (t, k) { if (!t.done) { h += '' + UI.btn({ type: 'tile', cls: 'bs-tile' + (k === sel ? ' sel' : '') + (t.shk ? ' shk' : ''), attrs: { draggable: 'true' }, data: { t: k }, text: t.d.t }) + ''; t.shk = false; } });
       h += '</div><div class="bs-grid' + ltr + '" style="grid-template-columns:repeat(' + (cfg.cols || cfg.bins.length) + ',1fr)">';
-      cfg.bins.forEach(function (b) { h += '<button type="button" class="bs-bin' + (sel >= 0 ? ' hot' : '') + '" data-b="' + b.id + '"><b>' + b.t + '</b>' + (b.s ? '<small>' + b.s + '</small>' : '') + placed[b.id].map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</button>'; });
+      cfg.bins.forEach(function (b) { h += '' + UI.btn({ type: 'plain', cls: 'bs-bin' + (sel >= 0 ? ' hot' : ''), data: { b: b.id }, text: '<b>' + b.t + '</b>' + (b.s ? '<small>' + b.s + '</small>' : '') + placed[b.id].map(function (x) { return '<span>' + x + '</span>'; }).join('') }) + ''; });
       h += '</div>' + msg;
-      if (!left.length) { h += fb(wrong <= 1, '<b>همه را درست دسته‌بندی کردی!</b> تعداد اشتباه‌ها: ' + fa(wrong)) + (cfg.tail || '') + '<div class="bs-end"><button type="button" class="btn primary" data-r="1" data-scroll>' + (cfg.again || 'دست جدید') + '</button></div>'; }
+      if (!left.length) { h += fb(wrong <= 1, '<b>همه را درست دسته‌بندی کردی!</b> تعداد اشتباه‌ها: ' + fa(wrong)) + (cfg.tail || '') + '<div class="bs-end">' + UI.btn({ type: 'primary', data: { r: 1, scroll: '' }, text: cfg.again || 'دست جدید' }) + '</div>'; }
       host.innerHTML = rr(h);
     }
     function place(id) {

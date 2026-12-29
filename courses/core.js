@@ -25,12 +25,12 @@
 
   /* ---- آیکون i با دیالوگ توضیح (مثل منوی اصلی) ---- */
   var TIPS = {}, modal;
-  K.info = function (key, title, html) { TIPS[key] = { t: title, h: html }; return '<button type="button" class="infobtn sm" data-tip="' + key + '" aria-label="توضیح: ' + title + '">i</button>'; };
+  K.info = function (key, title, html) { TIPS[key] = { t: title, h: html }; return '' + UI.btn({ type: 'plain', cls: 'infobtn sm', data: { tip: key }, attrs: { 'aria-label': 'توضیح: ' + title }, text: 'i' }) + ''; };
   function openTip(key) {
     var d = TIPS[key]; if (!d) { return; }
     if (!modal) {
       modal = document.createElement('div'); modal.className = 'modal'; modal.hidden = true; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true');
-      modal.innerHTML = '<div class="modal-box info-box"><div class="info-container"><h2></h2></div><div class="infolist"></div><div class="modal-act"><button type="button" class="btn primary">متوجه شدم</button></div></div>';
+      modal.innerHTML = '<div class="modal-box info-box"><div class="info-container"><h2></h2></div><div class="infolist"></div><div class="modal-act">' + UI.btn({ type: 'primary', text: 'متوجه شدم' }) + '</div></div>';
       document.body.appendChild(modal);
       modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('.modal-act .btn')) { modal.hidden = true; } });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { modal.hidden = true; } });
@@ -139,12 +139,12 @@
   K.nav = function (o) {
     var ns = o.nextScroll !== undefined ? o.nextScroll : ' data-scroll';
     var ps = o.prevScroll !== undefined ? o.prevScroll : ' data-scroll';
-    var prev = o.noPrev ? '<span class="nav-prev" aria-hidden="true"></span>' : '<button type="button" class="btn nav-prev" data-p="1"' + (o.first ? ' disabled' : '') + ps + '>' + (o.prevLabel || 'سؤال قبلی') + '</button>';
-    return '<div class="opts nav-row">' + prev + '<button type="button" class="btn primary nav-next" ' + (o.check ? 'data-ck="1"' : 'data-nx="1"') + (o.off ? ' disabled' : '') + ns + '>' + (o.label || (o.check ? 'بررسی' : o.last ? 'مشاهدهٔ نتیجه' : 'سؤال بعدی')) + '</button></div>';
+    var prev = o.noPrev ? '<span class="nav-prev" aria-hidden="true"></span>' : '' + UI.btn({ cls: 'nav-prev', data: { p: 1 }, disabled: o.first, raw: ps, text: o.prevLabel || 'سؤال قبلی' }) + '';
+    return '<div class="opts nav-row">' + prev + '' + UI.btn({ type: 'primary', cls: 'nav-next', data: o.check ? { ck: 1 } : { nx: 1 }, disabled: o.off, raw: ns, text: o.label || (o.check ? 'بررسی' : o.last ? 'مشاهدهٔ نتیجه' : 'سؤال بعدی') }) + '</div>';
   };
   /* K.endActions(s, n, o): صفحهٔ نتیجه با «مرور سؤال‌ها» و «سؤال‌های جدید»؛ o.wrap: کلاس جعبهٔ دکمه‌ها (پیش‌فرض 'opts end-actions') */
   K.endActions = function (s, n, o) {
-    return K.res(s, n) + '<div class="' + ((o && o.wrap) || 'opts end-actions') + '"><button type="button" class="btn" data-pv="1" data-scroll>مرور سؤال‌ها</button><button type="button" class="btn primary" data-r="1" data-scroll>سؤال‌های جدید</button></div>';
+    return K.res(s, n) + '<div class="' + ((o && o.wrap) || 'opts end-actions') + '">' + UI.btn({ data: { pv: 1, scroll: '' }, text: 'مرور سؤال‌ها' }) + '' + UI.btn({ type: 'primary', data: { r: 1, scroll: '' }, text: 'سؤال‌های جدید' }) + '</div>';
   };
   window.CourseKit = K;
 
@@ -231,7 +231,7 @@
       n++;
       var ready = C.ready.indexOf(id) > -1;
       h += '<article class="skill" id="sk-' + id + '"><div class="skhead">' +
-        '<button type="button" class="skplus" aria-expanded="false" aria-controls="p-' + id + '" aria-label="باز کردن درسنامه: ' + esc(S[id].name) + '"><span>+</span></button>' +
+        '' + UI.btn({ type: 'plain', cls: 'skplus', attrs: { 'aria-expanded': 'false', 'aria-controls': 'p-' + id, 'aria-label': 'باز کردن درسنامه: ' + S[id].name }, text: '<span>+</span>' }) + '' +
         '<div class="sktext"><span class="sknum">' + fa(n) + '</span><h2>' + esc(S[id].name) + (ready ? '' : '<span class="soonbadge">به‌زودی</span>') + '</h2>' +
         '<p>' + ML.renderRich(esc(S[id].desc || '')) + '</p>' + chips(id) + '</div></div><div class="skpanel" id="p-' + id + '" hidden></div></article>';
     }

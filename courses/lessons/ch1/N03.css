@@ -361,7 +361,7 @@
     border-right: 2px solid var(--ink)
 }
 
-:where(#p-N03) .n3-longdiv {
+.n3-longdiv {
     display: inline-grid;
     grid-template-columns: auto auto;
     direction: ltr;
@@ -370,32 +370,32 @@
     font-size: 1.25em
 }
 
-:where(#p-N03) .n3-longdiv .lhs {
+.n3-longdiv .lhs {
     display: grid;
     grid-template-rows: auto auto auto;
     justify-items: center;
     min-width: 78px
 }
 
-:where(#p-N03) .n3-longdiv .top,
-:where(#p-N03) .n3-longdiv .sub,
-:where(#p-N03) .n3-longdiv .rem {
+.n3-longdiv .top,
+.n3-longdiv .sub,
+.n3-longdiv .rem {
     padding: 2px 10px;
     min-width: 72px;
     text-align: center
 }
 
-:where(#p-N03) .n3-longdiv .sub {
+.n3-longdiv .sub {
     border-bottom: 2px solid var(--ink)
 }
 
-:where(#p-N03) .n3-longdiv .rhs {
+.n3-longdiv .rhs {
     display: grid;
     grid-template-rows: auto auto;
     min-width: 44px
 }
 
-:where(#p-N03) .n3-longdiv .divisor {
+.n3-longdiv .divisor {
     display: grid;
     place-items: center;
     min-height: 30px;
@@ -404,7 +404,7 @@
     padding: 0 10px
 }
 
-:where(#p-N03) .n3-longdiv .quot {
+.n3-longdiv .quot {
     display: grid;
     place-items: center;
     min-height: 30px;
@@ -412,7 +412,7 @@
     padding: 0 10px
 }
 
-:where(#p-N03) .n3-longdiv .katex {
+.n3-longdiv .katex {
     font-size: 1em
 }
 

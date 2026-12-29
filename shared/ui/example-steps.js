@@ -13,7 +13,7 @@
   function cfg(mode) { var c = {}, m = MODES[mode] || {}, k; for (k in DEF) { c[k] = m[k] !== undefined ? m[k] : DEF[k]; } return c; }
 
   function dlgHtml(id, tid, dlgTitle) {
-    return '<dialog class="e02-example-dialog" id="' + id + '" aria-labelledby="' + tid + '"><div class="e02-example-dialog-header"><strong id="' + tid + '">' + dlgTitle + '</strong><button type="button" class="btn primary" data-ex-close aria-label="بستن پنجره">بستن</button></div><div class="e02-example-dialog-content" data-ex-full></div></dialog>';
+    return '<dialog class="e02-example-dialog" id="' + id + '" aria-labelledby="' + tid + '"><div class="e02-example-dialog-header"><strong id="' + tid + '">' + dlgTitle + '</strong>' + UI.btn({ type: 'primary', data: { 'ex-close': '' }, attrs: { 'aria-label': 'بستن پنجره' }, text: 'بستن' }) + '</div><div class="e02-example-dialog-content" data-ex-full></div></dialog>';
   }
   function line(l) { return l.charAt(0) === '@' ? '<div class="e3-exline">' + l.slice(1) + '</div>' : '<div dir="ltr">' + '$' + l + '$' + '</div>'; }
   function content(c, step, i) {
@@ -28,7 +28,7 @@
   function html(id, EX, dlgTitle, title, mode) {
     var c = cfg(mode), n = typeof EX === 'number' ? EX : EX.length, dots = ''; title = title || c.title;
     for (var i = 0; i < n; i++) { dots += '<i' + (i === 0 ? ' class="current"' : '') + '></i>'; }
-    return '<div class="exs' + (c.tall ? ' exs-tall' : '') + '"><div class="ex e02-example-steps"' + c.act + ' id="' + id + '" aria-label="' + (c.label || title) + '"><div class="e02-example-top"><strong>' + title + '</strong><span data-ex-count>' + c.unit + ' 1 از ' + fa(n) + '</span></div><div class="e02-example-progress" aria-hidden="true">' + dots + '</div><div class="e02-example-body" data-ex-body aria-live="polite"></div><div class="e02-example-actions end-actions"><button type="button" class="btn" data-ex-prev' + c.scroll + ' disabled>' + c.prev + '</button><button type="button" class="btn primary" data-ex-next' + c.scroll + '>' + c.next + '</button><button type="button" class="btn primary" data-ex-all hidden>' + c.all + '</button></div></div>' +
+    return '<div class="exs' + (c.tall ? ' exs-tall' : '') + '"><div class="ex e02-example-steps"' + c.act + ' id="' + id + '" aria-label="' + (c.label || title) + '"><div class="e02-example-top"><strong>' + title + '</strong><span data-ex-count>' + c.unit + ' 1 از ' + fa(n) + '</span></div><div class="e02-example-progress" aria-hidden="true">' + dots + '</div><div class="e02-example-body" data-ex-body aria-live="polite"></div><div class="e02-example-actions end-actions">' + UI.btn({ data: { 'ex-prev': '' }, raw: c.scroll, disabled: true, text: c.prev }) + '' + UI.btn({ type: 'primary', data: { 'ex-next': '' }, raw: c.scroll, text: c.next }) + '' + UI.btn({ type: 'primary', data: { 'ex-all': '' }, attrs: { hidden: '' }, text: c.all }) + '</div></div>' +
       dlgHtml(id + '-dialog', id + '-dt', dlgTitle) + '</div>';
   }
 

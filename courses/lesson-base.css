@@ -2086,3 +2086,8 @@
   padding: 5px 12px;
   font-size: .9rem
 }
+
+.sgnrow.tf-row,
+.mc.tf-row {
+  direction: rtl
+}

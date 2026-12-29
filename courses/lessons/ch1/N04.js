@@ -312,7 +312,7 @@ window.LESSONS.N04 = {
         h += '</div>';
         if (done) {
           h += '<div class="fb ' + (allok ? 'ok' : 'bad') + '">' + (allok ? '<b>درست است!</b> همهٔ انتخاب‌هایت درست بود.' : 'بعضی انتخاب‌ها درست نبود. هر عدد را در شرط جایگذاری کن و ببین هر دو شرط برقرارند یا نه:') + '</div><div class="ex">' +
-            q.vals.map(function (x) { return '<div class="irow"><span>' + '$' + 'x=' + x.t + '$' + '</span>' + x.e.map(function (r) { return '<span>' + '$' + r.t + '$' + ' ' + (r.ok ? '<b class="y">✓</b>' : '<b class="x">✗</b>') + '</span>'; }).join('') + '<span class="v ' + (x.ok ? 'y' : 'x') + '">' + (x.ok ? 'قبول' : 'رد') + '</span></div>'; }).join('') + '</div>';
+            q.vals.map(function (x) { return '<div class="irow"><span>' + '$' + 'x=' + x.t + '$' + '</span><span>$\\Rightarrow$</span>' + x.e.map(function (r, j) { return '<span>' + '$' + r.t + '$' + ' ' + (r.ok ? '<b class="y">✓</b>' : '<b class="no">✗</b>') + (j < x.e.length - 1 ? ' ،' : '') + '</span>'; }).join('') + '<span class="v ' + (x.ok ? 'y' : 'no') + '">' + (x.ok ? 'قبول' : 'رد') + '</span></div>'; }).join('') + '</div>';
         }
         h += '<div class="opts">' + (done ? '' : '' + UI.btn({ text: 'بررسی', data: { go: '1' } }) + '') + '' + UI.btn({ text: 'شرط جدید', type: 'primary', data: { nw: '1', scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);

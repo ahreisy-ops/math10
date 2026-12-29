@@ -182,7 +182,8 @@
         '<span class="tname">' + esc(d.skills[id].name) + '</span></button>' +
         '<div class="tdesc" hidden>' + ML.renderRich(esc(d.skills[id].desc || '')) + '</div></div>';
     }
-    $('infoList').innerHTML += h;
+    $('infoList').querySelectorAll('.topicitem').forEach(function (e) { e.remove(); });
+    $('infoList').insertAdjacentHTML('beforeend', h);
     var btns = $('infoList').querySelectorAll('.topicbtn'), i;
     for (i = 0; i < btns.length; i++) {
       btns[i].addEventListener('click', function () {
@@ -192,8 +193,8 @@
         this.querySelector('.plus').textContent = open ? '−' : '+';
       });
     }
-    $('infoList').scrollTop = 0;
     openModal('infoModal', 'btnInfoClose');
+    $('infoList').scrollTop = 0;
   }
   function openLesson(n) {
     if (data[n] && data[n].ready) { window.location.href = 'courses/course.html?ch=' + n; return; }

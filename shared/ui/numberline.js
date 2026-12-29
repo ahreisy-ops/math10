@@ -11,7 +11,7 @@
     var bd = function (s) { return '<bdi dir="ltr">' + s + '</bdi>'; };
     host.innerHTML = '<div class="nl-sc"><svg viewBox="0 0 660 122" role="img" aria-label="محور اعداد از -10 تا 10"><defs><marker id="nlah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d6457a"/></marker></defs>' +
       '<g id="arcs"></g><line class="ax" x1="12" y1="' + AY + '" x2="648" y2="' + AY + '"/><g id="ticks"></g><g id="gh"></g><g id="pts"></g><g id="tip" class="tip" visibility="hidden"><path d="M-7 25L0 33L7 25z"/><rect x="-26" y="0" width="52" height="26" rx="8"/><text x="0" y="19"></text></g></svg></div><p class="nl-scrollhint">برای دیدن بقیهٔ محور، آن را به چپ و راست بکش.</p>' +
-      '<p class="hint" id="hint"></p><div id="info"></div><div class="ctl"><button type="button" class="btn" id="bR">▶ یک واحد به راست</button><button type="button" class="btn" id="bL">یک واحد به چپ ◀</button><button type="button" class="btn" id="bX">از اول</button></div>';
+      '<p class="hint" id="hint"></p><div id="info"></div><div class="ctl">' + UI.btn({ attrs: { id: 'bR' }, text: '▶ یک واحد به راست' }) + '' + UI.btn({ attrs: { id: 'bL' }, text: 'یک واحد به چپ ◀' }) + '' + UI.btn({ attrs: { id: 'bX' }, text: 'از اول' }) + '</div>';
     var sc = host.querySelector('.nl-sc'), centered = false;
     if (window.ResizeObserver) { new ResizeObserver(function () { if (!centered && sc.clientWidth > 0) { centered = true; sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2; } }).observe(sc); }
     var svg = host.querySelector('svg'), q = function (s) { return svg.querySelector(s); }, hint = host.querySelector('#hint'), info = host.querySelector('#info');

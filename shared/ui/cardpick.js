@@ -5,7 +5,7 @@
   'use strict';
   window.CardPick = function (host, o) {
     host.innerHTML = window.MathLite.renderRich('<div class="cards"><div class="cgrid ' + (o.gridClass || '') + '">' + o.cards.map(function (c) {
-      return '<button type="button" class="cd" data-k="' + c.k + '"' + (o.scroll ? ' data-scroll="' + o.scroll + '"' : '') + '><span class="cs">' + c.mark + '</span><b>' + c.title + '</b><small>' + c.desc + '</small></button>';
+      return '' + UI.btn({ type: 'plain', cls: 'cd', data: { k: c.k }, raw: o.scroll ? 'data-scroll="' + o.scroll + '"' : '', text: '<span class="cs">' + c.mark + '</span><b>' + c.title + '</b><small>' + c.desc + '</small>' }) + '';
     }).join('') + '</div><div class="cover ' + (o.coverClass || '') + '" hidden></div></div>');
     var wrap = host.querySelector('.cards'), grid = wrap.querySelector('.cgrid'), cover = wrap.querySelector('.cover');
     var back = null, busy = false;   /* back: جای کارتِ انتخابی نسبت به کادرِ باز */

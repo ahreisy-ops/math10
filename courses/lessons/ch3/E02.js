@@ -284,7 +284,7 @@
         var field, raw, val;
         if (b.hasAttribute('data-fr-multiply')) {
           field = root.querySelector('#e02-fr-multiplier');
-          raw = field && field.value.trim(); if (!raw) return;
+          raw = field && field.value.trim(); if (!raw) { s.note = { ok: false, text: 'اول یک عدد بنویس.' }; paint(); return; }
           val = Number(raw); if (!Number.isInteger(val) || Math.abs(val) > 50) { s.note = { ok: false, text: 'یک عدد صحیح در بازهٔ مناسب انتخاب کن.' }; paint(); return; }
           s.attempt = val;
           if (val === 0) { s.note = { ok: false, text: 'ضرب دو طرف در صفر به 0 = 0 می‌رسد و اطلاعات مجهول را از بین می‌برد. برای حذف مخرج، عدد دیگری لازم است.' }; s.preview = '0=0'; }
@@ -295,7 +295,7 @@
           paint(); return;
         }
         if (b.hasAttribute('data-fr-shift')) {
-          field = root.querySelector('#e02-fr-shift'); raw = field && field.value.trim(); if (!raw) return;
+          field = root.querySelector('#e02-fr-shift'); raw = field && field.value.trim(); if (!raw) { s.note = { ok: false, text: 'اول یک عدد بنویس.' }; paint(); return; }
           val = Number(raw); if (!Number.isInteger(val) || Math.abs(val) > 50) return;
           s.attempt = val;
           if (val !== -s.b) { s.note = { ok: false, text: 'این تغییر برابری را حفظ می‌کند، اما جملهٔ ثابت هنوز باقی می‌ماند.' }; s.preview = lin(s.a, s.b + val) + '=' + (s.n * s.q + val); }
@@ -304,7 +304,7 @@
           paint(); return;
         }
         if (!b.hasAttribute('data-fr-answer')) return;
-        field = root.querySelector('#e02-fr-answer'); raw = field && field.value.trim(); if (!raw) return;
+        field = root.querySelector('#e02-fr-answer'); raw = field && field.value.trim(); if (!raw) { s.note = { ok: false, text: 'اول یک عدد بنویس.' }; paint(); return; }
         val = Number(raw); s.attempt = val;
         if (!Number.isInteger(val)) { s.note = { ok: false, text: 'پاسخ باید یک عدد صحیح باشد.' }; }
         else if (val === s.x) { s.stage = 3; s.note = { ok: true, text: 'جواب به دست آمد. با جایگذاری در معادلهٔ آغازین، دو طرف برابرند.' }; }

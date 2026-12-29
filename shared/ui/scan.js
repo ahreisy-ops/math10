@@ -23,7 +23,7 @@
           h += '<span class="t ' + cls + (k >= x.f.length ? ' pd' : '') + '" style="--i:' + (k + 1) + '">' + x.fp.charAt(k) + '</span>';
         }
       });
-      h += '</div><div class="sccap"><button type="button" class="rp" aria-label="دوباره">↻</button><span>' + (col === -2 ? 'همهٔ رقم‌ها یکی است' : 'اولین تفاوت: ' + (col === -1 ? 'بخش صحیح' : 'رقم ' + PLACES[col])) + '</span></div></div>';
+      h += '</div><div class="sccap">' + UI.btn({ type: 'plain', cls: 'rp', attrs: { 'aria-label': 'دوباره' }, text: '↻' }) + '<span>' + (col === -2 ? 'همهٔ رقم‌ها یکی است' : 'اولین تفاوت: ' + (col === -1 ? 'بخش صحیح' : 'رقم ' + PLACES[col])) + '</span></div></div>';
       return { html: h, col: col, place: col === -1 ? 'بخش صحیح' : col >= 0 ? 'رقم ' + PLACES[col] : '', win: win };
     }
     function armScans(root) {
