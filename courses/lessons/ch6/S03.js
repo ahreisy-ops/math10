@@ -18,10 +18,10 @@ window.LESSONS.S03 = {
         var h = '<p class="ask">هفت واگنِ قطار یک الگو را نشان می‌دهند. واگن‌های خالی را پر کن و بگو هر جمله نسبت به جملهٔ قبل چقدر عوض می‌شود:</p><div class="s3-train">', i;
         for (i = 1; i <= 7; i++) {
           if (i > 1) { h += '<span class="s3-cn">' + (solved ? '$' + '{\\color{crimson}' + (s.d.n >= 0 ? '+' : '') + rt(s.d) + '}' + '$' : '→') + '</span>'; }
-          h += blanks.indexOf(i) >= 0 && !solved ? '<div class="s3-wg q"><input class="numin lk-in" data-i="' + i + '" type="text" dir="ltr" autocomplete="off" placeholder="؟"><span class="s3-mk" data-i="' + i + '"></span></div>' : '<div class="s3-wg">' + '$' + rt(term(s, i)) + '$' + '</div>';
+          h += blanks.indexOf(i) >= 0 && !solved ? '<div class="s3-wg q"><input name="s03-f1" class="numin lk-in" data-i="' + i + '" type="text" dir="ltr" autocomplete="off" placeholder="؟"><span class="s3-mk" data-i="' + i + '"></span></div>' : '<div class="s3-wg">' + '$' + rt(term(s, i)) + '$' + '</div>';
         }
         h += '</div>';
-        if (!solved) { h += '<div class="lk-line"><span>تغییرِ هر جمله:</span><input class="numin lk-in" data-r="1" type="text" dir="ltr" autocomplete="off" placeholder="مثلاً -3 یا 1/2"><span class="s3-mk" data-r="1"></span></div>'; }
+        if (!solved) { h += '<div class="lk-line"><span>تغییرِ هر جمله:</span><input name="s03-f2" class="numin lk-in" data-r="1" type="text" dir="ltr" autocomplete="off" placeholder="مثلاً -3 یا 1/2"><span class="s3-mk" data-r="1"></span></div>'; }
         h += '<div class="lk-cap">' + (msg || '') + '</div>' + (solved ? fb(true, 'قطار کامل شد! ✓') + K.dm('t_{n+1}-t_{n}=' + rt(s.d)) : '');
         h += '<div class="opts">' + (solved ? '' : '' + UI.btn({ text: 'بررسی', data: { ck: 1 } }) + '') + '' + UI.btn({ text: solved ? 'قطار بعدی' : 'قطار دیگر', type: 'primary', data: { nx: 1, scroll: '' } }) + '</div>';
         host.innerHTML = rr(h);
@@ -57,7 +57,7 @@ window.LESSONS.S03 = {
       function paint() {
         var h = '<p class="ask">شکل‌های زیر با کاشی ساخته شده‌اند: ستون‌های آبی و یک ستونِ ثابتِ قرمز. با دکمه‌ها شکل‌های بیشتری ببین:</p>' + figs(a, b, [1, 2, 3].concat(view > 3 ? [view] : []));
         h += '<div class="lk-line">' + UI.btn({ text: 'شکل قبلی', data: { v: 0 }, disabled: view <= 3 }) + '' + UI.btn({ text: 'شکل بعدی', data: { v: 1 }, disabled: view >= 8 }) + '</div>';
-        if (stage === 1) { h += '<p class="ask">شکل ' + fa(nT) + ' چند کاشی دارد؟</p><div class="lk-line"><input class="numin lk-in" data-nosign="1" type="text" dir="ltr" autocomplete="off"  placeholder="؟"></div>'; }
+        if (stage === 1) { h += '<p class="ask">شکل ' + fa(nT) + ' چند کاشی دارد؟</p><div class="lk-line"><input name="s03-f3" class="numin lk-in" data-nosign="1" type="text" dir="ltr" autocomplete="off"  placeholder="؟"></div>'; }
         else if (stage === 2) { shown = shown || C.tileOptions(a, b); h += fb(true, 'درست است! ✓ شکل ' + fa(nT) + ' دارد ' + fa(C.tileCount(a, b, nT)) + ' کاشی') + '<p class="ask">کدام رابطه تعداد کاشی‌های شکل $n$ (یعنی $t_n$) را می‌دهد؟</p><div class="mc">' + shown.map(function (o, i) { return '' + UI.btn({ text: '$' + 't_n=' + o[0] + 'n+' + o[1] + '$', type: 'opt', data: { o: i } }) + ''; }).join('') + '</div>'; }
         else { h += fb(true, 'همین است! ✓') + K.dm('t_n=' + a + '\\times n+' + b + '=' + H.BL(a + 'n') + '+' + H.CR('' + b)) + '<div class="ex"><p>ستون‌های آبی به‌ازای هر شکل ' + fa(a) + ' کاشی اضافه می‌کنند (' + '$' + H.BL(a + 'n') + '$' + ') و ستونِ قرمز همیشه ' + fa(b) + ' کاشی است.</p></div>'; }
         h += '<div class="lk-cap">' + msg + '</div><div class="opts">' + (stage === 1 ? '' + UI.btn({ text: 'بررسی', data: { ck: 1 } }) + '' : '') + '' + UI.btn({ text: stage === 3 ? 'الگوی بعدی' : 'الگوی دیگر', type: 'primary', data: { nx: 1, scroll: '' } }) + '</div>';

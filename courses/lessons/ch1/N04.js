@@ -78,7 +78,7 @@ window.LESSONS.N04 = {
         h = '<div class="chips" style="direction:ltr">' + PR.map(function (p, i) { return '' + UI.btn({ text: '$' + (tex(p[0]) + '\\,,\\,' + tex(p[1])) + '$', type: 'chip', cls: (i === pi ? ' on' : ''), data: { p: i } }) + ''; }).join('') + '</div>';
         P.forEach(function (x, i) { marks.push({ v: x.v, c: CL[i], h: '<span class="tg" data-t="n">' + '$' + tex(x) + '$' + '</span><span class="tg" data-t="p" hidden>' + '$' + tex(neg(x)) + '$' + '</span>', lv: i, id: i }); });
         h += axisHTML({ min: -1.05, max: 1.05, ticks: ticks, cls: 'fl' }, marks);
-        h += '<div class="rng n04-mirror-slider" style="direction:ltr"><span>عددها</span><input type="range" style="direction:ltr" min="0" max="100" value="0" aria-label="آینه"><span>در آینه</span></div><div class="mrst"></div>';
+        h += '<div class="rng n04-mirror-slider" style="direction:ltr"><span>عددها</span><input name="n04-f1" type="range" style="direction:ltr" min="0" max="100" value="0" aria-label="آینه"><span>در آینه</span></div><div class="mrst"></div>';
         host.innerHTML = rr(h); upd();
       }
       function upd() {
@@ -101,7 +101,7 @@ window.LESSONS.N04 = {
     /* ---- ذره‌بین π ---- */
     K.lens = function (host) {
       var PI = 3.14159265358979, LV = [[3.1, 3.2, 1], [3.14, 3.15, 2], [3.141, 3.142, 3], [3.1415, 3.1416, 4], [3.14159, 3.1416, 5]], CA = [3.14, 3.15, 3.1415, 3.1416], z = 2, out;
-      host.innerHTML = '<div class="lz"></div><div class="rng sq"><span>کم</span><div class="mid graduated-range"><input type="range" min="1" max="5" step="1" value="2" aria-label="بزرگ‌نمایی"><div class="ticks graduated-ticks" aria-hidden="true">' + [1, 2, 3, 4, 5].map(function (x, i) { return '<span style="--gr-step:' + i + ';--gr-total:4"><i></i>' + rr('$' + String(x) + '$') + '</span>'; }).join('') + '</div></div><span>زیاد</span></div>';
+      host.innerHTML = '<div class="lz"></div><div class="rng sq"><span>کم</span><div class="mid graduated-range"><input name="n04-f2" type="range" min="1" max="5" step="1" value="2" aria-label="بزرگ‌نمایی"><div class="ticks graduated-ticks" aria-hidden="true">' + [1, 2, 3, 4, 5].map(function (x, i) { return '<span style="--gr-step:' + i + ';--gr-total:4"><i></i>' + rr('$' + String(x) + '$') + '</span>'; }).join('') + '</div></div><span>زیاد</span></div>';
       out = host.querySelector('.lz');
       function paint() {
         var w = LV[z - 1], lo = w[0], hi = w[1], d = w[2] + 1, ticks = [], marks = [], edges = '', i, st = (hi - lo) / 5, h, sh;

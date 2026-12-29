@@ -64,7 +64,7 @@ window.LESSONS.N07 = {
     /* ---- مربع زنده: ضلع ← مساحت، و برعکس ---- */
     K.squareDemo = function (host) {
       var n = 7, back = false, out;
-      host.innerHTML = '<div class="chips" style="direction:rtl">' + UI.btn({ text: 'ضلع را بده، مساحت را بگیر', type: 'chip', cls: 'on', data: { m: '0' } }) + '' + UI.btn({ text: 'مساحت را بده، ضلع را بگیر', type: 'chip', data: { m: '1' } }) + '</div><div class="lz"></div><div class="rng sq"><span>کوچک</span><div class="mid graduated-range"><input type="range" min="2" max="12" step="1" value="7" aria-label="ضلع"><div class="ticks graduated-ticks" aria-hidden="true">' + [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (x, i) { return '<span style="--gr-step:' + i + ';--gr-total:10"><i></i>' + rr('$' + String(x) + '$') + '</span>'; }).join('') + '</div></div><span>بزرگ</span></div>';
+      host.innerHTML = '<div class="chips" style="direction:rtl">' + UI.btn({ text: 'ضلع را بده، مساحت را بگیر', type: 'chip', cls: 'on', data: { m: '0' } }) + '' + UI.btn({ text: 'مساحت را بده، ضلع را بگیر', type: 'chip', data: { m: '1' } }) + '</div><div class="lz"></div><div class="rng sq"><span>کوچک</span><div class="mid graduated-range"><input name="n07-f1" type="range" min="2" max="12" step="1" value="7" aria-label="ضلع"><div class="ticks graduated-ticks" aria-hidden="true">' + [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (x, i) { return '<span style="--gr-step:' + i + ';--gr-total:10"><i></i>' + rr('$' + String(x) + '$') + '</span>'; }).join('') + '</div></div><span>بزرگ</span></div>';
       out = host.querySelector('.lz');
       function paint() {
         var a = n * n, h;

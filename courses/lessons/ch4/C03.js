@@ -90,7 +90,7 @@ window.LESSONS.C03 = {
         make: function () { return CA.scanItems(); },
         ask: function (it) { var c = it.d.ctx; return it.t === 'eq' ? 'اسکنر را روی ' + yi(c.xn) + ' ببر که ' + c.yn + ' در آن برابر ' + C.num(it.v) + ' است.' : 'اسکنر را روی ' + yi(c.xn) + ' ببر که ' + c.yn + ' در آن <b>' + (it.t === 'max' ? 'بیشترین' : 'کمترین') + '</b> مقدار را دارد.'; },
         fig: function (it) { return '<div id="c3sc">' + figH(it) + '</div>'; },
-        ctl: function (it, s) { var c = it.d.ctx; return '<div class="cd-sl"><b>' + c.xn + '</b><span class="c3-rg"><input type="range" min="1" max="5" step="1" value="' + it.x + '"' + (s.done ? ' disabled' : '') + ' aria-label="' + c.xn + '"><span class="c3-tk">' + [1, 2, 3, 4, 5].map(function (k) { return '<i>' + fa(k) + '</i>'; }).join('') + '</span></span></div>'; },
+        ctl: function (it, s) { var c = it.d.ctx; return '<div class="cd-sl"><b>' + c.xn + '</b><span class="c3-rg"><input name="c03-f1" type="range" min="1" max="5" step="1" value="' + it.x + '"' + (s.done ? ' disabled' : '') + ' aria-label="' + c.xn + '"><span class="c3-tk">' + [1, 2, 3, 4, 5].map(function (k) { return '<i>' + fa(k) + '</i>'; }).join('') + '</span></span></div>'; },
         chk: function () { return true; },
         ready: function () { return true; },
         input: function (e, it) { if (e.target.type === 'range') { it.x = +e.target.value; host.querySelector('#c3sc').innerHTML = rr(figH(it)); } },

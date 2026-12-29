@@ -27,7 +27,7 @@
     });
     host.innerHTML = '<div class="gs graduated-range' + (o.compact ? ' gs-compact' : '') + '"><div class="gs-control">' +
       '<div class="gs-head"><span>' + rich(o.label || 'مقدار متغیر') + '</span><strong class="gs-x"></strong></div>' +
-      '<input type="range" min="' + o.min + '" max="' + o.max + '" step="1" value="' + o.value + '" aria-label="' + esc(o.aria || 'انتخاب مقدار x') + '">' +
+      '<input name="gslider-f1" type="range" min="' + o.min + '" max="' + o.max + '" step="1" value="' + o.value + '" aria-label="' + esc(o.aria || 'انتخاب مقدار x') + '">' +
       '<div class="gs-ticks graduated-ticks" aria-hidden="true">' + ticks + '</div></div>' +
       '<div class="gs-cards">' + cards + '</div><div class="gs-after" aria-live="polite"></div></div>';
 

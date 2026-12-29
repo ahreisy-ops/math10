@@ -188,7 +188,7 @@
     /* o: {id, cls, ph, label, value, disabled, sm, signed:false (بدون ±), im (inputmode)} */
     group: function (o) {
       o = o || {};
-      var inp = '<input' + (o.id ? ' id="' + o.id + '"' : '') + ' class="numin' + (o.cls ? ' ' + o.cls : '') + '" type="text" inputmode="' + (o.im || 'text') + '" dir="ltr" autocomplete="off"' + (o.label ? ' aria-label="' + o.label + '"' : '') + ' placeholder="' + (o.ph == null ? 'جواب' : o.ph) + '"' + (o.value ? ' value="' + esc(o.value) + '"' : '') + (o.disabled ? ' disabled' : '') + (o.attrs ? ' ' + o.attrs : '') + (o.signed === false ? ' data-nosign="1"' : '') + '>';
+      var inp = '<input' + (o.id ? ' id="' + o.id + '"' : ' name="num"') + ' class="numin' + (o.cls ? ' ' + o.cls : '') + '" type="text" inputmode="' + (o.im || 'text') + '" dir="ltr" autocomplete="off"' + (o.label ? ' aria-label="' + o.label + '"' : '') + ' placeholder="' + (o.ph == null ? 'جواب' : o.ph) + '"' + (o.value ? ' value="' + esc(o.value) + '"' : '') + (o.disabled ? ' disabled' : '') + (o.attrs ? ' ' + o.attrs : '') + (o.signed === false ? ' data-nosign="1"' : '') + '>';
       if (o.signed === false) { return inp; }
       return '<span class="numgrp' + (o.sm || o.tight ? ' sm' : '') + (o.tight ? ' tight' : '') + (o.gcls ? ' ' + o.gcls : '') + '"><button type="button" class="ngpm" aria-label="تغییر علامت"' + (o.disabled ? ' disabled' : '') + (o.pm ? ' ' + o.pm : '') + '>±</button>' + inp + '</span>';
     },

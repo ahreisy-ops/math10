@@ -53,7 +53,7 @@ window.LESSONS.N08 = { css: true,
       function build() {
         var h = '<div class="chips nums" id="fc">' + [-6, -5, -4, -3, -2, -1].map(function (v) { return '' + UI.btn({ text: '$' + tx(v) + '$', type: 'chip', cls: 'num' + (v === X ? ' on' : ''), data: { x: v } }) + ''; }).join('') + '</div>';
         h += '<div class="fold"><div class="ghost"></div><div class="layer fr">' + layerR() + '</div><div class="layer fl">' + layerL() + '</div><div class="layer fb">' + layerB() + '</div></div>';
-        h += '<div class="rng"><span>عدد منفی</span><input type="range" min="0" max="100" value="' + Math.round(t * 100) + '" aria-label="تاکردن"><span>تاشده</span></div><div class="opts n8-foldbtns">' + UI.btn({ text: '▶ تا کن', data: { play: '1' } }) + '' + UI.btn({ text: '◀ برگردان', data: { back: '1' } }) + '</div><div class="fcap"></div>';
+        h += '<div class="rng"><span>عدد منفی</span><input name="n08-f1" type="range" min="0" max="100" value="' + Math.round(t * 100) + '" aria-label="تاکردن"><span>تاشده</span></div><div class="opts n8-foldbtns">' + UI.btn({ text: '▶ تا کن', data: { play: '1' } }) + '' + UI.btn({ text: '◀ برگردان', data: { back: '1' } }) + '</div><div class="fcap"></div>';
         host.innerHTML = rr(h); upd();
       }
       function upd() {

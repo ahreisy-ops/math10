@@ -101,7 +101,7 @@ window.LESSONS.N03 = {
           if (k === start) {
             h += '<span class="n3-inbox n3-given-box">$' + given() + '$</span><span class="n3-mk"></span>';
           } else {
-            h += '<input class="numin n3-in" data-nosign="1" data-k="' + k + '" type="text" dir="ltr" autocomplete="off" placeholder="' + PH[k] + '"><span class="n3-mk" data-k="' + k + '"></span>';
+            h += '<input name="n03-f1" class="numin n3-in" data-nosign="1" data-k="' + k + '" type="text" dir="ltr" autocomplete="off" placeholder="' + PH[k] + '"><span class="n3-mk" data-k="' + k + '"></span>';
           }
           h += '</div>';
           if (k !== start) { h += '<div class="n3-msg" data-k="' + k + '"></div>'; }
@@ -154,7 +154,7 @@ window.LESSONS.N03 = {
         if (stage === 1) {
           h += '<p class="ask">آخرین رقم در کدام جایگاه است؟ پس مخرج اولیهٔ کسر کدام است؟</p><div class="opts n3-place-den">' + [10, 100, 1000, 10000].map(function (d) { return '' + UI.btn({ text: fa(d), data: { den: d } }) + ''; }).join('') + '</div>';
         } else if (stage === 2) {
-          h += K.dm(decTex(v.n, v.d) + '=\\frac{' + v.n + '}{' + v.d + '}') + '<p class="ask">حالا کسر را تا جای ممکن ساده کن:</p><div class="n3-row n3-place-answer"><input class="numin n3-in" data-nosign="1" type="text" dir="ltr" autocomplete="off" placeholder="مثلاً 9/200"></div>';
+          h += K.dm(decTex(v.n, v.d) + '=\\frac{' + v.n + '}{' + v.d + '}') + '<p class="ask">حالا کسر را تا جای ممکن ساده کن:</p><div class="n3-row n3-place-answer"><input name="n03-f2" class="numin n3-in" data-nosign="1" type="text" dir="ltr" autocomplete="off" placeholder="مثلاً 9/200"></div>';
         } else {
           h += K.dm(decTex(v.n, v.d) + '=\\frac{' + v.n + '}{' + v.d + '}=' + fracTex(simp(v.n, v.d)));
         }
@@ -182,7 +182,7 @@ window.LESSONS.N03 = {
     /* ============ ۳) درصدساز: بنویس، درصدش را از چهار گزینه انتخاب کن، بعد محاسبه را ببین ============ */
     K.percentMaker = function (host) {
       var cur = null, lastInput = null;
-      host.innerHTML = rr('<p class="ask">یک کسر (مثل 7/8) یا یک عدد اعشاری (مثل 0.375) بنویس. بعد روی دکمهٔ «درصدش چند است؟» بزن و در نهایت از میان چهار گزینه انتخاب کن. (اگر عددی به ذهنت نمی‌رسد، با دکمهٔ چرخشِ کنار کادر، یک مثال تصادفی بساز.)</p><div class="n3-pm-controls"><div class="n3-pm-entry"><input class="numin n3-in" data-nosign="1" type="text" dir="ltr" autocomplete="off" placeholder="مثلاً 7/8 یا 0.375">' + UI.btn({ text: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg>', cls: 'n3-pm-rnd', data: { rnd: '1' }, attrs: { 'aria-label': 'مثال تصادفی', title: 'مثال تصادفی' } }) + '</div>' + UI.btn({ text: 'درصدش چند است؟', type: 'primary', data: { go: '1' } }) + '</div><div class="pmo"></div>');
+      host.innerHTML = rr('<p class="ask">یک کسر (مثل 7/8) یا یک عدد اعشاری (مثل 0.375) بنویس. بعد روی دکمهٔ «درصدش چند است؟» بزن و در نهایت از میان چهار گزینه انتخاب کن. (اگر عددی به ذهنت نمی‌رسد، با دکمهٔ چرخشِ کنار کادر، یک مثال تصادفی بساز.)</p><div class="n3-pm-controls"><div class="n3-pm-entry"><input name="n03-f3" class="numin n3-in" data-nosign="1" type="text" dir="ltr" autocomplete="off" placeholder="مثلاً 7/8 یا 0.375">' + UI.btn({ text: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.4-4.8L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.4 4.8L21 15"/><path d="M21 20v-5h-5"/></svg>', cls: 'n3-pm-rnd', data: { rnd: '1' }, attrs: { 'aria-label': 'مثال تصادفی', title: 'مثال تصادفی' } }) + '</div>' + UI.btn({ text: 'درصدش چند است؟', type: 'primary', data: { go: '1' } }) + '</div><div class="pmo"></div>');
       var inp = host.querySelector('.n3-in'), out = host.querySelector('.pmo');
       function go() {
         var s = inp.value.trim(), r = Calc.readPercent(s);

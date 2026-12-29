@@ -68,7 +68,7 @@ window.LESSONS.N06 = { css: true,
         h += K.dm((q.prod ? q.a + '^{' + q.m + '}\\times ' + q.a + '^{' + q.n + '}' : '\\frac{' + q.a + '^{' + q.m + '}}{' + q.a + '^{' + q.n + '}}') + (solved ? '' : '=' + q.a + '^{\\boxed{?}}'));
         if (q.prod) { h += '<div class="n6-tks">' + tks('g1', q.a, q.m) + '<span style="display:inline-block;width:14px"></span>' + tks('g2', q.a, q.n) + '</div>'; }
         else { h += '<div class="n6-tks">' + tks(function (i) { return solved && i < q.n ? 'cx' : 'g1'; }, q.a, q.m) + '</div><div class="n6-bar"></div><div class="n6-tks">' + tks(solved ? 'cx' : 'g2', q.a, q.n) + '</div>'; }
-        if (!solved) { h += '<div class="n6-line"><span>توانِ جواب را بنویس:</span><input class="numin n6-in" data-nosign="1" type="text" dir="ltr" autocomplete="off" placeholder="؟"></div>'; }
+        if (!solved) { h += '<div class="n6-line"><span>توانِ جواب را بنویس:</span><input name="n06-f1" class="numin n6-in" data-nosign="1" type="text" dir="ltr" autocomplete="off" placeholder="؟"></div>'; }
         else { h += K.dm(q.prod ? q.a + '^{' + q.m + '}\\times ' + q.a + '^{' + q.n + '}=' + q.a + '^{' + q.m + '+' + q.n + '}=' + q.a + '^{' + q.ans + '}' : q.a + '^{' + q.m + '}\\div ' + q.a + '^{' + q.n + '}=' + q.a + '^{' + q.m + '-' + q.n + '}=' + q.a + '^{' + q.ans + '}'); }
         h += '<div class="n6f">' + (msg || '') + '</div><div class="opts">' + (solved ? '' : '' + UI.btn({ text: 'بررسی', data: { ck: '1' } }) + '') + '' + UI.btn({ text: (solved ? 'مثال بعدی' : 'مثال دیگر'), type: 'primary', data: { nx: '1', scroll: '.n6-count-modes', 'scroll-offset': '88' } }) + '</div>';
         host.innerHTML = rr(h);
@@ -105,7 +105,7 @@ window.LESSONS.N06 = { css: true,
       function paint() {
         var h = '<p class="ask">هر ردیف را که پایین می‌آییم، مقدار بر ' + fa(b) + ' تقسیم می‌شود. ردیف‌های خالی را کامل کن (عدد صحیح، کسر مثل <bdi dir="ltr" style="white-space:nowrap">$1$/$8$</bdi> یا اعشار):</p>';
         h += window.StepLadder.html({ arrows: ['', '', '÷ ' + fa(b)], cols: 'minmax(0,1fr) 26px minmax(0,1fr)',
-          rows: rows.map(function (r) { return ['$' + (b + '^{' + r.e + '}') + '$', '$=$', (r.blank ? '<input class="numin n6-in" data-nosign="1" data-e="' + r.e + '" type="text" dir="ltr" autocomplete="off" placeholder="؟"' + (solved ? ' value="' + ML.esc(r.val || '') + '" disabled' : '') + '><span class="n6-mk" data-e="' + r.e + '"' + (solved ? ' style="color:#0a6f61"' : '') + '>' + (solved ? '✓' : '') + '</span>' : '$' + rt(r.v) + '$')]; }) });
+          rows: rows.map(function (r) { return ['$' + (b + '^{' + r.e + '}') + '$', '$=$', (r.blank ? '<input name="n06-f2" class="numin n6-in" data-nosign="1" data-e="' + r.e + '" type="text" dir="ltr" autocomplete="off" placeholder="؟"' + (solved ? ' value="' + ML.esc(r.val || '') + '" disabled' : '') + '><span class="n6-mk" data-e="' + r.e + '"' + (solved ? ' style="color:#0a6f61"' : '') + '>' + (solved ? '✓' : '') + '</span>' : '$' + rt(r.v) + '$')]; }) });
         h += '<div class="n6-msg"></div><div class="opts">' + (solved ? '' : '' + UI.btn({ text: 'بررسی', data: { ck: '1' } }) + '') + (solved ? '' : '' + UI.btn({ text: 'پایهٔ دیگر', type: 'primary', data: { nx: '1', scroll: '' } }) + '') + '</div><div class="n6f"></div>';
         host.innerHTML = rr(h);
         host.querySelectorAll('.n6-in').forEach(function (inp) { inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { check(); } }); });

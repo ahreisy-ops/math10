@@ -69,7 +69,7 @@
     }
     o.errs = o.errs.filter(function (z) { return z.f.d !== 0 && !feq(z.f, o.ans); }); o.kind = kind; return o;
   }
-  var FIN = function () { return '<div class="fin"><div class="fr2">' + window.MathLite.num.group({ sm: true, cls: 'nn', ph: 'صورت' }) + '<span class="bar"></span><input class="dd" type="text" inputmode="text" dir="ltr" autocomplete="off" placeholder="مخرج"></div></div><p class="fnote">اگر جواب عدد صحیح است، مخرج را خالی بگذار.</p>'; };
+  var FIN = function () { return '<div class="fin"><div class="fr2">' + window.MathLite.num.group({ sm: true, cls: 'nn', ph: 'صورت' }) + '<span class="bar"></span><input name="frac-f1" class="dd" type="text" inputmode="text" dir="ltr" autocomplete="off" placeholder="مخرج"></div></div><p class="fnote">اگر جواب عدد صحیح است، مخرج را خالی بگذار.</p>'; };
   function readF(root) { var n = parse(root.querySelector('.nn').value), dv = root.querySelector('.dd').value.trim(), d = dv === '' ? 1 : parse(dv); return n === null || d === null || d === 0 ? null : { n: n, d: d }; }
   function wireF(root, submit, noFocus) {
     var nn = root.querySelector('.nn'); if (!nn) { return; }

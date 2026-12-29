@@ -24,7 +24,7 @@ window.LESSONS.P04 = {
     /* ---- شبکهٔ صدتایی ---- */
     K.hundredGrid = function (host) {
       var p = 35, out;
-      host.innerHTML = '<div class="lz"></div><div class="rng" style="display:flex;align-items:center;gap:10px;direction:ltr;margin:18px 8px"><span>' + rr('$0\\%$') + '</span><input type="range" min="0" max="100" value="35" aria-label="درصد" style="flex:1;accent-color:#078b80;height:36px"><span>' + rr('$100\\%$') + '</span></div>';
+      host.innerHTML = '<div class="lz"></div><div class="rng" style="display:flex;align-items:center;gap:10px;direction:ltr;margin:18px 8px"><span>' + rr('$0\\%$') + '</span><input name="p04-f1" type="range" min="0" max="100" value="35" aria-label="درصد" style="flex:1;accent-color:#078b80;height:36px"><span>' + rr('$100\\%$') + '</span></div>';
       out = host.querySelector('.lz');
       function paint() {
         var h = window.SqGrid.html(10, p, 280) + K.dm(p + '\\%=\\dfrac{' + p + '}{100}' + (gcd(p, 100) > 1 && p > 0 ? '=' + fr(p, 100) : ''));
@@ -38,7 +38,7 @@ window.LESSONS.P04 = {
     /* ---- نوار دوتایی: مقدار و درصد ---- */
     K.pctBar = function (host) {
       var N = 40, p = 25, out;
-      host.innerHTML = '<div class="chips p7-fa" id="pn"></div><div class="lz"></div><div class="rng" style="display:flex;align-items:center;gap:10px;direction:ltr;margin:18px 8px"><span>' + rr('$0\\%$') + '</span><input type="range" min="0" max="100" step="5" value="25" aria-label="درصد" style="flex:1;accent-color:#078b80;height:36px"><span>' + rr('$100\\%$') + '</span></div>';
+      host.innerHTML = '<div class="chips p7-fa" id="pn"></div><div class="lz"></div><div class="rng" style="display:flex;align-items:center;gap:10px;direction:ltr;margin:18px 8px"><span>' + rr('$0\\%$') + '</span><input name="p04-f2" type="range" min="0" max="100" step="5" value="25" aria-label="درصد" style="flex:1;accent-color:#078b80;height:36px"><span>' + rr('$100\\%$') + '</span></div>';
       out = host.querySelector('.lz');
       host.insertBefore(host.querySelector('.rng'), out);
       function chips() { host.querySelector('#pn').innerHTML = [40, 80, 120, 200].map(function (n) { return '' + UI.btn({ text: 'کل = ' + fa(n), type: 'chip', cls: n === N ? 'on' : '', data: { n: n } }) + ''; }).join(''); }
